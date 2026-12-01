@@ -1,1 +1,1 @@
-# msneutraubling.github.io
+# Schule
