@@ -50,7 +50,7 @@ main{max-width:980px;margin:auto;padding:24px max(3vw,12px) 60px}
 .flip .f,.flip .b{position:absolute;inset:0;border-radius:18px;padding:16px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;gap:6px}
 .flip .f{background:var(--lav)}.flip .b{background:var(--ice);transform:rotateY(180deg);font-weight:600;font-size:16px}
 .flip .f span{font-size:14px;color:var(--mut)}
-.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.g4 .flip,.g4 .flip .fi{min-height:190px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.g4 .flip,.g4 .flip .fi{min-height:215px}
 .q{margin:12px 0}.q p{margin:0 0 8px;font-weight:800}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .ok{background:var(--okbg)!important;border-color:var(--ok)!important;color:var(--ok)!important}
@@ -91,6 +91,25 @@ textarea{min-height:84px;resize:vertical}
 .prod button{border-radius:16px;min-height:64px}
 .help{margin-top:10px}.help summary{cursor:pointer;font-weight:800;color:var(--lavD)}
 .lv-daz,.lv-basis,.lv-fort{display:none}
+.tag{display:inline-block;font-size:13px;font-weight:900;border-radius:999px;padding:3px 10px;margin-right:6px;vertical-align:middle}
+.tag.p{background:var(--lavD);color:#fff}.tag.z{background:var(--ice);color:var(--iceD);border:2px solid var(--iceD)}.tag.h{background:var(--lav);color:var(--ink)}
+.st.zusatz{border:2px dashed var(--iceD);box-shadow:none}
+.say{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:6px 12px;min-height:36px}
+.goals{background:linear-gradient(135deg,var(--lav),var(--ice));border-radius:22px;padding:18px clamp(16px,3vw,26px);margin:0 0 22px 46px}
+.goals ul{margin:8px 0 0;padding-left:22px}.goals li{margin:4px 0;font-weight:700}
+.legend{font-size:14px;color:var(--mut);margin:-8px 0 18px 46px}
+.term{border-bottom:2px dotted var(--lavD);cursor:help;font-weight:inherit}
+.term::after{content:"?";display:inline-grid;place-items:center;width:17px;height:17px;margin-left:3px;border-radius:50%;background:var(--lavD);color:#fff;font-size:11px;font-weight:900;vertical-align:2px}
+#sheet{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--night);color:#fff;border-radius:20px;padding:16px 18px;z-index:20;box-shadow:0 18px 40px -10px rgba(0,0,0,.5);display:flex;gap:12px;align-items:flex-start}
+#sheet p{margin:0;flex:1}#sheet button{background:#fff;color:var(--night);border:0;min-height:40px}
+.poster{background:var(--card);border:3px solid var(--lavD);border-radius:20px;padding:18px clamp(14px,3vw,26px)}
+.poster h3{color:var(--lavD);margin:14px 0 4px}.poster h3:first-child{margin-top:0}.poster p,.poster ul{margin:4px 0}
+.merke{background:var(--lav);border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700}
+.alt{background:var(--nobg);border-radius:16px;padding:12px 16px;margin:10px 0;font-size:16px}
+.qt{background:var(--ice);border-radius:16px;padding:12px 16px;margin:10px 0}.qt b.pt{float:right;color:var(--iceD)}
+#reset.warnme{background:var(--no);border-color:var(--no);color:#fff}
+@media(max-width:600px){.goals,.legend{margin-left:34px}}
+@media print{.bar,.hero,.tabs,.trail>.st:not(#merk),.goals,.legend,footer,.done-btn,.say,#t2{display:none!important}#merk{box-shadow:none}}
 body.daz .lv-daz,body.basis .lv-basis,body.fort .lv-fort{display:block}
 .dz{font-size:14px;color:var(--mut);font-weight:600}
 body:not(.daz) .dz{display:none}
@@ -114,15 +133,16 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 </svg>
 <div class="in">
 <h1>Sekten – folge dem lila Faden</h1>
-<p>Zwei Stunden, ein Weg. Arbeite Station für Station. Schreibe, klicke, prüfe dich selbst. Am Ende gestaltest du dein eigenes Produkt.</p>
+<p>Zwei Stunden, ein Weg. Arbeite Station für Station. Schreibe, klicke, prüfe dich selbst. Am Ende gestaltest du dein eigenes Produkt. Wähle oben deinen Lernweg – du darfst jederzeit wechseln.</p>
 </div>
 </section>
 
 <div class="bar"><div class="in">
 <div class="seg" role="group" aria-label="Niveau wählen">
-<button data-lv="daz">DaZ</button><button data-lv="basis" class="on">Basis</button><button data-lv="fort">Fortgeschrittene</button>
+<button data-lv="daz">A · mit Sprachhilfen</button><button data-lv="basis" class="on">B · selbstständig</button><button data-lv="fort">C · vertiefen</button>
 </div>
-<div class="prog" aria-label="Fortschritt"><i id="pg"></i></div>
+<div class="prog" aria-label="Fortschritt in dieser Stunde"><i id="pg"></i></div>
+<button id="reset" title="Alle Eingaben auf diesem Gerät löschen">Neu starten</button>
 </div></div>
 
 <main>
@@ -132,10 +152,17 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 </div>
 
 <!-- ============ STUNDE 1 ============ -->
-<section id="t1" class="trail">
+<section id="t1">
+<div class="goals"><h3>Das kannst du am Ende der Stunde</h3><ul>
+<li>Ich kann erklären, was das Wort „Sekte“ bedeutet und warum es umstritten ist.</li>
+<li>Ich kann Warnsignale gefährlicher Gruppen erkennen.</li>
+<li>Ich kann Nein sagen und weiß, wo ich Hilfe bekomme.</li></ul></div>
+<p class="legend"><span class="tag p">Pflicht</span> machen alle · <span class="tag z">Zusatz</span> wenn du schneller fertig bist · <span class="tag h">Heft</span> ins Heft schreiben · unterstrichene Wörter wie <span class="term" style="cursor:default">dieses</span> antippen, dann kommt eine Erklärung · „Vorlesen“ liest die Station vor</p>
+<div class="trail">
 
 <article class="st" data-st="1"><div class="num">1</div>
-<header><h2>Würdest du hingehen?</h2><span class="time">5 Min.</span></header>
+<header><h2><span class="tag p">Pflicht</span>Würdest du hingehen?</h2><span class="time">4 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
 <div class="flyer" style="transform:rotate(.5deg)"><h3 style="font-size:22px">„Fühlst du dich allein? Niemand versteht dich? Komm zu uns – wir sind eine große Familie!“</h3></div>
 <div class="opts" data-poll><button>Ja, ich gehe hin</button><button>Nein, lieber nicht</button></div>
 <div class="task"><b>Schreibe:</b> Was will die Gruppe wohl von dir? Tausche dich danach mit deinem Nachbarn aus.<div class="dz">will = wants · die Gruppe = the group</div></div>
@@ -144,50 +171,70 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 </article>
 
 <article class="st" data-st="2"><div class="num">2</div>
-<header><h2>Was ist eine Sekte?</h2><span class="time">6 Min.</span></header>
+<header><h2><span class="tag p">Pflicht</span>Was ist eine Sekte?</h2><span class="time">5 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
 <p>Tippe auf die Karten. Sie drehen sich um.</p>
 <div class="grid g4">
 <button class="flip"><div class="fi"><div class="f"><h3>Woher kommt das Wort?</h3><span>Tippen zum Umdrehen</span></div><div class="b">Vom lateinischen „secta“. Das bedeutet Richtung oder Lehre.</div></div></button>
-<button class="flip"><div class="fi"><div class="f"><h3>Neutral bedeutet es …</h3><span>Tippen zum Umdrehen</span></div><div class="b">eine kleine religiöse Gruppe, die sich von einer großen Religion abgespalten hat.</div></div></button>
+<button class="flip"><div class="fi"><div class="f"><h3>In der Fachsprache …</h3><span>Tippen zum Umdrehen</span></div><div class="b">bezeichnet das Wort ursprünglich eine religiöse Gruppe, die sich von einer größeren Religion <span class="term" data-t="abgespalten">abgespalten</span> hat.</div></div></button>
 <button class="flip"><div class="fi"><div class="f"><h3>Im Alltag meint man …</h3><span>Tippen zum Umdrehen</span></div><div class="b">meist etwas Negatives: eine Gruppe, die Menschen unter Druck setzt und gefährlich sein kann.</div></div></button>
-<button class="flip"><div class="fi"><div class="f"><h3>Vorsicht mit dem Wort!</h3><span>Tippen zum Umdrehen</span></div><div class="b">Fachleute benutzen das Wort „Sekte“ ungern, weil es abwertend klingt. Sie sagen lieber „neue religiöse Bewegung“. Gefährlich macht eine Gruppe nicht ihr Glaube, sondern wie sie mit Menschen umgeht.</div></div></button>
+<button class="flip"><div class="fi"><div class="f"><h3>Vorsicht mit dem Wort!</h3><span>Tippen zum Umdrehen</span></div><div class="b">Fachleute benutzen „Sekte“ ungern, weil es abwertend klingt. Sie sagen lieber „neue religiöse Bewegung“ oder „religiöse Sondergemeinschaft“. Entscheidend ist nicht der Glaube einer Gruppe, sondern wie sie mit Menschen umgeht: ob sie ihre Freiheit und ihre Rechte achtet.</div></div></button>
 </div>
 <div class="q" data-q="1"><p>„Secta“ bedeutet …</p><div class="opts"><button data-a="1">Richtung, Lehre</button><button>Gefahr</button><button>Familie</button></div><div class="fb"></div></div>
 <div class="q" data-q="1"><p>Ist jede kleine religiöse Gruppe gefährlich?</p><div class="opts"><button>Ja</button><button data-a="1">Nein</button></div><div class="fb"></div></div>
-<div class="q" data-q="1"><p>Was macht eine Gruppe gefährlich?</p><div class="opts"><button>ihr Glaube</button><button data-a="1">wie sie mit Menschen umgeht</button></div><div class="fb"></div></div>
+<div class="q" data-q="1"><p>Worauf kommt es an, ob eine Gruppe gefährlich ist?</p><div class="opts"><button>auf ihren Glauben</button><button data-a="1">wie sie mit Menschen umgeht</button></div><div class="fb"></div></div>
 <button class="done-btn">Station erledigt</button>
 </article>
 
 <article class="st" data-st="3"><div class="num">3</div>
-<header><h2>7 wichtige Warnsignale</h2><span class="time">5 Min.</span></header>
-<p><b>Sei misstrauisch, wenn …</b></p>
+<header><h2><span class="tag p">Pflicht</span>7 wichtige Warnsignale</h2><span class="time">5 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
+<p><b>Sei misstrauisch, wenn …</b> Tippe auf eine Karte für eine Erklärung.</p>
 <div class="warn" id="warn"></div>
-<div class="task"><b>Teste dich:</b> Ist das ein Warnsignal oder okay?<div class="dz">das Warnsignal = warning sign</div></div>
+<p style="font-size:15px;color:var(--mut)">Diese Warnsignale gibt es auch bei Gruppen, die nichts mit Religion zu tun haben.</p>
+<div class="task"><b>Teste dich:</b> Ist das ein <span class="term" data-t="Warnsignal">Warnsignal</span> oder okay?<div class="dz">das Warnsignal = warning sign</div></div>
 <div id="sort"></div>
 <button class="done-btn">Station erledigt</button>
 </article>
 
 <article class="st" data-st="4"><div class="num">4</div>
-<header><h2>Werde Sekten-Detektiv</h2><span class="time">8 Min.</span></header>
+<header><h2><span class="tag p">Pflicht</span>Werde Sekten-Detektiv</h2><span class="time">7 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
 <div class="task lv-daz"><b>Auftrag:</b> Tippe auf die Sätze, die gefährlich sind. Dann tippe auf „Prüfen“.<div class="dz">gefährlich = dangerous · prüfen = check</div></div>
-<div class="task lv-basis"><b>Auftrag:</b> Finde mindestens 4 Warnsignale. Tippe die Sätze an. Dann tippe auf „Prüfen“. Schreibe ins Heft: Satz + Warnsignal.</div>
+<div class="task lv-basis"><b>Auftrag:</b> Finde mindestens 4 Warnsignale. Tippe die Sätze an. Dann tippe auf „Prüfen“.</div>
 <div class="task lv-fort"><b>Auftrag:</b> Finde alle 6 Warnsignale und prüfe. Erkläre dann unten: Warum lockt Satz 1 so viele Menschen an?</div>
 <div class="flyer"><h3>Du bist nicht allein!</h3><div id="flyer"></div></div>
-<p style="font-size:14px;color:var(--mut)">Dieser Flyer ist erfunden. Es gibt die Gruppe nicht.</p>
+<p style="font-size:14px;color:var(--mut)">Dieser Flyer ist erfunden. Es gibt die Gruppe nicht. Satz 1 ist ein <span class="term" data-t="Lockangebot">Lockangebot</span>.</p>
 <button id="checkFlyer">Prüfen</button> <span class="fb" id="flyerFb"></span>
 <div class="lv-fort" style="margin-top:10px"><textarea id="a4" placeholder="Satz 1 lockt viele an, weil …"></textarea></div>
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="5"><div class="num">5</div>
-<header><h2>Sekten-Check: Gruppe A bis D</h2><span class="time">4 Min.</span></header>
-<p>Lies die Beschreibung. Ist die Gruppe gefährlich?</p>
-<div class="grid groups" id="groups"></div>
+<article class="st" data-st="5" id="merk"><div class="num">5</div>
+<header><h2><span class="tag p">Pflicht</span><span class="tag h">Heft</span>Das musst du dir merken</h2><span class="time">5 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
+<div class="task lv-daz"><b>Auftrag:</b> Schreibe die Überschriften und die Merke-Box in dein Heft.<div class="dz">schreiben = write · das Heft = exercise book</div></div>
+<div class="task lv-basis"><b>Auftrag:</b> Schreibe das Merkwissen in dein Heft.</div>
+<div class="task lv-fort"><b>Auftrag:</b> Schreibe das Merkwissen in dein Heft. Ergänze bei Punkt 3 ein eigenes Beispiel.</div>
+<div class="poster">
+<h3>Sekten und gefährliche Gruppen</h3>
+<h3>1. Das Wort „Sekte“</h3>
+<p>Es kommt vom lateinischen „secta“ (Richtung, Lehre). Im Alltag klingt es meist <span class="term" data-t="abwertend">abwertend</span>. Fachleute sagen lieber „neue religiöse Bewegung“ oder „religiöse Sondergemeinschaft“. Nicht jede kleine religiöse Gruppe ist gefährlich.</p>
+<h3>2. Warum gehen Menschen hinein?</h3>
+<p>Einsamkeit · Krise · Suche nach Freundschaft, Halt und Sinn · Wunsch nach einfachen Antworten</p>
+<h3>3. Warnsignale</h3>
+<p>Alle müssen dem <span class="term" data-t="Anführer">Anführer</span> gehorchen · kein Kontakt zu Familie und Freunden · nur die Gruppe wird angeblich gerettet · Fragen und Kritik sind verboten · man soll Geld abgeben · man darf die Gruppe nicht verlassen</p>
+<h3>4. So schütze ich mich</h3>
+<p>Versprechen kritisch prüfen · selbst entscheiden · Nein sagen · mit Vertrauenspersonen reden · <span class="term" data-t="Beratungsstelle">Beratungsstellen</span> nutzen</p>
+<div class="merke">Merke: Entscheidend ist nicht, woran eine Gruppe glaubt, sondern wie sie mit Menschen umgeht: ob sie ihre Freiheit und ihre Rechte achtet. Das gilt auch für Gruppen, die nichts mit Religion zu tun haben.</div>
+</div>
+<button id="printBtn" style="margin-top:12px">Merkwissen drucken</button> <span class="fb" id="printFb"></span>
 <button class="done-btn">Station erledigt</button>
 </article>
 
 <article class="st" data-st="6"><div class="num">6</div>
-<header><h2>Jetzt wirst du kreativ</h2><span class="time">12 Min.</span></header>
+<header><h2><span class="tag p">Pflicht</span>Jetzt wirst du kreativ</h2><span class="time">9 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
 <p>Wähle eine Aufgabe.</p>
 <div class="opts" id="crTabs"><button class="on" data-cr="story">Warn-Story</button><button data-cr="role">Rollenspiel „Nein sagen“</button><button data-cr="flyer2">Gegen-Flyer</button></div>
 <div data-crp="story">
@@ -214,21 +261,38 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="7"><div class="num">7</div>
-<header><h2>Exit-Ticket 3 – 2 – 1</h2><span class="time">5 Min.</span></header>
-<label>3 Warnsignale einer gefährlichen Sekte<textarea id="a7a"></textarea></label>
-<label>2 Gründe, warum Menschen hineingehen<textarea id="a7b"></textarea></label>
-<label>1 Person, mit der du reden kannst<input type="text" id="a7c"></label>
-<details class="help"><summary>Lösung zeigen</summary><p>Warnsignale z. B.: dem Anführer gehorchen · kein Kontakt zu Familie und Freunden · nur die Gruppe wird gerettet · Meinung verboten · Geld abgeben · nicht gehen dürfen. Gründe z. B.: Einsamkeit, Krise, Suche nach Freundschaft und Halt, einfache Antworten. Person z. B.: Eltern, Freunde, Lehrkraft, Schulsozialarbeit.</p></details>
+<article class="st zusatz" data-st="7"><div class="num">7</div>
+<header><h2><span class="tag z">Zusatz</span>Gruppen-Check: Zeigt die Gruppe Warnsignale?</h2><span class="time">4 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
+<p>Lies die Beschreibung. Entscheide: Zeigt die Gruppe Warnsignale?</p>
+<div class="grid groups" id="groups"></div>
 <button class="done-btn">Station erledigt</button>
 </article>
+
+<article class="st" data-st="8"><div class="num">8</div>
+<header><h2><span class="tag p">Pflicht</span>Exit-Ticket 3 – 2 – 1</h2><span class="time">4 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
+<label>3 Warnsignale einer gefährlichen Gruppe<textarea id="a7a"></textarea></label>
+<label>2 Gründe, warum Menschen hineingehen<textarea id="a7b"></textarea></label>
+<label>1 Person, mit der du reden kannst<input type="text" id="a7c"></label>
+<details class="help"><summary>Lösung zeigen</summary><p>Warnsignale z. B.: dem Anführer gehorchen · kein Kontakt zu Familie und Freunden · nur die Gruppe wird gerettet · Fragen und Kritik verboten · Geld abgeben · nicht gehen dürfen. Gründe z. B.: Einsamkeit, Krise, Suche nach Freundschaft, Halt und Sinn, einfache Antworten. Person z. B.: Eltern, Freunde, Lehrkraft, Schulsozialarbeit.</p></details>
+<button class="done-btn">Station erledigt</button>
+</article>
+</div>
 </section>
 
 <!-- ============ STUNDE 2 ============ -->
-<section id="t2" class="trail" hidden>
+<section id="t2" hidden>
+<div class="goals"><h3>Das kannst du am Ende der Stunde</h3><ul>
+<li>Ich kann erklären, wie das Leben in einer Sekte Amitsa verändert hat.</li>
+<li>Ich kenne wichtige Rechte: Erziehung ohne Gewalt und Glaubensfreiheit.</li>
+<li>Ich kann anderen Menschen Hilfe empfehlen.</li></ul></div>
+<p class="legend"><span class="tag p">Pflicht</span> machen alle · <span class="tag z">Zusatz</span> wenn du schneller fertig bist · <span class="tag h">Heft</span> ins Heft schreiben</p>
+<div class="trail">
 
-<article class="st" data-st="8"><div class="num">8</div>
-<header><h2>Was meint Amitsa?</h2><span class="time">5 Min.</span></header>
+<article class="st" data-st="9"><div class="num">9</div>
+<header><h2><span class="tag p">Pflicht</span>Was meint Amitsa?</h2><span class="time">4 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
 <div class="grid" style="align-items:center">
 <svg viewBox="0 0 220 180" role="img" aria-label="Ein Baum, der aus dem Boden gerissen wird" style="width:100%;max-height:220px">
 <rect x="0" y="140" width="220" height="40" fill="var(--lav)"/><path d="M95 140 q15 -60 5 -100 M100 70 q-30 -10 -50 -35 M103 60 q30 -12 45 -40" stroke="#6b5a8f" stroke-width="10" fill="none" stroke-linecap="round"/>
@@ -242,19 +306,23 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="9"><div class="num">9</div>
-<header><h2>Amitsas Geschichte in 5 Kapiteln</h2><span class="time">6 Min.</span></header>
-<p style="font-size:15px;color:var(--mut)">Kurzfassung in einfacher Sprache nach Buch S. 40–41. Fortgeschrittene können auch den Buchtext lesen. In der Geschichte geht es um Gewalt gegen Kinder.</p>
+<article class="st" data-st="10"><div class="num">10</div>
+<header><h2><span class="tag p">Pflicht</span>Amitsas Geschichte in 5 Kapiteln</h2><span class="time">6 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
+<p style="font-size:15px;color:var(--mut)">Kurzfassung in einfacher Sprache nach Buch S. 40–41. Lernweg C kann auch den Buchtext lesen.</p>
+<div class="alt"><b>In der Geschichte geht es um Gewalt gegen Kinder.</b> Wenn dich das belastet, sag deiner Lehrkraft Bescheid. Du kannst stattdessen die Ausweichaufgabe machen und danach bei Station 13 weiterarbeiten.
+<details class="help"><summary>Ausweichaufgabe öffnen</summary><p>Schreibe einen Steckbrief: „Woran erkenne ich eine Gruppe, die mir guttut?“ Nenne 5 Merkmale. Nutze die Warnsignale aus Stunde 1 – nur umgekehrt. Beispiel: „Ich darf jederzeit gehen.“</p><textarea id="alt1" placeholder="1. Ich darf …"></textarea></details></div>
 <div class="carousel" id="car"></div>
 <div class="nav"><button id="prev">Zurück</button><span id="capn" style="font-weight:800"></span><button id="next">Weiter</button></div>
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="10"><div class="num">10</div>
-<header><h2>Zeichne Amitsas Gefühlskurve</h2><span class="time">8 Min.</span></header>
+<article class="st" data-st="11"><div class="num">11</div>
+<header><h2><span class="tag p">Pflicht</span><span class="tag h">Heft</span>Zeichne Amitsas Gefühlskurve</h2><span class="time">8 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
 <div class="task lv-daz"><b>Auftrag:</b> Schiebe jeden Regler: rechts = es geht ihr gut, links = es geht ihr schlecht. Wähle ein Gefühlswort.<div class="dz">gut = good · schlecht = bad · das Gefühl = feeling</div></div>
 <div class="task lv-basis"><b>Auftrag:</b> Schiebe für jedes Kapitel den Regler und wähle ein Gefühlswort. Die Kurve zeichnet sich selbst. Übertrage sie ins Heft.</div>
-<div class="task lv-fort"><b>Auftrag:</b> Stelle die Kurve ein und begründe jeden Punkt. Finde danach in Station 11 die Warnsignale.</div>
+<div class="task lv-fort"><b>Auftrag:</b> Stelle die Kurve ein und begründe jeden Punkt. Übertrage sie ins Heft.</div>
 <div class="fig"><svg id="curve"></svg></div>
 <div class="sliders" id="sliders"></div>
 <button id="showEx">Beispiel zum Vergleichen zeigen</button>
@@ -262,64 +330,83 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="11"><div class="num">11</div>
-<header><h2>Warnsignale wiedererkennen</h2><span class="time">3 Min.</span></header>
+<article class="st" data-st="12"><div class="num">12</div>
+<header><h2><span class="tag p">Pflicht</span>Warnsignale wiedererkennen</h2><span class="time">3 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
 <p>Welche Warnsignale gab es bei den „Zwölf Stämmen“? Tippe alle richtigen an und prüfe.</p>
 <div class="opts" id="ws2"></div>
 <button id="checkWs2">Prüfen</button> <span class="fb" id="ws2Fb"></span>
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="12"><div class="num">12</div>
-<header><h2>Das gilt in Deutschland</h2><span class="time">2 Min.</span></header>
+<article class="st" data-st="13"><div class="num">13</div>
+<header><h2><span class="tag p">Pflicht</span>Das gilt in Deutschland</h2><span class="time">2 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
 <div class="grid">
 <button class="flip"><div class="fi"><div class="f"><h3>Erziehung ohne Gewalt</h3><span>Tippen zum Umdrehen</span></div><div class="b">Kinder haben ein Recht auf Erziehung ohne Gewalt. Schläge sind verboten (§ 1631 BGB).</div></div></button>
-<button class="flip"><div class="fi"><div class="f"><h3>Glaubensfreiheit</h3><span>Tippen zum Umdrehen</span></div><div class="b">Jeder darf frei entscheiden, woran er glaubt (Artikel 4 Grundgesetz).</div></div></button>
+<button class="flip"><div class="fi"><div class="f"><h3>Glaubensfreiheit</h3><span>Tippen zum Umdrehen</span></div><div class="b">Jeder darf frei entscheiden, ob und woran er glaubt (Artikel 4 Grundgesetz).</div></div></button>
 <button class="flip"><div class="fi"><div class="f"><h3>Hilfe</h3><span>Tippen zum Umdrehen</span></div><div class="b">Vertrauenspersonen, Schulsozialarbeit, Beratungsstellen, Nummer gegen Kummer: 116 111</div></div></button>
 </div>
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="13"><div class="num">13</div>
-<header><h2>Dein Produkt: Wähle 1 aus</h2><span class="time">16 Min.</span></header>
+<article class="st" data-st="14"><div class="num">14</div>
+<header><h2><span class="tag p">Pflicht</span>Dein Produkt: Wähle 1 aus</h2><span class="time">14 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
 <p>Es geht um beide Stunden. Allein oder zu zweit.</p>
 <div class="prod" id="prod"></div>
 <div class="task" id="prodInfo"><b>Tippe auf ein Produkt.</b></div>
 <div id="heBox" hidden class="he"></div>
 <div class="chk"><p><b>Das muss in dein Produkt:</b></p>
-<label><input type="checkbox"> Was ist eine Sekte?</label>
+<label><input type="checkbox"> Was ist eine Sekte – und warum ist das Wort umstritten?</label>
 <label><input type="checkbox"> 3 Warnsignale</label>
 <label><input type="checkbox"> Was Amitsa erlebt hat und eine Folge für sie</label>
 <label><input type="checkbox"> Wo es Hilfe gibt</label>
-<label class="lv-fort"><input type="checkbox"> Fortgeschrittene: Warum gehen Menschen hinein? Welche Rechte gibt es?</label></div>
+<label class="lv-fort"><input type="checkbox"> Lernweg C: Warum gehen Menschen hinein? Welche Rechte gibt es?</label></div>
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="14"><div class="num">14</div>
-<header><h2>Eine Nachricht an Amitsa</h2><span class="time">5 Min.</span></header>
+<article class="st" data-st="15"><div class="num">15</div>
+<header><h2><span class="tag p">Pflicht</span>Eine Nachricht an Amitsa</h2><span class="time">3 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
 <label>Ein Warnsignal, das es bei den „Zwölf Stämmen“ gab<input type="text" id="a14a"></label>
 <label>Ein Satz, der Amitsa Mut macht<textarea id="a14b" placeholder="Liebe Amitsa, …"></textarea></label>
 <button class="done-btn">Station erledigt</button>
 </article>
+
+<article class="st zusatz" data-st="16"><div class="num">16</div>
+<header><h2><span class="tag z">Zusatz</span>Fit für die Probe</h2><span class="time">frei</span></header>
+<button class="say">🔊 Vorlesen</button>
+<p style="font-size:15px;color:var(--mut)">Übungsaufgaben zum Wiederholen. Kein offizielles Prüfungsformat.</p>
+<div class="qt"><b class="pt">2 P.</b><b>1.</b> Erkläre, warum das Wort „Sekte“ umstritten ist.<textarea id="q1"></textarea><details class="help"><summary>Lösung</summary><p>Das Wort klingt abwertend (1 P.). Nicht jede kleine religiöse Gruppe ist gefährlich; Fachleute sagen lieber „neue religiöse Bewegung“ oder „religiöse Sondergemeinschaft“ (1 P.).</p></details></div>
+<div class="qt"><b class="pt">3 P.</b><b>2.</b> Nenne drei Gründe, warum Menschen in eine solche Gruppe gehen.<textarea id="q2"></textarea><details class="help"><summary>Lösung</summary><p>Je 1 P., z. B. Einsamkeit, Krise, Suche nach Freundschaft, Halt oder Sinn, Wunsch nach einfachen Antworten.</p></details></div>
+<div class="qt"><b class="pt">4 P.</b><b>3.</b> Nenne vier Warnsignale einer gefährlichen Gruppe.<textarea id="q3"></textarea><details class="help"><summary>Lösung</summary><p>Je 1 P., z. B. Gehorsam gegenüber dem Anführer, kein Kontakt zu Familie und Freunden, nur die Gruppe wird gerettet, Fragen und Kritik verboten, Geld abgeben, Austritt verboten.</p></details></div>
+<div class="qt"><b class="pt">3 P.</b><b>4.</b> Lena (15) wird nach dem Training angesprochen. Eine Gruppe lädt sie ein. Dort sagt man ihr, sie soll ihren Freunden nichts erzählen und für einen Kurs 150 Euro zahlen. Beurteile die Gruppe und begründe.<textarea id="q4"></textarea><details class="help"><summary>Lösung</summary><p>Die Gruppe zeigt Warnsignale (1 P.): Lena soll nichts erzählen (1 P.) und Geld zahlen (1 P.). Lena sollte vorsichtig sein und mit einer Vertrauensperson reden.</p></details></div>
+<div class="qt"><b class="pt">2 P.</b><b>5.</b> Nenne zwei Möglichkeiten, Hilfe zu bekommen.<textarea id="q5"></textarea><details class="help"><summary>Lösung</summary><p>Je 1 P., z. B. Eltern, Lehrkraft, Schulsozialarbeit, Beratungsstelle, Nummer gegen Kummer (116 111).</p></details></div>
+<p><b>Gesamt: 14 Punkte</b></p>
+<button class="done-btn">Station erledigt</button>
+</article>
+</div>
 </section>
 </main>
+
 
 <footer><div class="in">
 <p><b>Dir macht etwas Angst?</b> Rede mit jemandem, dem du vertraust. Nummer gegen Kummer: 116 111 – kostenlos und anonym, Montag bis Samstag 14 bis 20 Uhr.</p>
 <details><summary>Für Lehrkräfte: Ablauf, Lehrplan, Hinweise</summary>
 <table>
-<tr><th>Stunde 1</th><td>Einstieg (St. 1, 5 Min.) · Begriff und Warnsignale (St. 2–3, 11 Min.) · Flyer-Detektiv (St. 4, 8 Min.) · Sekten-Check (St. 5, 4 Min.) · Kreativ-Wahl (St. 6, 12 Min.) · Exit-Ticket (St. 7, 5 Min.)</td></tr>
-<tr><th>Stunde 2</th><td>Einstieg (St. 8, 5 Min.) · Geschichte (St. 9, 6 Min.) · Gefühlskurve (St. 10, 8 Min.) · Warnsignale und Rechte (St. 11–12, 5 Min.) · Produkt (St. 13, 16 Min.) · Abschluss (St. 14, 5 Min.)</td></tr>
+<tr><th>Stunde 1</th><td>Pflicht: Einstieg (St. 1, 4) · Begriff (St. 2, 5) · Warnsignale (St. 3, 5) · Flyer-Detektiv (St. 4, 7) · Merkwissen ins Heft (St. 5, 5) · Kreativ-Wahl (St. 6, 9) · Exit-Ticket (St. 8, 4) = 39 Min. Puffer/Zusatz: Gruppen-Check (St. 7)</td></tr>
+<tr><th>Stunde 2</th><td>Pflicht: Einstieg (St. 9, 4) · Geschichte (St. 10, 6; Ausweichaufgabe möglich) · Gefühlskurve (St. 11, 8) · Warnsignale (St. 12, 3) · Rechte (St. 13, 2) · Produkt (St. 14, 14) · Nachricht (St. 15, 3) = 40 Min. Zusatz: Probe-Training (St. 16)</td></tr>
 <tr><th>LehrplanPLUS</th><td>Ethik R9, Lernbereich 2 „Sinnsuche im Leben“: verfehlte Sinnangebote (z. B. Sekten); Kriterien für die Sinnsuche (Autonomie, keine Fremd- oder Selbstschädigung)</td></tr>
 <tr><th>Buch</th><td>S. 39–41</td></tr>
-<tr><th>Hinweise</th><td>Der Begriff „Sekte“ ist religionswissenschaftlich umstritten (vgl. Serviceinformation „Sekten“ zum LehrplanPLUS Ethik Gymnasium 8); Station 2 greift das auf. Flyer und Gruppen A–D sind erfunden. Die Kurzfassung zu Amitsa lässt belastende Einzelheiten weg. Kahoot: Konten für unter 16-Jährige sind eingeschränkt. Eingaben werden nur im Browser des jeweiligen Geräts gespeichert, nicht online.</td></tr>
+<tr><th>Hinweise</th><td>Der Begriff „Sekte“ ist religionswissenschaftlich umstritten (vgl. Serviceinformation „Sekten“ zum LehrplanPLUS Ethik Gymnasium 8); Station 2 greift das auf. Flyer und Gruppen A–D sind erfunden. Die Kurzfassung zu Amitsa lässt belastende Einzelheiten weg. Kahoot: Konten für unter 16-Jährige sind eingeschränkt. Eingaben werden nur im Browser des jeweiligen Geräts gespeichert, nicht online. Bei geteilten Tablets nach jeder Klasse „Neu starten“ tippen. Die Vorlesefunktion nutzt die Sprachausgabe des Geräts; bitte vorher auf den Schul-iPads testen.</td></tr>
 </table></details>
 </div></footer>
 
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const store={get(k){try{return localStorage.getItem('sekten-'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('sekten-'+k,v)}catch(e){}}};
+const store={get(k){try{return localStorage.getItem('sekten2-'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('sekten2-'+k,v)}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // Niveau
@@ -327,11 +414,11 @@ function setLv(l){document.body.classList.remove('daz','basis','fort');document.
 $$('[data-lv]').forEach(b=>b.addEventListener('click',()=>setLv(b.dataset.lv)));
 
 // Tabs
-function setTab(t){$$('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$('#t1').hidden=t!=='t1';$('#t2').hidden=t!=='t2';store.set('tab',t);if(t==='t2')drawCurve()}
+function setTab(t){$$('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$('#t1').hidden=t!=='t1';$('#t2').hidden=t!=='t2';store.set('tab',t);if(t==='t2')drawCurve();prog()}
 $$('[data-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 
 // Fortschritt
-function prog(){const all=$$('.st'),d=all.filter(s=>s.classList.contains('done'));$('#pg').style.width=(d.length/all.length*100)+'%'}
+function prog(){const sec=$('#t1').hidden?$('#t2'):$('#t1'),all=$$('.st:not(.zusatz)',sec),d=all.filter(s=>s.classList.contains('done'));$('#pg').style.width=(d.length/all.length*100)+'%'}
 $$('.st').forEach(st=>{const id=st.dataset.st,btn=$('.done-btn',st);if(store.get('done'+id)==='1'){st.classList.add('done');btn.textContent='Erledigt ✓'}
 btn.addEventListener('click',()=>{const on=!st.classList.contains('done');st.classList.toggle('done',on);btn.textContent=on?'Erledigt ✓':'Station erledigt';store.set('done'+id,on?'1':'0');prog()})});
 
@@ -346,7 +433,7 @@ $$('[data-poll] button').forEach(b=>b.addEventListener('click',()=>{$$('button',
 $$('[data-q]').forEach(q=>{const fb=$('.fb',q);$$('button',q).forEach(b=>b.addEventListener('click',()=>{$$('button',q).forEach(x=>x.classList.remove('ok','no'));const r=b.dataset.a==='1';b.classList.add(r?'ok':'no');fb.textContent=r?'Richtig!':'Noch nicht. Lies die Karten oben noch einmal.'}))});
 
 // Warnsignale
-const W=[['Alle müssen dem Anführer gehorchen.','Der „Meister“ oder „Guru“ bestimmt alles.','to obey'],['Du sollst keinen Kontakt zu Familie und Freunden haben.','Die Gruppe trennt dich von deinem Leben draußen.','no contact'],
+const W=[['Alle müssen dem <span class="term" data-t="Anführer">Anführer</span> gehorchen.','Der „Meister“ oder „Guru“ bestimmt alles.','to obey'],['Du sollst keinen Kontakt zu Familie und Freunden haben.','Die Gruppe trennt dich von deinem Leben draußen.','no contact'],
 ['Nur die Gruppe wird angeblich gerettet.','Alle anderen sind angeblich „verloren“.','to be saved'],['Du darfst deine Meinung nicht sagen.','Fragen und Kritik sind verboten.','opinion'],
 ['Du darfst nichts erzählen.','Die Gruppe soll geheim bleiben.','secret'],['Du sollst Geld abgeben.','Die Anführer wollen oft Geld und Macht.','money'],['Du darfst die Gruppe nicht verlassen.','Man kommt leicht hinein, aber schwer wieder heraus.','to leave']];
 const icon=i=>`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20Z" fill="none" stroke="#8f78c8" stroke-width="2.4" stroke-linejoin="round"/><text x="12" y="18" font-size="9" text-anchor="middle" fill="#8f78c8" font-weight="900">${i+1}</text></svg>`;
@@ -371,7 +458,7 @@ const G=[['A','Ein Fußballverein. Zweimal pro Woche Training, kleiner Beitrag. 
 ['B','Treffen jeden Abend. Der Anführer heißt „Meister“. Alle müssen gehorchen. Handys werden eingesammelt. Kein Kontakt zur Familie.',1,'Gehorchen, Handys weg, kein Kontakt zur Familie.'],
 ['C','Jugendgruppe einer religiösen Gemeinde: reden, spielen, Ausflüge. Freunde mitbringen, Fragen stellen, jederzeit gehen.',0,'Keine Warnsignale.'],
 ['D','Online-Gruppe: „Nur wir werden gerettet.“ Niemandem davon erzählen. Für die „Erleuchtung“ 200 Euro zahlen.',1,'Nur wir werden gerettet, nichts erzählen, Geld zahlen.']];
-$('#groups').innerHTML=G.map((g,i)=>`<div class="g q" data-g="${i}"><h3>Gruppe ${g[0]}</h3><p>${g[1]}</p><div class="opts"><button data-v="1">gefährlich</button><button data-v="0">nicht gefährlich</button></div><div class="fb"></div></div>`).join('');
+$('#groups').innerHTML=G.map((g,i)=>`<div class="g q" data-g="${i}"><h3>Gruppe ${g[0]}</h3><p>${g[1]}</p><div class="opts"><button data-v="1">zeigt Warnsignale</button><button data-v="0">keine Warnsignale</button></div><div class="fb"></div></div>`).join('');
 $$('[data-g]').forEach(q=>{const g=G[q.dataset.g];$$('button',q).forEach(b=>b.addEventListener('click',()=>{$$('button',q).forEach(x=>x.classList.remove('ok','no'));const good=+b.dataset.v===g[2];b.classList.add(good?'ok':'no');$('.fb',q).textContent=(good?'Richtig! ':'Noch nicht. ')+g[3]}))});
 
 // Kreativ
@@ -381,7 +468,7 @@ function story(){$('#p1').textContent=$('#s1').value;$('#p2').textContent=$('#s2
 
 // Kapitel
 const K=[['Kapitel 1: Geboren in eine Sekte',['Amitsa ist heute 19 Jahre alt.','Sie wurde in die Sekte „Zwölf Stämme“ hineingeboren.','16 Jahre lebte sie dort mit Eltern und Geschwistern: zuerst in Frankreich, dann in Deutschland, zuletzt in Bayern.']],
-['Kapitel 2: Der Glaube der Sekte',['Die Sekte glaubte: Die Welt geht im Jahr 2026 unter.','Alle Menschen außer ihnen sind angeblich vom Teufel besessen.','Kinder wurden mit einer Rute geschlagen. Die Sekte berief sich dabei auf die Bibel.']],
+['Kapitel 2: Der Glaube der Sekte',['Die Sekte glaubte: Die Welt geht im Jahr 2026 unter.','Alle Menschen außer ihnen sind angeblich vom Teufel <span class="term" data-t="besessen">besessen</span>.','Kinder wurden mit einer <span class="term" data-t="Rute">Rute</span> geschlagen. Die Sekte berief sich dabei auf die Bibel.']],
 ['Kapitel 3: Alltag in der Sekte',['Amitsa wurde oft geschlagen – zum Beispiel, wenn sie lachte oder beim Vorlesen einen Fehler machte.','Lange dachte sie, das ist normal.','Sie musste immer gehorchen, „wie ein Roboter“. Sie lernte: Vertraue niemandem.']],
 ['Kapitel 4: Der Weg heraus',['Amitsa zweifelte immer mehr. Sie fragte ihre Mutter und ihren Bruder, ob sie wirklich glücklich sind.','Die Familie stellte Fragen. Das störte die Anführer.','Mit 16 Jahren musste Amitsa mit ihren Eltern und einigen Geschwistern gehen. Ein Bruder und eine Schwester blieben.']],
 ['Kapitel 5: Amitsa heute',['Sie probiert vieles aus, was verboten war: Schokolade, Internet, die Haare abschneiden.','Sie hat den Realschulabschluss und eine Ausbildung gemacht.','Sie weiß oft nicht, wer sie ist. Trotzdem sagt sie: Sie ist heute viel glücklicher. Sie möchte Kindern helfen, ohne Schläge aufzuwachsen.']]];
@@ -438,6 +525,30 @@ function buildHE(){const box=$('#heBox');if(!box)return;const fort=document.body
 box.innerHTML=HE.map(h=>`<p><b>${h[0]}</b><br>${h[1].map(x=>{if(!Array.isArray(x))return esc(x);const id='he'+(n++);return fort?`<input type="text" class="blank" data-ans="${esc(x[0])}" id="${id}" aria-label="Lücke">`:`<select class="blank" data-ans="${esc(x[0])}" id="${id}" aria-label="Lücke"><option value="">…</option>${bank.map(w=>`<option>${esc(w)}</option>`).join('')}</select>`}).join('')}</p>`).join('')+
 `<p class="dz">Wähle die Wörter aus der Liste.</p><button id="heCheck">Hefteintrag prüfen</button> <span class="fb" id="heFb"></span>`;
 $('#heCheck').addEventListener('click',()=>{let ok=0,all=0;$$('.blank',box).forEach(el=>{all++;const r=el.value.trim().toLowerCase()===el.dataset.ans.toLowerCase();el.classList.remove('ok','no');el.classList.add(r?'ok':'no');if(r)ok++});$('#heFb').textContent=`${ok} von ${all} richtig.`+(ok===all?' Super – schreibe ihn jetzt ins Heft.':'')})}
+
+
+// Begriffe erklären
+const GL={'Warnsignal':'Ein Zeichen, dass etwas gefährlich sein kann.','Lockangebot':'Ein schönes Versprechen. Es soll dich in die Gruppe locken.','abwertend':'Ein Wort ist abwertend, wenn es etwas oder jemanden schlecht macht.',
+'Anführer':'Die Person, die in einer Gruppe bestimmt, was alle tun sollen.','Beratungsstelle':'Ein Ort, an dem Fachleute dir zuhören und dir helfen.','Rute':'Ein dünner Stock. Damit wurden die Kinder geschlagen.',
+'besessen':'Man glaubt, dass ein böser Geist oder der Teufel einen Menschen beherrscht.','abgespalten':'Eine kleine Gruppe hat sich von einer großen Gruppe getrennt.'};
+const sheet=document.createElement('div');sheet.id='sheet';sheet.hidden=true;sheet.setAttribute('role','dialog');sheet.innerHTML='<p id="sheetTxt"></p><button id="sheetX">OK</button>';document.body.appendChild(sheet);
+$$('.term[data-t]').forEach(t=>{t.tabIndex=0;t.setAttribute('role','button')});
+document.addEventListener('click',e=>{const t=e.target.closest('.term[data-t]');if(!t)return;e.stopPropagation();e.preventDefault();const k=t.dataset.t;$('#sheetTxt').innerHTML='<b>'+esc(k)+':</b> '+esc(GL[k]||'');sheet.hidden=false},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.term[data-t]'))e.target.click();if(e.key==='Escape')sheet.hidden=true});
+$('#sheetX').addEventListener('click',()=>sheet.hidden=true);
+
+// Vorlesen
+const tts='speechSynthesis' in window;
+$$('.say').forEach(b=>{if(!tts){b.hidden=true;return}b.addEventListener('click',()=>{try{const s=window.speechSynthesis;if(s.speaking){s.cancel();b.textContent='🔊 Vorlesen';return}
+const st=b.closest('.st'),parts=[];$$('h2, p, .task, .b, .chap h3, .chap li, .line, .wcard > span:last-child, .g h3, .g p, .qt, label',st).forEach(el=>{if(el.offsetParent===null&&!el.closest('.flip'))return;if(el.closest('details:not([open])'))return;const c=el.cloneNode(true);$$('.dz,.tag,small[hidden],textarea,select,input,.pt',c).forEach(x=>x.remove());const tx=c.textContent.replace(/\s+/g,' ').trim();if(tx&&!parts.includes(tx))parts.push(tx)});
+const u=new SpeechSynthesisUtterance(parts.join('. '));u.lang='de-DE';u.rate=0.9;const v=s.getVoices().find(x=>x.lang&&x.lang.startsWith('de'));if(v)u.voice=v;u.onend=()=>b.textContent='🔊 Vorlesen';b.textContent='⏹ Stopp';s.speak(u)}catch(e){b.textContent='Vorlesen geht hier nicht'}})});
+
+// Neu starten
+let rs=0;$('#reset').addEventListener('click',()=>{const b=$('#reset');if(!rs){rs=1;b.classList.add('warnme');b.textContent='Wirklich alles löschen?';setTimeout(()=>{rs=0;b.classList.remove('warnme');b.textContent='Neu starten'},4000);return}
+try{Object.keys(localStorage).filter(k=>k.startsWith('sekten2-')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()});
+
+// Drucken
+$('#printBtn').addEventListener('click',()=>{$('#printFb').textContent='Falls nichts passiert: Öffne die gespeicherte Datei im Browser und drucke dort.';try{window.print()}catch(e){}});
 
 setLv(store.get('lv')||'basis');setTab(store.get('tab')||'t1');prog();
 }
