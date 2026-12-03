@@ -228,6 +228,13 @@ body.sh .lv-daz.sprach{display:block}
  @page{size:A4 portrait;margin:10mm}
 }
 
+body.fort .nofort{display:none!important}
+.case{background:var(--beige);border-radius:16px;padding:12px 16px;margin:10px 0}.case h3{margin-bottom:6px}.case p{margin:6px 0}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.vb{border-radius:14px;padding:10px 12px;font-size:16px}.vb b{display:block;margin-bottom:4px}
+.vb.fl{background:var(--lav)}.vb.sa{background:var(--sage)}
+@media(max-width:600px){.values{grid-template-columns:1fr}}
+[data-pick] button.on{background:var(--lavD);color:#fff}
+.chap .pic{float:right;width:64px;height:64px;margin:0 0 6px 10px}
 </style>
 </head>
 <body class="basis">
@@ -281,8 +288,8 @@ body.sh .lv-daz.sprach{display:block}
 <div class="lv-daz"><div class="opts" data-multi><button>dass du mitmachst</button><button>deine Zeit</button><button>dein Geld</button><button>dir helfen</button></div></div>
 <div class="task lv-daz"><b>Schreibe den Satz fertig.</b> Zeige ihn deinem Nachbarn.</div>
 <div class="task lv-basis"><b>Schreibe:</b> Was will die Gruppe wohl von dir? Tausche dich danach mit deinem Nachbarn aus.</div>
-<div class="task lv-fort"><b>Schreibe:</b> Was will die Gruppe wohl von dir? Erkläre auch: Warum spricht der Flyer gerade Menschen an, die allein sind? Tausche dich danach mit deinem Nachbarn aus.</div>
-<textarea id="a1" placeholder="Ich glaube, die Gruppe will …"></textarea>
+<div class="task lv-fort"><b>Schreibe:</b> Warum spricht der Flyer gerade Menschen an, die allein sind? Was will die Gruppe wohl erreichen? Tausche dich danach mit deinem Nachbarn aus.</div>
+<div class="nofort"><textarea id="a1" placeholder="Ich glaube, die Gruppe will …"></textarea></div>
 <div class="lv-fort"><textarea id="a1c" placeholder="Der Flyer spricht einsame Menschen an, weil …"></textarea></div>
 <button class="done-btn">Station erledigt</button>
 </article>
@@ -359,11 +366,11 @@ body.sh .lv-daz.sprach{display:block}
 <div class="task lv-daz"><b>Tippe an:</b> Was ist gut für Lena? Wähle alle richtigen. Dann tippe auf „Prüfen“.<div class="dz">tun = to do · gut = good</div></div>
 <div class="lv-daz"><div class="mc"><div class="opts"><button data-a="1">mit ihren Eltern reden</button><button>niemandem etwas sagen</button><button data-a="1">Nein sagen und gehen</button><button>mehr Geld geben</button><button data-a="1">116 111 anrufen</button></div><button class="mc-check">Prüfen</button> <span class="fb"></span></div></div>
 <div class="task lv-basis"><b>Schreibe:</b> Was kann Lena jetzt tun? Nenne eine Idee.</div>
-<div class="task lv-fort"><b>Schreibe:</b> 1. Was kann Lena jetzt tun? 2. Warum ist es für Lena schwer, die Gruppe einfach zu verlassen? Nenne 2 Gründe.</div>
-<div class="nodaz"><textarea id="a2s" placeholder="Lena kann …"></textarea></div>
+<div class="task lv-fort"><b>Schreibe:</b> Warum ist es für Lena schwer, die Gruppe einfach zu verlassen? Nenne 2 Gründe und einen Weg, wie sie es trotzdem schaffen kann.</div>
+<div class="onlybasis"><textarea id="a2s" placeholder="Lena kann …"></textarea></div>
 <div class="lv-fort"><textarea id="a2c" placeholder="Es ist schwer für Lena, weil …"></textarea>
 <details class="help"><summary>✓ Mögliche Antworten</summary><p>Die Gruppe war für Lena wie eine Familie. Sie hat ihre alten Freunde verloren und fühlt sich ohne die Gruppe wieder allein. Sie hat Angst vor der Reaktion der Gruppe. Vielleicht schämt sie sich, dass sie mitgemacht hat.</p></details></div>
-<details class="help nodaz"><summary>💡 Hilfe öffnen</summary><p>Satzanfänge: „Lena kann mit … reden.“ · „Sie kann Nein sagen und …“ · „Sie kann bei der Nummer gegen Kummer (116 111) anrufen.“</p></details>
+<details class="help onlybasis"><summary>💡 Hilfe öffnen</summary><p>Satzanfänge: „Lena kann mit … reden.“ · „Sie kann Nein sagen und …“ · „Sie kann bei der Nummer gegen Kummer (116 111) anrufen.“</p></details>
 </div>
 <button class="done-btn">Station erledigt</button>
 </article>
@@ -374,11 +381,11 @@ body.sh .lv-daz.sprach{display:block}
 <p>Tippe auf die Karten. Sie drehen sich um.</p>
 <div class="grid g4">
 <button class="flip"><div class="fi"><div class="f"><h3>Woher kommt das Wort?</h3><span>Tippen zum Umdrehen</span></div><div class="b"><span class="nodaz">Vom lateinischen „secta“. Das bedeutet Richtung oder Lehre.</span><span class="onlydaz">„Secta“ ist Latein. Es heißt: Richtung oder Lehre.</span></div></div></button>
-<button class="flip"><div class="fi"><div class="f"><h3>In der Fachsprache …</h3><span>Tippen zum Umdrehen</span></div><div class="b"><span class="nodaz">bezeichnet das Wort ursprünglich eine religiöse Gruppe, die sich von einer größeren Religion <span class="term" data-t="abgespalten">abgespalten</span> hat.</span><span class="onlydaz">Eine kleine Gruppe trennt sich von einer großen Religion.</span></div></div></button>
+<button class="flip"><div class="fi"><div class="f"><h3>In der Fachsprache …</h3><span>Tippen zum Umdrehen</span></div><div class="b"><span class="nodaz">bezeichnet das Wort traditionell eine religiöse Gruppe, die sich von einer größeren Religion <span class="term" data-t="abgespalten">abgespalten</span> hat.</span><span class="onlydaz">Eine kleine Gruppe trennt sich von einer großen Religion.</span></div></div></button>
 <button class="flip"><div class="fi"><div class="f"><h3>Im Alltag meint man …</h3><span>Tippen zum Umdrehen</span></div><div class="b"><span class="nodaz">meist etwas Negatives: eine Gruppe, die Menschen unter Druck setzt und gefährlich sein kann.</span><span class="onlydaz">Meistens etwas Schlechtes: eine Gruppe, die Menschen Druck macht.</span></div></div></button>
-<button class="flip"><div class="fi"><div class="f"><h3>Vorsicht mit dem Wort!</h3><span>Tippen zum Umdrehen</span></div><div class="b"><span class="nodaz">Fachleute benutzen „Sekte“ ungern, weil es abwertend klingt. Sie sagen lieber „neue religiöse Bewegung“ oder „religiöse Sondergemeinschaft“. Entscheidend ist nicht der Glaube einer Gruppe, sondern wie sie mit Menschen umgeht: ob sie ihre Freiheit und ihre Rechte achtet.</span><span class="onlydaz">Das Wort „Sekte“ klingt negativ. Wichtig ist: Wie behandelt die Gruppe die Menschen?</span></div></div></button>
+<button class="flip"><div class="fi"><div class="f"><h3>Vorsicht mit dem Wort!</h3><span>Tippen zum Umdrehen</span></div><div class="b"><span class="onlyfort">Fachleute benutzen „Sekte“ ungern, weil es abwertend klingt. Sie sagen lieber „neue religiöse Bewegung“ oder „religiöse Sondergemeinschaft“. Entscheidend ist nicht der Glaube einer Gruppe, sondern wie sie mit Menschen umgeht: ob sie ihre Freiheit und ihre Rechte achtet.</span><span class="onlybasis">„Sekte“ klingt abwertend. Fachleute sagen lieber „religiöse Sondergemeinschaft“. Wichtig ist nicht der Glaube einer Gruppe, sondern wie sie mit Menschen umgeht.</span><span class="onlydaz">Das Wort „Sekte“ klingt negativ. Wichtig ist: Wie behandelt die Gruppe die Menschen?</span></div></div></button>
 </div>
-<div class="q" data-q="1"><p>„Secta“ bedeutet …</p><div class="opts"><button data-a="1">Richtung, Lehre</button><button>Gefahr</button><button>Familie</button></div><div class="fb"></div></div>
+<div class="q nofort" data-q="1"><p>„Secta“ bedeutet …</p><div class="opts"><button data-a="1">Richtung, Lehre</button><button>Gefahr</button><button>Familie</button></div><div class="fb"></div></div>
 <div class="q" data-q="1"><p>Ist jede kleine religiöse Gruppe gefährlich?</p><div class="opts"><button>Ja</button><button data-a="1">Nein</button></div><div class="fb"></div></div>
 <div class="q" data-q="1"><p>Worauf kommt es an, ob eine Gruppe gefährlich ist?</p><div class="opts"><button>auf ihren Glauben</button><button data-a="1">wie sie mit Menschen umgeht</button></div><div class="fb"></div></div>
 <div class="q onlyfort" data-q="1"><p>Warum benutzen Fachleute das Wort „Sekte“ ungern?</p><div class="opts"><button data-a="1">weil es abwertend klingt</button><button>weil es keine solchen Gruppen gibt</button><button>weil das Wort zu lang ist</button></div><div class="fb"></div></div>
@@ -395,7 +402,7 @@ body.sh .lv-daz.sprach{display:block}
 <p style="font-size:15px;color:var(--mut)">Diese Warnsignale gibt es auch bei Gruppen, die nichts mit Religion zu tun haben.</p>
 <div class="task lv-daz"><b>Teste dich:</b> Ist das ein <span class="term" data-t="Warnsignal">Warnsignal</span> oder okay? 4 Sätze.<div class="dz">das Warnsignal = warning sign · okay = ok</div></div>
 <div class="task lv-basis"><b>Teste dich:</b> Ist das ein <span class="term" data-t="Warnsignal">Warnsignal</span> oder okay? 6 Sätze.</div>
-<div class="task lv-fort"><b>Teste dich:</b> Ist das ein <span class="term" data-t="Warnsignal">Warnsignal</span> oder okay? 8 Sätze – zwei davon sind schwieriger.</div>
+<div class="task lv-fort"><b>Teste dich:</b> Ist das ein <span class="term" data-t="Warnsignal">Warnsignal</span> oder okay? 6 Sätze – zwei davon sind schwieriger.</div>
 <div id="sort"></div>
 <div class="lv-fort"><div class="task lv-fort"><b>Schreibe:</b> Welches Warnsignal findest du am gefährlichsten? Begründe in 2 Sätzen.</div><textarea id="a4c" placeholder="Am gefährlichsten finde ich …, weil …"></textarea></div>
 <button class="done-btn">Station erledigt</button>
@@ -421,7 +428,7 @@ body.sh .lv-daz.sprach{display:block}
 <p>Wie ernst ist ein Signal? Ordne jede Karte einer Ampelfarbe zu.</p>
 <div class="task lv-daz"><b>So geht's:</b> 1. Tippe auf eine Karte. 2. Tippe auf Grün, Gelb oder Rot. Es sind 6 Karten.<div class="dz">die Karte = card · grün = green · gelb = yellow · rot = red</div></div>
 <div class="task lv-basis"><b>So geht's:</b> Tippe auf eine Karte und dann auf eine Ampelfarbe. Am Computer kannst du die Karte auch mit der Maus ziehen. Es sind 9 Karten.</div>
-<div class="task lv-fort"><b>So geht's:</b> Ordne alle 13 Karten zu (antippen oder ziehen). Beurteile danach die Gruppen unten und begründe.</div>
+<div class="task lv-fort"><b>So geht's:</b> Ordne die 7 Karten zu (antippen oder ziehen). Beurteile danach die drei Gruppen unten und begründe.</div>
 <div class="zones">
 <div class="zone g" data-z="g" tabindex="0" role="button" aria-label="Grün: eher unbedenklich"><h3>🟢 Grün</h3><small>eher unbedenklich</small><div class="zl"></div></div>
 <div class="zone y" data-z="y" tabindex="0" role="button" aria-label="Gelb: genauer hinschauen"><h3>🟡 Gelb</h3><small>genauer hinschauen</small><div class="zl"></div></div>
@@ -484,17 +491,25 @@ body.sh .lv-daz.sprach{display:block}
 <header><h2><span class="tag p">🎯 Pflicht</span><span class="tag h">📝 Heft</span>Das Wichtigste aus Stunde 1</h2><span class="time">5 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <div class="task lv-daz"><b>Auftrag:</b> Schreibe das kurze Merkwissen in dein Heft.<div class="dz">schreiben = write · das Heft = exercise book</div></div>
-<div class="task lv-basis"><b>Auftrag:</b> Schreibe das Merkwissen in dein Heft.</div>
+<div class="task lv-basis"><b>Auftrag:</b> Schreibe das Merkwissen in dein Heft. Lass Platz für ein Bild oder Symbol.</div>
 <div class="task lv-fort"><b>Auftrag:</b> Schreibe das Merkwissen in dein Heft. Ergänze bei Punkt 3 ein eigenes Beispiel.</div>
 <div class="poster onlydaz">
 <h3>Sekten und gefährliche Gruppen</h3>
 <h3>1. Das Wort „Sekte“</h3><p>Das Wort klingt negativ. Nicht jede Gruppe ist gefährlich.</p>
 <h3>2. Warum gehen Menschen hin?</h3><p>Sie sind allein. Sie suchen Freunde.</p>
-<h3>3. Warnsignale</h3><p>gehorchen · keine Freunde · nichts erzählen · Geld geben · nicht gehen dürfen</p>
+<h3>3. Warnsignale</h3><p>immer gehorchen · keine Freunde treffen dürfen · nichts erzählen dürfen · Geld geben · nicht gehen dürfen</p>
 <h3>4. Hilfe</h3><p>Nein sagen · mit Eltern oder Lehrkraft reden · Nummer gegen Kummer 116 111</p>
 <div class="merke">Merke: Wichtig ist: Wie behandelt die Gruppe die Menschen?</div>
 </div>
-<div class="poster nodaz">
+<div class="poster onlybasis">
+<h3>Sekten und gefährliche Gruppen</h3>
+<h3>1. Das Wort „Sekte“</h3><p>Es kommt vom lateinischen „secta“ (Richtung, Lehre). Das Wort klingt oft abwertend. Fachleute sagen lieber „religiöse Sondergemeinschaft“. Nicht jede kleine religiöse Gruppe ist gefährlich.</p>
+<h3>2. Warum gehen Menschen hinein?</h3><p>Einsamkeit · Krise · Suche nach Freunden, Halt und Sinn · einfache Antworten</p>
+<h3>3. Warnsignale</h3><p>dem Anführer gehorchen müssen · kein Kontakt zu Familie und Freunden · Kritik ist verboten · Geld abgeben · nicht gehen dürfen</p>
+<h3>4. So schütze ich mich vor <span class="term" data-t="Manipulation">Manipulation</span></h3><p>Versprechen prüfen · Nein sagen · mit Vertrauenspersonen reden · Hilfe holen</p>
+<div class="merke">Merke: Wichtig ist nicht, woran eine Gruppe glaubt, sondern wie sie mit Menschen umgeht. Das gilt auch für Gruppen ohne Religion.</div>
+</div>
+<div class="poster onlyfort">
 <h3>Sekten und gefährliche Gruppen</h3>
 <h3>1. Das Wort „Sekte“</h3>
 <p>Es kommt vom lateinischen „secta“ (Richtung, Lehre). Im Alltag klingt es meist <span class="term" data-t="abwertend">abwertend</span>. Fachleute sagen lieber „neue religiöse Bewegung“ oder „religiöse Sondergemeinschaft“. Nicht jede kleine religiöse Gruppe ist gefährlich.</p>
@@ -514,12 +529,11 @@ body.sh .lv-daz.sprach{display:block}
 <article class="st" data-st="exit"><div class="num"></div>
 <header><h2><span class="tag p">🎯 Pflicht</span><span class="tag sk">✓ Selbstkontrolle</span>Exit-Ticket & Selbstcheck</h2><span class="time">4 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
-<div class="task lv-daz sprach"><b>Wörter-Kasten:</b> gehorchen · keine Freunde · nichts erzählen · Geld geben · allein sein · Freunde suchen · Eltern · Lehrkraft<div class="dz">der Grund = reason · die Person = person</div></div>
+<div class="task lv-daz sprach"><b>Wörter-Kasten:</b> gehorchen · keine Freunde treffen dürfen · nichts erzählen dürfen · Geld geben · allein sein · Freunde suchen · Eltern · Lehrkraft<div class="dz">der Grund = reason · die Person = person</div></div>
 <label><span class="onlydaz">2 Warnsignale</span><span class="onlybasis">3 Warnsignale einer gefährlichen Gruppe</span><span class="onlyfort">3 Warnsignale – erkläre eines davon genauer</span><textarea id="a7a"></textarea></label>
 <label><span class="onlydaz">1 Grund: Warum gehen Menschen hin?</span><span class="nodaz">2 Gründe, warum Menschen hineingehen</span><textarea id="a7b"></textarea></label>
 <label>1 Person, mit der du reden kannst<input type="text" id="a7c"></label>
-<div class="lv-fort"><label>Experten: 1 Frage, die du zum Thema noch hast<input type="text" id="a7d"></label></div>
-<details class="help"><summary>✓ Lösung zeigen</summary><p>Warnsignale z. B.: dem Anführer gehorchen · kein Kontakt zu Familie und Freunden · nur die Gruppe wird gerettet · Fragen und Kritik verboten · Geld abgeben · nicht gehen dürfen. Gründe z. B.: Einsamkeit, Krise, Suche nach Freundschaft, Halt und Sinn, einfache Antworten. Person z. B.: Eltern, Freunde, Lehrkraft, Schulsozialarbeit.</p></details>
+<details class="help"><summary>✓ Lösung zeigen</summary><p>Warnsignale z. B.: dem Anführer gehorchen · kein Kontakt zu Familie und Freunden · nur die Gruppe wird angeblich gerettet · Fragen und Kritik verboten · Geld abgeben · nicht gehen dürfen. Gründe z. B.: Einsamkeit, Krise, Suche nach Freundschaft, Halt und Sinn, einfache Antworten. Person z. B.: Eltern, Freunde, Lehrkraft, Schulsozialarbeit.</p></details>
 <div class="selfcheck" data-goals="t1"><h3>Selbstcheck: Wie gut kannst du das jetzt?</h3><div class="scl"></div><p class="fb scfb"></p></div>
 
 <button class="done-btn">Station erledigt</button>
@@ -553,38 +567,38 @@ body.sh .lv-daz.sprach{display:block}
 <div class="lv-daz"><div class="mc"><div class="opts"><button data-a="1">Familie</button><button data-a="1">Heimat</button><button>ein neues Handy</button><button data-a="1">Halt im Leben</button><button>viel Geld</button></div><button class="mc-check">Prüfen</button> <span class="fb"></span></div></div>
 <div class="task lv-daz"><b>Schreibe den Satz fertig.</b></div>
 <div class="task lv-basis"><b>Schreibe:</b> Was könnten „Wurzeln“ bedeuten?</div>
-<div class="task lv-fort"><b>Schreibe:</b> 1. Was könnten „Wurzeln“ bedeuten? 2. Was meint Amitsa mit „keine Kraft zu fliegen“?</div>
-<textarea id="a8" placeholder="Wurzeln bedeuten vielleicht …"></textarea>
-<div class="lv-fort"><textarea id="a8c" placeholder="Keine Kraft zu fliegen heißt vielleicht …"></textarea></div>
+<div class="task lv-fort"><b>Schreibe:</b> Amitsa sagt, sie hat keine Wurzeln und keine Kraft zu fliegen. Was meint sie mit diesem Bild? Erkläre beide Teile.</div>
+<div class="nofort"><textarea id="a8" placeholder="Wurzeln bedeuten vielleicht …"></textarea></div>
+<div class="lv-fort"><textarea id="a8c" placeholder="Mit „keine Wurzeln“ meint sie … Mit „keine Kraft zu fliegen“ meint sie …"></textarea></div>
 <button class="done-btn">Station erledigt</button>
 </article>
 
 <article class="st" data-st="amitsa"><div class="num"></div>
 <header><h2><span class="tag p">🎯 Pflicht</span><span class="tag sk">✓ Selbstkontrolle</span>Amitsas Geschichte in 5 Kapiteln</h2><span class="time">6 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
-<p style="font-size:15px;color:var(--mut)">Kurzfassung in einfacher Sprache nach Buch S. 40–41. Im Experten-Lernweg kannst du auch den Buchtext lesen.</p>
+<p style="font-size:15px;color:var(--mut)">Kurzfassung in einfacher Sprache nach Buch S. 40–41 – im DaZ-Lernweg in besonders kurzen Sätzen. Im Experten-Lernweg kannst du auch den Buchtext lesen.</p>
 <div class="alt"><b>In der Geschichte geht es um Gewalt gegen Kinder.</b> Wenn dich das belastet, sag deiner Lehrkraft Bescheid. Du kannst stattdessen die Ausweichaufgabe machen und danach bei Station <span class="stref" data-ref="rechte"></span> weiterarbeiten.
 <details class="help"><summary>Ausweichaufgabe öffnen</summary><p>Schreibe einen Steckbrief: „Woran erkenne ich eine Gruppe, die mir guttut?“ Nenne 5 Merkmale. Nutze die Warnsignale aus Stunde 1 – nur umgekehrt. Beispiel: „Ich darf jederzeit gehen.“</p><textarea id="alt1" placeholder="1. Ich darf …"></textarea></details></div>
 <div class="carousel" id="car"></div>
 <div class="nav"><button id="prev">Zurück</button><span id="capn" style="font-weight:800"></span><button id="next">Weiter</button></div>
 <div class="task lv-daz"><b>Richtig oder falsch?</b> Lies die Kapitel. Dann tippe.<div class="dz">richtig = true · falsch = false</div></div>
 <div class="task lv-basis"><b>Richtig oder falsch?</b> Lies alle 5 Kapitel. Dann tippe.</div>
-<div class="task lv-fort"><b>Richtig oder falsch?</b> Lies alle 5 Kapitel (oder den Buchtext). Beantworte dann auch die Frage darunter.</div>
-<div class="q" data-q="1" data-no="Noch nicht. Lies die Kapitel noch einmal."><p>Amitsa wurde in die Sekte hineingeboren.</p><div class="opts"><button data-a="1">richtig</button><button>falsch</button></div><div class="fb"></div></div>
+<div class="task lv-fort"><b>Richtig oder falsch?</b> Lies alle 5 Kapitel (oder den Buchtext). Beantworte die zwei Fragen und schreibe dann.</div>
+<div class="q nofort" data-q="1" data-no="Noch nicht. Lies die Kapitel noch einmal."><p>Amitsa wurde in die Sekte hineingeboren.</p><div class="opts"><button data-a="1">richtig</button><button>falsch</button></div><div class="fb"></div></div>
 <div class="q" data-q="1" data-no="Noch nicht. Lies Kapitel 3 noch einmal."><p>In der Sekte durften die Kinder lachen, so viel sie wollten.</p><div class="opts"><button>richtig</button><button data-a="1">falsch</button></div><div class="fb"></div></div>
 <div class="q nodaz" data-q="1" data-no="Noch nicht. Lies Kapitel 4 noch einmal."><p>Amitsas ganze Familie hat die Sekte verlassen.</p><div class="opts"><button>richtig</button><button data-a="1">falsch</button></div><div class="fb"></div></div>
-<div class="q" data-q="1" data-no="Noch nicht. Lies Kapitel 5 noch einmal."><p>Amitsa sagt: Heute ist sie viel glücklicher.</p><div class="opts"><button data-a="1">richtig</button><button>falsch</button></div><div class="fb"></div></div>
+<div class="q nofort" data-q="1" data-no="Noch nicht. Lies Kapitel 5 noch einmal."><p>Amitsa sagt: Heute ist sie viel glücklicher.</p><div class="opts"><button data-a="1">richtig</button><button>falsch</button></div><div class="fb"></div></div>
 <div class="lv-fort"><div class="task lv-fort"><b>Schreibe:</b> Warum dachte Amitsa lange, die Schläge seien normal?</div><textarea id="a11c" placeholder="Amitsa dachte das, weil …"></textarea>
-<details class="help"><summary>✓ Lösung zeigen</summary><p>Sie wurde in die Sekte hineingeboren und kannte kein anderes Leben. Alle Kinder dort wurden geschlagen, und die Sekte berief sich dabei auf die Bibel. Außerdem lernte sie, niemandem zu vertrauen.</p></details></div>
+<details class="help"><summary>✓ Lösung zeigen</summary><p>Sie wurde in die Sekte hineingeboren und kannte kein anderes Leben. Auch die anderen Kinder dort wurden geschlagen, und die Sekte berief sich dabei auf die Bibel. Außerdem lernte sie, niemandem zu vertrauen.</p></details></div>
 <button class="done-btn">Station erledigt</button>
 </article>
 
 <article class="st" data-st="kurve"><div class="num"></div>
-<header><h2><span class="tag p">🎯 Pflicht</span><span class="tag h">📝 Heft</span>Zeichne Amitsas Gefühlskurve</h2><span class="time">7 Min.</span></header>
+<header><h2><span class="tag p">🎯 Pflicht</span><span class="tag h">📝 Heft</span>Zeichne Amitsas Gefühlskurve</h2><span class="time">6 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <div class="task lv-daz"><b>Auftrag:</b> Schiebe jeden Regler: rechts = es geht ihr gut, links = es geht ihr schlecht. Wähle ein Gefühlswort.<div class="dz">gut = good · schlecht = bad · das Gefühl = feeling</div></div>
 <div class="task lv-basis"><b>Auftrag:</b> Schiebe für jedes Kapitel den Regler und wähle ein Gefühlswort. Die Kurve zeichnet sich selbst. Übertrage sie ins Heft.</div>
-<div class="task lv-fort"><b>Auftrag:</b> Stelle die Kurve ein und begründe jeden Punkt. Übertrage sie ins Heft.</div>
+<div class="task lv-fort"><b>Auftrag:</b> Stelle die Kurve ein. Begründe die zwei Punkte, die dir am wichtigsten sind, mit der Geschichte. Übertrage die Kurve ins Heft.</div>
 <div class="fig"><svg id="curve"></svg></div>
 <div class="sliders" id="sliders"></div>
 <button id="showEx">Beispiel zum Vergleichen zeigen</button>
@@ -592,8 +606,8 @@ body.sh .lv-daz.sprach{display:block}
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="ws2"><div class="num"></div>
-<header><h2><span class="tag p">🎯 Pflicht</span><span class="tag sk">✓ Selbstkontrolle</span>Warnsignale wiedererkennen</h2><span class="time">3 Min.</span></header>
+<article class="st zusatz" data-st="ws2"><div class="num"></div>
+<header><h2><span class="tag z">⭐ Wahl</span><span class="tag sk">✓ Selbstkontrolle</span>Warnsignale wiedererkennen</h2><span class="time">3 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <p>Welche Warnsignale gab es bei den „Zwölf Stämmen“? Tippe alle richtigen an und prüfe.</p><p class="dz">das Warnsignal = warning sign · prüfen = check</p>
 <div class="opts" id="ws2"></div>
@@ -607,7 +621,7 @@ body.sh .lv-daz.sprach{display:block}
 <button class="say">🔊 Vorlesen</button>
 <p>Tippe auf die Karten. Sie drehen sich um.</p>
 <div class="grid">
-<button class="flip"><div class="fi"><div class="f"><h3>Erziehung ohne Gewalt</h3><span>Tippen zum Umdrehen</span></div><div class="b"><span class="nodaz">Kinder haben ein Recht auf Erziehung ohne Gewalt. Körperliche Bestrafungen, seelische Verletzungen und andere entwürdigende Maßnahmen sind unzulässig (§ 1631 Abs. 2 BGB).</span><span class="onlydaz">Niemand darf Kinder schlagen. Auch Eltern nicht. Das ist verboten.</span></div></div></button>
+<button class="flip"><div class="fi"><div class="f"><h3>Erziehung ohne Gewalt</h3><span>Tippen zum Umdrehen</span></div><div class="b"><span class="nodaz">Kinder haben ein Recht auf Pflege und Erziehung ohne Gewalt, körperliche Bestrafungen, seelische Verletzungen und andere entwürdigende Maßnahmen (§ 1631 Abs. 2 BGB).</span><span class="onlydaz">Niemand darf Kinder schlagen. Auch Eltern nicht. Das ist verboten.</span></div></div></button>
 <button class="flip"><div class="fi"><div class="f"><h3><span class="term" data-t="Glaubensfreiheit">Glaubensfreiheit</span></h3><span>Tippen zum Umdrehen</span></div><div class="b"><span class="nodaz">Jeder darf frei entscheiden, ob und woran er glaubt – und eine Glaubensgemeinschaft auch verlassen (Artikel 4 Grundgesetz).</span><span class="onlydaz">Jeder darf selbst entscheiden: Glaube ich? Woran glaube ich?</span></div></div></button>
 <button class="flip"><div class="fi"><div class="f"><h3>Ab 14 entscheidest du</h3><span>Tippen zum Umdrehen</span></div><div class="b"><span class="nodaz">Ab 14 Jahren darfst du selbst entscheiden, zu welcher Religion du gehören willst (§ 5 Gesetz über die religiöse Kindererziehung).</span><span class="onlydaz">Ab 14 Jahren entscheidest du selbst: Welche Religion will ich? Oder keine?</span></div></div></button>
 <button class="flip"><div class="fi"><div class="f"><h3>Hilfe</h3><span>Tippen zum Umdrehen</span></div><div class="b">Vertrauenspersonen, Schulsozialarbeit, Beratungsstellen. Nummer gegen Kummer: 116 111 (Mo–Sa 14–20 Uhr, kostenlos, anonym). Im Notfall: 110 oder 112.</div></div></button>
@@ -617,8 +631,43 @@ body.sh .lv-daz.sprach{display:block}
 <button class="done-btn">Station erledigt</button>
 </article>
 
+<article class="st" data-st="urteil"><div class="num"></div>
+<header><h2><span class="tag p">🎯 Pflicht</span><span class="tag pa">🤝 Partner</span>Dein Urteil: Glaubensfreiheit oder Kinderschutz?</h2><span class="time">5 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
+<div class="case">
+<h3>Ein echter Fall aus Bayern</h3>
+<p class="onlydaz">Das ist 2013 in Bayern passiert: In der Sekte „Zwölf Stämme“ haben Erwachsene Kinder mit einem Stock geschlagen. Die Sekte hat gesagt: Das steht so in der Bibel. Das Jugendamt hat rund 40 Kinder aus der Sekte geholt. Ein Gericht hat später gesagt: Das war richtig.</p>
+<p class="nodaz">Im September 2013 holten Jugendamt und Polizei in Bayern rund 40 Kinder aus zwei Gemeinschaften der „Zwölf Stämme“. Der Grund: In der Gemeinschaft wurden Kinder mit der <span class="term" data-t="Rute">Rute</span> geschlagen. Die Gemeinschaft hielt das für richtige Erziehung nach der Bibel und fühlte sich vom Staat verfolgt. Familiengerichte entzogen den Eltern teilweise das Sorgerecht.</p>
+<p class="onlyfort">2018 entschied der Europäische Gerichtshof für Menschenrechte: Das verletzte nicht das Recht der Familien auf Familienleben (Artikel 8 der Menschenrechtskonvention). Die Gefahr regelmäßiger körperlicher Strafen kann es rechtfertigen, Kinder in Obhut zu nehmen.</p>
+<span class="dz">das Jugendamt = youth welfare office · schlagen = to hit · das Gericht = court</span>
+</div>
+<div class="values"><div class="vb fl"><b>Wert 1: <span class="term" data-t="Glaubensfreiheit">Glaubensfreiheit</span></b><span class="nodaz">Eltern dürfen glauben, was sie wollen, und ihre Kinder nach ihrem Glauben erziehen (Art. 4 und Art. 6 GG).</span><span class="onlydaz">Jeder darf glauben, was er will.</span></div>
+<div class="vb sa"><b>Wert 2: Kinderschutz</b><span class="nodaz">Kinder haben ein Recht auf Erziehung ohne Gewalt (§ 1631 Abs. 2 BGB).</span><span class="onlydaz">Niemand darf Kinder schlagen.</span></div></div>
+
+<div class="lv-daz">
+<div class="task lv-daz"><b>1. Tippe an:</b> Was denkst du?<div class="dz">richtig = right · falsch = wrong</div></div>
+<div class="opts" data-pick="ur1"><button>Das Jugendamt hat richtig gehandelt.</button><button>Das Jugendamt hat falsch gehandelt.</button><button>Ich bin unsicher.</button></div>
+<div class="task lv-daz"><b>2. Tippe an:</b> Warum? Du kannst mehrere wählen.</div>
+<div class="opts" data-multi><button>Kinder dürfen nicht geschlagen werden.</button><button>Kinder müssen geschützt werden.</button><button>Eltern bestimmen über ihre Kinder.</button><button>Die Familie soll zusammenbleiben.</button></div>
+<div class="task lv-daz"><b>3. Schreibe den Satz fertig.</b> Zeige ihn deinem Nachbarn.</div>
+</div>
+<div class="task lv-basis"><b>Urteile:</b> Hat das Jugendamt richtig gehandelt? Begründe mit einem Kriterium: <b>Schaden</b> (Wird jemand verletzt?) oder <b>Freiheit</b> (Darf jeder selbst entscheiden?). Sprich danach mit deinem Nachbarn.</div>
+<div class="nofort"><textarea id="ur1" placeholder="Ich finde, das Jugendamt hat … gehandelt, weil …"></textarea>
+<details class="help lv-basis"><summary>💡 Hilfe öffnen</summary><p>Satzanfänge: „Ich finde, das Jugendamt hat richtig gehandelt, weil die Kinder …“ · „Ich finde es schwierig, weil die Eltern …, aber …“ · „Glaubensfreiheit ist wichtig. Aber sie hört auf, wenn …“</p></details></div>
+<div class="lv-fort">
+<div class="task lv-fort"><b>1. Perspektivwechsel:</b> Wähle eine Rolle. Schreibe 2 Sätze aus ihrer Sicht.</div>
+<div class="opts" data-pick="role"><button>ein Elternteil der Gemeinschaft</button><button>ein Kind (12 Jahre)</button><button>eine Mitarbeiterin des Jugendamts</button></div>
+<textarea id="ur2" placeholder="Aus meiner Sicht …"></textarea>
+<div class="task lv-fort"><b>2. Abwägen:</b> Welcher Wert wiegt in diesem Fall schwerer? Nenne beide Werte, wäge ab und komme zu einem begründeten Urteil.</div>
+<textarea id="ur3" placeholder="Einerseits … Andererseits … Deshalb finde ich …"></textarea>
+<details class="help"><summary>✓ So sieht eine gute Antwort aus</summary><p>Eine gute Antwort nennt beide Werte, wägt sie gegeneinander ab und kommt zu einem begründeten Urteil. Das Gericht hat so abgewogen: Das Familienleben ist geschützt, aber die Gefahr regelmäßiger Schläge wiegt schwerer. Die Glaubensfreiheit erlaubt nicht, andere – auch die eigenen Kinder – zu verletzen. Andere Urteile sind möglich, wenn sie gut begründet sind und die Rechte der Kinder ernst nehmen.</p></details>
+</div>
+<button class="done-btn">Station erledigt</button>
+</article>
+
+
 <article class="st" data-st="produkt"><div class="num"></div>
-<header><h2><span class="tag p">🎯 Pflicht</span><span class="tag pa">🤝 Partner</span>Dein Produkt: Wähle 1 aus</h2><span class="time">12 Min.</span></header>
+<header><h2><span class="tag p">🎯 Pflicht</span><span class="tag pa">🤝 Partner</span>Dein Produkt: Wähle 1 aus</h2><span class="time">10 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <p>Es geht um beide Stunden. Allein oder zu zweit.</p>
 <div class="prod" id="prod"></div>
@@ -658,8 +707,8 @@ body.sh .lv-daz.sprach{display:block}
 <div class="lv-daz"><label>Wähle ein Warnsignal, das es bei den „Zwölf Stämmen“ gab<select id="a16sel"><option>…</option><option>Die Anführer bestimmen alles.</option><option>Kinder wurden geschlagen.</option><option>Wer Fragen stellt, muss gehen.</option><option>Alle anderen sind angeblich vom Teufel besessen.</option></select></label></div>
 <div class="nodaz"><label>Ein Warnsignal, das es bei den „Zwölf Stämmen“ gab<input type="text" id="a14a"></label></div>
 <div class="task lv-daz sprach"><b>Satzbausteine:</b> Liebe Amitsa, … · du bist sehr mutig. · Du bist nicht allein. · Ich wünsche dir …<div class="dz">mutig = brave · wünschen = to wish</div></div>
-<label>Ein Satz, der Amitsa Mut macht<textarea id="a14b" placeholder="Liebe Amitsa, …"></textarea></label>
-<div class="lv-fort"><label>Experten: Erkläre in 2 Sätzen, warum Amitsas Weg aus der Sekte mutig war.<textarea id="a16c"></textarea></label></div>
+<label class="nofort">Ein Satz, der Amitsa Mut macht<textarea id="a14b" placeholder="Liebe Amitsa, …"></textarea></label>
+<div class="lv-fort"><label>Schreibe Amitsa 2–3 Sätze: Mach ihr Mut und erkläre, warum ihr Weg aus der Sekte mutig war.<textarea id="a16c" placeholder="Liebe Amitsa, …"></textarea></label></div>
 <div class="selfcheck" data-goals="t2"><h3>Selbstcheck: Wie gut kannst du das jetzt?</h3><div class="scl"></div><p class="fb scfb"></p></div>
 
 <button class="done-btn">Station erledigt</button>
@@ -743,8 +792,8 @@ body.sh .lv-daz.sprach{display:block}
 
 <div class="lp-grid">
 <div class="lb fl"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11h8M8 15h6" stroke="currentColor" stroke-width="2"/></svg>Das Wort „Sekte“</h3>
-<p>Lateinisch <b>secta</b> = Richtung, Lehre. Ursprünglich: eine religiöse Gruppe, die sich von einer größeren Religion abgespalten hat.</p>
-<p>Heute meist <b>abwertend</b>. Fachleute sagen lieber <b>religiöse Sondergemeinschaft</b> oder <b>neue religiöse Bewegung</b>. Nicht jede kleine Gruppe ist gefährlich – auch nicht religiöse Gruppen können Menschen kontrollieren.</p></div>
+<p>Lateinisch <b>secta</b> = Richtung, Lehre. Traditionell: eine religiöse Gruppe, die sich von einer größeren Religion abgespalten hat.</p>
+<p>Heute meist <b>abwertend</b>. Fachleute sagen lieber <b>religiöse Sondergemeinschaft</b> oder <b>neue religiöse Bewegung</b>. Nicht jede kleine Gruppe ist gefährlich. Auch Gruppen ohne Religion können Menschen stark kontrollieren.</p></div>
 
 <div class="lb ap"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 7l2 2 3-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Warum gehen Menschen hinein?</h3>
 <p><b>Einsamkeit</b> · persönliche <b>Krise</b> · Suche nach Freundschaft, Halt und <b>Sinn</b> · Wunsch nach einfachen Antworten</p>
@@ -765,7 +814,7 @@ body.sh .lv-daz.sprach{display:block}
 <p>Versprechen kritisch prüfen · mir Zeit lassen · nichts unter Druck bezahlen oder unterschreiben · <b>Nein</b> sagen · Kontakt zu Familie und Freunden halten · mit Vertrauenspersonen reden</p></div>
 
 <div class="lb be"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Meine Rechte</h3>
-<p><b>Erziehung ohne Gewalt:</b> Körperliche Bestrafungen und seelische Verletzungen sind unzulässig (§ 1631 Abs. 2 BGB).</p>
+<p><b>Erziehung ohne Gewalt:</b> Kinder haben ein Recht auf Erziehung ohne Gewalt, körperliche Bestrafungen und seelische Verletzungen (§ 1631 Abs. 2 BGB).</p>
 <p><b>Glaubensfreiheit:</b> Jeder darf glauben – oder nicht glauben – und eine Glaubensgemeinschaft verlassen (Art. 4 GG).</p>
 <p><b>Ab 14 Jahren</b> entscheide ich selbst über meine Religionszugehörigkeit (§ 5 KErzG).</p></div>
 
@@ -786,10 +835,10 @@ body.sh .lv-daz.sprach{display:block}
 <details><summary>Für Lehrkräfte: Ablauf, Lehrplan, Hinweise</summary>
 <table>
 <tr><th>Stunde 1</th><td>Pflicht (Zeiten für den Basis-Lernweg): Einstieg 3 · Bildergeschichte „Lena“ + Infokasten 5 · Was ist eine Sekte? 4 · 7 Warnsignale 5 · Sekten-Detektiv 6 · Warnsignal-Kompass 5 · Das Wichtigste (Heft) 5 · Exit-Ticket & Selbstcheck 4 = 37 Min. Reserve ca. 8 Min. Wahl: Kreativaufgabe 7 Min.</td></tr>
-<tr><th>Stunde 2</th><td>Pflicht: Wurzeln 3 · Amitsas Geschichte 6 (Ausweichaufgabe möglich) · Gefühlskurve 7 · Warnsignale 3 · Rechte 3 · Produkt 12 · Das Wichtigste (Heft) 3 · Abschluss & Selbstcheck 3 = 40 Min. Reserve ca. 5 Min. „Fit für den Quali“ und „Lernplakat“ sind eigene Bereiche (Hausaufgabe, Wiederholung, Vertretung).</td></tr>
-<tr><th>LehrplanPLUS</th><td>Mittelschule Ethik R9, Lernbereich 2 „Sinnsuche im Leben“: verfehlte Sinnangebote (z. B. Drogen, Sekten, überzogenes Konsumverhalten); Kriterien für die Sinnsuche (z. B. Autonomie, keine Fremd- oder Selbstschädigung); Inhalte: Artikel 9 der Menschenrechtskonvention, Artikel 4 des Grundgesetzes (geprüft auf lehrplanplus.bayern.de, 03.12.2026).</td></tr><tr><th>Lernwege</th><td>🌍 DaZ-Lernweg: Schülerinnen und Schüler mit wenig Deutsch – sehr kurze Sätze, Übersetzungen, Antippen statt Schreiben. Auch für sehr schwache Leser geeignet. · 🧩 Basis-Lernweg: Standard für die Klasse, einfache Sprache, kurze Schreibaufträge. · 🚀 Experten-Lernweg: Stärkere – Zusatzaufgaben zum Begründen und Beurteilen. Alle Lernwege behandeln dieselben Kerninhalte; Wechsel jederzeit möglich. Übersetzungen (🌐) und Lexikon (📖) gibt es in allen Lernwegen.</td></tr><tr><th>Quali</th><td>Ethik ist im Quali als eines der wählbaren Fächer möglich (schriftliche Prüfung, Aufgaben von der Schule). „Fit für den Quali“ enthält selbst entwickelte Übungsaufgaben, keine offiziellen Prüfungsaufgaben.</td></tr>
+<tr><th>Stunde 2</th><td>Pflicht: Wurzeln 3 · Amitsas Geschichte 6 (Ausweichaufgabe möglich) · Gefühlskurve 6 · Rechte 3 · Urteil „Glaubensfreiheit oder Kinderschutz?“ 5 · Produkt 10 · Das Wichtigste (Heft) 3 · Abschluss & Selbstcheck 3 = 39 Min. Reserve ca. 6 Min. Wahl: Warnsignale wiedererkennen 3. „Fit für den Quali“ und „Lernplakat“ sind eigene Bereiche.</td></tr>
+<tr><th>LehrplanPLUS</th><td>Mittelschule Ethik R9, Lernbereich 2 „Sinnsuche im Leben“: verfehlte Sinnangebote (z. B. Drogen, Sekten, überzogenes Konsumverhalten); Kriterien für die Sinnsuche (z. B. Autonomie, keine Fremd- oder Selbstschädigung); Inhalte: Artikel 9 der Menschenrechtskonvention, Artikel 4 des Grundgesetzes (geprüft auf lehrplanplus.bayern.de, 03.12.2026).</td></tr><tr><th>Lernwege</th><td>🌍 DaZ-Lernweg: Schülerinnen und Schüler mit wenig Deutsch – sehr kurze Sätze, Übersetzungen, Antippen statt Schreiben. Auch für sehr schwache Leser geeignet. · 🧩 Basis-Lernweg: Standard für die Klasse, einfache Sprache, kurze Schreibaufträge. · 🚀 Experten-Lernweg: Stärkere – anspruchsvollere Aufgaben, die einfache Aufgaben ersetzen (nicht nur ergänzen): Begründen, Abwägen, Perspektivwechsel. Alle Lernwege behandeln dieselben Kerninhalte; Wechsel jederzeit möglich. Übersetzungen (🌐) und Lexikon (📖) gibt es in allen Lernwegen.</td></tr><tr><th>Quali</th><td>Ethik ist im Quali als eines der wählbaren Fächer möglich (schriftliche Prüfung, Aufgaben von der Schule). „Fit für den Quali“ enthält selbst entwickelte Übungsaufgaben, keine offiziellen Prüfungsaufgaben.</td></tr>
 <tr><th>Buch</th><td>S. 39–41</td></tr>
-<tr><th>Hinweise</th><td>Der Begriff „Sekte“ ist umstritten (vgl. Serviceinformation „Sekten“ zum LehrplanPLUS Ethik Gymnasium 8); die Station „Was ist eine Sekte?“ greift das auf. Bildergeschichte „Lena“, Flyer, Gruppen A–E und die Fälle in „Fit für den Quali“ sind erfunden. Ein geeignetes kurzes Erklärvideo wurde nicht gefunden. Die Kurzfassung zu Amitsa (Buch S. 40–41) lässt belastende Einzelheiten weg; für Stunde 2 gibt es eine Ausweichaufgabe. Rechtsgrundlagen geprüft auf gesetze-im-internet.de: Art. 4 GG, § 1631 Abs. 2 BGB, § 5 KErzG. Nummer gegen Kummer: 116 111, Mo–Sa 14–20 Uhr (laut familienportal.de und Infomaterial des Bundesfamilienministeriums). Eingaben werden nur im Browser des jeweiligen Geräts gespeichert, nicht online. Bei geteilten Tablets nach jeder Klasse „Neu starten“ tippen. Noch nicht auf einem echten iPad getestet: Vorlesen, Drucken/PDF und Ziehen der Karten im Kompass (Antippen funktioniert immer).</td></tr>
+<tr><th>Hinweise</th><td>Der Begriff „Sekte“ ist umstritten (vgl. Serviceinformation „Sekten“ zum LehrplanPLUS Ethik Gymnasium 8); die Station „Was ist eine Sekte?“ greift das auf. Bildergeschichte „Lena“, Flyer, Gruppen A–E und die Fälle in „Fit für den Quali“ sind erfunden. Der Fall in der Urteilsstation ist real: Inobhutnahme von rund 40 Kindern der „Zwölf Stämme“ im September 2013 (Klosterzimmern und Wörnitz); EGMR, Urteil vom 22.03.2018 (Wetjen u. a. gegen Deutschland): kein Verstoß gegen Art. 8 EMRK. Ein geeignetes kurzes Erklärvideo wurde nicht gefunden. Die Kurzfassung zu Amitsa (Buch S. 40–41) lässt belastende Einzelheiten weg; für Stunde 2 gibt es eine Ausweichaufgabe. Rechtsgrundlagen geprüft auf gesetze-im-internet.de: Art. 4 GG, § 1631 Abs. 2 BGB, § 5 KErzG. Nummer gegen Kummer: 116 111, Mo–Sa 14–20 Uhr (laut familienportal.de und Infomaterial des Bundesfamilienministeriums). Eingaben werden nur im Browser des jeweiligen Geräts gespeichert, nicht online. Bei geteilten Tablets nach jeder Klasse „Neu starten“ tippen. Noch nicht auf einem echten iPad getestet: Vorlesen, Drucken/PDF und Ziehen der Karten im Kompass (Antippen funktioniert immer).</td></tr>
 </table></details>
 </div></footer>
 
@@ -823,6 +872,8 @@ $$('[data-poll] button').forEach(b=>b.addEventListener('click',()=>{$$('button',
 // Quiz
 $$('[data-q]').forEach(q=>{const fb=$('.fb',q);$$('button',q).forEach(b=>b.addEventListener('click',()=>{$$('button',q).forEach(x=>x.classList.remove('ok','no'));const r=b.dataset.a==='1';b.classList.add(r?'ok':'no');fb.textContent=r?(q.dataset.ok||'Richtig!'):(q.dataset.no||'Noch nicht. Lies die Karten oben noch einmal.')}))});
 
+// Einfachauswahl ohne Bewertung (gespeichert)
+$$('[data-pick]').forEach(o=>{const k='pk-'+o.dataset.pick,sv=store.get(k);$$('button',o).forEach((b,j)=>{if(String(j)===sv)b.classList.add('on');b.addEventListener('click',()=>{$$('button',o).forEach(x=>x.classList.toggle('on',x===b));store.set(k,String(j))})})});
 // Mehrfachauswahl ohne Bewertung
 $$('[data-multi] button').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
 // Mehrfachauswahl mit Prüfen
@@ -836,8 +887,8 @@ const W=[['Alle müssen dem <span class="term" data-t="Anführer">Anführer</spa
 const icon=i=>`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20Z" fill="none" stroke="#8f78c8" stroke-width="2.4" stroke-linejoin="round"/><text x="12" y="18" font-size="9" text-anchor="middle" fill="#8f78c8" font-weight="900">${i+1}</text></svg>`;
 $('#warn').innerHTML=W.map((w,i)=>`<button class="wcard" aria-expanded="false"><span class="ic">${icon(i)}</span><span>${w[0]}<small hidden>${w[1]}</small><small class="dz">${w[2]}</small></span></button>`).join('');
 $$('.wcard').forEach(c=>c.addEventListener('click',()=>{const s=$('small',c);s.hidden=!s.hidden;c.setAttribute('aria-expanded',!s.hidden)}));
-const S=[['Der Anführer sagt, was alle denken müssen.',1],['Du darfst jederzeit gehen.',0],['Du sollst deinen Eltern nichts erzählen.',1],['Freunde dürfen mitkommen.',0],['Du sollst dein Taschengeld abgeben.',1,'b'],['Man darf Fragen stellen.',0,'b'],['Die Gruppe sagt: Wer zweifelt, ist vom Bösen verführt.',1,'f','Warnsignal: Zweifel und Kritik werden schlecht gemacht.'],['Die Gruppe trifft sich sonntags zum Beten. Danach gehen alle nach Hause zu ihren Familien.',0,'f','Okay: Glauben und gemeinsam beten ist kein Warnsignal.']];
-$('#sort').innerHTML=S.map((s,i)=>`<div class="q${s[2]==='b'?' nodaz':s[2]==='f'?' onlyfort':''}" data-s="${i}"><p>${s[0]}</p><div class="opts"><button data-v="1">Warnsignal</button><button data-v="0">okay</button></div><div class="fb"></div></div>`).join('');
+const S=[['Der Anführer sagt, was alle denken müssen.',1],['Du darfst jederzeit gehen.',0,'nf'],['Du sollst deinen Eltern nichts erzählen.',1],['Freunde dürfen mitkommen.',0,'nf'],['Du sollst dein Taschengeld abgeben.',1,'b'],['Man darf Fragen stellen.',0,'b'],['Die Gruppe sagt: Wer zweifelt, ist vom Bösen verführt.',1,'f','Warnsignal: Zweifel und Kritik werden schlecht gemacht.'],['Die Gruppe trifft sich sonntags zum Beten. Danach gehen alle nach Hause zu ihren Familien.',0,'f','Okay: Glauben und gemeinsam beten ist kein Warnsignal.']];
+$('#sort').innerHTML=S.map((s,i)=>`<div class="q${s[2]==='b'?' nodaz':s[2]==='f'?' onlyfort':s[2]==='nf'?' nofort':''}" data-s="${i}"><p>${s[0]}</p><div class="opts"><button data-v="1">Warnsignal</button><button data-v="0">okay</button></div><div class="fb"></div></div>`).join('');
 $$('[data-s]').forEach(q=>{const r=S[q.dataset.s][1];$$('button',q).forEach(b=>b.addEventListener('click',()=>{$$('button',q).forEach(x=>x.classList.remove('ok','no'));const good=+b.dataset.v===r;b.classList.add(good?'ok':'no');$('.fb',q).textContent=(good?'Richtig! ':'Noch nicht. ')+(S[q.dataset.s][3]||(good?'':'Schau dir die Warnsignale oben noch einmal an.'))}))});
 
 // Flyer
@@ -861,7 +912,18 @@ const K=[['Kapitel 1: Geboren in eine Sekte',['Amitsa ist heute 19 Jahre alt.','
 ['Kapitel 3: Alltag in der Sekte',['Amitsa wurde oft geschlagen – zum Beispiel, wenn sie lachte oder beim Vorlesen einen Fehler machte.','Lange dachte sie, das ist normal.','Sie musste immer gehorchen, „wie ein Roboter“. Sie lernte: Vertraue niemandem.']],
 ['Kapitel 4: Der Weg heraus',['Amitsa zweifelte immer mehr. Sie fragte ihre Mutter und ihren Bruder, ob sie wirklich glücklich sind.','Die Familie stellte Fragen. Das störte die Anführer.','Mit 16 Jahren musste Amitsa mit ihren Eltern und einigen Geschwistern gehen. Ein Bruder und eine Schwester blieben.']],
 ['Kapitel 5: Amitsa heute',['Sie probiert vieles aus, was verboten war: Schokolade, Internet, die Haare abschneiden.','Sie hat den Realschulabschluss und eine Ausbildung gemacht.','Sie weiß oft nicht, wer sie ist. Trotzdem sagt sie: Sie ist heute viel glücklicher. Sie möchte Kindern helfen, ohne Schläge aufzuwachsen.']]];
-$('#car').innerHTML=K.map(k=>`<div class="chap"><h3>${k[0]}</h3><ul>${k[1].map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
+const KD=[['Amitsa ist heute 19 Jahre alt.','Sie ist in einer Sekte geboren. Die Sekte heißt „Zwölf Stämme“.','Sie lebt 16 Jahre dort. Zuletzt lebt sie in Bayern.'],
+['Die Sekte glaubt: Die Welt geht im Jahr 2026 unter.','Die Sekte sagt: Der Teufel beherrscht alle anderen Menschen.','Die Kinder bekommen Schläge mit einem dünnen Stock.'],
+['Amitsa bekommt oft Schläge. Zum Beispiel, wenn sie lacht.','Sie denkt lange: Das ist normal.','Sie muss immer gehorchen. Sie lernt: Vertraue niemandem.'],
+['Amitsa hat Fragen. Ihre Familie hat auch Fragen.','Die Anführer wollen keine Fragen.','Mit 16 muss Amitsa mit ihren Eltern gehen. Ein Bruder und eine Schwester bleiben in der Sekte.'],
+['Heute probiert Amitsa viel Neues: Schokolade, Internet, die Haare abschneiden.','Sie macht einen Schulabschluss und eine Ausbildung.','Sie weiß oft nicht, wer sie ist. Aber sie ist heute viel glücklicher. Sie will Kindern helfen.']];
+const KW=['geboren = born · leben = to live','glauben = to believe · der Teufel = devil · der Stock = stick','die Schläge = beating · gehorchen = to obey · vertrauen = to trust','die Frage = question · gehen = to leave · bleiben = to stay','probieren = to try · die Ausbildung = vocational training · glücklich = happy'];
+const KP=['<svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="3" fill="#c8e0f5"/><path d="M6 28 32 8l26 20" fill="none" stroke="#8f78c8" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="40" r="7" fill="#f1d9c6"/></svg>',
+'<svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#c8e0f5"/><path d="M14 32h36M32 10c8 8 8 36 0 44M32 10c-8 8-8 36 0 44" fill="none" stroke="#5d8fbf" stroke-width="2.5"/><path d="M44 12l8-6M50 20l9-2" stroke="#c0567c" stroke-width="3" stroke-linecap="round"/></svg>',
+'<svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="30" r="18" fill="#f1d9c6"/><circle cx="25" cy="27" r="2.5" fill="#26223f"/><circle cx="39" cy="27" r="2.5" fill="#26223f"/><path d="M24 40q8-6 16 0" fill="none" stroke="#26223f" stroke-width="2.5" stroke-linecap="round"/><path d="M22 34v6" stroke="#5d8fbf" stroke-width="2.5" stroke-linecap="round"/></svg>',
+'<svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="8" width="30" height="50" rx="2" fill="#b9a6ee"/><path d="M44 8l10 6v38l-10 6z" fill="#8f78c8"/><circle cx="48" cy="34" r="2" fill="#fff"/><text x="29" y="40" font-size="20" font-weight="900" text-anchor="middle" fill="#fff" font-family="sans-serif">?</text></svg>',
+'<svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="12" fill="#f3d27a"/><g stroke="#e8b84a" stroke-width="3" stroke-linecap="round"><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M13 51l6-6M45 19l6-6"/></g><path d="M27 34q5 5 10 0" fill="none" stroke="#7a5a10" stroke-width="2.5" stroke-linecap="round"/></svg>'];
+$('#car').innerHTML=K.map((k,i)=>`<div class="chap">${KP[i]}<h3>${k[0]}</h3><ul class="nodaz">${k[1].map(t=>`<li>${t}</li>`).join('')}</ul><ul class="onlydaz">${KD[i].map(t=>`<li>${t}</li>`).join('')}</ul><p class="dz">${KW[i]}</p></div>`).join('');
 let ci=0;const car=$('#car');function go(i){ci=Math.max(0,Math.min(K.length-1,i));car.children[ci].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});$('#capn').textContent=(ci+1)+' / '+K.length}
 $('#prev').addEventListener('click',()=>go(ci-1));$('#next').addEventListener('click',()=>go(ci+1));
 car.addEventListener('scroll',()=>{const i=Math.round(car.scrollLeft/car.clientWidth);if(i!==ci){ci=i;$('#capn').textContent=(ci+1)+' / '+K.length}});
@@ -998,7 +1060,7 @@ const KC=[['Du kannst jederzeit austreten.','g','Grün: Du entscheidest frei, ob
 const ZN={g:'Grün',y:'Gelb',r:'Rot'};
 let kst={};try{kst=JSON.parse(store.get('kst')||'{}')}catch(e){kst={}}let ksel=null;
 function kLv(){return document.body.classList.contains('daz')?'a':document.body.classList.contains('fort')?'c':'b'}
-function kAvail(){const lv=kLv();return KC.map((k,i)=>[k,i]).filter(([k])=>k[3]==='a'||(k[3]==='b'&&lv!=='a')||(k[3]==='c'&&lv==='c'))}
+function kAvail(){const lv=kLv();return KC.map((k,i)=>[k,i]).filter(([k])=>lv==='a'?k[3]==='a':lv==='b'?(k[3]==='a'||k[3]==='b'):(k[3]==='b'||k[3]==='c'))}
 function kRender(){const pool=$('#kpool');if(!pool)return;const av=kAvail();pool.innerHTML='';$$('.zone .zl').forEach(z=>z.innerHTML='');let placed=0;
 av.forEach(([k,i])=>{if(kst[i]===k[1]){placed++;const c=document.createElement('div');c.className='chip';c.textContent=k[0];c.title=k[2];$('.zone[data-z="'+k[1]+'"] .zl').appendChild(c)}
 else{const b=document.createElement('button');b.textContent=k[0];b.dataset.k=i;b.draggable=true;b.setAttribute('aria-pressed',ksel===i?'true':'false');
@@ -1020,7 +1082,7 @@ const G=[['A','Ein Fußballverein. Zweimal pro Woche Training, kleiner Beitrag. 
 ['C','Jugendgruppe einer religiösen Gemeinde: reden, spielen, Ausflüge. Freunde mitbringen, Fragen stellen, jederzeit gehen.',['g'],'Grün: Glaube allein ist kein Warnsignal. Fragen und Austritt sind erlaubt.'],
 ['D','Online-Gruppe: „Nur wir werden gerettet.“ Niemandem davon erzählen. Für die „Erleuchtung“ 200 Euro zahlen.',['y','r'],'Gelb oder Rot – beides lässt sich begründen: übertriebenes Versprechen, Geheimhaltung und eine hohe Geldforderung. Mehrere Signale zusammen sind ein ernster Grund zur Vorsicht. Ob es Drohungen oder Kontaktverbote gibt, wissen wir noch nicht.'],
 ['E','Online-Coaching: Der Coach verspricht „In 30 Tagen bist du ein neuer Mensch“. Premium kostet 49 Euro im Monat, man kann jederzeit kündigen. Kritische Kommentare werden gelöscht.',['y'],'Gelb: übertriebenes Versprechen, Kritik wird unterdrückt. Aber: Kündigen ist möglich. Genauer hinschauen!']];
-$('#groups').innerHTML=G.map((g,i)=>`<div class="g q" data-g="${i}"><h3>Gruppe ${g[0]}</h3><p>${g[1]}</p><div class="opts"><button data-v="g">🟢 Grün</button><button data-v="y">🟡 Gelb</button><button data-v="r">🔴 Rot</button></div><div class="fb"></div></div>`).join('');
+$('#groups').innerHTML=G.map((g,i)=>[g,i]).filter(([g])=>'CDE'.includes(g[0])).map(([g,i])=>`<div class="g q" data-g="${i}"><h3>Gruppe ${g[0]}</h3><p>${g[1]}</p><div class="opts"><button data-v="g">🟢 Grün</button><button data-v="y">🟡 Gelb</button><button data-v="r">🔴 Rot</button></div><div class="fb"></div></div>`).join('');
 $$('[data-g]').forEach(q=>{const g=G[q.dataset.g];$$('button',q).forEach(b=>b.addEventListener('click',()=>{$$('button',q).forEach(x=>x.classList.remove('ok','no'));const good=g[2].includes(b.dataset.v);b.classList.add(good?'ok':'no');$('.fb',q).textContent=(good?'Gut begründbar! ':'Noch nicht. ')+(good?g[3]:'Schau, welche Signale in der Beschreibung stecken.')}))});
 
 // ---- Fit für den Quali ----
