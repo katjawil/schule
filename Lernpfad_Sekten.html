@@ -121,6 +121,18 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 [hidden]{display:none!important}
 @media(max-width:600px){.trail{padding-left:34px}.trail::before{left:13px}.st>.num{left:-34px;width:30px;height:30px;font-size:14px}.sl{grid-template-columns:1fr}table{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.comic{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:12px 0}
+.cp{margin:0;background:var(--card);border:3px solid var(--lav);border-radius:18px;overflow:hidden;animation:pop .35s ease}
+.cp svg{display:block;width:100%;height:auto}
+.cp figcaption{padding:10px 14px 12px}.cp figcaption b{color:var(--lavD);font-size:14px}.cp figcaption p{margin:4px 0 0;font-size:17px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cp{animation:none}}
+.next-btn{background:var(--lavD);border-color:var(--lavD);color:#fff}
+.note-erf{font-size:14px;color:var(--mut)}
+.info{background:linear-gradient(160deg,var(--lav),var(--ice));border-radius:18px;padding:14px 18px;margin:12px 0}
+.info h3{margin:0 0 6px}.info p{margin:6px 0}
+@media print{.cp[hidden],#comicAfter[hidden]{display:block!important}.next-btn{display:none}}
+
 </style>
 </head>
 <body class="basis">
@@ -161,7 +173,7 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <div class="trail">
 
 <article class="st" data-st="1"><div class="num">1</div>
-<header><h2><span class="tag p">Pflicht</span>Würdest du hingehen?</h2><span class="time">4 Min.</span></header>
+<header><h2><span class="tag p">Pflicht</span>Würdest du hingehen?</h2><span class="time">3 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <div class="flyer" style="transform:rotate(.5deg)"><h3 style="font-size:22px">„Fühlst du dich allein? Niemand versteht dich? Komm zu uns – wir sind eine große Familie!“</h3></div>
 <div class="opts" data-poll><button>Ja, ich gehe hin</button><button>Nein, lieber nicht</button></div>
@@ -171,7 +183,83 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 </article>
 
 <article class="st" data-st="2"><div class="num">2</div>
-<header><h2><span class="tag p">Pflicht</span>Was ist eine Sekte?</h2><span class="time">5 Min.</span></header>
+<header><h2><span class="tag p">Pflicht</span>Bildergeschichte: Lena und die „große Familie“</h2><span class="time">5 Min.</span></header>
+<button class="say">🔊 Vorlesen</button>
+<p>Lies die Geschichte Bild für Bild. Tippe auf „Weiter“.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="pp"><circle cx="0" cy="-44" r="9" fill="#f1d9c6"/><path d="M-11 0v-24a11 11 0 0 1 22 0v24z"/></g>
+<g id="lena"><path d="M-10-44a10 10 0 0 1 20 0v8h-3v-6h-14v6h-3z" fill="#6b5240"/><circle cx="0" cy="-44" r="9" fill="#f1d9c6"/><path d="M-10-44a10 10 0 0 1 20 0z" fill="#6b5240"/><path d="M-12 0v-24a12 12 0 0 1 24 0v24z" fill="#8f78c8"/></g>
+<g id="snow" fill="#ffffff" opacity=".85"><circle cx="20" cy="14" r="2"/><circle cx="70" cy="8" r="1.6"/><circle cx="120" cy="18" r="2"/><circle cx="170" cy="10" r="1.6"/><circle cx="45" cy="30" r="1.4"/><circle cx="150" cy="34" r="1.4"/><circle cx="190" cy="26" r="1.8"/></g>
+</defs></svg>
+<div class="comic" id="comic">
+<figure class="cp">
+<svg viewBox="0 0 200 120" role="img" aria-label="Lena steht allein auf dem Schulhof. Andere Jugendliche stehen zusammen.">
+<rect width="200" height="120" fill="#dfe9f7"/><use href="#snow"/><rect x="0" y="96" width="200" height="24" fill="#f4f6fb"/>
+<rect x="8" y="26" width="70" height="70" fill="#c9d6ec"/><rect x="16" y="36" width="14" height="12" fill="#eef3fb"/><rect x="38" y="36" width="14" height="12" fill="#eef3fb"/><rect x="60" y="36" width="10" height="12" fill="#eef3fb"/><rect x="34" y="70" width="18" height="26" fill="#a9bbdc"/>
+<use href="#pp" x="92" y="100" fill="#a9bbdc"/><use href="#pp" x="112" y="100" fill="#b7c6e2"/><use href="#pp" x="102" y="104" fill="#9fb2d6"/>
+<use href="#lena" x="170" y="104"/><path d="M166 65q4-3 8 0" stroke="#6b5240" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</svg>
+<figcaption><b>Bild 1</b><p>Lena ist 15 und neu in der Stadt. In der Klasse kennt sie niemanden. Sie fühlt sich allein.</p><span class="dz">neu = new · allein = alone</span></figcaption></figure>
+<figure class="cp" hidden>
+<svg viewBox="0 0 200 120" role="img" aria-label="Eine freundliche Frau gibt Lena einen Zettel und lädt sie ein.">
+<rect width="200" height="120" fill="#e6e0f6"/><use href="#snow"/><rect x="0" y="96" width="200" height="24" fill="#f4f6fb"/>
+<use href="#pp" x="62" y="104" fill="#d9a0b8"/><rect x="72" y="70" width="14" height="18" rx="2" fill="#fff8e9" stroke="#c0567c" stroke-width="1.2" transform="rotate(-10 79 79)"/>
+<use href="#lena" x="128" y="104"/>
+<path d="M18 14h82a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8H52l-10 10 2-10H18a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#fff" stroke="#c0567c" stroke-width="1.4"/>
+<text x="59" y="35" text-anchor="middle" font-size="11" font-weight="800" fill="#7b2f52" font-family="Nunito,sans-serif">Komm zu uns!</text>
+</svg>
+<figcaption><b>Bild 2</b><p>Nach der Schule spricht eine Frau sie an: „Du siehst traurig aus. Komm zu unserem Treffen. Wir sind wie eine große Familie.“</p><span class="dz">ansprechen = to talk to · das Treffen = meeting</span></figcaption></figure>
+<figure class="cp" hidden>
+<svg viewBox="0 0 200 120" role="img" aria-label="Lena sitzt in einer Gruppe. Alle lachen. Es gibt Herzen und Musik.">
+<rect width="200" height="120" fill="#fff1e6"/><rect x="0" y="96" width="200" height="24" fill="#f6e6d8"/>
+<rect x="40" y="80" width="120" height="8" rx="3" fill="#e7c9ae"/>
+<use href="#pp" x="46" y="100" fill="#e9b7a0"/><use href="#pp" x="76" y="100" fill="#d9a0b8"/><use href="#lena" x="102" y="100"/><use href="#pp" x="128" y="100" fill="#a8c7a0"/><use href="#pp" x="156" y="100" fill="#9cc3e8"/>
+<g fill="#e07a9a"><path d="M40 30c-4-6-12-2-8 4l8 7 8-7c4-6-4-10-8-4z"/><path d="M160 22c-3-5-10-2-7 3l7 6 7-6c3-5-4-8-7-3z"/><path d="M104 14c-3-4-9-2-6 3l6 5 6-5c3-5-3-7-6-3z"/></g>
+<g fill="#8f78c8"><circle cx="72" cy="30" r="3.5"/><rect x="74.5" y="14" width="1.6" height="16"/><circle cx="132" cy="38" r="3.5"/><rect x="134.5" y="22" width="1.6" height="16"/></g>
+</svg>
+<figcaption><b>Bild 3</b><p>Bei der Gruppe sind alle super nett. Es gibt Essen, Musik und viel Lob. Lena fühlt sich zum ersten Mal wohl.</p><span class="dz">nett = nice · das Lob = praise · sich wohl fühlen = to feel good</span></figcaption></figure>
+<figure class="cp" hidden>
+<svg viewBox="0 0 200 120" role="img" aria-label="Ein Anführer steht erhöht. Lena soll ihr Handy weglegen und Geld geben.">
+<rect width="200" height="120" fill="#e3e6f2"/><rect x="0" y="96" width="200" height="24" fill="#d5d9ea"/>
+<rect x="20" y="76" width="44" height="20" fill="#b6b0d4"/><use href="#pp" fill="#6b5a8f" transform="translate(42 76) scale(1.25)"/>
+<use href="#lena" x="118" y="104"/>
+<rect x="150" y="54" width="22" height="36" rx="4" fill="#fff" stroke="#615b7d" stroke-width="1.6"/><path d="M154 62l14 20M168 62l-14 20" stroke="#c0567c" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="88" cy="40" r="11" fill="#f3d27a"/><text x="88" y="44.5" text-anchor="middle" font-size="12" font-weight="900" fill="#7a5a10" font-family="Nunito,sans-serif">€</text>
+<g><path d="M180 12l14 24h-28z" fill="#f6c1cf" stroke="#c0567c" stroke-width="1.4"/><rect x="179" y="20" width="2" height="8" fill="#7b2f52"/><circle cx="180" cy="32" r="1.3" fill="#7b2f52"/></g>
+</svg>
+<figcaption><b>Bild 4</b><p>Nach ein paar Wochen sagt der Anführer: „Deine alten Freunde sind schlecht für dich. Erzähl zu Hause nichts. Gib uns dein Taschengeld.“</p><span class="dz">der Anführer = leader · das Taschengeld = pocket money</span></figcaption></figure>
+<figure class="cp" hidden>
+<svg viewBox="0 0 200 120" role="img" aria-label="Lena steht vor der Gruppe und hat eine Frage. Die Gruppe schaut streng.">
+<rect width="200" height="120" fill="#dcdcec"/><rect x="0" y="96" width="200" height="24" fill="#cfd0e3"/>
+<use href="#pp" x="30" y="100" fill="#8a86a8"/><use href="#pp" x="56" y="100" fill="#7d7a9e"/><use href="#pp" x="82" y="100" fill="#8a86a8"/>
+<g stroke="#26223f" stroke-width="1.4" fill="none"><path d="M26 54h8M52 54h8M78 54h8"/></g>
+<use href="#lena" x="140" y="104"/>
+<circle cx="168" cy="30" r="16" fill="#fff" stroke="#8f78c8" stroke-width="1.6"/><circle cx="154" cy="50" r="3" fill="#fff" stroke="#8f78c8" stroke-width="1.2"/>
+<text x="168" y="37" text-anchor="middle" font-size="20" font-weight="900" fill="#8f78c8" font-family="Nunito,sans-serif">?</text>
+<rect x="184" y="52" width="14" height="44" fill="#b9a6ee"/><circle cx="187" cy="76" r="1.5" fill="#fff"/>
+</svg>
+<figcaption><b>Bild 5</b><p>Lena hat Zweifel. Sie stellt eine Frage. Alle schauen sie böse an: „Wer zweifelt, gehört nicht zu uns.“ Lena bekommt Angst.</p><span class="dz">der Zweifel = doubt · die Angst = fear</span></figcaption></figure>
+</div>
+<button id="comicNext" class="next-btn">Weiter ▸</button>
+<p class="note-erf">Die Geschichte ist erfunden. So oder ähnlich kann es aber ablaufen.</p>
+<div id="comicAfter" hidden>
+<div class="q" data-q="1" data-ok="Richtig! In Bild 4 soll Lena ihre Freunde aufgeben, zu Hause nichts erzählen und Geld abgeben. Das sind Warnsignale." data-no="Noch nicht. Schau dir genau an, wann die Gruppe zum ersten Mal etwas von Lena verlangt."><p>In welchem Bild zeigt die Gruppe zum ersten Mal deutliche Warnsignale?</p><div class="opts"><button>Bild 2</button><button>Bild 3</button><button data-a="1">Bild 4</button><button>Bild 5</button></div><div class="fb"></div></div>
+<div class="info">
+<h3>Das steckt dahinter</h3>
+<p class="lv-daz">Manche Gruppen sind am Anfang sehr nett. Später machen sie Druck. Dann darf man nicht mehr frei entscheiden. So eine Gruppe nennt man oft „Sekte“.</p>
+<p class="lv-basis lv-fort">Manche Gruppen suchen gezielt Menschen, die allein sind oder Probleme haben. Am Anfang gibt es viel Freundschaft und Lob. Später kommen Regeln, Druck und Angst. Im Alltag nennt man so eine Gruppe oft „Sekte“. Ob eine Gruppe gefährlich ist, erkennst du nicht an ihrem Glauben, sondern daran, wie sie mit Menschen umgeht.</p>
+<p class="lv-fort">Fachleute nennen die übertriebene Freundlichkeit am Anfang auch „Love-Bombing“. Solche Gruppen gibt es nicht nur im religiösen Bereich, sondern zum Beispiel auch bei Psycho-, Coaching- oder Esoterik-Angeboten.</p>
+<span class="dz">der Druck = pressure · entscheiden = to decide · frei = free</span>
+</div>
+<div class="task"><b>Schreibe:</b> Was kann Lena jetzt tun? Nenne eine Idee.<div class="dz">tun = to do · die Idee = idea</div></div>
+<textarea id="a2s" placeholder="Lena kann …"></textarea>
+<details class="help"><summary>Hilfe öffnen</summary><p>Satzanfänge: „Lena kann mit … reden.“ · „Sie kann Nein sagen und …“ · „Sie kann bei der Nummer gegen Kummer (116 111) anrufen.“</p></details>
+</div>
+<button class="done-btn">Station erledigt</button>
+</article>
+
+<article class="st" data-st="3"><div class="num">3</div>
+<header><h2><span class="tag p">Pflicht</span>Was ist eine Sekte?</h2><span class="time">4 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <p>Tippe auf die Karten. Sie drehen sich um.</p>
 <div class="grid g4">
@@ -186,7 +274,7 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="3"><div class="num">3</div>
+<article class="st" data-st="4"><div class="num">4</div>
 <header><h2><span class="tag p">Pflicht</span>7 wichtige Warnsignale</h2><span class="time">5 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <p><b>Sei misstrauisch, wenn …</b> Tippe auf eine Karte für eine Erklärung.</p>
@@ -197,8 +285,8 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="4"><div class="num">4</div>
-<header><h2><span class="tag p">Pflicht</span>Werde Sekten-Detektiv</h2><span class="time">7 Min.</span></header>
+<article class="st" data-st="5"><div class="num">5</div>
+<header><h2><span class="tag p">Pflicht</span>Werde Sekten-Detektiv</h2><span class="time">6 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <div class="task lv-daz"><b>Auftrag:</b> Tippe auf die Sätze, die gefährlich sind. Dann tippe auf „Prüfen“.<div class="dz">gefährlich = dangerous · prüfen = check</div></div>
 <div class="task lv-basis"><b>Auftrag:</b> Finde mindestens 4 Warnsignale. Tippe die Sätze an. Dann tippe auf „Prüfen“.</div>
@@ -210,7 +298,7 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="5" id="merk"><div class="num">5</div>
+<article class="st" data-st="6" id="merk"><div class="num">6</div>
 <header><h2><span class="tag p">Pflicht</span><span class="tag h">Heft</span>Das musst du dir merken</h2><span class="time">5 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <div class="task lv-daz"><b>Auftrag:</b> Schreibe die Überschriften und die Merke-Box in dein Heft.<div class="dz">schreiben = write · das Heft = exercise book</div></div>
@@ -232,8 +320,8 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="6"><div class="num">6</div>
-<header><h2><span class="tag p">Pflicht</span>Jetzt wirst du kreativ</h2><span class="time">9 Min.</span></header>
+<article class="st" data-st="7"><div class="num">7</div>
+<header><h2><span class="tag p">Pflicht</span>Jetzt wirst du kreativ</h2><span class="time">7 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <p>Wähle eine Aufgabe.</p>
 <div class="opts" id="crTabs"><button class="on" data-cr="story">Warn-Story</button><button data-cr="role">Rollenspiel „Nein sagen“</button><button data-cr="flyer2">Gegen-Flyer</button></div>
@@ -252,7 +340,7 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <div class="task" style="background:var(--lav)"><b>Satzhilfe:</b> „Nein danke. Ihr sagt, nur ihr werdet gerettet. Das ist ein Warnsignal. Ich mache nicht mit.“</div>
 </div>
 <div data-crp="flyer2" hidden>
-<div class="task"><b>Gegen-Flyer:</b> Gestalte im Heft oder auf dem Tablet einen Flyer, der vor der Gruppe aus Station 4 warnt: Überschrift, 4 Warnsignale mit Erklärung, 1 Hilfe-Tipp.</div>
+<div class="task"><b>Gegen-Flyer:</b> Gestalte im Heft oder auf dem Tablet einen Flyer, der vor der Gruppe aus Station 5 warnt: Überschrift, 4 Warnsignale mit Erklärung, 1 Hilfe-Tipp.</div>
 </div>
 <div class="chk"><p><b>Checkliste: Fertig, wenn …</b></p>
 <label><input type="checkbox"> mindestens 2 Warnsignale vorkommen (Gegen-Flyer: 4)</label>
@@ -261,7 +349,7 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st zusatz" data-st="7"><div class="num">7</div>
+<article class="st zusatz" data-st="8"><div class="num">8</div>
 <header><h2><span class="tag z">Zusatz</span>Gruppen-Check: Zeigt die Gruppe Warnsignale?</h2><span class="time">4 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <p>Lies die Beschreibung. Entscheide: Zeigt die Gruppe Warnsignale?</p>
@@ -269,7 +357,7 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="8"><div class="num">8</div>
+<article class="st" data-st="9"><div class="num">9</div>
 <header><h2><span class="tag p">Pflicht</span>Exit-Ticket 3 – 2 – 1</h2><span class="time">4 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <label>3 Warnsignale einer gefährlichen Gruppe<textarea id="a7a"></textarea></label>
@@ -290,7 +378,7 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <p class="legend"><span class="tag p">Pflicht</span> machen alle · <span class="tag z">Zusatz</span> wenn du schneller fertig bist · <span class="tag h">Heft</span> ins Heft schreiben</p>
 <div class="trail">
 
-<article class="st" data-st="9"><div class="num">9</div>
+<article class="st" data-st="10"><div class="num">10</div>
 <header><h2><span class="tag p">Pflicht</span>Was meint Amitsa?</h2><span class="time">4 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <div class="grid" style="align-items:center">
@@ -306,18 +394,18 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="10"><div class="num">10</div>
+<article class="st" data-st="11"><div class="num">11</div>
 <header><h2><span class="tag p">Pflicht</span>Amitsas Geschichte in 5 Kapiteln</h2><span class="time">6 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <p style="font-size:15px;color:var(--mut)">Kurzfassung in einfacher Sprache nach Buch S. 40–41. Lernweg C kann auch den Buchtext lesen.</p>
-<div class="alt"><b>In der Geschichte geht es um Gewalt gegen Kinder.</b> Wenn dich das belastet, sag deiner Lehrkraft Bescheid. Du kannst stattdessen die Ausweichaufgabe machen und danach bei Station 13 weiterarbeiten.
+<div class="alt"><b>In der Geschichte geht es um Gewalt gegen Kinder.</b> Wenn dich das belastet, sag deiner Lehrkraft Bescheid. Du kannst stattdessen die Ausweichaufgabe machen und danach bei Station 14 weiterarbeiten.
 <details class="help"><summary>Ausweichaufgabe öffnen</summary><p>Schreibe einen Steckbrief: „Woran erkenne ich eine Gruppe, die mir guttut?“ Nenne 5 Merkmale. Nutze die Warnsignale aus Stunde 1 – nur umgekehrt. Beispiel: „Ich darf jederzeit gehen.“</p><textarea id="alt1" placeholder="1. Ich darf …"></textarea></details></div>
 <div class="carousel" id="car"></div>
 <div class="nav"><button id="prev">Zurück</button><span id="capn" style="font-weight:800"></span><button id="next">Weiter</button></div>
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="11"><div class="num">11</div>
+<article class="st" data-st="12"><div class="num">12</div>
 <header><h2><span class="tag p">Pflicht</span><span class="tag h">Heft</span>Zeichne Amitsas Gefühlskurve</h2><span class="time">8 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <div class="task lv-daz"><b>Auftrag:</b> Schiebe jeden Regler: rechts = es geht ihr gut, links = es geht ihr schlecht. Wähle ein Gefühlswort.<div class="dz">gut = good · schlecht = bad · das Gefühl = feeling</div></div>
@@ -330,7 +418,7 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="12"><div class="num">12</div>
+<article class="st" data-st="13"><div class="num">13</div>
 <header><h2><span class="tag p">Pflicht</span>Warnsignale wiedererkennen</h2><span class="time">3 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <p>Welche Warnsignale gab es bei den „Zwölf Stämmen“? Tippe alle richtigen an und prüfe.</p>
@@ -339,7 +427,7 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="13"><div class="num">13</div>
+<article class="st" data-st="14"><div class="num">14</div>
 <header><h2><span class="tag p">Pflicht</span>Das gilt in Deutschland</h2><span class="time">2 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <div class="grid">
@@ -350,7 +438,7 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="14"><div class="num">14</div>
+<article class="st" data-st="15"><div class="num">15</div>
 <header><h2><span class="tag p">Pflicht</span>Dein Produkt: Wähle 1 aus</h2><span class="time">14 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <p>Es geht um beide Stunden. Allein oder zu zweit.</p>
@@ -366,7 +454,7 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st" data-st="15"><div class="num">15</div>
+<article class="st" data-st="16"><div class="num">16</div>
 <header><h2><span class="tag p">Pflicht</span>Eine Nachricht an Amitsa</h2><span class="time">3 Min.</span></header>
 <button class="say">🔊 Vorlesen</button>
 <label>Ein Warnsignal, das es bei den „Zwölf Stämmen“ gab<input type="text" id="a14a"></label>
@@ -374,7 +462,7 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <button class="done-btn">Station erledigt</button>
 </article>
 
-<article class="st zusatz" data-st="16"><div class="num">16</div>
+<article class="st zusatz" data-st="17"><div class="num">17</div>
 <header><h2><span class="tag z">Zusatz</span>Fit für die Probe</h2><span class="time">frei</span></header>
 <button class="say">🔊 Vorlesen</button>
 <p style="font-size:15px;color:var(--mut)">Übungsaufgaben zum Wiederholen. Kein offizielles Prüfungsformat.</p>
@@ -395,18 +483,18 @@ footer table{width:100%;border-collapse:collapse;font-size:15px}footer td,footer
 <p><b>Dir macht etwas Angst?</b> Rede mit jemandem, dem du vertraust. Nummer gegen Kummer: 116 111 – kostenlos und anonym, Montag bis Samstag 14 bis 20 Uhr.</p>
 <details><summary>Für Lehrkräfte: Ablauf, Lehrplan, Hinweise</summary>
 <table>
-<tr><th>Stunde 1</th><td>Pflicht: Einstieg (St. 1, 4) · Begriff (St. 2, 5) · Warnsignale (St. 3, 5) · Flyer-Detektiv (St. 4, 7) · Merkwissen ins Heft (St. 5, 5) · Kreativ-Wahl (St. 6, 9) · Exit-Ticket (St. 8, 4) = 39 Min. Puffer/Zusatz: Gruppen-Check (St. 7)</td></tr>
-<tr><th>Stunde 2</th><td>Pflicht: Einstieg (St. 9, 4) · Geschichte (St. 10, 6; Ausweichaufgabe möglich) · Gefühlskurve (St. 11, 8) · Warnsignale (St. 12, 3) · Rechte (St. 13, 2) · Produkt (St. 14, 14) · Nachricht (St. 15, 3) = 40 Min. Zusatz: Probe-Training (St. 16)</td></tr>
+<tr><th>Stunde 1</th><td>Pflicht: Einstieg (St. 1, 3) · Bildergeschichte „Lena“ + Infokasten (St. 2, 5) · Begriff (St. 3, 4) · Warnsignale (St. 4, 5) · Flyer-Detektiv (St. 5, 6) · Merkwissen ins Heft (St. 6, 5) · Kreativ-Wahl (St. 7, 7) · Exit-Ticket (St. 9, 4) = 39 Min. Puffer/Zusatz: Gruppen-Check (St. 8)</td></tr>
+<tr><th>Stunde 2</th><td>Pflicht: Einstieg (St. 10, 4) · Geschichte (St. 11, 6; Ausweichaufgabe möglich) · Gefühlskurve (St. 12, 8) · Warnsignale (St. 13, 3) · Rechte (St. 14, 2) · Produkt (St. 15, 14) · Nachricht (St. 16, 3) = 40 Min. Zusatz: Probe-Training (St. 17)</td></tr>
 <tr><th>LehrplanPLUS</th><td>Ethik R9, Lernbereich 2 „Sinnsuche im Leben“: verfehlte Sinnangebote (z. B. Sekten); Kriterien für die Sinnsuche (Autonomie, keine Fremd- oder Selbstschädigung)</td></tr>
 <tr><th>Buch</th><td>S. 39–41</td></tr>
-<tr><th>Hinweise</th><td>Der Begriff „Sekte“ ist religionswissenschaftlich umstritten (vgl. Serviceinformation „Sekten“ zum LehrplanPLUS Ethik Gymnasium 8); Station 2 greift das auf. Flyer und Gruppen A–D sind erfunden. Die Kurzfassung zu Amitsa lässt belastende Einzelheiten weg. Kahoot: Konten für unter 16-Jährige sind eingeschränkt. Eingaben werden nur im Browser des jeweiligen Geräts gespeichert, nicht online. Bei geteilten Tablets nach jeder Klasse „Neu starten“ tippen. Die Vorlesefunktion nutzt die Sprachausgabe des Geräts; bitte vorher auf den Schul-iPads testen.</td></tr>
+<tr><th>Hinweise</th><td>Der Begriff „Sekte“ ist religionswissenschaftlich umstritten (vgl. Serviceinformation „Sekten“ zum LehrplanPLUS Ethik Gymnasium 8); Station 3 greift das auf. Die Bildergeschichte „Lena“, der Flyer und die Gruppen A–D sind erfunden. Ein geeignetes, kurzes YouTube-Erklärvideo für diese Altersstufe habe ich nicht gefunden; deshalb führt eine Bildergeschichte ins Thema ein. Die Kurzfassung zu Amitsa lässt belastende Einzelheiten weg. Kahoot: Konten für unter 16-Jährige sind eingeschränkt. Eingaben werden nur im Browser des jeweiligen Geräts gespeichert, nicht online. Bei geteilten Tablets nach jeder Klasse „Neu starten“ tippen. Die Vorlesefunktion nutzt die Sprachausgabe des Geräts; bitte vorher auf den Schul-iPads testen.</td></tr>
 </table></details>
 </div></footer>
 
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const store={get(k){try{return localStorage.getItem('sekten2-'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('sekten2-'+k,v)}catch(e){}}};
+const store={get(k){try{return localStorage.getItem('sekten3-'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('sekten3-'+k,v)}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // Niveau
@@ -430,7 +518,7 @@ $$('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('open')
 // Umfrage
 $$('[data-poll] button').forEach(b=>b.addEventListener('click',()=>{$$('button',b.parentNode).forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
 // Quiz
-$$('[data-q]').forEach(q=>{const fb=$('.fb',q);$$('button',q).forEach(b=>b.addEventListener('click',()=>{$$('button',q).forEach(x=>x.classList.remove('ok','no'));const r=b.dataset.a==='1';b.classList.add(r?'ok':'no');fb.textContent=r?'Richtig!':'Noch nicht. Lies die Karten oben noch einmal.'}))});
+$$('[data-q]').forEach(q=>{const fb=$('.fb',q);$$('button',q).forEach(b=>b.addEventListener('click',()=>{$$('button',q).forEach(x=>x.classList.remove('ok','no'));const r=b.dataset.a==='1';b.classList.add(r?'ok':'no');fb.textContent=r?(q.dataset.ok||'Richtig!'):(q.dataset.no||'Noch nicht. Lies die Karten oben noch einmal.')}))});
 
 // Warnsignale
 const W=[['Alle müssen dem <span class="term" data-t="Anführer">Anführer</span> gehorchen.','Der „Meister“ oder „Guru“ bestimmt alles.','to obey'],['Du sollst keinen Kontakt zu Familie und Freunden haben.','Die Gruppe trennt dich von deinem Leben draußen.','no contact'],
@@ -545,10 +633,15 @@ const u=new SpeechSynthesisUtterance(parts.join('. '));u.lang='de-DE';u.rate=0.9
 
 // Neu starten
 let rs=0;$('#reset').addEventListener('click',()=>{const b=$('#reset');if(!rs){rs=1;b.classList.add('warnme');b.textContent='Wirklich alles löschen?';setTimeout(()=>{rs=0;b.classList.remove('warnme');b.textContent='Neu starten'},4000);return}
-try{Object.keys(localStorage).filter(k=>k.startsWith('sekten2-')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()});
+try{Object.keys(localStorage).filter(k=>k.startsWith('sekten3-')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()});
 
 // Drucken
 $('#printBtn').addEventListener('click',()=>{$('#printFb').textContent='Falls nichts passiert: Öffne die gespeicherte Datei im Browser und drucke dort.';try{window.print()}catch(e){}});
+
+(function(){const cps=$$('#comic .cp'),nx=$('#comicNext'),after=$('#comicAfter');let shown=+(store.get('comic')||1);
+function show(n){shown=Math.max(1,Math.min(cps.length,n));cps.forEach((c,i)=>c.hidden=i>=shown);const end=shown>=cps.length;nx.hidden=end;after.hidden=!end;store.set('comic',String(shown))}
+nx.addEventListener('click',()=>{show(shown+1);const c=cps[shown-1];if(c&&c.scrollIntoView)c.scrollIntoView({behavior:'smooth',block:'nearest'})});
+show(shown)})();
 
 setLv(store.get('lv')||'basis');setTab(store.get('tab')||'t1');prog();
 }
