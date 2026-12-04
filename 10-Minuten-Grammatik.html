@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10-Minuten-Grammatik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, ruhig, klar – für schwache Leser und DaZ
+   IDEA: ein Karteikarten-Stapel auf dem Tisch, jeden Tag drei Karten
+   PICTURE: die aktuelle Aufgabenkarte selbst, groß, mit Fortschrittspunkten
+   COLOUR and TYPE: Pastell (Mint, Flieder, Pfirsich), dunkle Schrift; Atkinson Hyperlegible
+   LAYOUT: eine Spalte, große Knöpfe, nichts lenkt ab */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1fa,#1d1b24);--card:light-dark(#ffffff,#2a2733);--ink:light-dark(#22202a,#f0eef5);--soft:light-dark(#5d5a68,#b9b5c6);--mint:light-dark(#cdeee0,#2f5245);--mintd:light-dark(#2f7a5c,#8fdcb9);--rose:light-dark(#fbd9d9,#5a3236);--rosed:light-dark(#a3393f,#f2a5a9);--lila:light-dark(#e2dafb,#3b3456);--lilad:light-dark(#5b4bb0,#c4b8ff);--peach:light-dark(#ffe6cc,#5a4430);--line:light-dark(#e3dfec,#3a3644)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",Candara,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(18px,4vw,40px) 16px 48px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:0 0 12px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lilad);outline-offset:2px}
+.card{background:var(--card);border-radius:20px;padding:clamp(18px,4vw,30px);box-shadow:0 2px 0 var(--line),0 10px 30px rgba(60,40,120,.08)}
+.muted{color:var(--soft);font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.date{background:var(--peach);border-radius:999px;padding:6px 14px;font-weight:700;font-size:16px;white-space:nowrap}
+</style>
+<header class="top">
+  <div>
+    <h1>10-Minuten-Grammatik</h1>
+    <div class="muted">Jeden Tag 8 Aufgaben – etwa 10 Minuten.</div>
+  </div>
+  <div class="date" id="today" hidden></div>
+</header>
+
+<style>
+.field{display:block;margin:0 0 10px}
+.field span{display:block;font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}
+.seg button{min-height:56px;border:2px solid var(--line);background:var(--bg);border-radius:14px;font-weight:700;padding:6px}
+.seg button small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--lila);border-color:var(--lilad)}
+.segnote{margin:0 0 20px}
+.topics{display:grid;gap:10px}
+.topic{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:60px;padding:12px 16px;border:2px solid var(--line);background:var(--bg);border-radius:14px}
+.topic:hover{border-color:var(--lilad)}
+.wk{flex:none;background:var(--mint);color:var(--ink);border-radius:10px;padding:4px 10px;font-weight:700;font-size:15px;white-space:nowrap}
+.topic b{display:block}
+.topic small{color:var(--soft);font-size:15px}
+.today{background:var(--mint);border-radius:18px;padding:18px;margin:4px 0 18px}
+.today .day{font-size:15px;font-weight:700;color:var(--soft)}
+.today .foc{font-size:clamp(22px,5vw,28px);font-weight:700;line-height:1.15;margin:6px 0 4px}
+.today p{margin:0 0 14px;font-size:16px}
+.today .btn{width:100%;font-size:20px;min-height:60px}
+.free summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+.free .topics{margin-top:8px}
+.free{border-top:1px solid var(--line)}
+.donep{font-weight:700}
+.weekbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 10px}
+.week{display:flex;gap:6px}
+.wday{width:44px;text-align:center;background:var(--bg);border-radius:10px;padding:4px 0}
+.wday small{display:block;font-size:13px;color:var(--soft)}
+.wday span{font-size:18px}
+.wday.now{outline:2px solid var(--lilad)}
+.lvrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px;flex-wrap:wrap}
+.libitem{margin:6px 0}
+.libitem summary{cursor:pointer;min-height:44px;padding:10px 12px;background:var(--bg);border-radius:12px;font-weight:700}
+</style>
+<section id="start" class="card">
+  <div class="field"><span>🧭 Dein Lernweg</span></div>
+  <div class="seg" role="group" aria-label="Lernweg">
+    <button data-lv="B" aria-pressed="false">🌱 Lernweg A<small>mit Auswahl</small></button>
+    <button data-lv="M" aria-pressed="true">🚀 Lernweg B<small>selbst schreiben</small></button>
+    <button data-lv="D" aria-pressed="false">🌍 DaZ<small>DaZ-Quali</small></button>
+  </div>
+  <p class="muted segnote">Du darfst deinen Lernweg jederzeit wechseln.</p>
+  <div class="today" id="todayCard"></div>
+  <div class="weekbox"><div class="week" id="week"></div><div class="muted" id="tally"></div></div>
+  <details class="free"><summary>📈 Mein Lernstand</summary><div id="levels"></div></details>
+  <details class="free"><summary>📚 Grammatik-Bibliothek</summary><div id="lib"></div></details>
+  <details class="free"><summary>🧩 Freies Üben: Thema selbst wählen</summary>
+    <div class="topics" id="topics"></div>
+  </details>
+</section>
+
+<style>
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dot.now{background:var(--lilad)}.dot.ok{background:var(--mintd)}.dot.help{background:#e9a54b}.dot.no{background:var(--rosed)}
+.kind{background:var(--lila);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700}
+.kind.mix{background:var(--peach)}
+.kind.err{background:var(--rose)}
+.dot.done{background:var(--soft)}
+.qrow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.spk{flex:none;min-height:40px;padding:4px 12px;margin-top:4px}
+.mk .spk{margin-top:10px}
+.opt.picked{border-color:var(--lilad);background:var(--lila)}
+.fb.neutral{background:var(--lila)}
+.q{font-size:20px;font-weight:700;margin:6px 0 10px}
+.s{font-size:22px;background:var(--bg);border-radius:14px;padding:14px 16px;margin:0 0 16px;line-height:1.45}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:56px;padding:12px 16px;border:2px solid var(--line);background:var(--card);border-radius:14px;font-size:19px}
+.opt:hover:not(:disabled){border-color:var(--lilad)}
+.opt.right{background:var(--mint);border-color:var(--mintd)}
+.opt.wrong{background:var(--rose);border-color:var(--rosed)}
+.opt:disabled{cursor:default}
+.inrow{display:flex;gap:10px;flex-wrap:wrap}
+.inrow input{flex:1 1 200px;font:inherit;font-size:20px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.btn{min-height:52px;padding:10px 22px;border:0;border-radius:14px;background:var(--lilad);color:var(--card);font-weight:700}
+.btn.alt{background:var(--lila);color:var(--ink)}
+.helps{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hbtn{min-height:48px;padding:8px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-weight:700;font-size:16px}
+.hbtn:disabled{opacity:.5;cursor:default}
+.tip{margin-top:14px;background:var(--peach);border-radius:14px;padding:14px 16px;font-size:18px}
+.tip b{display:block;margin-bottom:4px}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;font-size:18px}
+.fb.ok{background:var(--mint)}.fb.no{background:var(--rose)}.fb.help{background:var(--peach)}
+.fb b{display:block;margin-bottom:4px}
+.next{margin-top:16px;display:flex;justify-content:flex-end}
+.mk{margin-top:14px;border:2px solid var(--lilad);border-radius:16px;padding:16px;background:var(--bg)}
+.mk h3{margin:0 0 8px;font-size:19px}
+.mk table{border-collapse:collapse;width:100%;font-size:16px}
+.mk td,.mk th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.mk th{background:var(--lila)}
+.mk p{margin:6px 0}
+.mk mark{background:var(--mint);color:inherit;border-radius:4px;padding:0 3px}
+.pzlab{font-size:15px;color:var(--soft);margin:4px 0 6px}
+.pzline{min-height:64px;border:2px dashed var(--lilad);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);margin-bottom:12px}
+.pzline:empty::before{content:"Tippe die Kärtchen in der richtigen Reihenfolge an.";color:var(--soft);font-size:15px;padding:0 6px}
+.pzbank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tile{min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:19px}
+.pzline .tile{background:var(--lila);border-color:var(--lilad)}
+.tile:disabled{opacity:.6;cursor:default}
+.pzbtns{display:flex;gap:10px;flex-wrap:wrap}
+.hl{text-decoration:underline 3px var(--lilad);text-underline-offset:4px;font-weight:700}
+.ex{font-size:16px;color:var(--soft);margin:0 0 10px}
+.lt{font-size:20px;line-height:2.4;background:var(--bg);border-radius:14px;padding:12px 16px;margin:0 0 14px}
+.lt input{font:inherit;font-size:19px;width:9.5em;max-width:60vw;padding:2px 8px;border:0;border-bottom:3px solid var(--lilad);border-radius:6px 6px 0 0;background:var(--card);color:var(--ink)}
+.lt input.okg{background:var(--mint);border-color:var(--mintd)}.lt input.nog{background:var(--rose);border-color:var(--rosed)}
+.lt .h{color:var(--soft);font-size:17px}
+</style>
+<section id="quiz" class="card" hidden>
+  <div class="bar"><span class="kind" id="kind"></span><div class="dots" id="dots"></div></div>
+  <div id="qbox"></div>
+</section>
+
+<style>
+.res{text-align:center}
+.big{font-size:clamp(56px,14vw,88px);font-weight:700;line-height:1;margin:10px 0}
+.ticket{border:2px dashed var(--lilad);border-radius:16px;padding:14px;margin:18px auto;max-width:420px;background:var(--bg);text-align:left}
+.ticket div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.ticket span{color:var(--soft)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.tri div{border-radius:16px;padding:12px 6px}
+.tri b{display:block;font-size:clamp(36px,10vw,52px);line-height:1}
+.tri span{font-size:14px}
+.t1{background:var(--mint)}.t2{background:var(--peach)}.t3{background:var(--rose)}
+.goal{background:var(--bg);border-radius:14px;padding:12px 14px;text-align:left;font-size:17px}
+#solutions{text-align:left;margin-top:20px}
+#solutions h3{margin:0 0 8px}
+.sol{border-radius:14px;padding:12px 14px;margin:8px 0;font-size:16px;background:var(--bg)}
+.sol.ok{border-left:6px solid var(--mintd)}.sol.no{border-left:6px solid var(--rosed)}
+.sol div{margin-top:4px}
+</style>
+<section id="result" class="card res" hidden>
+  <div id="rmsg" style="font-size:22px;font-weight:700"></div>
+  <div id="rscore"></div>
+  <div class="goal" id="goal"></div>
+  <div class="ticket" id="ticket"></div>
+  <p class="muted">📸 Mach ein Foto oder schreib das Ergebnis in deine Liste.</p>
+  <div class="row">
+    <button class="btn" id="extra">⭐ Extra-Runde</button>
+    <button class="btn alt" id="back">Zurück</button>
+  </div>
+  <div id="solutions"></div>
+</section>
+
+</div>
+<script>
+{
+/* ---------- Aufgaben ----------
+   Jede Aufgabe: q = Frage, s = Satz, o = Antworten (die ERSTE ist richtig, wird gemischt),
+   oder inp = richtige Wörter zum Eintippen. e = Erklärung. */
+const T = [
+/* ===== KLASSE ===== */
+{id:"r1",g:"R",w:"Woche 1",t:"Zeitformen erkennen",sub:"Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I",
+A:[
+{q:"Welche Zeit ist das?",s:"Ich habe die Hausaufgaben gemacht.",o:["Perfekt","Präsens","Präteritum"],e:"habe + gemacht (haben/sein im Präsens + Partizip II) = Perfekt."},
+{q:"Welche Zeit ist das?",s:"Wir spielten gestern Fußball.",o:["Präteritum","Perfekt","Futur I"],e:"spielten ist eine einfache Vergangenheitsform = Präteritum."},
+{q:"Welche Zeit ist das?",s:"Sie wird morgen kommen.",o:["Futur I","Präsens","Perfekt"],e:"wird + Grundform (kommen) = Futur I."},
+{q:"Welche Zeit ist das?",s:"Er hatte den Bus verpasst.",o:["Plusquamperfekt","Perfekt","Präteritum"],e:"hatte + verpasst (haben/sein im Präteritum + Partizip II) = Plusquamperfekt."},
+{q:"Welche Zeit ist das?",s:"Du lernst für die Probe.",o:["Präsens","Präteritum","Futur I"],e:"lernst ist die Gegenwartsform = Präsens."}],
+B:[
+{q:"Welcher Satz steht im Präteritum?",o:["Ich ging ins Kino.","Ich gehe ins Kino.","Ich bin ins Kino gegangen."],e:"ging = Präteritum. gehe = Präsens, bin gegangen = Perfekt."},
+{q:"Welcher Satz steht im Perfekt?",o:["Sie hat getanzt.","Sie tanzte.","Sie hatte getanzt."],e:"hat + getanzt = Perfekt. hatte + getanzt wäre Plusquamperfekt."},
+{q:"Welcher Satz steht im Plusquamperfekt?",o:["Wir waren angekommen.","Wir sind angekommen.","Wir kamen an."],e:"waren + angekommen = Plusquamperfekt."},
+{q:"Welcher Satz steht im Futur I?",o:["Er wird lesen.","Er wird gelesen.","Er liest."],e:"wird + Grundform (lesen) = Futur I. Achtung: wird + gelesen ist Passiv!"},
+{q:"Welcher Satz steht im Präsens?",o:["Das Konzert beginnt um acht.","Das Konzert begann um acht.","Das Konzert hat um acht begonnen."],e:"beginnt = Präsens."}],
+C:[
+{q:"Welches Wort ist eine Zeitform?",o:["Präteritum","Aktiv","Passiv"],e:"Aktiv und Passiv sind KEINE Zeitformen. Zeitformen sind: Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I."},
+{q:"Was ist zuerst passiert?",s:"Nachdem er gegessen hatte, ging er los.",o:["Er hat gegessen.","Er ist losgegangen."],e:"Das Plusquamperfekt (hatte gegessen) zeigt: Das ist noch früher passiert."},
+{q:"Welche Zeitform hat das Verb?",s:"Morgen schreiben wir eine Probe.",o:["Präsens","Futur I","Präteritum"],e:"schreiben ist Präsens. Das Wort morgen zeigt die Zukunft, aber die Verbform ist Präsens."},
+{q:"hatte + Partizip II (z. B. hatte gemacht) ist …",o:["Plusquamperfekt","Perfekt","Präteritum"],e:"hatte/war + Partizip II = Plusquamperfekt."},
+{q:"wird + Grundform (z. B. wird spielen) ist …",o:["Futur I","Passiv","Perfekt"],e:"wird + Grundform = Futur I. wird + Partizip II (wird gespielt) wäre Passiv."}]},
+
+{id:"r2",g:"R",w:"Woche 2",t:"Zeitformen bilden",sub:"Präteritum, Perfekt, Plusquamperfekt, Futur I",
+A:[
+{q:"Schreibe das Verb im Präteritum.",s:"Ich ___ nach Hause. (gehen)",inp:["ging"],e:"gehen → ich ging"},
+{q:"Schreibe das Verb im Präteritum.",s:"Wir ___ gestern Fußball. (spielen)",inp:["spielten"],e:"spielen → wir spielten"},
+{q:"Schreibe das Verb im Präteritum.",s:"Er ___ einen Brief. (schreiben)",inp:["schrieb"],e:"schreiben → er schrieb"},
+{q:"Schreibe das Verb im Präteritum.",s:"Sie ___ zu spät. (kommen)",inp:["kam"],e:"kommen → sie kam"},
+{q:"Schreibe das Verb im Präteritum.",s:"Ihr ___ laut. (lachen)",inp:["lachtet"],e:"lachen → ihr lachtet"}],
+B:[
+{q:"Perfekt: haben oder sein?",s:"Ich ___ nach Hause gegangen.",o:["bin","habe"],e:"Bei Bewegung von A nach B nimmt man meistens sein: ich bin gegangen."},
+{q:"Perfekt: haben oder sein?",s:"Wir ___ Pizza gegessen.",o:["haben","sind"],e:"essen → wir haben gegessen."},
+{q:"Perfekt: haben oder sein?",s:"Sie ___ eingeschlafen.",o:["ist","hat"],e:"Bei einer Veränderung des Zustands nimmt man sein: sie ist eingeschlafen."},
+{q:"Perfekt: haben oder sein?",s:"Er ___ das Fenster geöffnet.",o:["hat","ist"],e:"öffnen → er hat geöffnet."},
+{q:"Perfekt: haben oder sein?",s:"Ihr ___ zum Bahnhof gelaufen.",o:["seid","habt"],e:"Bewegung zu einem Ziel → sein: ihr seid gelaufen."}],
+C:[
+{q:"Setze das richtige Hilfsverb ein. (Plusquamperfekt)",s:"Bevor wir losfuhren, ___ wir die Koffer gepackt.",inp:["hatten"],e:"Plusquamperfekt: hatten + gepackt."},
+{q:"Setze das richtige Hilfsverb ein. (Plusquamperfekt)",s:"Als ich kam, ___ der Film schon angefangen.",inp:["hatte"],e:"Plusquamperfekt: hatte + angefangen."},
+{q:"Setze das richtige Hilfsverb ein. (Plusquamperfekt)",s:"Nachdem sie angekommen ___, aßen sie.",inp:["waren"],e:"ankommen geht mit sein → Plusquamperfekt: waren angekommen."},
+{q:"Setze das richtige Hilfsverb ein. (Futur I)",s:"Morgen ___ ich dich anrufen.",inp:["werde"],e:"Futur I: ich werde + Grundform."},
+{q:"Setze das richtige Hilfsverb ein. (Futur I)",s:"Nächstes Jahr ___ wir die Prüfung schreiben.",inp:["werden"],e:"Futur I: wir werden + Grundform."}]},
+
+{id:"r3",g:"R",w:"Woche 3",t:"Aktiv und Passiv",sub:"Umwandeln und die Zeit beibehalten",
+A:[
+{q:"Aktiv oder Passiv?",s:"Das Auto wird repariert.",o:["Passiv","Aktiv"],e:"wird + Partizip II (repariert) = Passiv."},
+{q:"Aktiv oder Passiv?",s:"Der Mechaniker repariert das Auto.",o:["Aktiv","Passiv"],e:"Der Mechaniker handelt selbst = Aktiv."},
+{q:"Aktiv oder Passiv?",s:"Die Kekse wurden gebacken.",o:["Passiv","Aktiv"],e:"wurden + Partizip II = Passiv (Präteritum)."},
+{q:"Aktiv oder Passiv?",s:"Er wird morgen kommen.",o:["Aktiv","Passiv"],e:"wird + Grundform = Futur I im Aktiv. Passiv braucht ein Partizip II."},
+{q:"Aktiv oder Passiv?",s:"Der Brief ist geschrieben worden.",o:["Passiv","Aktiv"],e:"ist + geschrieben + worden = Passiv (Perfekt)."}],
+B:[
+{q:"Welcher Passivsatz passt? Die Zeit bleibt gleich!",s:"Der Koch kocht die Suppe. (Präsens)",o:["Die Suppe wird vom Koch gekocht.","Die Suppe wurde vom Koch gekocht.","Die Suppe ist vom Koch gekocht worden."],e:"Präsens bleibt Präsens: wird gekocht."},
+{q:"Welcher Passivsatz passt? Die Zeit bleibt gleich!",s:"Die Schüler schrieben einen Test. (Präteritum)",o:["Ein Test wurde von den Schülern geschrieben.","Ein Test wird von den Schülern geschrieben.","Ein Test war von den Schülern geschrieben worden."],e:"Präteritum bleibt Präteritum: wurde geschrieben."},
+{q:"Welcher Passivsatz passt? Die Zeit bleibt gleich!",s:"Maskenbildner haben die Schauspieler geschminkt. (Perfekt)",o:["Die Schauspieler sind von Maskenbildnern geschminkt worden.","Die Schauspieler wurden von Maskenbildnern geschminkt.","Die Schauspieler werden von Maskenbildnern geschminkt."],e:"Perfekt Passiv: sind + geschminkt + worden."},
+{q:"Welcher Aktivsatz passt? Die Zeit bleibt gleich!",s:"Die Kostüme waren von Kostümbildnern hergestellt worden. (Plusquamperfekt)",o:["Kostümbildner hatten die Kostüme hergestellt.","Kostümbildner haben die Kostüme hergestellt.","Kostümbildner stellten die Kostüme her."],e:"Plusquamperfekt Aktiv: hatten + hergestellt."},
+{q:"Welcher Aktivsatz passt? Die Zeit bleibt gleich!",s:"Das Fenster wurde vom Hausmeister repariert. (Präteritum)",o:["Der Hausmeister reparierte das Fenster.","Der Hausmeister repariert das Fenster.","Der Hausmeister hat das Fenster repariert."],e:"Präteritum bleibt Präteritum: reparierte."}],
+C:[
+{q:"Welche Zeit hat der Passivsatz?",s:"Die Tür wird geöffnet.",o:["Präsens","Präteritum","Futur I"],e:"wird + Partizip II = Passiv im Präsens."},
+{q:"Welche Zeit hat der Passivsatz?",s:"Die Tür wurde geöffnet.",o:["Präteritum","Präsens","Perfekt"],e:"wurde + Partizip II = Passiv im Präteritum."},
+{q:"Welche Zeit hat der Passivsatz?",s:"Die Tür ist geöffnet worden.",o:["Perfekt","Präteritum","Plusquamperfekt"],e:"ist + Partizip II + worden = Passiv im Perfekt."},
+{q:"Welche Zeit hat der Passivsatz?",s:"Die Tür war geöffnet worden.",o:["Plusquamperfekt","Perfekt","Präteritum"],e:"war + Partizip II + worden = Passiv im Plusquamperfekt."},
+{q:"Welche Zeit hat der Passivsatz?",s:"Die Tür wird geöffnet werden.",o:["Futur I","Präsens","Perfekt"],e:"wird + Partizip II + werden = Passiv im Futur I."}]},
+
+{id:"r4",g:"R",w:"Woche 4",t:"Indirekte Rede",sub:"Komma, Pronomen, Konjunktiv",
+A:[
+{q:"Direkte oder indirekte Rede?",s:"Tim sagt: „Ich bin müde.“",o:["direkte Rede","indirekte Rede"],e:"Doppelpunkt und Anführungszeichen = direkte Rede."},
+{q:"Direkte oder indirekte Rede?",s:"Tim sagt, er sei müde.",o:["indirekte Rede","direkte Rede"],e:"Komma, keine Anführungszeichen, Konjunktiv (sei) = indirekte Rede."},
+{q:"Direkte oder indirekte Rede?",s:"„Wir kommen später“, rufen die Kinder.",o:["direkte Rede","indirekte Rede"],e:"Anführungszeichen = direkte Rede."},
+{q:"Direkte oder indirekte Rede?",s:"Lea fragt, ob der Bus schon da sei.",o:["indirekte Rede","direkte Rede"],e:"ob + Konjunktiv (sei), keine Anführungszeichen = indirekte Rede."},
+{q:"Direkte oder indirekte Rede?",s:"Die Ärztin meint, ich solle mehr schlafen.",o:["indirekte Rede","direkte Rede"],e:"Komma + Konjunktiv (solle) = indirekte Rede."}],
+B:[
+{q:"Welche indirekte Rede ist richtig?",s:"Bernhard prahlt: „Ich habe alle Aufgaben gelöst!“",o:["Bernhard prahlt, er habe alle Aufgaben gelöst.","Bernhard prahlt, ich habe alle Aufgaben gelöst.","Bernhard prahlt: „Er hat alle Aufgaben gelöst.“"],e:"Komma, ich → er, Konjunktiv: er habe."},
+{q:"Welche indirekte Rede ist richtig?",s:"„Ich habe bestimmt eine Sechs“, jammert Bea.",o:["Bea jammert, sie habe bestimmt eine Sechs.","Bea jammert, weil sie eine Sechs hat.","Bea jammert, ich habe bestimmt eine Sechs."],e:"Komma, ich → sie, Konjunktiv: sie habe. Mit weil wird es eine Begründung, keine Rede."},
+{q:"Welche indirekte Rede ist richtig?",s:"Rolf fragt: „Hat jemand die Ergebnisse aufgeschrieben?“",o:["Rolf fragt, ob jemand die Ergebnisse aufgeschrieben habe.","Rolf fragt, hat jemand die Ergebnisse aufgeschrieben.","Rolf fragt, dass jemand die Ergebnisse aufgeschrieben hat."],e:"Ja/Nein-Frage → ob. Konjunktiv: habe."},
+{q:"Welche indirekte Rede ist richtig?",s:"„Lernt bis Dienstag die Formeln!“, sagt der Lehrer.",o:["Der Lehrer sagt, sie sollten bis Dienstag die Formeln lernen.","Der Lehrer sagt, lernt bis Dienstag die Formeln.","Der Lehrer sagt: „Sie lernen bis Dienstag die Formeln.“"],e:"Eine Aufforderung gibt man mit sollen wieder. „sie sollen“ sieht aus wie die normale Form, deshalb nimmt man sollten."},
+{q:"Welche direkte Rede ist richtig?",s:"Sie habe nicht alle Rechnungen verstanden, gibt Edith zu.",o:["Edith gibt zu: „Ich habe nicht alle Rechnungen verstanden.“","Edith gibt zu, dass sie nicht alle Rechnungen verstanden hat.","Edith gibt zu: „Sie habe nicht alle Rechnungen verstanden.“"],e:"Direkte Rede: Doppelpunkt, Anführungszeichen, sie → ich, normale Verbform (habe als Präsens)."}],
+C:[
+{q:"Was gehört vor die indirekte Rede?",s:"Tim sagt ___ er sei müde.",o:["ein Komma","ein Doppelpunkt","Anführungszeichen"],e:"Indirekte Rede: Komma, keine Anführungszeichen."},
+{q:"Was braucht die direkte Rede?",o:["Doppelpunkt und Anführungszeichen","nur ein Komma","gar keine Satzzeichen"],e:"Direkte Rede: Tim sagt: „…“"},
+{q:"Welches Pronomen passt?",s:"Lisa sagt: „Ich komme mit.“ → Lisa sagt, ___ komme mit.",o:["sie","ich","du"],e:"In der indirekten Rede wird aus ich → sie (Lisa)."},
+{q:"Welches Pronomen passt?",s:"Die Jungen sagen: „Wir haben Hunger.“ → Die Jungen sagen, ___ hätten Hunger.",o:["sie","wir","ihr"],e:"wir → sie (die Jungen)."},
+{q:"Welches Wort passt?",s:"Ali fragt: „Kommst du mit?“ → Ali fragt mich, ___ ich mitkomme.",o:["ob","dass","weil"],e:"Ja/Nein-Fragen werden mit ob wiedergegeben."}]},
+
+{id:"r5",g:"R",w:"Woche 5",t:"Konjunktiv I",sub:"habe, sei, komme … und die Ersatzform",
+A:[
+{q:"Schreibe das Verb im Konjunktiv I.",s:"Er sagt, er ___ krank. (sein)",inp:["sei"],e:"sein → er sei"},
+{q:"Schreibe das Verb im Konjunktiv I.",s:"Sie sagt, sie ___ keine Zeit. (haben)",inp:["habe"],e:"haben → sie habe"},
+{q:"Schreibe das Verb im Konjunktiv I.",s:"Tom meint, er ___ später. (kommen)",inp:["komme"],e:"kommen → er komme"},
+{q:"Schreibe das Verb im Konjunktiv I.",s:"Mia sagt, sie ___ die Antwort. (wissen)",inp:["wisse"],e:"wissen → sie wisse"},
+{q:"Schreibe das Verb im Konjunktiv I.",s:"Er behauptet, er ___ schwimmen. (können)",inp:["könne","koenne"],e:"können → er könne"}],
+B:[
+{q:"Welche Form ist Konjunktiv I?",o:["er habe","er hat","er hatte"],e:"Konjunktiv I: er habe."},
+{q:"Welche Form ist Konjunktiv I?",o:["sie sei","sie ist","sie war"],e:"Konjunktiv I: sie sei."},
+{q:"Welche Form ist Konjunktiv I?",o:["er gehe","er geht","er ging"],e:"Konjunktiv I: er gehe."},
+{q:"Welche Form ist Konjunktiv I?",o:["sie müsse","sie muss","sie musste"],e:"Konjunktiv I: sie müsse."},
+{q:"Welche Form ist Konjunktiv I?",o:["er werde","er wird","er wurde"],e:"Konjunktiv I: er werde."}],
+C:[
+{q:"Welche Form passt in die indirekte Rede?",s:"Die Kinder sagen, sie ___ Hunger.",o:["hätten","haben","habe"],e:"Konjunktiv I „sie haben“ sieht aus wie die normale Form. Dann nimmt man Konjunktiv II: hätten."},
+{q:"Welche Form passt in die indirekte Rede?",s:"Sie sagen, sie ___ morgen.",o:["kämen","kommen","komme"],e:"„sie kommen“ sieht aus wie die normale Form → Konjunktiv II: kämen (auch möglich: würden kommen)."},
+{q:"Welche Form passt in die indirekte Rede?",s:"Die Eltern meinen, wir ___ mehr lernen.",o:["sollten","sollen","solle"],e:"„wir sollen“ sieht aus wie die normale Form → Konjunktiv II: sollten."},
+{q:"Welche Form passt in die indirekte Rede?",s:"Tim sagt, er ___ müde.",o:["sei","ist","war"],e:"Konjunktiv I: er sei."},
+{q:"Welche Form passt in die indirekte Rede?",s:"Lea sagt, sie ___ keine Lust.",o:["habe","hat","hatte"],e:"Konjunktiv I: sie habe."}]},
+
+/* ===== DaZ (Format DaZ-Quali, Teil B: Wort in Klammern in der richtigen Form einsetzen) ===== */
+{id:"d1",g:"D",w:"Woche 1",t:"werden: wird – wurde",sub:"Passiv: heute und gestern",
+A:[
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Heute: Das Essen (werden) ___ gekocht.",inp:["wird"],e:"Heute + ein Ding (das Essen) → wird."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Heute: Die Fenster (werden) ___ geputzt.",inp:["werden"],e:"Heute + viele Dinge (die Fenster) → werden."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Gestern (werden) ___ das Fenster repariert.",inp:["wurde"],e:"Gestern + ein Ding (das Fenster) → wurde."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Letztes Jahr (werden) ___ ein neues Schwimmbad gebaut.",inp:["wurde"],e:"Letztes Jahr + ein Ding (ein Schwimmbad) → wurde."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Gestern (werden) ___ die Hausaufgaben kontrolliert.",inp:["wurden"],e:"Gestern + viele Dinge (die Hausaufgaben) → wurden."}],
+B:[
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Das Fenster wurde (reparieren) ___.",inp:["repariert"],e:"Verben auf -ieren: kein ge- → repariert."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Das Haus wurde 2020 (bauen) ___.",inp:["gebaut"],e:"bauen → gebaut."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Der Brief wurde gestern (schreiben) ___.",inp:["geschrieben"],e:"schreiben → geschrieben."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Die Fenster werden jeden Monat (putzen) ___.",inp:["geputzt"],e:"putzen → geputzt."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Die Wäsche wird heute (waschen) ___.",inp:["gewaschen"],e:"waschen → gewaschen."}],
+C:[
+{q:"Welche Form von werden passt?",s:"ich ___",o:["werde","wird","wirst"],e:"ich werde"},
+{q:"Welche Form von werden passt?",s:"du ___",o:["wirst","wird","werdet"],e:"du wirst"},
+{q:"Welche Form von werden passt?",s:"er / sie / es ___",o:["wird","wirst","werdet"],e:"er / sie / es wird"},
+{q:"Welche Form von werden passt?",s:"ihr ___",o:["werdet","werden","wird"],e:"ihr werdet"},
+{q:"Welche Form von werden passt?",s:"wir ___",o:["werden","werdet","wird"],e:"wir werden"}]},
+
+{id:"d2",g:"D",w:"Woche 2",t:"Verben mit Präposition",sub:"warten auf, sprechen mit …",
+A:[
+{q:"Setze die passende Präposition ein.",s:"Ich freue mich ___ die Ferien.",inp:["auf","über"],e:"sich freuen auf (etwas kommt noch). Auch richtig: sich freuen über (etwas ist schon da)."},
+{q:"Setze die passende Präposition ein.",s:"Wir sprechen ___ unserem Lehrer.",inp:["mit"],e:"sprechen mit + Dativ."},
+{q:"Setze die passende Präposition ein.",s:"Ich interessiere mich ___ Fußball.",inp:["für"],e:"sich interessieren für"},
+{q:"Setze die passende Präposition ein.",s:"Ich warte ___ den Bus.",inp:["auf"],e:"warten auf"},
+{q:"Setze die passende Präposition ein.",s:"Sie denkt oft ___ ihre Oma.",inp:["an"],e:"denken an"}],
+B:[
+{q:"Setze die passende Präposition ein.",s:"Er hat Angst ___ dem Hund.",inp:["vor"],e:"Angst haben vor"},
+{q:"Setze die passende Präposition ein.",s:"Ich träume ___ einem eigenen Auto.",inp:["von"],e:"träumen von"},
+{q:"Setze die passende Präposition ein.",s:"Ich bitte dich ___ Hilfe.",inp:["um"],e:"bitten um"},
+{q:"Setze die passende Präposition ein.",s:"Das hängt ___ dem Wetter ab.",inp:["von"],e:"abhängen von"},
+{q:"Setze die passende Präposition ein.",s:"Ich ärgere mich ___ den Lärm.",inp:["über"],e:"sich ärgern über"}],
+C:[
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Ich spreche mit (der) ___ Lehrer.",inp:["dem"],e:"mit + Dativ: der Lehrer → mit dem Lehrer."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Ich warte auf (der) ___ Bus.",inp:["den"],e:"warten auf + Akkusativ: der Bus → auf den Bus."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Ich freue mich auf (die) ___ Party.",inp:["die"],e:"auf + Akkusativ: die Party → auf die Party (bleibt gleich)."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Er hat Angst vor (der) ___ Hund.",inp:["dem"],e:"Angst vor + Dativ: der Hund → vor dem Hund."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Ich interessiere mich für (der) ___ Film.",inp:["den"],e:"für + Akkusativ: der Film → für den Film."}]},
+
+{id:"d3",g:"D",w:"Woche 3",t:"weil, wenn, aber, dass",sub:"Sätze verbinden",
+A:[
+{q:"Welches Wort passt?",s:"Ich bleibe heute zu Hause, ___ ich krank bin.",o:["weil","aber","oder"],e:"weil = Grund. Warum? Ich bin krank."},
+{q:"Welches Wort passt?",s:"Ich möchte mitkommen, ___ ich habe keine Zeit.",o:["aber","weil","dass"],e:"aber = Gegensatz. Nach aber bleibt das Verb auf Platz 2 (ich habe)."},
+{q:"Welches Wort passt?",s:"Mein Freund sagt, ___ er morgen kommt.",o:["dass","das","weil"],e:"sagen, dass … (mit Doppel-s)."},
+{q:"Welches Wort passt?",s:"___ es regnet, nehme ich einen Schirm.",o:["Wenn","Aber","Dass"],e:"wenn = Bedingung."},
+{q:"Welches Wort passt?",s:"Trinkst du Tee ___ Kaffee?",o:["oder","aber","dass"],e:"oder = eins von zwei."}],
+B:[
+{q:"Schreibe das oder dass.",s:"Ich weiß, ___ du recht hast.",inp:["dass"],e:"Tipp: Kannst du dieses oder welches sagen? Nein → dass."},
+{q:"Schreibe das oder dass.",s:"___ Buch ist spannend.",inp:["das"],e:"Dieses Buch ist spannend → das."},
+{q:"Schreibe das oder dass.",s:"Er hofft, ___ es morgen schneit.",inp:["dass"],e:"dieses/welches passt nicht → dass."},
+{q:"Schreibe das oder dass.",s:"Ist ___ dein Handy?",inp:["das"],e:"Ist dieses dein Handy? → das."},
+{q:"Schreibe das oder dass.",s:"Sie sagt, ___ sie müde ist.",inp:["dass"],e:"dieses/welches passt nicht → dass."}],
+C:[
+{q:"Welcher Satz ist richtig?",o:["Ich lerne, weil ich morgen eine Probe habe.","Ich lerne, weil ich habe morgen eine Probe."],e:"Nach weil steht das Verb am Ende."},
+{q:"Welcher Satz ist richtig?",o:["Ich komme, wenn ich Zeit habe.","Ich komme, wenn ich habe Zeit."],e:"Nach wenn steht das Verb am Ende."},
+{q:"Welcher Satz ist richtig?",o:["Er sagt, dass er morgen kommt.","Er sagt, dass er kommt morgen."],e:"Nach dass steht das Verb am Ende."},
+{q:"Welcher Satz ist richtig?",o:["Ich bin müde, aber ich gehe noch einkaufen.","Ich bin müde, aber ich noch einkaufen gehe."],e:"Nach aber bleibt das Verb auf Platz 2."},
+{q:"Welcher Satz ist richtig?",o:["Ich esse, weil ich Hunger habe.","Ich esse, weil habe ich Hunger."],e:"Nach weil steht das Verb am Ende."}]},
+
+{id:"d4",g:"D",w:"Woche 4",t:"Artikel und Fälle",sub:"der, die, das – den – dem",
+A:[
+{q:"Welcher Artikel passt?",s:"___ Tisch",o:["der","die","das"],e:"der Tisch"},
+{q:"Welcher Artikel passt?",s:"___ Lampe",o:["die","der","das"],e:"die Lampe"},
+{q:"Welcher Artikel passt?",s:"___ Buch",o:["das","der","die"],e:"das Buch"},
+{q:"Welcher Artikel passt?",s:"___ Stuhl",o:["der","die","das"],e:"der Stuhl"},
+{q:"Welcher Artikel passt?",s:"___ Tasche",o:["die","der","das"],e:"die Tasche"}],
+B:[
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Ich sehe (der) ___ Hund.",inp:["den"],e:"Wen sehe ich? der Hund → den Hund (Akkusativ)."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Ich kaufe (ein) ___ Apfel.",inp:["einen"],e:"der Apfel → Ich kaufe einen Apfel (Akkusativ)."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Ich brauche (ein) ___ Stift.",inp:["einen"],e:"der Stift → Ich brauche einen Stift (Akkusativ)."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Sie hat (eine) ___ Katze.",inp:["eine"],e:"die Katze → eine Katze (bleibt gleich)."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Wir besuchen (das) ___ Museum.",inp:["das"],e:"das Museum → das Museum (bleibt gleich)."}],
+C:[
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Ich helfe (der) ___ Mann.",inp:["dem"],e:"helfen + Dativ: der Mann → dem Mann."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Ich gebe (die) ___ Frau das Buch.",inp:["der"],e:"Wem gebe ich das Buch? die Frau → der Frau (Dativ)."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Er wohnt bei (seine) ___ Oma.",inp:["seiner"],e:"bei + Dativ: seine Oma → bei seiner Oma."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Wir fahren mit (der) ___ Bus.",inp:["dem"],e:"mit + Dativ: der Bus → mit dem Bus."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Das Handy gehört (das) ___ Kind.",inp:["dem"],e:"gehören + Dativ: das Kind → dem Kind."}]},
+
+{id:"d5",g:"D",w:"Woche 5",t:"Perfekt bilden",sub:"haben oder sein + Partizip",
+A:[
+{q:"Setze haben oder sein in der richtigen Form ein.",s:"Ich ___ Pizza gegessen.",inp:["habe"],e:"essen → ich habe gegessen."},
+{q:"Setze haben oder sein in der richtigen Form ein.",s:"Wir ___ nach Berlin gefahren.",inp:["sind"],e:"Bewegung → sein: wir sind gefahren."},
+{q:"Setze haben oder sein in der richtigen Form ein.",s:"Er ___ Fußball gespielt.",inp:["hat"],e:"spielen → er hat gespielt."},
+{q:"Setze haben oder sein in der richtigen Form ein.",s:"Sie ___ spät aufgestanden.",inp:["ist"],e:"aufstehen → sie ist aufgestanden."},
+{q:"Setze haben oder sein in der richtigen Form ein.",s:"Ihr ___ ein Buch gelesen.",inp:["habt"],e:"lesen → ihr habt gelesen."}],
+B:[
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Ich habe die Hausaufgaben (machen) ___.",inp:["gemacht"],e:"machen → gemacht"},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Wir sind nach Hause (gehen) ___.",inp:["gegangen"],e:"gehen → gegangen"},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Er hat ein Glas Wasser (trinken) ___.",inp:["getrunken"],e:"trinken → getrunken"},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Sie hat eine neue Jacke (kaufen) ___.",inp:["gekauft"],e:"kaufen → gekauft"},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Ich habe den Film schon (sehen) ___.",inp:["gesehen"],e:"sehen → gesehen"}],
+C:[
+{q:"Welcher Satz ist richtig?",o:["Ich habe gestern Fußball gespielt.","Ich habe gespielt gestern Fußball.","Ich gestern habe Fußball gespielt."],e:"Das Partizip (gespielt) steht am Ende."},
+{q:"Welcher Satz ist richtig?",o:["Wir sind ins Kino gegangen.","Wir sind gegangen ins Kino.","Wir gegangen sind ins Kino."],e:"Das Partizip (gegangen) steht am Ende."},
+{q:"Welcher Satz ist richtig?",o:["Sie hat ihre Oma besucht.","Sie hat besucht ihre Oma.","Sie besucht hat ihre Oma."],e:"Das Partizip (besucht) steht am Ende."},
+{q:"Welcher Satz ist richtig?",o:["Er ist nach Hause gekommen.","Er hat nach Hause gekommen.","Er ist nach Hause gekommt."],e:"kommen → er ist gekommen."},
+{q:"Welcher Satz ist richtig?",o:["Hast du die Hausaufgaben gemacht?","Hast du gemacht die Hausaufgaben?","Du hast gemacht die Hausaufgaben?"],e:"Das Partizip (gemacht) steht am Ende."}]},
+
+{id:"d6",g:"D",w:"Woche 6",t:"Wörter bilden",sub:"Nomen bilden, Wörter zusammensetzen",
+A:[
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Die (gesund) ___ ist wichtig.",inp:["Gesundheit"],e:"gesund → die Gesundheit (-heit). Nomen schreibt man groß."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Er sagt immer die (wahr) ___.",inp:["Wahrheit"],e:"wahr → die Wahrheit (-heit)."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Danke für deine (freundlich) ___.",inp:["Freundlichkeit"],e:"freundlich → die Freundlichkeit (-keit)."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Die (sicher) ___ im Straßenverkehr ist wichtig.",inp:["Sicherheit"],e:"sicher → die Sicherheit (-heit)."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Alle Menschen wünschen sich (frei) ___.",inp:["Freiheit"],e:"frei → die Freiheit (-heit)."}],
+B:[
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Die (prüfen) ___ war schwer.",inp:["Prüfung","Pruefung"],e:"prüfen → die Prüfung (-ung)."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Ich brauche eine (erklären) ___.",inp:["Erklärung","Erklaerung"],e:"erklären → die Erklärung (-ung)."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Unsere (wohnen) ___ hat drei Zimmer.",inp:["Wohnung"],e:"wohnen → die Wohnung (-ung)."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Danke für die (einladen) ___.",inp:["Einladung"],e:"einladen → die Einladung (-ung)."},
+{q:"Setze das Wort in Klammern in der richtigen Form ein.",s:"Das ist meine (meinen) ___.",inp:["Meinung"],e:"meinen → die Meinung (-ung)."}],
+C:[
+{q:"Setze die Wörter zusammen. Welcher Artikel ist richtig?",s:"das Haus + die Tür",o:["die Haustür","das Haustür","der Haustür"],e:"Das letzte Wort bestimmt den Artikel: die Tür → die Haustür."},
+{q:"Setze die Wörter zusammen. Welcher Artikel ist richtig?",s:"die Schule + das Buch",o:["das Schulbuch","die Schulbuch","das Schulebuch"],e:"das Buch → das Schulbuch. Das -e von Schule fällt weg."},
+{q:"Setze die Wörter zusammen. Welcher Artikel ist richtig?",s:"das Kind + der Garten",o:["der Kindergarten","das Kindergarten","der Kindgarten"],e:"der Garten → der Kindergarten."},
+{q:"Setze die Wörter zusammen. Welcher Artikel ist richtig?",s:"der Sport + die Halle",o:["die Sporthalle","der Sporthalle","das Sporthalle"],e:"die Halle → die Sporthalle."},
+{q:"Setze die Wörter zusammen. Welcher Artikel ist richtig?",s:"die Hand + das Tuch",o:["das Handtuch","die Handtuch","der Handtuch"],e:"das Tuch → das Handtuch."}]}
+];
+
+const MIX = {
+  R:{id:"rm",g:"R",w:"",t:"Alles gemischt",sub:"Alle Themen gemischt – z. B. als Wochen-Check"},
+  D:{id:"dm",g:"D",w:"",t:"Alles gemischt",sub:"Alle Themen gemischt – z. B. als Wochen-Check"}};
+
+/* ---------- Tipps (A = Erkennen, B = Üben, C = Anwenden) ---------- */
+const TIPS = {
+r1:{A:"Finde das Verb. Hat es einen Teil oder zwei Teile? hat/ist + Partizip → Perfekt. hatte/war + Partizip → Plusquamperfekt. wird + Grundform → Futur I.",
+    B:"Schau auf das Hilfsverb: hat/ist = Perfekt, hatte/war = Plusquamperfekt, wird + Grundform = Futur I. Ein Verb allein: Präsens oder Präteritum.",
+    C:"Aktiv und Passiv sind keine Zeitformen. Die Zeit erkennst du am Verb, nicht an Wörtern wie morgen oder gestern. Plusquamperfekt ist noch früher passiert."},
+r2:{A:"Präteritum ist nur ein Wort. Regelmäßig: Stamm + te (spielte). Unregelmäßig: Der Vokal ändert sich (gehen → ging).",
+    B:"Bewegung von A nach B (gehen, fahren) oder eine Veränderung (einschlafen, aufstehen) → sein. Fast alle anderen Verben → haben.",
+    C:"Plusquamperfekt: hatte/hatten oder war/waren + Partizip. Futur I: werde, wirst, wird, werden, werdet + Grundform. Schau, wer handelt: ich, wir, der Film …"},
+r3:{A:"Passiv = werden (wird, wurde, ist … worden) + Partizip II (repariert, gebacken). Steht werden + Grundform da (wird kommen), ist es Futur I im Aktiv.",
+    B:"Bestimme zuerst die Zeit des Ausgangssatzes. Sie muss gleich bleiben! Präsens: wird gemacht · Präteritum: wurde gemacht · Perfekt: ist gemacht worden · Plusquamperfekt: war gemacht worden.",
+    C:"Schau auf werden: wird = Präsens · wurde = Präteritum · ist … worden = Perfekt · war … worden = Plusquamperfekt · wird … werden = Futur I."},
+r4:{A:"Anführungszeichen „…“ → direkte Rede. Komma und Konjunktiv (sei, habe), keine Anführungszeichen → indirekte Rede.",
+    B:"Drei Schritte: 1. Komma statt Doppelpunkt und „…“. 2. Pronomen ändern (ich → er/sie). 3. Konjunktiv (habe, sei). Ja/Nein-Frage → ob. Aufforderung → sollen/sollten. Für die direkte Rede geht es umgekehrt.",
+    C:"Indirekte Rede: Komma. Direkte Rede: Doppelpunkt und „…“. Aus ich wird er/sie, aus wir wird sie."},
+r5:{A:"Konjunktiv I für er/sie/es: Grundform ohne -n. kommen → er komme, haben → er habe. Ausnahme: sein → er sei.",
+    B:"Konjunktiv I endet bei er/sie/es auf -e: er habe, er gehe, sie müsse. Ausnahme: er sei.",
+    C:"Sieht der Konjunktiv I genauso aus wie die normale Form (sie haben), nimmt man Konjunktiv II: hätten, kämen, sollten."},
+d1:{A:"Heute → wird (1 Ding) / werden (viele). Gestern → wurde (1 Ding) / wurden (viele). Ist es ein Ding oder sind es viele?",
+    B:"Meistens: ge + Verb + t (gebaut). Viele starke Verben: ge + … + en (geschrieben). Verben auf -ieren: ohne ge (repariert).",
+    C:"ich werde · du wirst · er/sie/es wird · wir werden · ihr werdet · sie werden"},
+d2:{A:"Diese Wörter lernt man zusammen: warten auf · sprechen mit · denken an · sich freuen auf · sich interessieren für",
+    B:"Diese Wörter lernt man zusammen: Angst haben vor · träumen von · bitten um · abhängen von · sich ärgern über",
+    C:"Nach mit, von, bei → immer Dativ (dem, der). Angst vor → Dativ. warten auf, sich freuen auf, für → Akkusativ (den, die, das)."},
+d3:{A:"weil = Grund (Warum?) · wenn = Bedingung · aber = Gegensatz · dass = nach sagen, wissen, hoffen · oder = eins von zwei",
+    B:"Kannst du dieses oder welches sagen? Ja → das. Nein → dass.",
+    C:"Nach weil, wenn, dass steht das Verb am Ende. Nach aber, und, oder bleibt das Verb auf Platz 2."},
+d4:{A:"Den Artikel lernt man mit dem Nomen. Viele Nomen auf -e haben die: die Lampe, die Tasche.",
+    B:"Akkusativ: Nur der ändert sich: der → den, ein → einen. die und das bleiben gleich.",
+    C:"Dativ: der → dem · das → dem · die → der. Nach mit, bei und bei helfen, gehören, geben (Wem?) → Dativ."},
+d5:{A:"Bewegung (fahren, gehen) oder Veränderung (aufstehen) → sein. Fast alle anderen Verben → haben.",
+    B:"Meistens ge + Verb + t (gemacht, gekauft). Viele starke Verben: ge + … + en (gegangen, gesehen, getrunken).",
+    C:"haben/sein steht auf Platz 2. Das Partizip (gemacht) steht ganz am Ende."},
+d6:{A:"Aus Adjektiven werden Nomen mit -heit oder -keit: frei → die Freiheit, freundlich → die Freundlichkeit. Nomen schreibt man groß.",
+    B:"Aus vielen Verben werden Nomen mit -ung: prüfen → die Prüfung. Das -en fällt weg. Nomen schreibt man groß.",
+    C:"Das letzte Wort bestimmt den Artikel: das Haus + die Tür → die Haustür."}
+};
+
+/* ---------- Merkkarten (fester Text) ---------- */
+const CARDS = {
+r1:`<h3>📘 Die Zeitformen</h3><table><tr><th>Zeit</th><th>Beispiel</th><th>So erkennst du sie</th></tr>
+<tr><td>Präsens</td><td>ich spiele</td><td>ein Verb, Gegenwart</td></tr>
+<tr><td>Präteritum</td><td>ich spielte, ich ging</td><td>ein Verb, Vergangenheit</td></tr>
+<tr><td>Perfekt</td><td>ich <mark>habe</mark> gespielt, ich <mark>bin</mark> gegangen</td><td>habe/bin + Partizip II</td></tr>
+<tr><td>Plusquamperfekt</td><td>ich <mark>hatte</mark> gespielt, ich <mark>war</mark> gegangen</td><td>hatte/war + Partizip II</td></tr>
+<tr><td>Futur I</td><td>ich <mark>werde</mark> spielen</td><td>werden + Grundform</td></tr></table>
+<p>⚠️ Aktiv und Passiv sind <b>keine</b> Zeitformen!</p>`,
+r2:`<h3>📘 Zeitformen bilden</h3><table><tr><th></th><th>Präsens</th><th>Präteritum</th></tr>
+<tr><td>haben</td><td>ich habe, er hat, wir haben</td><td>ich hatte, er hatte, wir hatten</td></tr>
+<tr><td>sein</td><td>ich bin, er ist, wir sind</td><td>ich war, er war, wir waren</td></tr>
+<tr><td>werden</td><td>ich werde, du wirst, er wird, wir werden, ihr werdet</td><td>–</td></tr></table>
+<p><b>Präteritum:</b> spiel<mark>te</mark> (regelmäßig) · gehen → <mark>ging</mark>, kommen → <mark>kam</mark> (unregelmäßig)</p>
+<p><b>sein</b> bei Bewegung (gehen, fahren, laufen) und Veränderung (einschlafen, aufstehen). Sonst meistens <b>haben</b>.</p>`,
+r3:`<h3>📘 Aktiv und Passiv</h3><table><tr><th>Zeit</th><th>Aktiv</th><th>Passiv</th></tr>
+<tr><td>Präsens</td><td>Der Koch kocht die Suppe.</td><td>Die Suppe <mark>wird</mark> gekocht.</td></tr>
+<tr><td>Präteritum</td><td>Der Koch kochte die Suppe.</td><td>Die Suppe <mark>wurde</mark> gekocht.</td></tr>
+<tr><td>Perfekt</td><td>Der Koch hat die Suppe gekocht.</td><td>Die Suppe <mark>ist</mark> gekocht <mark>worden</mark>.</td></tr>
+<tr><td>Plusquamperfekt</td><td>Der Koch hatte die Suppe gekocht.</td><td>Die Suppe <mark>war</mark> gekocht <mark>worden</mark>.</td></tr>
+<tr><td>Futur I</td><td>Der Koch wird die Suppe kochen.</td><td>Die Suppe <mark>wird</mark> gekocht <mark>werden</mark>.</td></tr></table>
+<p>Beim Umwandeln bleibt die <b>Zeit gleich</b>. Wer handelt, steht im Passiv mit <b>von</b>: vom Koch.</p>`,
+r4:`<h3>📘 Direkte und indirekte Rede</h3>
+<p>Direkt: Tim sagt<mark>:</mark> <mark>„</mark>Ich bin müde.<mark>“</mark></p>
+<p>Indirekt: Tim sagt<mark>,</mark> <mark>er sei</mark> müde.</p>
+<table><tr><th>Schritt</th><th>Was tun?</th></tr>
+<tr><td>1</td><td>Komma statt Doppelpunkt und Anführungszeichen</td></tr>
+<tr><td>2</td><td>Pronomen ändern: ich → er/sie, wir → sie</td></tr>
+<tr><td>3</td><td>Konjunktiv: sei, habe, komme</td></tr></table>
+<p><b>Fragen:</b> Hat er …? → ob er … habe · Wo wohnst du? → wo ich wohne</p>
+<p><b>Aufforderungen:</b> Lernt! → sie sollten lernen</p>`,
+r5:`<h3>📘 Konjunktiv I</h3>
+<p>er/sie/es: <b>Grundform ohne -n</b></p>
+<table><tr><th>Grundform</th><th>Konjunktiv I</th></tr>
+<tr><td>kommen</td><td>er komm<mark>e</mark></td></tr><tr><td>haben</td><td>er hab<mark>e</mark></td></tr>
+<tr><td>können</td><td>er könn<mark>e</mark></td></tr><tr><td>sein</td><td>er <mark>sei</mark> (Ausnahme)</td></tr></table>
+<p><b>Ersatzform:</b> Sieht der Konjunktiv I aus wie die normale Form, nimm Konjunktiv II:<br>sie haben → sie <mark>hätten</mark> · sie kommen → sie <mark>kämen</mark> · wir sollen → wir <mark>sollten</mark></p>`,
+d1:`<h3>📘 werden im Passiv</h3><table><tr><th></th><th>1 Ding</th><th>viele Dinge</th></tr>
+<tr><td>heute</td><td>Das Essen <mark>wird</mark> gekocht.</td><td>Die Fenster <mark>werden</mark> geputzt.</td></tr>
+<tr><td>gestern</td><td>Das Fenster <mark>wurde</mark> repariert.</td><td>Die Hefte <mark>wurden</mark> kontrolliert.</td></tr></table>
+<p><b>Partizip:</b> <mark>ge</mark>bau<mark>t</mark> · <mark>ge</mark>schrieb<mark>en</mark> · repariert (-ieren: ohne ge)</p>
+<p>ich werde · du wirst · er wird · wir werden · ihr werdet · sie werden</p>`,
+d2:`<h3>📘 Verben mit Präposition</h3><table><tr><th>+ Akkusativ (den, die, das)</th><th>+ Dativ (dem, der, dem)</th></tr>
+<tr><td>warten <mark>auf</mark></td><td>sprechen <mark>mit</mark></td></tr>
+<tr><td>sich freuen <mark>auf</mark></td><td>Angst haben <mark>vor</mark></td></tr>
+<tr><td>denken <mark>an</mark></td><td>träumen <mark>von</mark></td></tr>
+<tr><td>sich interessieren <mark>für</mark></td><td>abhängen <mark>von</mark></td></tr>
+<tr><td>sich ärgern <mark>über</mark></td><td></td></tr>
+<tr><td>bitten <mark>um</mark></td><td></td></tr></table>`,
+d3:`<h3>📘 Sätze verbinden</h3><table><tr><th>Wort</th><th>Bedeutung</th><th>Verb</th></tr>
+<tr><td>weil</td><td>Grund (Warum?)</td><td>am Ende</td></tr>
+<tr><td>wenn</td><td>Bedingung</td><td>am Ende</td></tr>
+<tr><td>dass</td><td>nach sagen, wissen, hoffen</td><td>am Ende</td></tr>
+<tr><td>aber</td><td>Gegensatz</td><td>Platz 2</td></tr>
+<tr><td>oder</td><td>eins von zwei</td><td>Platz 2</td></tr></table>
+<p>Ich lerne, weil ich morgen eine Probe <mark>habe</mark>.</p>
+<p><b>das oder dass?</b> Passt dieses oder welches? Ja → das. Nein → dass.</p>`,
+d4:`<h3>📘 Artikel und Fälle</h3><table><tr><th></th><th>der (m)</th><th>die (f)</th><th>das (n)</th></tr>
+<tr><td>Wer? (Nominativ)</td><td>der / ein</td><td>die / eine</td><td>das / ein</td></tr>
+<tr><td>Wen? (Akkusativ)</td><td><mark>den</mark> / <mark>einen</mark></td><td>die / eine</td><td>das / ein</td></tr>
+<tr><td>Wem? (Dativ)</td><td><mark>dem</mark> / <mark>einem</mark></td><td><mark>der</mark> / <mark>einer</mark></td><td><mark>dem</mark> / <mark>einem</mark></td></tr></table>
+<p>Nach <b>mit, bei, von, zu</b> → immer Dativ.</p>`,
+d5:`<h3>📘 Perfekt</h3><p>haben / sein (Platz 2) + Partizip (am Ende)</p>
+<p>Ich <mark>habe</mark> gestern Fußball <mark>gespielt</mark>.</p>
+<p>Wir <mark>sind</mark> ins Kino <mark>gegangen</mark>.</p>
+<p><b>sein:</b> Bewegung (gehen, fahren) und Veränderung (aufstehen, einschlafen). Sonst <b>haben</b>.</p>
+<p><b>Partizip:</b> <mark>ge</mark>mach<mark>t</mark>, <mark>ge</mark>kauf<mark>t</mark> · <mark>ge</mark>gang<mark>en</mark>, <mark>ge</mark>seh<mark>en</mark></p>`,
+d6:`<h3>📘 Wörter bilden</h3><table><tr><th>Aus …</th><th>Endung</th><th>Beispiel</th></tr>
+<tr><td>Adjektiv</td><td>-heit</td><td>frei → die Frei<mark>heit</mark></td></tr>
+<tr><td>Adjektiv</td><td>-keit</td><td>freundlich → die Freundlich<mark>keit</mark></td></tr>
+<tr><td>Verb</td><td>-ung</td><td>prüfen → die Prüf<mark>ung</mark></td></tr></table>
+<p>Wörter mit -heit, -keit, -ung haben immer den Artikel <b>die</b> und werden <b>großgeschrieben</b>.</p>
+<p><b>Zusammensetzen:</b> das Haus + <mark>die</mark> Tür → <mark>die</mark> Haustür. Das letzte Wort bestimmt den Artikel.</p>`
+};
+
+/* ---------- Ergänzungen: Satzbau-Puzzles (P) und zusätzliche Aufgaben ----------
+   Puzzle: pz = richtige Reihenfolge der Kärtchen, x = Extra-Kärtchen, die übrig bleiben müssen
+   (nicht im Lernweg Basis), alt = weitere richtige Reihenfolgen. */
+const ADD = {
+r1:{P:[
+{q:"Bilde den Satz im Perfekt.",s:"Ich spiele Fußball.",pz:["Ich","habe","Fußball","gespielt."],x:["hatte"],e:"Perfekt: habe + Partizip II am Ende."},
+{q:"Bilde den Satz im Präteritum.",s:"Wir gehen ins Kino.",pz:["Wir","gingen","ins Kino."],x:["sind"],e:"Präteritum ist nur ein Wort: gehen → gingen."},
+{q:"Bilde den Satz im Plusquamperfekt.",s:"Sie verpasst den Bus.",pz:["Sie","hatte","den Bus","verpasst."],x:["hat"],e:"Plusquamperfekt: hatte + Partizip II."},
+{q:"Bilde den Satz im Futur I.",s:"Er kommt morgen.",pz:["Er","wird","morgen","kommen."],x:["kam"],e:"Futur I: wird + Grundform am Ende."},
+{q:"Bilde den Satz im Perfekt.",s:"Lena fährt nach München.",pz:["Lena","ist","nach München","gefahren."],x:["hat"],e:"fahren (Bewegung) → sein: Lena ist gefahren."}]},
+r2:{P:[
+{q:"Bilde den Satz im Perfekt.",s:"Der Zug kommt pünktlich an.",pz:["Der Zug","ist","pünktlich","angekommen."],x:["hat"],e:"ankommen → sein: ist angekommen."},
+{q:"Bilde den Satz im Präteritum.",s:"Ich schreibe eine Nachricht.",pz:["Ich","schrieb","eine Nachricht."],x:["schreibte"],e:"schreiben ist unregelmäßig: ich schrieb."},
+{q:"Bilde den Satz im Plusquamperfekt.",s:"Wir packen die Koffer.",pz:["Wir","hatten","die Koffer","gepackt."],x:["haben"],e:"Plusquamperfekt: hatten + gepackt."},
+{q:"Bilde den Satz im Futur I.",s:"Ihr schreibt die Prüfung.",pz:["Ihr","werdet","die Prüfung","schreiben."],x:["wird"],e:"Futur I: ihr werdet + Grundform."},
+{q:"Bilde den Satz im Perfekt.",s:"Mein Bruder steht früh auf.",pz:["Mein Bruder","ist","früh","aufgestanden."],x:["hat"],e:"aufstehen → sein: ist aufgestanden."}]},
+r3:{
+A:[
+{q:"Aktiv oder Passiv?",s:"Die Bewerbung wird morgen verschickt.",o:["Passiv","Aktiv"],e:"wird + Partizip II (verschickt) = Passiv."},
+{q:"Aktiv oder Passiv?",s:"Der Praktikant verschickt die Bewerbung.",o:["Aktiv","Passiv"],e:"Der Praktikant handelt selbst = Aktiv."},
+{q:"Aktiv oder Passiv?",s:"Das Spiel wurde abgesagt.",o:["Passiv","Aktiv"],e:"wurde + Partizip II = Passiv (Präteritum)."}],
+B:[
+{q:"Welcher Passivsatz passt? Die Zeit bleibt gleich!",s:"Die Lehrerin korrigierte die Tests. (Präteritum)",o:["Die Tests wurden von der Lehrerin korrigiert.","Die Tests wurde von der Lehrerin korrigiert.","Die Tests werden von der Lehrerin korrigiert."],e:"Präteritum, viele Tests → wurden."},
+{q:"Welcher Passivsatz passt? Die Zeit bleibt gleich!",s:"Der Chef hat die Praktikantin gelobt. (Perfekt)",o:["Die Praktikantin ist vom Chef gelobt worden.","Die Praktikantin wurde vom Chef gelobt.","Die Praktikantin hat vom Chef gelobt worden."],e:"Perfekt Passiv: ist + gelobt + worden."},
+{q:"Welcher Aktivsatz passt? Die Zeit bleibt gleich!",s:"Der Laden wird von der Verkäuferin geschlossen. (Präsens)",o:["Die Verkäuferin schließt den Laden.","Die Verkäuferin schloss den Laden.","Die Verkäuferin hat den Laden geschlossen."],e:"Präsens bleibt Präsens: schließt."}],
+C:[
+{q:"Welche Zeit hat der Passivsatz?",s:"Die Spieler wurden ausgewechselt.",o:["Präteritum","Präsens","Perfekt"],e:"wurden + Partizip II = Präteritum."},
+{q:"Welche Zeit hat der Passivsatz?",s:"Das Paket ist abgeholt worden.",o:["Perfekt","Plusquamperfekt","Präsens"],e:"ist + Partizip II + worden = Perfekt."},
+{q:"Welche Zeit hat der Passivsatz?",s:"Die Hausaufgaben waren schon kontrolliert worden.",o:["Plusquamperfekt","Perfekt","Präteritum"],e:"waren + Partizip II + worden = Plusquamperfekt."}],
+P:[
+{q:"Wandle ins Passiv um. Die Zeit bleibt gleich.",s:"Der Koch kocht die Suppe. (Präsens)",pz:["Die Suppe","wird","vom Koch","gekocht."],x:["wurde"],e:"Präsens Passiv: wird + gekocht."},
+{q:"Wandle ins Passiv um. Die Zeit bleibt gleich.",s:"Der Hausmeister reparierte das Fenster. (Präteritum)",pz:["Das Fenster","wurde","vom Hausmeister","repariert."],x:["wird"],e:"Präteritum Passiv: wurde + repariert."},
+{q:"Wandle ins Passiv um. Die Zeit bleibt gleich.",s:"Die Trainerin hat das Spiel abgesagt. (Perfekt)",pz:["Das Spiel","ist","von der Trainerin","abgesagt","worden."],x:["wurde"],e:"Perfekt Passiv: ist + abgesagt + worden."},
+{q:"Wandle ins Passiv um. Die Zeit bleibt gleich.",s:"Die Firma hatte den Praktikanten eingeladen. (Plusquamperfekt)",pz:["Der Praktikant","war","von der Firma","eingeladen","worden."],x:["ist"],e:"Plusquamperfekt Passiv: war + eingeladen + worden. Aus den Praktikanten wird der Praktikant."},
+{q:"Wandle ins Passiv um. Die Zeit bleibt gleich.",s:"Viele Fans besuchen das Konzert. (Präsens)",pz:["Das Konzert","wird","von vielen Fans","besucht."],x:["werden"],e:"Ein Konzert → wird besucht."},
+{q:"Wandle ins Aktiv um. Die Zeit bleibt gleich.",s:"Die Pizza wird vom Lieferdienst gebracht. (Präsens)",pz:["Der Lieferdienst","bringt","die Pizza."],x:["brachte"],e:"Wer handelt? Der Lieferdienst. Präsens: bringt."},
+{q:"Wandle ins Aktiv um. Die Zeit bleibt gleich.",s:"Die Tore wurden von den Schülern geschossen. (Präteritum)",pz:["Die Schüler","schossen","die Tore."],x:["schießen"],e:"Präteritum: schießen → schossen."},
+{q:"Wandle ins Aktiv um. Die Zeit bleibt gleich.",s:"Der Test ist von der Lehrerin korrigiert worden. (Perfekt)",pz:["Die Lehrerin","hat","den Test","korrigiert."],x:["hatte"],e:"Perfekt Aktiv: hat + korrigiert. Aus der Test wird den Test."}]},
+r4:{
+A:[
+{q:"Direkte oder indirekte Rede?",s:"„Ich komme gleich“, ruft Max.",o:["direkte Rede","indirekte Rede"],e:"Anführungszeichen = direkte Rede."},
+{q:"Direkte oder indirekte Rede?",s:"Max ruft, er komme gleich.",o:["indirekte Rede","direkte Rede"],e:"Komma + Konjunktiv (komme) = indirekte Rede."},
+{q:"Direkte oder indirekte Rede?",s:"Die Lehrerin fragt, wer das Fenster geöffnet habe.",o:["indirekte Rede","direkte Rede"],e:"Fragewort (wer) + Konjunktiv (habe), keine Anführungszeichen = indirekte Rede."}],
+B:[
+{q:"Welche indirekte Rede ist richtig (mit Konjunktiv)?",s:"Jana sagt: „Ich habe Bauchweh.“",o:["Jana sagt, sie habe Bauchweh.","Jana sagt, ich habe Bauchweh.","Jana sagt, sie hat Bauchweh."],e:"ich → sie, Konjunktiv: sie habe."},
+{q:"Welche indirekte Rede ist richtig?",s:"Der Chef fragt Tim: „Wann beginnt dein Praktikum?“",o:["Der Chef fragt Tim, wann sein Praktikum beginne.","Der Chef fragt Tim, ob sein Praktikum beginne.","Der Chef fragt Tim, wann beginnt dein Praktikum."],e:"Fragewort bleibt (wann), dein → sein, Konjunktiv: beginne, Verb am Ende."},
+{q:"Welche indirekte Rede ist richtig?",s:"„Bleibt sitzen!“, sagt die Lehrerin.",o:["Die Lehrerin sagt, sie sollten sitzen bleiben.","Die Lehrerin sagt, bleibt sitzen.","Die Lehrerin sagt, sie bleiben sitzen."],e:"Aufforderung → sollen. „sie sollen“ sieht aus wie die normale Form, deshalb sollten."}],
+C:[
+{q:"Welches Wort passt?",s:"Paul sagt: „Mein Handy ist kaputt.“ → Paul sagt, ___ Handy sei kaputt.",o:["sein","mein","ihr"],e:"mein (Paul) → sein."},
+{q:"Welche Form passt?",s:"Anna sagt: „Ich bin müde.“ → Anna sagt, sie ___ müde.",o:["sei","ist","bin"],e:"Konjunktiv I: sie sei."},
+{q:"Welches Satzzeichen fehlt?",s:"Mia sagt ___ sie habe Hunger.",o:["ein Komma","ein Doppelpunkt","ein Fragezeichen"],e:"Vor der indirekten Rede steht ein Komma."}],
+P:[
+{q:"Bilde die indirekte Rede.",s:"Lea sagt: „Ich bin krank.“",pz:["Lea sagt,","sie","sei","krank."],x:["ist"],e:"Komma, ich → sie, Konjunktiv: sei."},
+{q:"Bilde die indirekte Rede.",s:"Tom sagt: „Ich habe keine Zeit.“",pz:["Tom sagt,","er","habe","keine Zeit."],x:["hat"],e:"Komma, ich → er, Konjunktiv: habe."},
+{q:"Bilde die indirekte Rede.",s:"Mia fragt Ben: „Kommst du mit?“",pz:["Mia fragt Ben,","ob","er","mitkomme."],x:["dass"],e:"Ja/Nein-Frage → ob. du → er, Konjunktiv: mitkomme."},
+{q:"Bilde die indirekte Rede.",s:"Der Trainer ruft: „Lauft schneller!“",pz:["Der Trainer ruft,","sie","sollten","schneller laufen."],x:["lauft"],e:"Aufforderung → sie sollten …"},
+{q:"Bilde die indirekte Rede.",s:"Die Chefin sagt: „Der Praktikant ist pünktlich.“",pz:["Die Chefin sagt,","der Praktikant","sei","pünktlich."],x:["ist"],e:"Konjunktiv I: sei."},
+{q:"Bilde die direkte Rede.",s:"Ali erzählt, er habe ein Tor geschossen.",pz:["Ali erzählt:","„Ich","habe","ein Tor","geschossen.“"],x:["er"],e:"Direkte Rede: Doppelpunkt, Anführungszeichen, er → ich."},
+{q:"Bilde die indirekte Rede.",s:"Die Schüler sagen: „Wir haben Hunger.“",pz:["Die Schüler sagen,","sie","hätten","Hunger."],x:["haben"],e:"wir → sie. „sie haben“ sieht aus wie die normale Form → hätten."},
+{q:"Bilde die indirekte Rede.",s:"Sara fragt: „Wann beginnt das Praktikum?“",pz:["Sara fragt,","wann","das Praktikum","beginne."],x:["ob"],e:"Fragewort (wann) bleibt. Konjunktiv: beginne, Verb am Ende."}]},
+r5:{P:[
+{q:"Bilde die indirekte Rede mit Konjunktiv.",s:"Er sagt: „Ich kann gut schwimmen.“",pz:["Er sagt,","er","könne","gut schwimmen."],x:["kann"],e:"können → er könne."},
+{q:"Bilde die indirekte Rede mit Konjunktiv.",s:"Sie sagt: „Ich muss lernen.“",pz:["Sie sagt,","sie","müsse","lernen."],x:["muss"],e:"müssen → sie müsse."},
+{q:"Bilde die indirekte Rede mit Konjunktiv.",s:"Der Arzt meint: „Er braucht Ruhe.“",pz:["Der Arzt meint,","er","brauche","Ruhe."],x:["braucht"],e:"brauchen → er brauche."},
+{q:"Bilde die indirekte Rede mit Konjunktiv.",s:"Die Kinder sagen: „Wir kommen später.“",pz:["Die Kinder sagen,","sie","kämen","später."],x:["kommen"],e:"„sie kommen“ sieht aus wie die normale Form → kämen (auch möglich: sie würden später kommen)."}]},
+d1:{P:[
+{q:"Bilde den Satz. (heute)",s:"das Essen · kochen",pz:["Das Essen","wird","gekocht."],x:["wurde"],e:"Heute, ein Ding → wird."},
+{q:"Bilde den Satz. (gestern)",s:"das Fenster · reparieren",pz:["Das Fenster","wurde","repariert."],x:["wird"],e:"Gestern, ein Ding → wurde."},
+{q:"Bilde den Satz. (gestern)",s:"die Hefte · einsammeln",pz:["Die Hefte","wurden","eingesammelt."],x:["wurde"],e:"Gestern, viele Dinge → wurden."},
+{q:"Bilde den Satz. (heute)",s:"die Tische · putzen",pz:["Die Tische","werden","geputzt."],x:["wird"],e:"Heute, viele Dinge → werden."},
+{q:"Bilde den Satz. (gestern)",s:"der Brief · schreiben",pz:["Der Brief","wurde","geschrieben."],x:["geschreibt"],e:"schreiben → geschrieben."}]},
+d2:{P:[
+{q:"Bilde den Satz.",pz:["Ich","warte","auf","den Bus."],x:["für"],e:"warten auf"},
+{q:"Bilde den Satz.",pz:["Wir","sprechen","mit","dem Lehrer."],x:["an"],e:"sprechen mit + Dativ (dem)"},
+{q:"Bilde den Satz.",pz:["Er","hat","Angst","vor","dem Hund."],x:["auf"],e:"Angst haben vor + Dativ (dem)"},
+{q:"Bilde den Satz.",pz:["Sie","interessiert","sich","für","Musik."],x:["auf"],e:"sich interessieren für"}]},
+d3:{P:[
+{q:"Bilde den Satz. Achte auf das Verb!",pz:["Ich lerne,","weil","ich","morgen eine Probe","habe."],e:"Nach weil steht das Verb am Ende."},
+{q:"Bilde den Satz. Achte auf das Verb!",pz:["Ich komme,","wenn","ich","Zeit","habe."],e:"Nach wenn steht das Verb am Ende."},
+{q:"Bilde den Satz. Achte auf das Verb!",pz:["Er sagt,","dass","er","heute","kommt."],e:"Nach dass steht das Verb am Ende."},
+{q:"Bilde den Satz. Achte auf das Verb!",pz:["Ich bin müde,","aber","ich","gehe","noch einkaufen."],e:"Nach aber bleibt das Verb auf Platz 2."},
+{q:"Bilde den Satz. Achte auf das Verb!",pz:["Sie bleibt zu Hause,","weil","sie","krank","ist."],e:"Nach weil steht das Verb am Ende."},
+{q:"Bilde den Satz. Achte auf das Verb!",pz:["Ich hoffe,","dass","du","bald","kommst."],e:"Nach dass steht das Verb am Ende."}]},
+d4:{P:[
+{q:"Bilde den Satz. Wem oder wen?",pz:["Ich","helfe","dem Mann."],x:["den Mann."],e:"helfen → Wem? → dem Mann (Dativ)."},
+{q:"Bilde den Satz. Wem oder wen?",pz:["Ich","sehe","den Hund."],x:["dem Hund."],e:"sehen → Wen? → den Hund (Akkusativ)."},
+{q:"Bilde den Satz. Wem oder wen?",pz:["Wir","fahren","mit","dem Bus."],x:["den Bus."],e:"mit + Dativ → dem Bus."}]},
+d5:{P:[
+{q:"Bilde den Satz im Perfekt.",pz:["Ich","habe","Fußball","gespielt."],x:["bin"],e:"spielen → habe gespielt. Partizip am Ende."},
+{q:"Bilde den Satz im Perfekt.",pz:["Wir","sind","ins Kino","gegangen."],x:["haben"],e:"gehen (Bewegung) → sind gegangen."},
+{q:"Bilde den Satz im Perfekt.",pz:["Sie","hat","ihre Oma","besucht."],x:["ist"],e:"besuchen → hat besucht."},
+{q:"Bilde den Satz im Perfekt.",pz:["Er","ist","nach Hause","gekommen."],x:["hat"],e:"kommen (Bewegung) → ist gekommen."},
+{q:"Bilde die Frage im Perfekt.",pz:["Hast","du","die Hausaufgaben","gemacht?"],x:["Bist"],e:"Frage: Hilfsverb auf Platz 1, Partizip am Ende."}]}
+};
+T.forEach(t => { const a = ADD[t.id]; if (a) for (const k in a) t[k] = (t[k] || []).concat(a[k]); });
+
+Object.assign(TIPS.r1, {P:"Welche Zeit ist verlangt? Perfekt: habe/bin + Partizip am Ende. Plusquamperfekt: hatte/war + Partizip. Futur I: werde/wird + Grundform am Ende. Präteritum: nur ein Verb."});
+Object.assign(TIPS.r2, {P:"Bewegung oder Veränderung → sein, sonst haben. Das Partizip oder die Grundform steht am Ende."});
+Object.assign(TIPS.r3, {P:"Ins Passiv: Das Objekt (wen/was?) wird zum Subjekt. werden zeigt die Zeit: wird / wurde / ist … worden / war … worden. Wer handelt, steht mit von/vom. Ins Aktiv: Wer handelt (von …), wird zum Subjekt."});
+Object.assign(TIPS.r4, {P:"Indirekt: Komma nach sagt/fragt, Pronomen ändern (ich → er/sie), Konjunktiv (sei, habe). Frage: ob oder Fragewort, Verb am Ende. Aufforderung: sollten. Direkt: Doppelpunkt und „…“."});
+Object.assign(TIPS.r5, {P:"Konjunktiv I: er könne, sie müsse, er brauche. Sieht er aus wie die normale Form (sie kommen), nimm Konjunktiv II: kämen, hätten."});
+Object.assign(TIPS.d1, {P:"heute: wird / werden · gestern: wurde / wurden. Das Partizip steht am Ende."});
+Object.assign(TIPS.d2, {P:"Das Verb steht auf Platz 2. Die Präposition gehört zum Verb: warten auf, sprechen mit, Angst vor …"});
+Object.assign(TIPS.d3, {P:"Nach weil, wenn, dass steht das Verb ganz am Ende. Nach aber bleibt das Verb auf Platz 2."});
+Object.assign(TIPS.d4, {P:"Wen? → den (Akkusativ). Wem? → dem (Dativ). Nach mit immer Dativ."});
+Object.assign(TIPS.d5, {P:"haben/sein steht auf Platz 2 (bei Fragen auf Platz 1). Das Partizip steht ganz am Ende."});
+
+/* ---------- Stufe 2: Quali-Formate ----------
+   L = Lückentext wie im DaZ-Quali: parts = Text und Lücken {h:"(Wort in Klammern)", a:[richtige Lösungen]}
+   [[Wort]] im Satz = markiertes (unterstrichenes) Wort */
+const R0 = {id:"r0",g:"R",t:"Wortarten im Satz",sub:"Nomen, Verb, Adjektiv, Adverb, Präposition …",
+A:[
+{q:"Welche Wortart ist das markierte Wort?",s:"Der [[schnelle]] Zug fährt ab.",o:["Adjektiv","Adverb","Verb"],e:"schnell beschreibt den Zug, steht vor dem Nomen und kann gesteigert werden (schneller) → Adjektiv."},
+{q:"Welche Wortart ist das markierte Wort?",s:"Wir treffen uns [[nach]] der Schule.",o:["Präposition","Konjunktion","Adverb"],e:"nach steht vor einer Wortgruppe mit Nomen (der Schule) → Präposition."},
+{q:"Welche Wortart ist das markierte Wort?",s:"Ich bleibe zu Hause, [[weil]] ich krank bin.",o:["Konjunktion","Präposition","Pronomen"],e:"weil verbindet zwei Sätze → Konjunktion."},
+{q:"Welche Wortart ist das markierte Wort?",s:"[[Morgen]] schreiben wir eine Probe.",o:["Adverb","Nomen","Adjektiv"],e:"morgen gibt die Zeit an (Wann?) → Adverb. Es ist nur am Satzanfang großgeschrieben. Achtung: der Morgen (mit Artikel) wäre ein Nomen."},
+{q:"Welche Wortart ist das markierte Wort?",s:"Lena hat [[drei]] Geschwister.",o:["Numerale","Adjektiv","Artikel"],e:"drei ist ein Zahlwort → Numerale."},
+{q:"Welche Wortart ist das markierte Wort?",s:"[[Sie]] spielt Gitarre.",o:["Pronomen","Artikel","Nomen"],e:"sie steht für ein Nomen (z. B. Lena) → Pronomen (Personalpronomen)."},
+{q:"Welche Wortart ist das markierte Wort?",s:"Er [[arbeitet]] in einer Werkstatt.",o:["Verb","Nomen","Adjektiv"],e:"arbeiten kann man konjugieren (ich arbeite, du arbeitest) → Verb."},
+{q:"Welche Wortart ist das markierte Wort?",s:"Die [[Ausbildung]] dauert drei Jahre.",o:["Nomen","Verb","Adjektiv"],e:"die Ausbildung hat einen Artikel und wird großgeschrieben → Nomen."}],
+B:[
+{q:"Adjektiv oder Adverb?",s:"Wir gehen [[heute]] ins Kino.",o:["Adverb","Adjektiv"],e:"heute kann man nicht steigern und nicht vor ein Nomen stellen → Adverb."},
+{q:"Adjektiv oder Adverb?",s:"Sie singt [[laut]].",o:["Adverb","Adjektiv"],e:"laut beschreibt hier das Verb: Wie singt sie? → laut → Adverb. Steht laut beim Nomen (der laute Gesang), ist es ein Adjektiv."},
+{q:"Adjektiv oder Adverb?",s:"Das Handy liegt [[dort]].",o:["Adverb","Adjektiv"],e:"dort gibt den Ort an, man kann es nicht steigern → Adverb."},
+{q:"Adjektiv oder Adverb?",s:"Ich kaufe ein [[neues]] Handy.",o:["Adjektiv","Adverb"],e:"neu steht vor dem Nomen und wird gebeugt (neues) → Adjektiv."},
+{q:"Artikel oder Pronomen?",s:"[[Der]] Hund bellt.",o:["Artikel","Pronomen"],e:"der steht direkt vor einem Nomen (Hund) → Artikel."},
+{q:"Artikel oder Pronomen?",s:"Kennst du den Mann? Ja, [[den]] kenne ich.",o:["Pronomen","Artikel"],e:"den steht allein, ohne Nomen, und ersetzt den Mann → Pronomen."},
+{q:"Welche Wortart ist das markierte Wort?",s:"Das Kind, [[das]] dort spielt, ist mein Bruder.",o:["Pronomen","Artikel","Konjunktion"],e:"das bezieht sich auf das Kind und leitet einen Relativsatz ein → Pronomen (Relativpronomen)."},
+{q:"Welche Wortart ist das markierte Wort?",s:"Ich hoffe, [[dass]] du kommst.",o:["Konjunktion","Pronomen","Artikel"],e:"dass verbindet zwei Sätze → Konjunktion."}],
+C:[
+{q:"Welche Wortart verändert sich NIE?",o:["Präposition","Verb","Nomen"],e:"Präpositionen und Konjunktionen bleiben immer gleich. Verben und Nomen verändern sich (gehe/gehst, Hund/Hunde)."},
+{q:"Welche Wortart kann man steigern?",o:["Adjektiv","Präposition","Artikel"],e:"schnell – schneller – am schnellsten → Adjektiv."},
+{q:"Welche Wortart kann man konjugieren (ich gehe, du gehst)?",o:["Verb","Nomen","Adjektiv"],e:"Konjugieren = ein Verb an die Person anpassen."},
+{q:"Welche Wortart hat einen Artikel und wird großgeschrieben?",o:["Nomen","Verb","Adverb"],e:"Nomen (auch: Substantiv) haben einen Artikel: der Tisch, die Lampe."},
+{q:"Wie heißt der Fachbegriff für ein Zahlwort?",o:["Numerale","Pronomen","Präposition"],e:"Zahlwort = Numerale (eins, zwei, der dritte …)."},
+{q:"Steigere das Adjektiv.",s:"schnell – schneller – am ___",inp:["schnellsten"],e:"schnell – schneller – am schnellsten"},
+{q:"Bilde den Plural.",s:"das Museum – die ___",inp:["Museen"],e:"das Museum – die Museen"},
+{q:"Bilde den Plural.",s:"der Lehrer – die ___",inp:["Lehrer"],e:"der Lehrer – die Lehrer (der Plural sieht gleich aus)."}]};
+
+const D7 = {id:"d7",g:"D",t:"damit, obwohl, weil, dass",sub:"Sätze sinnvoll ergänzen",
+A:[
+{q:"Wähle die richtige Fortsetzung.",s:"Lina lernt jeden Tag, damit …",o:["sie die Prüfung schafft.","sie schafft die Prüfung.","weil sie die Prüfung schafft."],e:"damit = Ziel. Nach damit steht das Verb am Ende."},
+{q:"Wähle die richtige Fortsetzung.",s:"Tim trägt eine Jacke, weil …",o:["es kalt ist.","es ist kalt.","obwohl es kalt ist."],e:"weil = Grund. Das Verb steht am Ende."},
+{q:"Wähle die richtige Fortsetzung.",s:"Ich hoffe, dass …",o:["ich einen Ausbildungsplatz finde.","ich finde einen Ausbildungsplatz.","finde ich einen Ausbildungsplatz."],e:"Nach dass steht das Verb am Ende."},
+{q:"Wähle die richtige Fortsetzung.",s:"Wir spielen Fußball, obwohl …",o:["es regnet.","regnet es.","es regnet nicht damit."],e:"obwohl = Gegensatz (trotzdem). Das Verb steht am Ende."},
+{q:"Wähle die richtige Fortsetzung.",s:"Ich spare mein Geld, damit …",o:["ich mir ein Fahrrad kaufen kann.","ich kann mir ein Fahrrad kaufen.","kann ich mir ein Fahrrad kaufen."],e:"Nach damit steht das Verb am Ende: kaufen kann."}],
+B:[
+{q:"Welches Wort passt?",s:"Ich spare Geld, ___ ich mir ein Fahrrad kaufen kann.",o:["damit","obwohl","aber"],e:"damit = Ziel: Ich will ein Fahrrad kaufen."},
+{q:"Welches Wort passt?",s:"Er kommt mit, ___ er sehr müde ist.",o:["obwohl","damit","dass"],e:"obwohl = Gegensatz: Er ist müde, trotzdem kommt er mit."},
+{q:"Welches Wort passt?",s:"Ich mache ein Praktikum, ___ ich den Beruf kennenlerne.",o:["damit","obwohl","dass"],e:"damit = Ziel."},
+{q:"Welches Wort passt?",s:"Sie bleibt zu Hause, ___ sie Fieber hat.",o:["weil","obwohl","damit"],e:"weil = Grund: Sie hat Fieber."},
+{q:"Welches Wort passt?",s:"Ich glaube, ___ morgen die Sonne scheint.",o:["dass","damit","obwohl"],e:"glauben, dass …"}],
+C:[
+{q:"Welcher Satz ist richtig?",o:["Ich lerne, damit ich die Prüfung schaffe.","Ich lerne, damit ich schaffe die Prüfung."],e:"Nach damit steht das Verb am Ende."},
+{q:"Welcher Satz ist richtig?",o:["Er geht raus, obwohl es regnet.","Er geht raus, obwohl regnet es."],e:"Nach obwohl steht das Verb am Ende."},
+{q:"Welcher Satz ist richtig?",o:["Ich spare, damit ich ein Handy kaufen kann.","Ich spare, damit ich kann ein Handy kaufen."],e:"Nach damit stehen die Verben am Ende: kaufen kann."},
+{q:"Welcher Satz ist richtig?",o:["Sie lacht, obwohl sie traurig ist.","Sie lacht, obwohl sie ist traurig."],e:"Nach obwohl steht das Verb am Ende."}],
+P:[
+{q:"Bilde den Satz. Achte auf das Verb!",pz:["Ich spare,","damit","ich","ein Fahrrad","kaufen kann."],e:"Nach damit stehen die Verben am Ende."},
+{q:"Bilde den Satz. Achte auf das Verb!",pz:["Er kommt mit,","obwohl","er","müde","ist."],e:"Nach obwohl steht das Verb am Ende."},
+{q:"Bilde den Satz. Achte auf das Verb!",pz:["Ich mache ein Praktikum,","weil","ich","den Beruf","kennenlernen will."],e:"Nach weil stehen die Verben am Ende."}]};
+
+T.unshift(R0); T.push(D7);
+["R","D"].forEach(g => T.filter(t => t.g === g).forEach((t, i) => t.w = "Woche " + (i + 1)));
+
+const LQ = "Setze das Wort in Klammern in der richtigen Form ein.";
+const ADD2 = {
+r3:{P:[
+{q:"Bilde mit den Wörtern einen Satz im Passiv Präteritum.",s:"Paket – abholen – gestern – Postbote",pz:["Das Paket","wurde","gestern","vom Postboten","abgeholt."],alt:[["Das Paket","wurde","vom Postboten","gestern","abgeholt."]],x:["wird"],e:"Passiv Präteritum: wurde + Partizip II (abgeholt). Wer handelt, steht mit von/vom."},
+{q:"Bilde mit den Wörtern einen Satz im Passiv Präteritum.",s:"Fenster (Plural) – putzen – am Montag – Hausmeister",pz:["Die Fenster","wurden","am Montag","vom Hausmeister","geputzt."],alt:[["Die Fenster","wurden","vom Hausmeister","am Montag","geputzt."]],x:["werden"],e:"Viele Fenster → wurden + geputzt."},
+{q:"Bilde mit den Wörtern einen Satz im Passiv Präteritum.",s:"Bewerbung – schreiben – am Abend – Leon",pz:["Die Bewerbung","wurde","am Abend","von Leon","geschrieben."],alt:[["Die Bewerbung","wurde","von Leon","am Abend","geschrieben."]],x:["ist"],e:"Passiv Präteritum: wurde + geschrieben."}]},
+d1:{L:[
+{q:LQ,s:"Beispiel: Am Morgen wurden (werden) die Tische aufgebaut.",parts:["Das Schulfest war toll. Zuerst ",{h:"(werden)",a:["wurde"]}," der Kuchen verkauft. Die Getränke ",{h:"(werden)",a:["wurden"]}," von der 9b angeboten. Am Abend wurde alles ",{h:"(aufräumen)",a:["aufgeräumt"]},"."],e:"der Kuchen (1 Ding, gestern) → wurde · die Getränke (viele) → wurden · aufräumen → aufgeräumt"},
+{q:LQ,s:"Beispiel: In der Werkstatt wird (werden) viel gearbeitet.",parts:["Hier ",{h:"(werden)",a:["werden"]}," jeden Tag Autos repariert. Ein Auto ",{h:"(werden)",a:["wird"]}," gerade gewaschen. Danach wird es ",{h:"(kontrollieren)",a:["kontrolliert"]},"."],e:"Autos (viele, heute) → werden · ein Auto → wird · kontrollieren → kontrolliert (-ieren: ohne ge)"}]},
+d2:{L:[
+{q:"Setze die passende Präposition ein.",s:"Beispiel: Ich denke oft an meine Familie.",parts:["Ich freue mich ",{h:"",a:["auf","über"]}," das Wochenende. Am Samstag spreche ich ",{h:"",a:["mit"]}," meiner Trainerin. Ich habe ein bisschen Angst ",{h:"",a:["vor"]}," dem Spiel. Aber ich warte schon lange ",{h:"",a:["auf"]}," diesen Tag."],e:"sich freuen auf (auch: über) · sprechen mit · Angst haben vor · warten auf"},
+{q:LQ,s:"Beispiel: Ich gehe mit dem (der) Hund spazieren.",parts:["Ich warte auf ",{h:"(der)",a:["den"]}," Bus. Dann fahre ich mit ",{h:"(die)",a:["der"]}," U-Bahn. In der Schule spreche ich mit ",{h:"(mein)",a:["meinem"]}," Freund."],e:"warten auf + Akkusativ → den Bus · mit + Dativ → der U-Bahn, meinem Freund"}]},
+d4:{L:[
+{q:LQ,s:"Beispiel: Ich schenke dem (der) Lehrer eine Karte.",parts:["Heute kaufe ich ",{h:"(ein)",a:["ein"]}," Geschenk für ",{h:"(meine)",a:["meine"]}," Mutter. Ich gebe ",{h:"(der)",a:["dem"]}," Verkäufer das Geld. Dann fahre ich mit ",{h:"(das)",a:["dem"]}," Fahrrad nach Hause."],e:"ein Geschenk (Akkusativ, das Geschenk) · für meine Mutter (Akkusativ) · dem Verkäufer (Dativ: Wem?) · mit dem Fahrrad (Dativ)"},
+{q:LQ,s:"Beispiel: Ich arbeite in der (die) Werkstatt.",parts:["Im Praktikum helfe ich ",{h:"(der)",a:["dem"]}," Chef. Ich sortiere ",{h:"(die)",a:["die"]}," Schrauben. Ich bringe ",{h:"(die)",a:["der"]}," Kundin einen Kaffee."],e:"helfen + Dativ → dem Chef · sortieren + Akkusativ → die Schrauben · Wem bringe ich den Kaffee? → der Kundin (Dativ)"}]},
+d5:{L:[
+{q:LQ,s:"Beispiel: Ich habe (haben) lange geschlafen.",parts:["Am Wochenende ",{h:"(sein)",a:["bin"]}," ich mit Freunden ins Schwimmbad gegangen. Wir haben viel ",{h:"(lachen)",a:["gelacht"]},". Danach ",{h:"(haben)",a:["haben"]}," wir Pizza gegessen. Am Abend bin ich müde nach Hause ",{h:"(kommen)",a:["gekommen"]},"."],e:"ich bin gegangen · gelacht · wir haben gegessen · gekommen"},
+{q:LQ,s:"Beispiel: Wir sind (sein) früh aufgestanden.",parts:["Gestern ",{h:"(haben)",a:["habe"]}," ich mein Zimmer aufgeräumt. Mein Bruder hat ",{h:"(helfen)",a:["geholfen"]},". Dann ",{h:"(sein)",a:["sind"]}," wir einkaufen gegangen."],e:"ich habe aufgeräumt · helfen → geholfen · wir sind gegangen"}]},
+d6:{L:[
+{q:"Setze jeweils ein Wort ein, das mit dem Wort in Klammern verwandt ist.",s:"Beispiel: Im Winter ist es oft eisig (Eis).",parts:["Im Herbst ist es oft ",{h:"(Regen)",a:["regnerisch"]}," und ",{h:"(Wind)",a:["windig"]},". Die ",{h:"(kalt)",a:["Kälte"]}," macht mich müde. Im Sommer ist es meistens ",{h:"(Sonne)",a:["sonnig"]},"."],e:"Regen → regnerisch · Wind → windig · kalt → die Kälte · Sonne → sonnig"},
+{q:"Setze jeweils ein Wort ein, das mit dem Wort in Klammern verwandt ist.",s:"Beispiel: Ich arbeite (Arbeit) gern mit Holz.",parts:["Mein Traum ist eine ",{h:"(ausbilden)",a:["Ausbildung"]}," in einer Werkstatt. Ich ",{h:"(Interesse)",a:["interessiere"]}," mich sehr für Technik. Mein Praktikum war sehr ",{h:"(Erfolg)",a:["erfolgreich"]},"."],e:"ausbilden → die Ausbildung · Interesse → ich interessiere (mich) · Erfolg → erfolgreich"},
+{q:"Setze jeweils ein Wort ein, das mit dem Wort in Klammern verwandt ist.",s:"Beispiel: Viele Jugendliche lieben (Liebe) ihr Handy.",parts:["Viele Jugendliche ",{h:"(Wunsch)",a:["wünschen"]}," sich ein neues Handy. Aber die ",{h:"(entscheiden)",a:["Entscheidung"]}," ist nicht leicht. Eine gute ",{h:"(beraten)",a:["Beratung"]}," im Laden hilft."],e:"Wunsch → wünschen · entscheiden → die Entscheidung · beraten → die Beratung"}]}
+};
+T.forEach(t => { const a = ADD2[t.id]; if (a) for (const k in a) t[k] = (t[k] || []).concat(a[k]); });
+
+TIPS.r0 = {A:"Proben: Artikel davor möglich? → Nomen. Konjugieren möglich (ich …, du …)? → Verb. Steigern oder vor ein Nomen stellen (der schnelle Zug)? → Adjektiv. Verbindet es zwei Sätze? → Konjunktion. Steht es vor einer Wortgruppe mit Nomen (nach der Schule)? → Präposition.",
+  B:"Adjektiv oder Adverb? Steht das Wort beim Nomen (der schnelle Zug, ein neues Handy)? → Adjektiv. Beschreibt es das Verb (Wie? sie singt laut) oder gibt es Zeit oder Ort an (heute, dort)? → Adverb. Artikel steht vor einem Nomen, Pronomen steht allein für ein Nomen.",
+  C:"Veränderbar: Nomen, Verb, Adjektiv, Artikel, Pronomen. Unveränderbar: Präposition, Konjunktion und fast alle Adverbien."};
+TIPS.d7 = {A:"damit = Ziel · weil = Grund · obwohl = Gegensatz (trotzdem) · dass = nach hoffen, glauben, sagen. Danach steht das Verb immer am Ende.",
+  B:"Frag dich: Ist es ein Ziel (damit), ein Grund (weil) oder ein Gegensatz (obwohl)?",
+  C:"Nach damit, obwohl, weil, dass steht das Verb am Ende.",
+  P:"Nach damit, obwohl, weil steht das Verb am Ende. Bei zwei Verben stehen beide am Ende: kaufen kann."};
+TIPS.d1.L = "heute: wird (1 Ding) / werden (viele) · gestern: wurde / wurden. Partizip: ge…t, ge…en, -ieren ohne ge.";
+TIPS.d2.L = "Die Präposition gehört zum Verb: warten auf, sprechen mit, Angst vor. Nach mit → Dativ (dem, der). warten auf → Akkusativ (den).";
+TIPS.d4.L = "Wen oder was? → Akkusativ (den, einen). Wem? → Dativ (dem, der). Nach mit → Dativ, nach für → Akkusativ.";
+TIPS.d5.L = "Bewegung → sein (bin, sind). Sonst haben (habe, hat, haben). Partizip: ge…t (gelacht) oder ge…en (gekommen).";
+TIPS.d6.L = "Adjektiv aus Nomen: -ig, -isch, -reich (Wind → windig, Regen → regnerisch, Erfolg → erfolgreich). Nomen aus Verb: -ung (beraten → Beratung). Verb aus Nomen: Wunsch → wünschen. Nomen schreibt man groß.";
+
+CARDS.r0 = `<h3>📘 Die Wortarten</h3><table><tr><th>Wortart</th><th>Beispiel</th><th>So erkennst du sie</th></tr>
+<tr><td>Nomen (Substantiv)</td><td>der <mark>Hund</mark>, die <mark>Ausbildung</mark></td><td>Artikel davor, großgeschrieben</td></tr>
+<tr><td>Verb</td><td>er <mark>arbeitet</mark></td><td>konjugierbar: ich arbeite, du arbeitest</td></tr>
+<tr><td>Adjektiv</td><td>der <mark>schnelle</mark> Zug, ein <mark>neues</mark> Handy</td><td>steht beim Nomen, steigerbar</td></tr>
+<tr><td>Artikel</td><td><mark>der</mark>, <mark>eine</mark></td><td>steht vor einem Nomen</td></tr>
+<tr><td>Pronomen</td><td><mark>sie</mark>, <mark>mein</mark>, das Kind, <mark>das</mark> …</td><td>steht für oder bei einem Nomen</td></tr>
+<tr><td>Numerale</td><td><mark>drei</mark>, der <mark>erste</mark></td><td>Zahlwort</td></tr>
+<tr><td>Adverb</td><td><mark>heute</mark>, <mark>dort</mark>, sie singt <mark>laut</mark></td><td>Wann? Wo? Wie? – beschreibt das Verb</td></tr>
+<tr><td>Präposition</td><td><mark>nach</mark> der Schule, <mark>mit</mark> dem Bus</td><td>steht vor einer Wortgruppe, unveränderbar</td></tr>
+<tr><td>Konjunktion</td><td><mark>weil</mark>, <mark>dass</mark>, <mark>und</mark></td><td>verbindet Wörter oder Sätze, unveränderbar</td></tr></table>`;
+CARDS.d7 = `<h3>📘 Sätze ergänzen</h3><table><tr><th>Wort</th><th>Bedeutung</th><th>Beispiel</th></tr>
+<tr><td>damit</td><td>Ziel</td><td>Ich lerne, damit ich die Prüfung <mark>schaffe</mark>.</td></tr>
+<tr><td>weil</td><td>Grund</td><td>Ich trage eine Jacke, weil es kalt <mark>ist</mark>.</td></tr>
+<tr><td>obwohl</td><td>Gegensatz</td><td>Er kommt mit, obwohl er müde <mark>ist</mark>.</td></tr>
+<tr><td>dass</td><td>nach hoffen, glauben, sagen</td><td>Ich hoffe, dass du <mark>kommst</mark>.</td></tr></table>
+<p>Das Verb steht immer am Ende. Zwei Verben: … ein Fahrrad <mark>kaufen kann</mark>.</p>`;
+CARDS.d6 = CARDS.d6.replace("</table>", `<tr><td>Nomen</td><td>-ig</td><td>Wind → wind<mark>ig</mark>, Sonne → sonn<mark>ig</mark></td></tr>
+<tr><td>Nomen</td><td>-isch</td><td>Regen → regner<mark>isch</mark></td></tr>
+<tr><td>Nomen</td><td>-reich</td><td>Erfolg → erfolg<mark>reich</mark></td></tr>
+<tr><td>Nomen</td><td>→ Verb</td><td>Wunsch → <mark>wünschen</mark>, Interesse → <mark>interessieren</mark></td></tr></table>`);
+
+/* ---------- Stufe 3 (gesperrt, bis im Unterricht behandelt: locked:true entfernen): Satzglieder, Haupt- und Nebensätze, Kommasetzung (Klasse) ---------- */
+const AZ = "Adverbiale Bestimmung der Zeit", AO = "Adverbiale Bestimmung des Ortes", AA = "Adverbiale Bestimmung der Art und Weise", AG = "Adverbiale Bestimmung des Grundes";
+const R6 = {id:"r6",g:"R",locked:true,t:"Satzglieder",sub:"Subjekt, Prädikat, Objekte, adverbiale Bestimmungen",
+A:[
+{q:"Welches Satzglied ist markiert?",s:"[[Der Trainer]] lobt die Mannschaft.",o:["Subjekt","Akkusativobjekt","Prädikat"],e:"Wer oder was lobt? → der Trainer → Subjekt."},
+{q:"Welches Satzglied ist markiert?",s:"Der Trainer [[lobt]] die Mannschaft.",o:["Prädikat","Subjekt","Dativobjekt"],e:"Was tut der Trainer? → lobt → Prädikat."},
+{q:"Welches Satzglied ist markiert?",s:"Der Trainer lobt [[die Mannschaft]].",o:["Akkusativobjekt","Dativobjekt","Subjekt"],e:"Wen oder was lobt der Trainer? → die Mannschaft → Akkusativobjekt."},
+{q:"Welches Satzglied ist markiert?",s:"Ich helfe [[meinem Bruder]].",o:["Dativobjekt","Akkusativobjekt","Subjekt"],e:"Wem helfe ich? → meinem Bruder → Dativobjekt."},
+{q:"Welches Satzglied ist markiert?",s:"[[Am Montag]] beginnt das Praktikum.",o:[AZ,AO,"Subjekt"],e:"Wann beginnt das Praktikum? → am Montag → adverbiale Bestimmung der Zeit."},
+{q:"Welches Satzglied ist markiert?",s:"Wir treffen uns [[im Jugendzentrum]].",o:[AO,AZ,"Dativobjekt"],e:"Wo treffen wir uns? → im Jugendzentrum → adverbiale Bestimmung des Ortes."},
+{q:"Welches Satzglied ist markiert?",s:"Sie arbeitet [[sehr sorgfältig]].",o:[AA,AZ,"Akkusativobjekt"],e:"Wie arbeitet sie? → sehr sorgfältig → adverbiale Bestimmung der Art und Weise."},
+{q:"Welches Satzglied ist markiert?",s:"[[Wegen des Regens]] fällt das Training aus.",o:[AG,AZ,"Subjekt"],e:"Warum fällt das Training aus? → wegen des Regens → adverbiale Bestimmung des Grundes."}],
+B:[
+{q:"Mit welcher Frage findest du das markierte Satzglied?",s:"[[Lena]] schreibt eine Bewerbung.",o:["Wer oder was?","Wen oder was?","Wem?"],e:"Subjekt: Wer oder was schreibt? → Lena."},
+{q:"Mit welcher Frage findest du das markierte Satzglied?",s:"Lena schreibt [[eine Bewerbung]].",o:["Wen oder was?","Wer oder was?","Wann?"],e:"Akkusativobjekt: Wen oder was schreibt Lena? → eine Bewerbung."},
+{q:"Mit welcher Frage findest du das markierte Satzglied?",s:"Der Chef gibt [[dem Praktikanten]] eine Aufgabe.",o:["Wem?","Wen oder was?","Wo?"],e:"Dativobjekt: Wem gibt der Chef eine Aufgabe? → dem Praktikanten."},
+{q:"Mit welcher Frage findest du das markierte Satzglied?",s:"Wir spielen [[nach der Schule]] Fußball.",o:["Wann?","Wo?","Wie?"],e:"Wann spielen wir? → nach der Schule (Zeit)."},
+{q:"Mit welcher Frage findest du das markierte Satzglied?",s:"Das Paket liegt [[vor der Tür]].",o:["Wo?","Wann?","Warum?"],e:"Wo liegt das Paket? → vor der Tür (Ort)."},
+{q:"Mit welcher Frage findest du das markierte Satzglied?",s:"Er kam [[wegen eines Staus]] zu spät.",o:["Warum?","Wie?","Wann?"],e:"Warum kam er zu spät? → wegen eines Staus (Grund)."}],
+C:[
+{q:"Wie viele Satzglieder hat der Satz? Mach die Umstellprobe. Schreibe die Zahl.",s:"Morgen schreibt die Klasse eine Probe.",inp:["4","vier"],e:"Morgen | schreibt | die Klasse | eine Probe → 4 Satzglieder. (Die Klasse schreibt morgen eine Probe.)"},
+{q:"Wie viele Satzglieder hat der Satz? Mach die Umstellprobe. Schreibe die Zahl.",s:"Der Hausmeister repariert das Fenster.",inp:["3","drei"],e:"Der Hausmeister | repariert | das Fenster → 3 Satzglieder."},
+{q:"Wie viele Satzglieder hat der Satz? Mach die Umstellprobe. Schreibe die Zahl.",s:"Im Sommer fahren wir mit dem Zug nach Italien.",inp:["5","fünf"],e:"Im Sommer | fahren | wir | mit dem Zug | nach Italien → 5 Satzglieder."},
+{q:"Wie viele Satzglieder hat der Satz? Mach die Umstellprobe. Schreibe die Zahl.",s:"Meine Schwester schenkt ihrer Freundin ein Buch.",inp:["4","vier"],e:"Meine Schwester | schenkt | ihrer Freundin | ein Buch → 4 Satzglieder."},
+{q:"Welcher Satz ist eine richtige Umstellung?",s:"Lena kauft heute ein Handy.",o:["Heute kauft Lena ein Handy.","Heute Lena kauft ein Handy.","Lena heute kauft ein Handy."],e:"Im Aussagesatz bleibt das Prädikat (kauft) auf Position 2."},
+{q:"Welches Satzglied steht im Aussagesatz immer auf Position 2?",o:["das Prädikat (Verb)","das Subjekt","das Akkusativobjekt"],e:"Das gebeugte Verb (Prädikat) steht im Aussagesatz immer auf Position 2."}],
+P:[
+{q:"Stelle den Satz um. Beginne mit dem markierten Satzglied.",s:"Wir spielen [[am Samstag]] Fußball.",pz:["Am Samstag","spielen","wir","Fußball."],e:"Am Samstag | spielen | wir | Fußball. Das Prädikat bleibt auf Position 2."},
+{q:"Stelle den Satz um. Beginne mit dem markierten Satzglied.",s:"Der Chef erklärt [[dem Praktikanten]] die Maschine.",pz:["Dem Praktikanten","erklärt","der Chef","die Maschine."],alt:[["Dem Praktikanten","erklärt","die Maschine","der Chef."]],e:"Dem Praktikanten | erklärt | der Chef | die Maschine."},
+{q:"Stelle den Satz um. Beginne mit dem markierten Satzglied.",s:"Ich habe [[gestern]] meine Oma besucht.",pz:["Gestern","habe","ich","meine Oma","besucht."],e:"Gestern | habe | ich | meine Oma | besucht. Das Partizip bleibt am Ende."},
+{q:"Stelle den Satz um. Beginne mit dem markierten Satzglied.",s:"Die Klasse fährt [[im Mai]] ins Schullandheim.",pz:["Im Mai","fährt","die Klasse","ins Schullandheim."],e:"Im Mai | fährt | die Klasse | ins Schullandheim."}]};
+
+const SG = "Satzgefüge (Hauptsatz + Nebensatz)", SR = "Satzreihe (Hauptsatz + Hauptsatz)", HS = "einfacher Hauptsatz";
+const R7 = {id:"r7",g:"R",locked:true,t:"Haupt- und Nebensätze",sub:"Satzreihe, Satzgefüge, Nebensätze erkennen",
+A:[
+{q:"Was ist das?",s:"Ich gehe nach Hause, weil ich müde bin.",o:[SG,SR,HS],e:"weil ich müde bin ist ein Nebensatz (Verb am Ende) → Satzgefüge."},
+{q:"Was ist das?",s:"Ich gehe nach Hause, aber meine Schwester bleibt noch.",o:[SR,SG,HS],e:"Nach aber steht das Verb auf Position 2 (bleibt) → zwei Hauptsätze → Satzreihe."},
+{q:"Was ist das?",s:"Am Wochenende spiele ich Fußball.",o:[HS,SG,SR],e:"Nur ein Prädikat (spiele) → einfacher Hauptsatz."},
+{q:"Was ist das?",s:"Wenn es regnet, bleiben wir drinnen.",o:[SG,SR,HS],e:"Wenn es regnet ist ein Nebensatz → Satzgefüge."},
+{q:"Was ist das?",s:"Lena lernt, denn sie schreibt morgen eine Probe.",o:[SR,SG,HS],e:"Achtung: Nach denn bleibt das Verb auf Position 2 (schreibt) → Hauptsatz → Satzreihe."},
+{q:"Was ist das?",s:"Das ist der Film, den ich gestern gesehen habe.",o:[SG,SR,HS],e:"den ich gestern gesehen habe ist ein Nebensatz (Relativsatz) → Satzgefüge."}],
+B:[
+{q:"Welcher Teil ist der Nebensatz?",s:"Ich bleibe zu Hause, weil ich krank bin.",o:["weil ich krank bin","Ich bleibe zu Hause"],e:"Nebensatz: beginnt mit weil, das Verb (bin) steht am Ende."},
+{q:"Welcher Teil ist der Nebensatz?",s:"Nachdem wir gegessen hatten, gingen wir ins Kino.",o:["Nachdem wir gegessen hatten","gingen wir ins Kino"],e:"Nebensatz: beginnt mit nachdem, das gebeugte Verb (hatten) steht am Ende."},
+{q:"Welcher Teil ist der Nebensatz?",s:"Ich weiß nicht, ob er kommt.",o:["ob er kommt","Ich weiß nicht"],e:"Nebensatz: beginnt mit ob, das Verb (kommt) steht am Ende."},
+{q:"Welcher Teil ist der Nebensatz?",s:"Der Junge, der dort steht, ist mein Cousin.",o:["der dort steht","Der Junge … ist mein Cousin"],e:"Relativsatz (Nebensatz): der dort steht – das Verb steht am Ende."},
+{q:"Woran erkennst du einen Nebensatz?",o:["Das gebeugte Verb steht am Ende.","Das Verb steht auf Position 2.","Er beginnt immer mit und."],e:"Im Nebensatz steht das gebeugte Verb am Ende."}],
+C:[
+{q:"Welches Wort leitet einen Nebensatz ein?",o:["weil","und","aber"],e:"weil leitet einen Nebensatz ein. und und aber verbinden Hauptsätze."},
+{q:"Welches Wort leitet einen Nebensatz ein?",o:["dass","denn","oder"],e:"dass leitet einen Nebensatz ein."},
+{q:"Welches Wort leitet einen Nebensatz ein?",o:["obwohl","aber","sondern"],e:"obwohl leitet einen Nebensatz ein."},
+{q:"Welches Wort leitet KEINEN Nebensatz ein?",o:["denn","weil","obwohl"],e:"denn verbindet zwei Hauptsätze: Ich lerne, denn ich habe morgen eine Probe."},
+{q:"Welches Wort leitet einen Nebensatz ein?",o:["nachdem","und","denn"],e:"nachdem leitet einen Nebensatz ein."}],
+P:[
+{q:"Verbinde die Sätze mit weil.",s:"Ich bin müde. Ich habe schlecht geschlafen.",pz:["Ich bin müde,","weil","ich","schlecht","geschlafen habe."],e:"Nach weil steht das gebeugte Verb (habe) am Ende."},
+{q:"Verbinde die Sätze mit obwohl.",s:"Er spielt Fußball. Er ist verletzt.",pz:["Er spielt Fußball,","obwohl","er","verletzt","ist."],e:"Nach obwohl steht das Verb (ist) am Ende."},
+{q:"Verbinde die Sätze mit dass.",s:"Ich hoffe es. Du kommst morgen.",pz:["Ich hoffe,","dass","du","morgen","kommst."],e:"Nach dass steht das Verb (kommst) am Ende."},
+{q:"Verbinde die Sätze mit nachdem.",s:"Wir gingen ins Kino. Wir hatten vorher gegessen.",pz:["Wir gingen ins Kino,","nachdem","wir","gegessen hatten."],e:"Nach nachdem steht das gebeugte Verb (hatten) am Ende."}]};
+
+const R8 = {id:"r8",g:"R",locked:true,t:"Kommasetzung",sub:"Nebensatz, Aufzählung, Relativsatz, wörtliche Rede",
+A:[
+{q:"Muss an der Stelle ▢ ein Komma stehen?",s:"Ich komme mit ▢ wenn ich Zeit habe.",o:["Ja","Nein"],e:"Vor dem Nebensatz (wenn …) steht ein Komma."},
+{q:"Muss an der Stelle ▢ ein Komma stehen?",s:"Wir kaufen Brot ▢ Milch und Käse.",o:["Ja","Nein"],e:"In einer Aufzählung steht zwischen den Gliedern ein Komma."},
+{q:"Muss an der Stelle ▢ ein Komma stehen?",s:"Wir kaufen Brot, Milch ▢ und Käse.",o:["Nein","Ja"],e:"Vor und in einer Aufzählung steht kein Komma."},
+{q:"Muss an der Stelle ▢ ein Komma stehen?",s:"Ich glaube ▢ dass er recht hat.",o:["Ja","Nein"],e:"Vor dem dass-Satz (Nebensatz) steht ein Komma."},
+{q:"Muss an der Stelle ▢ ein Komma stehen?",s:"Am Montag ▢ fahren wir los.",o:["Nein","Ja"],e:"Am Montag ist nur ein Satzglied, kein Nebensatz → kein Komma."},
+{q:"Muss an der Stelle ▢ ein Komma stehen?",s:"Ich bin müde ▢ aber ich gehe noch einkaufen.",o:["Ja","Nein"],e:"Vor aber steht ein Komma."},
+{q:"Muss an den Stellen ▢ ein Komma stehen?",s:"Der Mann ▢ der dort steht ▢ ist mein Onkel.",o:["Ja, an beiden Stellen","Nur an der ersten Stelle","Nein"],e:"Ein Relativsatz in der Mitte wird von zwei Kommas eingeschlossen."}],
+B:[
+{q:"Warum steht hier ein Komma?",s:"Ich bleibe zu Hause, weil ich krank bin.",o:["Es trennt Hauptsatz und Nebensatz.","Es steht in einer Aufzählung.","Es steht vor der wörtlichen Rede."],e:"weil ich krank bin ist ein Nebensatz."},
+{q:"Warum steht hier ein Komma?",s:"Ich brauche einen Block, einen Stift und ein Lineal.",o:["Es steht in einer Aufzählung.","Es trennt Hauptsatz und Nebensatz.","Es steht vor aber."],e:"Block, Stift, Lineal werden aufgezählt."},
+{q:"Warum steht hier ein Komma?",s:"Ich wollte kommen, aber ich war krank.",o:["Vor aber steht ein Komma.","Es steht in einer Aufzählung.","Es steht vor der wörtlichen Rede."],e:"Vor entgegensetzenden Konjunktionen wie aber steht ein Komma."},
+{q:"Warum steht hier ein Komma?",s:"Das Buch, das ich lese, ist spannend.",o:["Es schließt einen Relativsatz ein.","Es steht in einer Aufzählung.","Es steht vor aber."],e:"das ich lese ist ein Relativsatz in der Mitte → Komma davor und danach."},
+{q:"Warum steht hier ein Komma?",s:"„Ich komme mit“, sagt Lea.",o:["Es trennt die wörtliche Rede vom Begleitsatz danach.","Es steht in einer Aufzählung.","Es schließt einen Relativsatz ein."],e:"Steht der Begleitsatz nach der wörtlichen Rede, folgt nach dem Anführungszeichen ein Komma."},
+{q:"Warum steht hier ein Komma?",s:"Tim sagt, er sei müde.",o:["Es trennt den Begleitsatz von der indirekten Rede.","Es steht in einer Aufzählung.","Es steht vor aber."],e:"Vor der indirekten Rede steht ein Komma."}],
+C:[
+{q:"Welcher Satz ist richtig?",o:["Ich hoffe, dass du kommst.","Ich hoffe dass du kommst.","Ich hoffe, dass, du kommst."],e:"Ein Komma vor dem dass-Satz."},
+{q:"Welcher Satz ist richtig?",o:["Wir kaufen Äpfel, Birnen und Bananen.","Wir kaufen Äpfel, Birnen, und Bananen.","Wir kaufen, Äpfel, Birnen und Bananen."],e:"Aufzählung: Komma zwischen den Gliedern, aber nicht vor und."},
+{q:"Welcher Satz ist richtig?",o:["Wenn es regnet, bleiben wir zu Hause.","Wenn es regnet bleiben wir zu Hause.","Wenn, es regnet, bleiben wir zu Hause."],e:"Der Nebensatz steht vorn → Komma nach dem Nebensatz."},
+{q:"Welcher Satz ist richtig?",o:["Lea sagt: „Ich komme mit.“","Lea sagt, „Ich komme mit.“","Lea sagt: Ich komme mit."],e:"Begleitsatz vorn → Doppelpunkt und Anführungszeichen."},
+{q:"Welcher Satz ist richtig?",o:["„Ich komme mit“, sagt Lea.","„Ich komme mit.“, sagt Lea.","„Ich komme mit“ sagt Lea."],e:"Begleitsatz hinten → kein Punkt in der wörtlichen Rede, aber ein Komma nach dem Anführungszeichen."},
+{q:"Welcher Satz ist richtig?",o:["Der Hund, der bellt, gehört mir.","Der Hund der bellt, gehört mir.","Der Hund, der bellt gehört mir."],e:"Relativsatz in der Mitte → Komma davor und danach."}]};
+
+T.splice(T.findIndex(t => t.g === "D"), 0, R6, R7, R8);
+["R","D"].forEach(g => T.filter(t => t.g === g).forEach((t, i) => t.w = "Woche " + (i + 1)));
+
+TIPS.r6 = {A:"Frageprobe: Wer oder was? → Subjekt · Was tut …? → Prädikat · Wen oder was? → Akkusativobjekt · Wem? → Dativobjekt · Wann? → Zeit · Wo? → Ort · Wie? → Art und Weise · Warum? → Grund",
+  B:"Stell die Frage mit dem Prädikat: Wer schreibt? Wen schreibt Lena? Wem gibt der Chef …? Wann/Wo/Warum …?",
+  C:"Umstellprobe: Wörter, die nur zusammen verschoben werden können, sind ein Satzglied. Das Prädikat bleibt auf Position 2.",
+  P:"Das markierte Satzglied kommt nach vorn. Das Prädikat (Verb) bleibt auf Position 2. Ein Partizip bleibt am Ende."};
+TIPS.r7 = {A:"Satzgefüge = Hauptsatz + Nebensatz (Verb am Ende; weil, wenn, dass, der/die/das …). Satzreihe = zwei Hauptsätze (und, aber, oder, denn). Nach denn bleibt das Verb auf Position 2!",
+  B:"Im Nebensatz steht das gebeugte Verb am Ende. Er beginnt oft mit weil, dass, ob, wenn, nachdem oder der/die/das.",
+  C:"Nebensätze beginnen z. B. mit weil, dass, ob, wenn, obwohl, nachdem. Hauptsätze werden mit und, aber, oder, denn, sondern verbunden.",
+  P:"Nach weil, obwohl, dass, nachdem steht das gebeugte Verb ganz am Ende."};
+TIPS.r8 = {A:"Komma vor Nebensätzen (weil, dass, wenn …), vor aber und zwischen Aufzählungsgliedern. Kein Komma vor und/oder in einer Aufzählung. Ein Satzglied allein bekommt kein Komma.",
+  B:"Frag dich: Ist es ein Nebensatz? Eine Aufzählung? Ein Relativsatz? Steht es bei der wörtlichen oder indirekten Rede?",
+  C:"Haupt- und Nebensatz trennt ein Komma. Ein Relativsatz in der Mitte bekommt zwei Kommas. Wörtliche Rede: Begleitsatz vorn → Doppelpunkt; Begleitsatz hinten → „…“, sagt …"};
+CARDS.r6 = `<h3>📘 Satzglieder</h3><table><tr><th>Frage</th><th>Satzglied</th><th>Beispiel</th></tr>
+<tr><td>Wer oder was?</td><td>Subjekt</td><td><mark>Der Trainer</mark> lobt das Team.</td></tr>
+<tr><td>Was tut …?</td><td>Prädikat</td><td>Der Trainer <mark>lobt</mark> das Team.</td></tr>
+<tr><td>Wen oder was?</td><td>Akkusativobjekt</td><td>Der Trainer lobt <mark>das Team</mark>.</td></tr>
+<tr><td>Wem?</td><td>Dativobjekt</td><td>Ich helfe <mark>meinem Bruder</mark>.</td></tr>
+<tr><td>Wann?</td><td>adv. Best. der Zeit</td><td><mark>Am Montag</mark> beginnt das Praktikum.</td></tr>
+<tr><td>Wo?</td><td>adv. Best. des Ortes</td><td>Wir treffen uns <mark>im Park</mark>.</td></tr>
+<tr><td>Wie?</td><td>adv. Best. der Art und Weise</td><td>Sie arbeitet <mark>sorgfältig</mark>.</td></tr>
+<tr><td>Warum?</td><td>adv. Best. des Grundes</td><td><mark>Wegen des Regens</mark> fällt das Training aus.</td></tr></table>
+<p><b>Umstellprobe:</b> Was nur zusammen verschoben werden kann, ist ein Satzglied. Das Prädikat bleibt auf Position 2.</p>`;
+CARDS.r7 = `<h3>📘 Haupt- und Nebensätze</h3><table><tr><th></th><th>Verb</th><th>Beispiel</th></tr>
+<tr><td>Hauptsatz</td><td>Position 2</td><td>Ich <mark>gehe</mark> nach Hause.</td></tr>
+<tr><td>Nebensatz</td><td>am Ende</td><td>…, weil ich müde <mark>bin</mark>.</td></tr></table>
+<p><b>Satzreihe</b> = Hauptsatz + Hauptsatz (und, aber, oder, denn, sondern)</p>
+<p><b>Satzgefüge</b> = Hauptsatz + Nebensatz (weil, dass, ob, wenn, obwohl, nachdem, der/die/das)</p>
+<p>⚠️ <b>denn</b> leitet keinen Nebensatz ein: Ich lerne, denn ich <mark>habe</mark> morgen eine Probe.</p>`;
+CARDS.r8 = `<h3>📘 Kommasetzung</h3><table><tr><th>Regel</th><th>Beispiel</th></tr>
+<tr><td>Haupt- und Nebensatz</td><td>Ich komme mit<mark>,</mark> wenn ich Zeit habe.</td></tr>
+<tr><td>Aufzählung (nicht vor und/oder)</td><td>Brot<mark>,</mark> Milch und Käse</td></tr>
+<tr><td>vor aber</td><td>Ich bin müde<mark>,</mark> aber ich komme.</td></tr>
+<tr><td>Relativsatz in der Mitte</td><td>Der Mann<mark>,</mark> der dort steht<mark>,</mark> ist mein Onkel.</td></tr>
+<tr><td>Begleitsatz vorn</td><td>Lea sagt<mark>:</mark> „Ich komme mit.“</td></tr>
+<tr><td>Begleitsatz hinten</td><td>„Ich komme mit“<mark>,</mark> sagt Lea.</td></tr></table>`;
+
+/* Basis: Auswahl statt Eintippen (richtige Antwort + ein falsches Wort) */
+const BO = {ging:"gehte",spielten:"spielen",schrieb:"schreibte",kam:"kommte",lachtet:"lachten",
+  hatten:"haben",hatte:"hat",waren:"hatten",werde:"wird",werden:"werdet",
+  sei:"ist",habe:"hat",komme:"kommt",wisse:"weiß",könne:"kann"};
+
+/* ---------- Hilfen ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now = new Date();
+const dayNo = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+const dateTxt = now.toLocaleDateString("de-DE", {weekday:"short", day:"2-digit", month:"2-digit", year:"numeric"});
+$("today").textContent = "📅 " + dateTxt;
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const shuffle = (a, r = Math.random) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<span class="hl">$1</span>');
+const norm = s => s.trim().toLowerCase().replace(/[.!?,;]/g, "").replace(/\s+/g, " ");
+const LV = {B:{g:"R",n:"🌱 Lernweg A"},M:{g:"R",n:"🚀 Lernweg B"},D:{g:"D",n:"🌍 DaZ"}};
+const SLOTS = ["A","B","C"];
+
+/* ---------- Gespeicherter Lernstand (nur in diesem Browser) ---------- */
+const KEY = "g10state";
+let ST = {lv:"M", days:{}, weak:{}, hist:{}, tasks:0};
+try { const raw = localStorage.getItem(KEY); if (raw) ST = Object.assign(ST, JSON.parse(raw)); else { const o = localStorage.getItem("g10lv"); if (o) ST.lv = o; } } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+let lv = LV[ST.lv] ? ST.lv : "M", topic = null, items = [], idx = 0, extraMode = false, CHECK = false, freeMode = false;
+
+/* Wochenplan: Start am Montag, 7.12.2026. Ferienwochen werden übersprungen
+   (Bayern 2026/27: Weihnachten, Fasching, Ostern, Pfingsten). Freitag = Wochen-Check. */
+const START = Math.floor(Date.UTC(2026, 11, 7) / 864e5);
+const HOLI = [[2026,11,28],[2027,0,4],[2027,1,8],[2027,2,22],[2027,2,29],[2027,4,17],[2027,4,24]].map(([y,m,d]) => Math.floor(Date.UTC(y, m, d) / 864e5));
+const wd = (now.getDay() + 6) % 7; /* 0 = Montag … 6 = Sonntag */
+const monday = dayNo - wd;
+function weekIdx() { let c = 0; for (let m = START; m <= monday; m += 7) if (!HOLI.includes(m)) c++; return Math.max(0, c - 1); }
+const open = g => T.filter(x => x.g === g && !x.locked);
+function plan(g) {
+  const list = open(g), n = list.length, i = weekIdx();
+  const focus = list[i % n], allowed = i < n ? list.slice(0, i + 1) : list;
+  if (wd === 4) return {tp:Object.assign({}, MIX[g], {t:"Wochen-Check"}), allowed, fri:true};
+  return {tp:focus, allowed, fri:false};
+}
+const DAYS = ["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
+const tName = id => (T.find(t => t.id === id) || {}).t || "";
+
+/* ---------- Fehlertraining: falsch oder mit Hilfe gelöste Aufgabentypen kommen nach 1, 3, 7, 14 Tagen wieder ---------- */
+const GAPS = [1, 3, 7, 14];
+function dueWeak(g) {
+  const ok = open(g).map(t => t.id);
+  return Object.entries(ST.weak).filter(([k, w]) => ok.includes(k.split("|")[0]) && w.due <= dayNo).sort((a, b) => a[1].due - b[1].due);
+}
+function record(it) {
+  const key = it.tid + "|" + it.k, w = ST.weak[key];
+  if (it.st === "no") ST.weak[key] = {lvl:0, due:dayNo + 1, n:it.n};
+  else if (it.st === "help") ST.weak[key] = {lvl:w ? w.lvl : 0, due:dayNo + 1, n:it.n};
+  else if (w) { w.lvl++; if (w.lvl >= GAPS.length) delete ST.weak[key]; else w.due = dayNo + GAPS[w.lvl]; }
+  const h = ST.hist[it.tid] = (ST.hist[it.tid] || []);
+  h.push(it.st === "ok" ? 2 : it.st === "help" ? 1 : 0); if (h.length > 12) h.shift();
+  ST.tasks++; save();
+}
+
+/* Lernstand pro Thema: beruht auf den letzten bis zu 8 Aufgaben, „sicher“ erst ab 6 Aufgaben */
+function level(id) {
+  const h = (ST.hist[id] || []).slice(-8);
+  if (!h.length) return ["⚪", "Noch nicht trainiert", 0];
+  const self = h.filter(x => x === 2).length / h.length;
+  if (h.length >= 6 && self >= 0.8) return ["🟢", "Sicher", 3];
+  if (self < 0.5) return ["🟠", "Weiter üben", 1];
+  return ["🟡", "Auf dem richtigen Weg", 2];
+}
+
+/* ---------- Startseite ---------- */
+function renderTopics() {
+  const g = LV[lv].g, pl = plan(g), due = dueWeak(g);
+  const dtxt = DAYS[wd] + ", " + now.toLocaleDateString("de-DE", {day:"numeric", month:"long"});
+  const holiday = HOLI.includes(monday) || wd > 4, doneToday = ST.days[dayNo];
+  $("todayCard").innerHTML = `<div class="day">📅 ${esc(dtxt)}${holiday ? " · heute ist frei – du kannst freiwillig üben" : ""}</div>`
+    + (pl.fri ? `<div class="foc">🏁 Wochen-Check</div><p>8 gemischte Aufgaben ohne Tipps. Die Lösungen siehst du am Ende.</p>`
+              : `<div class="foc">🎯 ${esc(pl.tp.t)}</div><p>Aufgaben zu diesem Thema und zur Wiederholung.${due.length ? ` 🔁 Heute dabei: ${Math.min(2, due.length)} Aufgabe${due.length > 1 ? "n" : ""} aus deinem Fehlertraining.` : ""}</p>`)
+    + (doneToday ? `<p class="donep">✅ Heute schon erledigt! Du kannst trotzdem noch einmal üben.</p>` : "")
+    + `<button class="btn" id="go">▶ ${pl.fri ? "Wochen-Check starten" : "Training starten"}</button>`;
+  $("go").addEventListener("click", () => { freeMode = false; start(pl.tp, false, pl.allowed, pl.fri); });
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lv === lv));
+  /* Woche */
+  $("week").innerHTML = DAYS.slice(0, 5).map((d, i) => {
+    const day = ST.days[monday + i], fut = i > wd;
+    const ic = day ? (day.check ? "🏆" : "✅") : fut ? "·" : "⬜";
+    return `<div class="wday${i === wd ? " now" : ""}"><small>${d.slice(0, 2)}</small><span>${ic}</span></div>`;
+  }).join("");
+  const nd = Object.keys(ST.days).length, nc = Object.values(ST.days).filter(d => d.check).length;
+  $("tally").textContent = nd ? `${nd} Trainingstag${nd > 1 ? "e" : ""} · ${ST.tasks} Aufgaben · ${nc} Wochen-Check${nc === 1 ? "" : "s"}` : "Dein erstes Training wartet auf dich.";
+  /* Lernstand */
+  $("levels").innerHTML = open(g).map(t => { const [ic, txt] = level(t.id); return `<div class="lvrow"><span>${esc(t.t)}</span><b>${ic} ${esc(txt)}</b></div>`; }).join("")
+    + `<p class="muted" style="margin:10px 0 0">„Sicher“ zeigt sich erst nach mehreren Aufgaben, die du ohne Hilfe gelöst hast. Der Lernstand ist nur auf diesem Gerät gespeichert.</p>`;
+  /* Bibliothek */
+  $("lib").innerHTML = open(g).map(t => `<details class="libitem"><summary>📘 ${esc(t.t)}</summary><div class="mk">${CARDS[t.id]}<button class="hbtn spk" data-say-card="${t.id}">🔊 Vorlesen</button></div></details>`).join("");
+  /* Freies Üben */
+  const list = open(g).concat([MIX[g]]);
+  $("topics").innerHTML = list.map(x => `<button class="topic" data-id="${x.id}"><span class="wk">${x.id.endsWith("m") ? "🔀" : "📘"}</span><span><b>${esc(x.id.endsWith("m") ? "Alles gemischt" : x.t)}</b><small>${esc(x.id.endsWith("m") ? "Alle Themen" : x.sub)}</small></span></button>`).join("");
+}
+
+/* ---------- Aufgaben zusammenstellen ----------
+   Normal: 4 Schwerpunkt + 4 Wiederholung. Mit fälligem Fehlertraining: 3 Schwerpunkt + bis zu 2 Fehlertraining + Rest Wiederholung.
+   Die Wiederholung nimmt nur Themen bis zur aktuellen Woche. Gleiche Grundaufgaben für alle am selben Tag. */
+function pick(tp, extra, allowedIn, check) {
+  const pool = open(tp.g);
+  const r = rng(extra ? Math.floor(Math.random() * 1e9) : dayNo * 7919 + tp.id.charCodeAt(0) * 31 + tp.id.charCodeAt(1));
+  const out = [];
+  const slotsOf = t => SLOTS.concat(t.P ? ["P"] : [], t.L ? ["L"] : []);
+  const has = (t, k, n) => out.some(o => o.tid === t.id && o.k === k && o.n === n);
+  const push = (t, k, n, tag) => out.push(Object.assign({k, n, tid:t.id, tag}, t[k][n]));
+  const add = (t, k, tag) => { for (let i = 0; i < 40; i++) { const n = Math.floor(r() * t[k].length); if (!has(t, k, n)) { push(t, k, n, tag); return true; } } return false; };
+  const rk = t => { const sl = slotsOf(t); return sl[Math.floor(r() * sl.length)]; };
+  const isMix = tp.id.endsWith("m");
+  const allowed = allowedIn || (isMix ? pool : pool.slice(0, pool.indexOf(tp) + 1));
+  /* Fehlertraining: ein anderer Satz desselben Aufgabentyps */
+  const due = check ? [] : dueWeak(tp.g).slice(0, 2);
+  due.forEach(([key, w]) => {
+    const [tid, k] = key.split("|"), t = T.find(x => x.id === tid);
+    if (!t || !t[k]) return;
+    const cand = t[k].map((_, n) => n).filter(n => n !== w.n && !has(t, k, n));
+    if (cand.length) push(t, k, cand[Math.floor(r() * cand.length)], "err");
+  });
+  if (!isMix) {
+    const nf = out.length ? 3 : 4;
+    const fs = [].concat(tp.L ? ["L"] : [], tp.P ? ["P"] : []);
+    shuffle(SLOTS, r).forEach(k => { if (fs.length < nf) fs.push(k); });
+    while (fs.length < nf) fs.push(rk(tp));
+    fs.slice(0, nf).forEach(k => add(tp, k, "focus"));
+  }
+  const withP = allowed.filter(t => t.P);
+  if (withP.length && !out.some(o => o.k === "P")) add(withP[Math.floor(r() * withP.length)], "P", "mix");
+  let guard = 0;
+  while (out.length < 8 && guard++ < 200) { const t = allowed[Math.floor(r() * allowed.length)]; add(t, rk(t), "mix"); }
+  return shuffle(out);
+}
+
+let allowedNow = null;
+function start(tp, extra, allowed, check) {
+  topic = tp; extraMode = extra; CHECK = !!check && !extra; allowedNow = allowed || null;
+  items = pick(tp, extra, allowedNow, CHECK); idx = 0;
+  items.forEach(it => { it.tries = 0; it.tip = false; it.st = ""; it.your = ""; });
+  $("start").hidden = true; $("result").hidden = true; $("quiz").hidden = false;
+  show();
+}
+
+function dots() {
+  $("dots").innerHTML = items.map((it, i) => `<span class="dot ${CHECK && it.st ? "done" : it.st || (i === idx ? "now" : "")}"></span>`).join("");
+}
+function options(it) {
+  if (it.inp) return lv === "B" && BO[it.inp[0]] ? [it.inp[0], BO[it.inp[0]]] : null;
+  return it.o;
+}
+const rightOf = it => it.parts ? it.parts.filter(p => typeof p !== "string").map(p => p.a[0]).join(" · ") : it.pz ? it.pz.join(" ") : it.inp ? it.inp[0] : it.o[0];
+
+/* ---------- Vorlesen (Sprachausgabe des Browsers) ---------- */
+const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+const clean = s => String(s).replace(/\[\[(.+?)\]\]/g, "$1").replace(/_{2,}|▢/g, " … Lücke … ").replace(/[„“]/g, "");
+function say(text) {
+  if (!canSpeak) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean(text));
+    u.lang = "de-DE"; u.rate = 0.9;
+    const v = speechSynthesis.getVoices().find(x => /^de/i.test(x.lang)); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+const spk = t => canSpeak ? `<button class="hbtn spk" data-say="${esc(t)}" aria-label="Vorlesen">🔊</button>` : "";
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-say],[data-say-card]"); if (!b) return;
+  if (b.dataset.sayCard) { const d = document.createElement("div"); d.innerHTML = CARDS[b.dataset.sayCard]; say(d.textContent); }
+  else say(b.dataset.say);
+});
+const itemText = it => [it.q, it.s || "", it.parts ? it.parts.map(p => typeof p === "string" ? p : " … Lücke " + (p.h || "") + " … ").join("") : "", it.o && !it.pz ? "Antworten: " + it.o.join(". ") : ""].join(". ");
+
+/* ---------- Aufgabe anzeigen ---------- */
+function show() {
+  const it = items[idx], opts = options(it);
+  const k = $("kind");
+  const lab = CHECK ? "🏁 Wochen-Check" : it.tag === "focus" ? "🎯 Schwerpunkt" : it.tag === "err" ? "🔁 Dein Fehlertraining" : "🔀 Wiederholung";
+  k.textContent = lab + "  ·  " + (idx + 1) + " von " + items.length;
+  k.className = "kind" + (it.tag === "focus" && !CHECK ? "" : it.tag === "err" && !CHECK ? " err" : " mix");
+  dots();
+  let h = `<div class="qrow"><div class="q">${esc(it.q)}</div>${spk(itemText(it))}</div>`;
+  if (it.parts) {
+    if (it.s) h += `<div class="ex">${esc(it.s)}</div>`;
+    let gi = 0;
+    h += `<div class="lt">` + it.parts.map(p => typeof p === "string" ? esc(p) : `<input data-g="${gi++}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lücke ${gi}">${p.h ? ` <span class="h">${esc(p.h)}</span>` : ""}`).join("") + `</div><div class="pzbtns"><button class="btn" id="ltCheck">${CHECK ? "Speichern" : "Prüfen"}</button></div>`;
+  } else if (it.s) h += `<div class="s">${fmt(it.s)}</div>`;
+  if (it.parts) {} else if (it.pz) {
+    const tiles = it.pz.concat(lv !== "B" && it.x ? it.x : []);
+    it.tiles = shuffle(tiles.map((t, i) => ({t, i})));
+    h += `<div class="pzlab">Dein Satz:</div><div class="pzline" id="pzAns"></div><div class="pzbank" id="pzBank"></div><div class="pzbtns"><button class="btn" id="pzCheck">${CHECK ? "Speichern" : "Prüfen"}</button><button class="btn alt" id="pzReset">↺ Neu</button></div>`;
+  } else if (opts) h += `<div class="opts">` + shuffle(opts).map(o => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("") + `</div>`;
+  else h += `<form class="inrow" id="f"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Wort eintippen" aria-label="Antwort"><button class="btn">${CHECK ? "Speichern" : "Prüfen"}</button></form>`;
+  h += `<div id="tipbox"></div>` + (CHECK ? `<p class="muted" style="margin-top:14px">🏁 Wochen-Check: kein Tipp, ein Versuch. Die Lösungen kommen am Ende.</p>` : `<div class="helps" id="helps"><button class="hbtn" id="tipBtn">💡 Tipp</button><button class="hbtn" id="mkBtn">📘 Merkkarte</button></div>`) + `<div id="mkbox"></div><div id="fb"></div>`;
+  $("qbox").innerHTML = h;
+  if (!CHECK) {
+    $("tipBtn").addEventListener("click", () => showTip(it, false));
+    $("mkBtn").addEventListener("click", () => {
+      const box = $("mkbox");
+      if (box.innerHTML) { box.innerHTML = ""; return; }
+      it.tip = true;
+      box.innerHTML = `<div class="mk">${CARDS[it.tid]}<button class="hbtn spk" data-say-card="${it.tid}">🔊 Vorlesen</button></div>`;
+    });
+  }
+  const retry = () => !CHECK && it.tries === 0;
+  if (it.parts) {
+    const gaps = it.parts.filter(p => typeof p !== "string");
+    const ins = [...$("qbox").querySelectorAll(".lt input")];
+    ins[0].focus();
+    $("ltCheck").addEventListener("click", () => {
+      if (ins.some(x => !x.value.trim())) { ins.find(x => !x.value.trim()).focus(); return; }
+      it.your = ins.map(x => x.value.trim()).join(" · ");
+      let all = true;
+      ins.forEach((x, i) => {
+        if (x.disabled) return;
+        const ok = gaps[i].a.map(norm).includes(norm(x.value));
+        if (ok) { if (!CHECK) { x.classList.remove("nog"); x.classList.add("okg"); x.disabled = true; } if (!gaps[i].a.includes(x.value.trim())) it.caseNote = true; }
+        else { if (!CHECK) x.classList.add("nog"); all = false; }
+      });
+      if (all) return done(it, true);
+      if (retry()) { it.tries = 1; showTip(it, true); const w = ins.find(x => !x.disabled); w.select(); w.focus(); }
+      else { if (!CHECK) ins.forEach((x, i) => { if (!x.disabled) { x.value = gaps[i].a[0]; x.disabled = true; } }); done(it, false); }
+    });
+  } else if (it.pz) {
+    let placed = [];
+    const draw = () => {
+      $("pzAns").innerHTML = placed.map(j => `<button class="tile" data-j="${j}">${esc(it.tiles[j].t)}</button>`).join("");
+      $("pzBank").innerHTML = it.tiles.map((x, j) => placed.includes(j) ? "" : `<button class="tile" data-j="${j}">${esc(x.t)}</button>`).join("");
+    };
+    draw();
+    $("pzBank").addEventListener("click", ev => { const b = ev.target.closest(".tile"); if (!b || b.disabled) return; placed.push(+b.dataset.j); draw(); });
+    $("pzAns").addEventListener("click", ev => { const b = ev.target.closest(".tile"); if (!b || b.disabled) return; placed = placed.filter(j => j !== +b.dataset.j); draw(); });
+    $("pzReset").addEventListener("click", () => { placed = []; draw(); });
+    $("pzCheck").addEventListener("click", () => {
+      if (!placed.length) return;
+      const said = placed.map(j => it.tiles[j].t).join(" ");
+      it.your = said;
+      const okList = [it.pz].concat(it.alt || []).map(a => a.join(" "));
+      if (okList.includes(said)) return done(it, true);
+      if (retry()) { it.tries = 1; showTip(it, true); placed = []; draw(); }
+      else done(it, false);
+    });
+  } else if (opts) {
+    $("qbox").querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+      it.your = b.dataset.o;
+      if (b.dataset.o === rightOf(it)) return done(it, true, b);
+      if (!CHECK) { b.classList.add("wrong"); b.disabled = true; }
+      const left = [...$("qbox").querySelectorAll(".opt:not(:disabled)")].length;
+      if (retry() && left >= 2) { it.tries = 1; showTip(it, true); }
+      else done(it, false, b);
+    }));
+  } else {
+    const inp = $("ans"); inp.focus();
+    $("f").addEventListener("submit", ev => {
+      ev.preventDefault();
+      if (!inp.value.trim()) return;
+      it.your = inp.value.trim();
+      if (it.inp.map(norm).includes(norm(inp.value))) { if (!it.inp.includes(inp.value.trim())) it.caseNote = true; return done(it, true); }
+      if (retry()) { it.tries = 1; showTip(it, true); inp.value = ""; inp.focus(); }
+      else done(it, false);
+    });
+  }
+}
+
+function showTip(it, afterError) {
+  it.tip = true;
+  const tb = $("tipBtn"); if (tb) tb.disabled = true;
+  const t = TIPS[it.tid][it.k];
+  $("tipbox").innerHTML = `<div class="tip"><div class="qrow"><b>${afterError ? "🤔 Noch nicht ganz. Hier ist ein Tipp:" : "💡 Tipp:"}</b>${spk(t)}</div>${esc(t)}${afterError ? "<br><b style='margin-top:6px'>Versuch es noch einmal!</b>" : ""}</div>`;
+}
+
+function done(it, ok, btn) {
+  it.st = ok ? (it.tries === 0 && !it.tip ? "ok" : "help") : "no";
+  record(it);
+  $("qbox").querySelectorAll(".opt,.tile,#pzCheck,#pzReset,#ltCheck,.lt input,#f input,#f button").forEach(x => x.disabled = true);
+  const hp = $("helps"); if (hp) hp.remove();
+  $("tipbox").innerHTML = "";
+  dots();
+  const nxt = `<div class="next"><button class="btn" id="nx">${idx < items.length - 1 ? "Weiter →" : "Ergebnis"}</button></div>`;
+  if (CHECK) {
+    if (btn) btn.classList.add("picked");
+    $("fb").innerHTML = `<div class="fb neutral"><b>✔ Antwort gespeichert</b>Die Lösung siehst du am Ende.</div>` + nxt;
+  } else {
+    $("qbox").querySelectorAll(".opt").forEach(x => { if (x.dataset.o === rightOf(it)) x.classList.add("right"); });
+    const head = it.st === "ok" ? "✅ Richtig!" : it.st === "help" ? "✅ Richtig – mit Hilfe geschafft!" : "📝 Das war knifflig. Richtig ist: " + esc(rightOf(it));
+    $("fb").innerHTML = `<div class="fb ${it.st}"><div class="qrow"><b>${head}</b>${spk((it.st === "no" ? "Richtig ist: " + rightOf(it) + ". " : "") + it.e)}</div>${esc(it.e)}${ok && it.caseNote ? "<br>✏️ Achte auf Groß- und Kleinschreibung." : ""}${it.st !== "ok" ? "<br>🔁 Diese Art von Aufgabe kommt in deinem Fehlertraining wieder." : ""}</div>` + nxt;
+  }
+  $("nx").focus();
+  $("nx").addEventListener("click", () => { idx++; if (idx < items.length) show(); else finish(); });
+}
+
+/* ---------- Auswertung ---------- */
+function finish() {
+  $("quiz").hidden = true; $("result").hidden = false;
+  const n = items.length, c = s => items.filter(i => i.st === s).length;
+  const ok = c("ok"), help = c("help"), no = c("no");
+  if (!extraMode) { const d = ST.days[dayNo] || {}; ST.days[dayNo] = {check:d.check || CHECK, ok, help, no}; save(); }
+  $("rmsg").textContent = ok + help === n ? "🌟 Super, alles richtig!" : ok + help >= n - 2 ? "👍 Gut gemacht!" : ok + help >= n / 2 ? "🙂 Du bist auf dem richtigen Weg!" : "💪 Dranbleiben – morgen klappt es besser!";
+  $("rscore").innerHTML = `<div class="tri"><div class="t1"><b>${ok}</b><span>🟢 selbstständig</span></div><div class="t2"><b>${help}</b><span>🟡 mit Hilfe</span></div><div class="t3"><b>${no}</b><span>🟠 noch üben</span></div></div>`;
+  /* nächstes Lernziel: Thema mit den meisten Fehlern heute */
+  const miss = {};
+  items.forEach(i => { if (i.st !== "ok") miss[i.tid] = (miss[i.tid] || 0) + (i.st === "no" ? 2 : 1); });
+  const worst = Object.entries(miss).sort((a, b) => b[1] - a[1])[0];
+  $("goal").innerHTML = worst ? `<b>🎯 Dein nächstes Lernziel:</b> Übe noch einmal <b>${esc(tName(worst[0]))}</b>. Schau dir dazu die Merkkarte in der Bibliothek an.` : `<b>🎯 Weiter so!</b> Heute hast du alles selbstständig gelöst.`;
+  $("ticket").innerHTML = [["Datum", dateTxt], ["Lernweg", LV[lv].n], [CHECK ? "Art" : topic.id.endsWith("m") ? "Training" : "Schwerpunkt", CHECK ? "🏁 Wochen-Check" : topic.t], ["Runde", extraMode ? "⭐ Extra-Runde" : CHECK ? "Wochen-Check" : "Tagestraining"], ["Ergebnis", `🟢 ${ok} · 🟡 ${help} · 🟠 ${no}`]]
+    .map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("");
+  $("solutions").innerHTML = CHECK ? `<h3>Lösungen</h3>` + items.map((i, j) => `<div class="sol ${i.st}"><b>${j + 1}. ${i.st === "ok" ? "🟢" : "🟠"} ${esc(i.q)}</b>${i.s ? `<div>${fmt(i.s)}</div>` : ""}<div>Deine Antwort: ${esc(i.your || "–")}</div>${i.st !== "ok" ? `<div>Richtig: <b>${esc(rightOf(i))}</b></div>` : ""}<div class="muted">${esc(i.e)}</div></div>`).join("") : "";
+  $("extra").focus();
+}
+
+/* ---------- Ereignisse ---------- */
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  lv = b.dataset.lv; ST.lv = lv; save(); renderTopics();
+}));
+$("topics").addEventListener("click", ev => {
+  const b = ev.target.closest(".topic"); if (!b) return;
+  const g = LV[lv].g; freeMode = true;
+  start(T.find(x => x.id === b.dataset.id) || MIX[g], false);
+});
+$("extra").addEventListener("click", () => start(topic, true, allowedNow, false));
+$("back").addEventListener("click", () => { if (canSpeak) speechSynthesis.cancel(); $("result").hidden = true; $("start").hidden = false; renderTopics(); window.scrollTo(0, 0); });
+renderTopics();
+}
+</script>
+</body>
+</html>
