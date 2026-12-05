@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tägliche Nachrichten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, ruhig, klar. Wie eine freundliche Lehrerin, nicht wie ein Kinderprogramm.
+   IDEA: ein eigenes Erklärvideo-Studio: Moderator Tom erzählt, Bilder bewegen sich, Untertitel laufen mit.
+   PICTURE: der Fernseher mit bewegten Szenen pro Thema; jedes Thema hat ein eigenes kleines Video.
+   COLOUR and TYPE: warmes Weiß, tiefes Tinten-Lila, je Rubrik eine kräftige Farbe. Fredoka für Titel, Atkinson Hyperlegible für Text.
+   LAYOUT: Kopf, großer Fernseher, Rubriken mit Karten, Themen-Video mit 3 Stufen, Links zu Kinder-Nachrichten. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8ee,#16142a);--ink:light-dark(#1f1a3a,#f6f0e6);--soft:light-dark(#6b6488,#b9b2d6);
+--card:light-dark(#ffffff,#221f3d);--line:light-dark(#eadfce,#34305a);
+--tv:#1f1a3a;--welt:#2f7de1;--deutschland:#e8a400;--region:#d9485f;--wissen:#1f9d6b;--sport:#f06a2a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Atkinson Hyperlegible",sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--welt);outline-offset:3px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+header h1{font-size:clamp(34px,6vw,52px)}
+.date{font-size:17px;color:var(--soft)}.date b{color:var(--ink)}
+/* Fernseher und Bühne */
+.tv{background:var(--tv);border-radius:28px;padding:14px;box-shadow:0 14px 0 -4px light-dark(#e6d7c2,#0c0b18);max-width:920px;margin:0 auto;position:relative}
+.stage{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--c,#2a2450);color:#fff;transition:background .6s;isolation:isolate}
+.stage.lite{color:var(--tv)}
+@media(max-width:600px){.stage{aspect-ratio:3/4}}
+.bg i{position:absolute;border-radius:50%;background:rgba(255,255,255,.13);z-index:-1;animation:float 9s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:46%;aspect-ratio:1;left:-12%;top:-20%}
+.bg i:nth-child(2){width:30%;aspect-ratio:1;right:-8%;bottom:-14%;animation-duration:7s}
+.bg i:nth-child(3){width:12%;aspect-ratio:1;right:22%;top:10%;animation-duration:5s}
+@keyframes float{to{transform:translate(6%,8%) scale(1.08)}}
+.scene{position:absolute;left:4%;top:9%;width:46%;height:62%;display:grid;place-items:center}
+.hero{width:min(80%,250px);animation:enter .8s cubic-bezier(.2,1.4,.4,1) both}
+.hero svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 0 rgba(0,0,0,.22))}
+@keyframes enter{from{transform:translateY(40%) scale(.4) rotate(-12deg);opacity:0}}
+.fx{position:absolute;inset:0;pointer-events:none}
+.fx span{position:absolute;left:var(--x);top:-12%;width:var(--s,18px);height:var(--s,18px);border-radius:50%;background:var(--k,#fff);animation:var(--a,fall) var(--d,2.6s) linear var(--w,0s) infinite;opacity:0}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translateY(560%) rotate(320deg);opacity:0}}
+@keyframes rise{0%{top:100%;opacity:0}15%{opacity:.9}100%{top:-10%;opacity:0;transform:translateX(20px)}}
+@keyframes ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.fx .rg{left:calc(50% - 60px);top:calc(50% - 60px);width:120px;height:120px;background:none;border:5px solid #fff;animation:ring 2.4s ease-out var(--w) infinite}
+.a-atom .hero svg{animation:spin 10s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.a-ball .hero{animation:enter .8s both,bounce 1.1s cubic-bezier(.3,0,.6,1) .8s infinite alternate}
+@keyframes bounce{from{transform:translateY(-28%)}to{transform:translateY(8%) scaleY(.93)}}
+.a-virus .hero svg{animation:wob 2.2s ease-in-out infinite}@keyframes wob{50%{transform:rotate(14deg) scale(1.06)}}
+.a-geld .hero svg,.a-tonne .hero svg{animation:shake 2.6s ease-in-out 1s infinite}@keyframes shake{0%,80%,100%{transform:none}85%{transform:rotate(-6deg)}90%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}
+.a-politik .hero svg,.a-stiefel .hero svg{animation:nod 2s ease-in-out infinite}@keyframes nod{50%{transform:translateY(-6%)}}
+.drone{position:absolute;top:6%;width:30%;left:-30%;animation:fly 5s ease-in-out .6s infinite}
+@keyframes fly{0%{left:-30%}45%{left:40%;transform:translateY(10%)}55%{left:40%}100%{left:110%;transform:translateY(-20%)}}
+.host{position:absolute;right:3%;bottom:0;width:15%;min-width:74px;z-index:2}
+.host svg{display:block;width:100%;height:auto}
+.host .mouth{transform-origin:50px 63px;transform:scaleY(.25);transition:transform .1s}
+.stage.talk .host .mouth{animation:talk .28s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.host .eyes{animation:blink 4s infinite;transform-origin:50px 46px}@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.stage.talk .host{animation:sway 1.6s ease-in-out infinite}@keyframes sway{50%{transform:rotate(-3deg)}}
+.cap{position:absolute;right:20%;left:52%;top:12%;bottom:14%;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.cap .tag{align-self:flex-start;font-size:14px;font-weight:700;padding:3px 12px;border-radius:99px;background:#fff;color:var(--tv)}
+.cap h2{font-size:clamp(20px,3.2vw,34px)}
+.cap h2 span{display:inline-block;animation:wordin .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*110ms + .3s)}
+@keyframes wordin{from{transform:translateY(60%);opacity:0}}
+.sub{position:absolute;left:3%;right:20%;bottom:4%;background:rgba(20,16,44,.78);color:#fff;border-radius:14px;padding:10px 16px;font-size:clamp(16px,2.1vw,22px);line-height:1.4;min-height:2.2em}
+.sub:empty{display:none}
+.sub span{opacity:.55;transition:opacity .15s,color .15s}.sub span.on{opacity:1}.sub span.now{color:#ffd23f;opacity:1}
+@media(max-width:600px){
+ .scene{left:0;right:0;width:100%;top:7%;height:36%}.hero{width:min(46%,170px)}
+ .cap{left:6%;right:6%;top:44%;bottom:auto;align-items:center;text-align:center}.cap .tag{align-self:center}
+ .sub{right:24%;left:3%;bottom:3%;font-size:16px}.host{width:22%}}
+.bars{position:absolute;top:10px;left:14px;right:14px;display:flex;gap:5px;z-index:3}
+.bars i{flex:1;height:5px;border-radius:5px;background:rgba(255,255,255,.35);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.start{position:absolute;inset:0;z-index:4;display:grid;place-items:center;align-content:center;gap:12px;background:rgba(31,26,58,.78);border:0;color:#fff;text-align:center;padding:20px}
+.start[hidden]{display:none}
+.start .play{width:92px;height:92px;border-radius:50%;background:#ffd23f;display:grid;place-items:center;box-shadow:0 6px 0 #c79b00}
+.start .play svg{width:40px;margin-left:6px}
+.start span{font-family:Fredoka,sans-serif;font-size:clamp(22px,3.4vw,32px)}.start small{font-size:16px;opacity:.85}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:12px}
+.ctrl button{min-height:46px;padding:8px 18px;border-radius:99px;border:0;background:#3a3366;color:#fff;font-weight:700}
+.ctrl button.main{background:#ffd23f;color:var(--tv)}
+/* Rubriken und Karten */
+.intro{font-size:20px;margin:0 0 6px}.hint{color:var(--soft);margin:0 0 24px}
+.rub{margin-bottom:30px}.rub h2{font-size:28px;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.rub h2 .dot{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--c)}
+.rub h2 .dot svg{width:30px;height:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.card{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px;min-height:96px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--c)}
+.card .ic{flex:none;width:64px;height:64px;border-radius:16px;background:var(--c);display:grid;place-items:center}
+.card .ic svg{width:52px;height:52px}
+.card b{display:block;font-size:19px;line-height:1.25}.card small{color:var(--soft);font-size:15px}
+.card.done{border-style:dashed}.card.done small::after{content:" · angeschaut ✓"}
+/* Themen-Ansicht */
+#lesen{scroll-margin-top:12px}
+.reader{background:var(--card);border-radius:26px;border:3px solid var(--c);overflow:hidden}
+.rtop{background:var(--tv);padding:12px}
+.rtop .stage{aspect-ratio:16/8}
+@media(max-width:600px){.rtop .stage{aspect-ratio:4/5}}
+.levels{display:flex;flex-wrap:wrap;gap:8px;padding:16px clamp(16px,3vw,32px) 0}
+.levels button{min-height:48px;padding:6px 18px;border-radius:14px;border:3px solid var(--line);background:transparent;font-weight:700;text-align:left;line-height:1.2}
+.levels button small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.levels button[aria-selected=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.rbody{padding:18px clamp(16px,3vw,32px) 26px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.rbody{grid-template-columns:1fr}}
+.txt p{margin:0 0 14px;max-width:62ch}
+.txt.daz p{font-size:22px;line-height:1.5;margin-bottom:8px}
+.txt .s{border-radius:6px;transition:background .2s}.txt .s.cur{background:color-mix(in srgb,var(--c) 28%,transparent)}
+.box{border-radius:18px;padding:16px;background:color-mix(in srgb,var(--c) 10%,var(--card));margin-bottom:16px}
+.box h3{font-size:21px;margin-bottom:8px}
+.box dl{margin:0}.box dt{font-weight:700}.box dd{margin:0 0 10px}
+.think{border-left:6px solid var(--c);padding:6px 0 6px 14px;font-weight:700;margin:16px 0}
+.quiz button{display:block;width:100%;min-height:48px;text-align:left;margin:0 0 8px;padding:8px 14px;border-radius:12px;border:3px solid var(--line);background:var(--card);font-weight:700}
+.quiz button.ok{border-color:#1f9d6b;background:color-mix(in srgb,#1f9d6b 18%,var(--card))}
+.quiz button.no{border-color:#d9485f;opacity:.75}
+.fb{font-weight:700;min-height:1.6em}
+.src{font-size:15px;color:var(--soft)}.src a{color:inherit}
+.back{min-height:46px;border-radius:99px;border:3px solid var(--line);background:transparent;padding:6px 18px;font-weight:700;margin:16px 0 0}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.more a{display:block;text-decoration:none;color:inherit;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:16px}
+.more a b{font-family:Fredoka,sans-serif;font-size:22px;display:block}.more a span{color:var(--soft);font-size:16px}
+details{margin-top:24px;color:var(--soft);font-size:16px}summary{cursor:pointer;font-weight:700;min-height:44px}
+.err{padding:30px;text-align:center}.note{font-size:15px;color:#fff;opacity:.8;text-align:center;margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div><h1>Tägliche Nachrichten</h1><div class="date" id="date">Die Nachrichten werden geladen …</div></div>
+  <div class="date" id="stand"></div>
+</div></header>
+
+<section class="band" style="padding-top:0" aria-label="Erklärvideo">
+  <div class="tv">
+    <div id="clip"></div>
+    <div class="ctrl">
+      <button id="prev">Zurück</button>
+      <button id="pause" class="main">Abspielen</button>
+      <button id="next">Weiter</button>
+      <button id="sound">Ton: an</button>
+    </div>
+    <p class="note" id="note">Kein Ton? Lautstärke am Gerät prüfen. Am besten klappt es in Chrome, Edge oder Safari.</p>
+  </div>
+</section>
+
+<main class="band wrap" style="padding-top:8px">
+  <p class="intro"><b>Welches Thema interessiert dich?</b> Tippe auf eine Karte. Dann siehst du ein kleines Erklärvideo.</p>
+  <p class="hint">Jedes Thema gibt es in 3 Stufen: <b>DaZ</b> (ganz einfach), <b>Basis</b> und <b>Experten</b>.</p>
+  <div id="rubs"></div>
+  <section id="lesen" hidden></section>
+</main>
+
+<section class="band wrap">
+  <h2 style="font-size:30px;margin-bottom:14px">Noch mehr Kinder-Nachrichten</h2>
+  <div class="more">
+    <a href="https://www.logo.de/" target="_blank" rel="noopener"><b>logo!</b><span>Kinder-Nachrichten von ZDF und KiKA. Jeden Tag eine neue Sendung als Video.</span></a>
+    <a href="https://www.nachrichtenleicht.de/" target="_blank" rel="noopener"><b>nachrichtenleicht</b><span>Nachrichten in einfacher Sprache vom Deutschlandfunk. Auch zum Anhören.</span></a>
+    <a href="https://www.tagesschau.de/" target="_blank" rel="noopener"><b>tagesschau</b><span>Für Experten: die Nachrichten der ARD, auch als 100-Sekunden-Video.</span></a>
+    <a href="https://www.hanisauland.de/" target="_blank" rel="noopener"><b>HanisauLand</b><span>Politik einfach erklärt, mit großem Lexikon. Von der Bundeszentrale für politische Bildung.</span></a>
+  </div>
+  <details><summary>Für Lehrkräfte: So entsteht diese Seite</summary>
+    <p>Die Texte werden an jedem Schultag früh am Morgen neu geschrieben. Grundlage sind seriöse Quellen wie logo!, nachrichtenleicht, ZDFheute, ORF und Regionalmedien. Montags gibt es die Nachrichten vom Wochenende (Freitag bis Sonntag). Belastende Einzelheiten werden bewusst weggelassen. Die Quellen stehen unter jedem Thema. Die Stimme ist die Sprachausgabe des Geräts und klingt je nach Gerät unterschiedlich; Untertitel laufen immer mit, auch ohne Ton.</p>
+  </details>
+</section>
+
+<script>
+{
+const RUB={welt:{n:"Welt",i:"globus"},deutschland:{n:"Deutschland",i:"flagge"},region:{n:"Neutraubling & Umgebung",i:"haus"},wissen:{n:"Umwelt & Wissen",i:"birne"},sport:{n:"Sport",i:"ball"}};
+const ORDER=["region","deutschland","welt","wissen","sport"];
+const W='#fff',D='#1f1a3a';
+const ICON={
+atom:`<circle cx="60" cy="60" r="11" fill="${W}"/><g fill="none" stroke="${W}" stroke-width="6"><ellipse cx="60" cy="60" rx="46" ry="17"/><ellipse cx="60" cy="60" rx="46" ry="17" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="46" ry="17" transform="rotate(-60 60 60)"/></g>`,
+botschaft:`<path d="M18 50 60 26l42 24z" fill="${W}"/><rect x="22" y="52" width="76" height="8" fill="${W}"/><g fill="${W}"><rect x="28" y="62" width="9" height="30"/><rect x="47" y="62" width="9" height="30"/><rect x="65" y="62" width="9" height="30"/><rect x="83" y="62" width="9" height="30"/></g><rect x="16" y="94" width="88" height="9" rx="2" fill="${W}"/><rect x="58" y="8" width="3" height="20" fill="${W}"/><rect x="61" y="8" width="16" height="4" fill="${D}"/><rect x="61" y="12" width="16" height="4" fill="#e23"/><rect x="61" y="16" width="16" height="4" fill="#fc0"/>`,
+geld:`<rect x="14" y="30" width="80" height="54" rx="9" fill="${W}"/><rect x="14" y="42" width="80" height="10" fill="${D}" opacity=".8"/><rect x="24" y="64" width="26" height="7" rx="3" fill="${D}" opacity=".4"/><circle cx="90" cy="82" r="20" fill="#ffd23f" stroke="${D}" stroke-width="4"/><path d="M96 74a10 10 0 1 0 0 16M80 79h12M80 85h12" stroke="${D}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+politik:`<rect x="18" y="62" width="84" height="40" rx="6" fill="${W}"/><rect x="40" y="56" width="40" height="8" rx="3" fill="${D}"/><path d="M48 20h30v38H48z" fill="${W}" stroke="${D}" stroke-width="4"/><path d="M55 38l6 7 12-14" stroke="#1f9d6b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+virus:`<g stroke="${W}" stroke-width="6" stroke-linecap="round"><path d="M60 14v14M60 92v14M14 60h14M92 60h14M27 27l10 10M83 83l10 10M93 27 83 37M37 83 27 93"/></g><circle cx="60" cy="60" r="30" fill="${W}"/><circle cx="50" cy="52" r="6" fill="${D}" opacity=".3"/><circle cx="68" cy="68" r="8" fill="${D}" opacity=".3"/><circle cx="70" cy="48" r="4" fill="${D}" opacity=".3"/>`,
+stiefel:`<path d="M42 14h30v52l24 10c8 4 10 10 10 18v8H30V14z" fill="#d9485f" stroke="${W}" stroke-width="5" stroke-linejoin="round"/><rect x="36" y="10" width="42" height="14" rx="7" fill="${W}"/><circle cx="56" cy="8" r="7" fill="#ffd23f"/><circle cx="70" cy="6" r="6" fill="#f06a2a"/>`,
+ball:`<circle cx="60" cy="60" r="44" fill="${W}"/><path d="M60 40l17 12-6 20H49l-6-20z" fill="${D}"/><g stroke="${D}" stroke-width="4"><path d="M60 40V17M77 52l21-7M71 72l13 18M49 72 36 90M43 52l-21-7"/></g>`,
+tonne:`<rect x="28" y="34" width="64" height="68" rx="8" fill="#ffd23f" stroke="${W}" stroke-width="5"/><rect x="22" y="22" width="76" height="14" rx="5" fill="#ffd23f" stroke="${W}" stroke-width="5"/><path d="M46 52v36M60 52v36M74 52v36" stroke="${D}" stroke-width="4" opacity=".35" stroke-linecap="round"/><circle cx="38" cy="104" r="7" fill="${D}"/><circle cx="82" cy="104" r="7" fill="${D}"/>`,
+globus:`<circle cx="60" cy="60" r="42" fill="none" stroke="${W}" stroke-width="7"/><path d="M18 60h84M60 18c-22 24-22 60 0 84M60 18c22 24 22 60 0 84" stroke="${W}" stroke-width="6" fill="none"/>`,
+flagge:`<rect x="24" y="14" width="7" height="94" rx="3" fill="${W}"/><rect x="31" y="20" width="66" height="18" fill="${D}"/><rect x="31" y="38" width="66" height="18" fill="#e23"/><rect x="31" y="56" width="66" height="18" fill="#fc0"/>`,
+haus:`<path d="M14 58 60 20l46 38" stroke="${W}" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 54v48h68V54L60 26z" fill="${W}"/><rect x="51" y="72" width="18" height="30" rx="3" fill="${D}"/>`,
+birne:`<path d="M60 14a32 32 0 0 0-18 58c4 3 6 8 6 12h24c0-4 2-9 6-12a32 32 0 0 0-18-58z" fill="${W}"/><rect x="48" y="88" width="24" height="8" rx="3" fill="${W}"/><rect x="51" y="99" width="18" height="7" rx="3" fill="${W}"/>`,
+mikro:`<rect x="42" y="12" width="36" height="58" rx="18" fill="${W}"/><path d="M30 56a30 30 0 0 0 60 0M60 86v20M44 106h32" stroke="${W}" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+hand:`<path d="M48 104V40a8 8 0 0 1 16 0v30-38a8 8 0 0 1 16 0v40-30a8 8 0 0 1 16 0v46c0 20-12 36-34 36s-30-14-38-28l-8-14a8 8 0 0 1 14-8l10 14V24a8 8 0 0 1 16 0" fill="${W}"/>`
+};
+const DRONE=`<svg viewBox="0 0 120 50"><rect x="40" y="18" width="40" height="14" rx="6" fill="${D}"/><path d="M10 14h30M80 14h30" stroke="${D}" stroke-width="5" stroke-linecap="round"/><path d="M25 14v8M95 14v8" stroke="${D}" stroke-width="4"/></svg>`;
+const HOST=`<svg viewBox="0 0 100 130" aria-hidden="true"><path d="M14 130c0-30 16-46 36-46s36 16 36 46z" fill="#ffd23f"/><path d="M42 86l8 14 8-14" fill="#fff"/><circle cx="50" cy="50" r="32" fill="#f3c9a6"/><path d="M18 50c0-22 14-34 32-34s32 12 32 34c-6-10-18-16-32-16S24 40 18 50z" fill="#3b2a4f"/><g class="eyes"><circle cx="39" cy="48" r="4" fill="${D}"/><circle cx="61" cy="48" r="4" fill="${D}"/></g><circle cx="33" cy="58" r="4" fill="#ef8f8f" opacity=".6"/><circle cx="67" cy="58" r="4" fill="#ef8f8f" opacity=".6"/><ellipse class="mouth" cx="50" cy="63" rx="8" ry="6" fill="#8a2b3a"/><rect x="66" y="88" width="9" height="22" rx="4" fill="${D}"/><circle cx="70.5" cy="86" r="8" fill="#555"/></svg>`;
+const svg=(k)=>`<svg viewBox="0 0 120 120" aria-hidden="true">${ICON[k]||ICON.birne}</svg>`;
+const esc=(s)=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=(r)=>`var(--${RUB[r]?r:"wissen"})`;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const $=(id)=>document.getElementById(id);
+const sentences=(t)=>String(t).split(/(?<!\d\.)(?<=[.!?]["“”«»]?)\s+/).map(s=>s.trim()).filter(Boolean);
+let AUD=null;const audioFor=(k)=>{if(!AUD||!AUD[k])return {};const a=new Audio("audio/"+k+".mp3?v="+encodeURIComponent(AUD.stand||""));return {audio:a,times:AUD[k]}};
+let DATA=null,level=store.get("stufe")||"basis";
+
+/* Bewegte Effekte je Bild */
+function fx(icon){
+  const P=(n,a,k,s,d)=>Array.from({length:n},(_,i)=>`<span style="--x:${8+i*(84/n)+(i%2)*5}%;--w:${(i*0.45).toFixed(2)}s;--a:${a};--k:${k};--s:${s}px;--d:${d}s"></span>`).join("");
+  const R=()=>[0,.8,1.6].map(w=>`<span class="rg" style="--w:${w}s"></span>`).join("");
+  switch(icon){
+    case"geld":return P(7,"fall","#ffd23f",22,2.4);
+    case"stiefel":return P(8,"fall","#fff",16,2.2);
+    case"tonne":return P(6,"fall","rgba(255,255,255,.9)",18,2.6);
+    case"virus":return P(8,"rise","rgba(255,255,255,.6)",20,3.2);
+    case"botschaft":return `<div class="drone">${DRONE}</div>`+R();
+    case"politik":return P(6,"rise","#fff",14,3);
+    case"ball":return "";
+    case"atom":return R();
+    default:return R();
+  }
+}
+
+/* Stimme */
+let soundOn=store.get("ton")!=="aus",voice=null;
+const synth=window.speechSynthesis;
+const pickVoice=()=>{try{const v=synth.getVoices().filter(v=>/^de/i.test(v.lang));voice=v.find(v=>/google|anna|petra|helena|katja|neural|natural/i.test(v.name))||v[0]||null}catch(e){}};
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+const stopSpeak=()=>{try{synth&&synth.cancel()}catch(e){}};
+
+/* Player: eine Bühne mit Szenen, Stimme und mitlaufenden Untertiteln */
+let active=null;
+function Player(root,items,o={}){
+  root.innerHTML=`<div class="stage"><div class="bg"><i></i><i></i><i></i></div><div class="scene"></div><div class="cap"></div><div class="host">${HOST}</div><div class="sub" aria-live="polite"></div><div class="bars">${items.map(()=>"<i><b></b></i>").join("")}</div>${o.cover?`<button class="start" aria-label="Video starten"><div class="play"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#1f1a3a"/></svg></div><span>${esc(o.cover)}</span><small>${esc(o.coverSub||"")}</small></button>`:""}</div>`;
+  const st=root.querySelector(".stage"),sc=st.querySelector(".scene"),cap=st.querySelector(".cap"),sub=st.querySelector(".sub"),bars=st.querySelectorAll(".bars b"),cover=st.querySelector(".start");
+  const me={idx:0,playing:false,timers:[],items};
+  const clear=()=>{me.timers.forEach(t=>{clearTimeout(t);clearInterval(t)});me.timers=[];st.classList.remove("talk")};
+  function draw(i,scene){
+    me.idx=Math.max(0,Math.min(items.length-1,i));const it=items[me.idx];
+    st.style.setProperty("--c",it.c);st.classList.toggle("lite",!!it.lite);
+    if(scene!==false||sc.dataset.icon!==it.icon){sc.className="scene a-"+it.icon;sc.dataset.icon=it.icon;sc.innerHTML=`<div class="fx">${fx(it.icon)}</div><div class="hero">${svg(it.icon)}</div>`}
+    if(cap.dataset.t!==it.title){cap.dataset.t=it.title;cap.innerHTML=`${it.tag?`<span class="tag">${esc(it.tag)}</span>`:""}<h2>${it.title.split(/\s+/).map((w,j)=>`<span style="--i:${j}">${esc(w)}</span> `).join("")}</h2>`}
+    sub.innerHTML=it.text.split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(" ");
+    bars.forEach((b,j)=>b.style.width=j<me.idx?"100%":"0");
+    o.onShow&&o.onShow(me.idx);
+  }
+  function mark(n){const w=sub.querySelectorAll("span");w.forEach((s,j)=>{s.classList.toggle("on",j<n);s.classList.toggle("now",j===n)})}
+  function step(){
+    clear();if(!me.playing)return;
+    const it=items[me.idx],words=it.text.split(/\s+/),est=Math.max(2600,it.text.length*72),bar=bars[me.idx];
+    const t0=Date.now();let gotBoundary=false,done=false;
+    me.timers.push(setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/est);if(bar)bar.style.width=p*100+"%";if(!gotBoundary)mark(Math.floor(p*words.length))},100));
+    const fin=()=>{if(done)return;done=true;clear();mark(words.length);if(bar)bar.style.width="100%";if(!me.playing)return;
+      if(me.idx<items.length-1){me.timers.push(setTimeout(()=>{draw(me.idx+1,!o.sameScene);step()},650))}else{me.playing=false;o.onEnd&&o.onEnd()}};
+    const lead=it.title&&me.idx===0||o.readTitle?"":"";
+    if(soundOn&&synth){
+      try{synth.cancel();const u=new SpeechSynthesisUtterance((o.readTitle&&it.title?it.title+". ":"")+it.text);u.lang="de-DE";if(voice)u.voice=voice;u.rate=.9;
+        const off=o.readTitle&&it.title?(it.title+". ").length:0;
+        u.onstart=()=>st.classList.add("talk");
+        u.onboundary=e=>{if(e.name&&e.name!=="word")return;const ci=e.charIndex-off;if(ci<0)return;gotBoundary=true;mark(it.text.slice(0,ci).split(/\s+/).filter(Boolean).length)};
+        u.onend=fin;u.onerror=fin;synth.speak(u);st.classList.add("talk");
+        me.timers.push(setTimeout(()=>{if(!synth.speaking)fin()},est+2500));
+      }catch(e){st.classList.add("talk");me.timers.push(setTimeout(fin,est))}
+    }else{st.classList.add("talk");me.timers.push(setTimeout(fin,est))}
+  }
+  const A=o.audio,TM=o.times;
+  if(A){
+    A.preload="auto";A.muted=!soundOn;
+    const seg=(t)=>{let i=0;for(let j=0;j<TM.length;j++)if(t>=TM[j][0]-0.05)i=j;return i};
+    A.addEventListener("ended",()=>{clear();me.playing=false;mark(9999);bars.forEach(b=>b.style.width="100%");o.onEnd&&o.onEnd()});
+    me.step=()=>{clear();if(!me.playing)return;
+      const s0=TM[me.idx][0];if(A.currentTime<s0-0.1||A.currentTime>(TM[me.idx+1]?TM[me.idx+1][0]:1e9))A.currentTime=s0;
+      A.muted=!soundOn;const pr=A.play();pr&&pr.catch(()=>{me.playing=false;o.onState&&o.onState(false)});
+      me.timers.push(setInterval(()=>{const t=A.currentTime,i=seg(t);if(i!==me.idx)draw(i,!o.sameScene);
+        const [a,b]=TM[me.idx],p=Math.max(0,Math.min(1,(t-a)/(b-a)));const n=items[me.idx].text.split(/\s+/).length;
+        mark(Math.floor(p*n));if(bars[me.idx])bars[me.idx].style.width=p*100+"%";st.classList.toggle("talk",!A.paused&&t<b)},90));
+    };
+  }
+  const run=()=>A?me.step():step();
+  me.play=()=>{if(active&&active!==me)active.pause();active=me;if(cover)cover.hidden=true;if(!me.playing&&me.idx===items.length-1&&me.ended){draw(0)}me.ended=false;me.playing=true;if(A)A.currentTime=TM[me.idx][0];run();o.onState&&o.onState(true)};
+  me.pause=()=>{me.playing=false;clear();stopSpeak();if(A)A.pause();o.onState&&o.onState(false)};
+  me.go=(d)=>{if(cover)cover.hidden=true;draw(me.idx+d,!o.sameScene);if(A)A.currentTime=TM[me.idx][0];if(me.playing)run()};
+  me.restart=()=>{if(A){A.muted=!soundOn;return}if(me.playing)step()};
+  const endCb=o.onEnd;o.onEnd=()=>{me.ended=true;endCb&&endCb()};
+  if(cover)cover.onclick=()=>me.play();
+  draw(0);return me;
+}
+
+/* Hauptclip */
+let clip=null;
+function buildClip(){
+  const items=[{tag:"Heute",title:"Tägliche Nachrichten",text:DATA.intro,icon:"mikro",c:"#ffd23f",lite:true}];
+  DATA.themen.filter(t=>t.clip).forEach(t=>items.push({tag:RUB[t.rubrik]?.n||"",title:t.titel,text:t.clip,icon:t.icon,c:col(t.rubrik)}));
+  items.push({tag:"Jetzt du",title:"Wähle ein Thema!",text:DATA.outro,icon:"hand",c:"#1f9d6b"});
+  clip=Player($("clip"),items,{...audioFor("clip"),cover:"Heute in 60 Sekunden",coverSub:"Antippen zum Starten. Tom erzählt dir die Nachrichten.",
+    onState:p=>$("pause").textContent=p?"Pause":"Abspielen",onEnd:()=>$("pause").textContent="Nochmal"});
+}
+$("pause").onclick=()=>{if(!clip)return;clip.playing?clip.pause():clip.play()};
+$("next").onclick=()=>clip&&clip.go(1);
+$("prev").onclick=()=>clip&&clip.go(-1);
+const setSound=()=>{$("sound").textContent=soundOn?"Ton: an":"Ton: aus";$("sound").setAttribute("aria-pressed",soundOn)};
+$("sound").onclick=()=>{soundOn=!soundOn;store.set("ton",soundOn?"an":"aus");setSound();stopSpeak();active&&active.restart()};
+setSound();
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click();if(e.key===" "&&e.target===document.body){e.preventDefault();$("pause").click()}});
+
+/* Karten */
+function renderCards(){
+  const seen=new Set((store.get("gelesen:"+DATA.ausgabe)||"").split(",").filter(Boolean));
+  $("rubs").innerHTML=ORDER.filter(r=>DATA.themen.some(t=>t.rubrik===r)).map(r=>`<section class="rub" style="--c:${col(r)}"><h2><span class="dot">${svg(RUB[r].i)}</span>${esc(RUB[r].n)}</h2><div class="grid">${
+    DATA.themen.filter(t=>t.rubrik===r).map(t=>`<button class="card${seen.has(t.id)?" done":""}" data-id="${esc(t.id)}" style="--c:${col(t.rubrik)}"><span class="ic">${svg(t.icon)}</span><span><b>${esc(t.titel)}</b><small>Video ansehen und lesen</small></span></button>`).join("")}</div></section>`).join("");
+  document.querySelectorAll(".card").forEach(b=>b.onclick=()=>{if(location.hash.slice(1)===b.dataset.id)open(b.dataset.id,true);else location.hash=b.dataset.id});
+}
+const LV=[["daz","DaZ","ganz einfach"],["basis","Basis","normal"],["experten","Experten","mehr wissen"]];
+let tp=null;
+function open(id,scroll){
+  const t=DATA.themen.find(x=>x.id===id);const box=$("lesen");
+  if(tp)tp.pause();
+  if(!t){box.hidden=true;return}
+  clip&&clip.pause();box.hidden=false;box.style.setProperty("--c",col(t.rubrik));
+  const seen=new Set((store.get("gelesen:"+DATA.ausgabe)||"").split(",").filter(Boolean));seen.add(t.id);store.set("gelesen:"+DATA.ausgabe,[...seen].join(","));
+  const paras=(t[level]||[]).map(p=>sentences(p));let n=0;
+  const txt=paras.map(ss=>`<p>${ss.map(s=>`<span class="s" data-n="${n++}">${esc(s)}</span>`).join(" ")}</p>`).join("");
+  const flat=paras.flat();
+  box.innerHTML=`<div class="reader"><div class="rtop"><div id="tstage"></div>
+   <div class="ctrl"><button id="tprev">Zurück</button><button id="tplay" class="main">Anhören</button><button id="tnext">Weiter</button></div></div>
+  <div class="levels" role="tablist">${LV.map(([k,nm,s])=>`<button role="tab" aria-selected="${k===level}" data-l="${k}">${nm}<small>${s}</small></button>`).join("")}</div>
+  <div class="rbody"><div><div class="txt ${level}">${txt}</div>
+  ${level==="experten"&&t.nachdenken?`<p class="think">Zum Nachdenken: ${esc(t.nachdenken)}</p>`:""}
+  <p class="src">Quellen: ${(t.quellen||[]).map(([nm,u])=>/^https:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(nm)}</a>`:esc(nm)).join(", ")}</p></div>
+  <div>${(t.woerter||[]).length?`<div class="box"><h3>Wörter-Hilfe</h3><dl>${t.woerter.map(([w,e])=>`<dt>${esc(w)}</dt><dd>${esc(e)}</dd>`).join("")}</dl></div>`:""}
+  ${t.quiz?`<div class="box quiz"><h3>Teste dich</h3><p style="margin:0 0 10px;font-weight:700">${esc(t.quiz.frage)}</p>${t.quiz.antworten.map((a,i)=>`<button data-i="${i}">${esc(a)}</button>`).join("")}<div class="fb" id="fb" aria-live="polite"></div></div>`:""}
+  ${level!=="experten"&&t.nachdenken?`<p class="think">Zum Nachdenken: ${esc(t.nachdenken)}</p>`:""}</div></div></div>
+  <button class="back" id="back">Zurück zu allen Themen</button>`;
+  const items=flat.map((s,i)=>({tag:(RUB[t.rubrik]?.n||"")+" · "+LV.find(l=>l[0]===level)[1],title:t.titel,text:s,icon:t.icon,c:col(t.rubrik)}));
+  items.unshift({tag:RUB[t.rubrik]?.n||"",title:t.titel,text:t.titel+".",icon:t.icon,c:col(t.rubrik)});
+  tp=Player($("tstage"),items,{...audioFor(t.id+"-"+level),sameScene:true,cover:"Erklärvideo ansehen",coverSub:"Stufe: "+LV.find(l=>l[0]===level)[1]+" · Antippen zum Starten",
+    onShow:i=>box.querySelectorAll(".txt .s").forEach(s=>s.classList.toggle("cur",+s.dataset.n===i-1)),
+    onState:p=>$("tplay").textContent=p?"Pause":"Anhören",onEnd:()=>$("tplay").textContent="Nochmal"});
+  $("tplay").onclick=()=>tp.playing?tp.pause():tp.play();
+  $("tnext").onclick=()=>tp.go(1);$("tprev").onclick=()=>tp.go(-1);
+  box.querySelectorAll(".txt .s").forEach(s=>s.onclick=()=>{tp.go(+s.dataset.n+1-tp.idx)});
+  box.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{level=b.dataset.l;store.set("stufe",level);open(t.id,false)});
+  box.querySelectorAll(".quiz button").forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===t.quiz.richtig;
+    box.querySelectorAll(".quiz button").forEach(x=>x.classList.remove("ok","no"));
+    b.classList.add(ok?"ok":"no");$("fb").textContent=ok?"Richtig! Super gemacht.":"Leider nicht. Schau noch einmal und versuche es wieder."});
+  $("back").onclick=()=>{tp&&tp.pause();box.hidden=true;history.replaceState(null,"",location.pathname+location.search);renderCards();$("rubs").scrollIntoView({behavior:"smooth"})};
+  if(scroll)box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+window.addEventListener("hashchange",()=>open(location.hash.slice(1),true));
+
+Promise.all([fetch("news.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("audio/index.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,au])=>{
+  if(au&&au.stand===d.stand){AUD=au;$("note").textContent="Mit Sprecherstimme. Kein Ton? Lautstärke prüfen und Stummschalter am Gerät aus."}
+  DATA=d;$("date").innerHTML=`<b>${esc(d.ausgabe)}</b><br>${esc(d.zeitraum)}`;$("stand").textContent="Stand: "+d.stand;
+  buildClip();renderCards();if(location.hash.length>1)open(location.hash.slice(1),true);
+}).catch(()=>{$("rubs").innerHTML='<p class="err">Die Nachrichten konnten nicht geladen werden. Bitte lade die Seite neu.</p>'});
+}
+</script>
+</body>
+</html>
