@@ -16,7 +16,7 @@
 --bg:light-dark(#faf6ee,#111c1c);--ink:light-dark(#17282b,#eef3ef);--soft:light-dark(#5b6a6a,#a7b6b2);
 --card:light-dark(#ffffff,#192a29);--line:light-dark(#e9e1d2,#2b3e3c);--tint:light-dark(#f2ece0,#1e3130);
 --petrol:#0f5560;--gold:#e0a526;--orange:#e2703a;--sage:#7fa57a;--good:light-dark(#e9f2e6,#1d3324);
---region:#0f5560;--deutschland:#0f5560;--welt:#0f5560;--wirtschaft:#0f5560;--zukunft:#0f5560;--umwelt:#0f5560;--jugend:#0f5560;--sport:#0f5560;--wissen:#0f5560;
+--region:#c95b3a;--deutschland:#0f5560;--welt:#2b7a9b;--wirtschaft:#b8820f;--zukunft:#5b5aa6;--umwelt:#4b8a5c;--jugend:#c0476a;--sport:#e2703a;--wissen:#5b5aa6;
 --sh:0 1px 2px rgba(20,40,40,.06),0 8px 24px rgba(20,40,40,.08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -113,15 +113,15 @@ main.simple{max-width:860px;margin-inline:auto}
 .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:14px 0 18px}
 .filters button{flex:none;min-height:42px;padding:6px 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:16px}
 .filters button[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
 .card{display:flex;flex-direction:column;text-align:left;background:var(--card);border:0;border-radius:20px;overflow:hidden;padding:0;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(20,40,40,.06),0 16px 32px rgba(20,40,40,.12)}
-.card .art{height:150px;min-height:0}
+.card .art{height:130px;min-height:0}.card .tag{font:800 12px Manrope,sans-serif;color:var(--orange)}
 .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{font-size:20px}.card p{margin:0;color:var(--soft);font-size:16px;line-height:1.5}
 .card .more{margin-top:auto;font-weight:700;color:var(--petrol);font-size:15px;padding-top:6px}
 .card.good{outline:3px solid var(--sage)}
-.card.done .more::after{content:" · gelesen"}
+.card.done .more::after{content:" · gelesen ✓"}
 .list{display:grid;gap:12px}
 .row{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;min-height:76px;transition:border-color .2s,transform .2s}
 .row:hover{border-color:var(--petrol);transform:translateX(3px)}
@@ -144,6 +144,10 @@ main.simple{max-width:860px;margin-inline:auto}
 .steps button[aria-selected=true] i{background:var(--petrol);color:#fff}
 .step{display:none;padding:10px clamp(18px,4vw,40px) 30px;max-width:760px}.step.on{display:block}
 .nextstep{margin-top:18px}
+.checkbox{border-radius:18px;padding:16px 18px;background:var(--card);border:2px solid var(--c);margin:18px 0}.checkbox h3{font-size:19px;margin-bottom:8px}
+.fold{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:12px 0;padding:0 16px}
+.fold>summary{font:800 17px Manrope,sans-serif;min-height:52px;display:flex;align-items:center;cursor:pointer}
+.fold[open]{padding-bottom:14px}
 /* Extras */
 .extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
 .panel{background:var(--card);border-radius:20px;padding:22px;box-shadow:var(--sh)}
@@ -231,11 +235,11 @@ footer details{color:var(--soft);font-size:16px;margin-bottom:40px}summary{curso
 </section>
 
 <main class="simple">
-<section aria-label="Top-Story" id="topwrap"></section>
 
 <section aria-labelledby="allh">
-  <h2 id="allh" style="font-size:26px;margin-bottom:14px">Weitere Nachrichten</h2>
-  <div class="list" id="grid"></div>
+  <h2 id="allh" style="font-size:clamp(26px,3vw,34px)">Was interessiert dich? Lies weiter.</h2>
+  <p class="hint" style="margin:6px 0 18px">Tippe auf eine Karte. Du kannst jede Nachricht einfach, normal oder mit Hintergrund lesen.</p>
+  <div class="grid" id="grid"></div>
 </section>
 
 <details class="extrabar" id="extras">
@@ -344,7 +348,7 @@ function Clip(root,items,au){
 }
 function buildClip(){
   const items=[{tag:"Heute",title:"Was bewegt die Welt?",text:DATA.intro,icon:"mikro",c:"#e0a526",lite:true}];
-  DATA.themen.filter(t=>t.clip).forEach((t,i)=>items.push({tag:RUB[t.rubrik]||"",title:t.titel,text:t.clip,icon:t.icon,c:t.good?"#4b8a5c":(i%2?"#16707c":"#0f5560")}));
+  DATA.themen.filter(t=>t.clip).forEach((t,i)=>items.push({tag:RUB[t.rubrik]||"",title:t.titel,text:t.clip,icon:t.icon,c:col(t.rubrik)}));
   items.push({tag:"Jetzt du",title:"Lies weiter!",text:DATA.outro,icon:"hand",c:"#0c3e46"});
   clip=Clip($("clip"),items,audioFor("clip"));
 }
@@ -358,10 +362,9 @@ const seenKey=()=>"gelesen:"+DATA.ausgabe;
 const seen=()=>new Set((store.get(seenKey())||"").split(",").filter(Boolean));
 let filter="alle";
 function renderHome(){
-  const S=seen(),T=DATA.themen,top=T.find(t=>t.top)||T[0];
-  $("topwrap").innerHTML=`<button class="top" data-open="${esc(top.id)}">${art(top,true)}<div class="body"><span class="badge">Top-Story · ${esc(RUB[top.rubrik])}</span><h2>${esc(top.titel)}</h2><p>${esc(top.teaser||"")}</p><span class="btn" style="align-self:flex-start">Lesen</span></div></button>`;
-  $("grid").innerHTML=T.filter(t=>!t.top).map(t=>`<button class="row${t.good?" good":""}${S.has(t.id)?" done":""}" data-open="${esc(t.id)}"><span class="ic">${svg(t.icon)}</span><span><small>${esc(RUB[t.rubrik])}${t.good?" · Good News":""}</small><b>${esc(t.titel)}</b></span><span class="go" aria-hidden="true">›</span></button>`).join("");
-  document.querySelectorAll("#topwrap [data-open],#grid [data-open]").forEach(b=>b.onclick=()=>openArticle(b.dataset.open));
+  const S=seen(),T=[...DATA.themen].sort((x,y)=>(y.top?1:0)-(x.top?1:0));
+  $("grid").innerHTML=T.map(t=>`<button class="card${t.good?" good":""}${S.has(t.id)?" done":""}" data-open="${esc(t.id)}">${art(t)}<div class="body"><span class="pill" style="--c:${col(t.rubrik)};align-self:flex-start">${esc(RUB[t.rubrik])}</span>${t.top?`<span class="tag">Top-Story</span>`:t.good?`<span class="tag" style="color:var(--umwelt)">Good News</span>`:""}<h3>${esc(t.titel)}</h3><span class="more">Lies weiter</span></div></button>`).join("");
+  document.querySelectorAll("#grid [data-open]").forEach(b=>b.onclick=()=>openArticle(b.dataset.open));
 }
 function renderGood(){
   const g=DATA.themen.find(t=>t.good);
@@ -415,29 +418,28 @@ function openArticle(id,noHash){
   const paras=(t[level]||[]).map(p=>{const m=p.match(/^(Was ist passiert\?|Warum ist das wichtig\?|Welche Folgen hat es\?)\s*/);return {h:m?m[1]:"",ss:sentences(p)}});
   let n=1;const txt=paras.map(p=>`<p>${p.ss.map(s=>{let h="",x=s;if(p.h&&s.startsWith(p.h)){h=`<strong>${esc(p.h)}</strong>`;x=s.slice(p.h.length).trim()}return `${h}<span class="s" data-n="${n++}">${esc(x)}</span>`}).join(" ")}</p>`).join("");
   const p=$("paper");p.style.setProperty("--c",col(t.rubrik));
-  const hasW=(t.woerter||[]).length,STEPS=[["lesen","Lesen"],...(hasW?[["woerter","Wörter"]]:[]),...(t.meinung?[["meinung","Meinung"]]:[]),...(t.quiz?[["check","News-Check"]]:[])];
+  const hasW=(t.woerter||[]).length;
   p.innerHTML=`<div style="position:relative">${art(t,true)}<button class="close" id="xclose">Schließen</button></div>
-  <div class="phead"><span class="kicker">${esc(RUB[t.rubrik])}${t.top?" · Top-Story":""}${t.good?" · Good News":""}</span><h2>${esc(t.titel)}</h2>
-  <div class="steps" role="tablist">${STEPS.map(([k,n],i)=>`<button role="tab" data-st="${k}" aria-selected="${i===0}"><i>${i+1}</i>${n}</button>`).join("")}</div></div>
-  <div class="step on" data-step="lesen">
+  <div class="phead"><span class="pill" style="--c:${col(t.rubrik)}">${esc(RUB[t.rubrik])}${t.top?" · Top-Story":""}${t.good?" · Good News":""}</span><h2>${esc(t.titel)}</h2></div>
+  <div class="step on">
+   <p class="hint" style="margin:4px 0 0">Wie möchtest du lesen?</p>
    <div class="ways" role="group" aria-label="Lernweg wählen">${WAYS.map(([k,a,b])=>`<button data-l="${k}" aria-pressed="${k===level}">${a}<small>${b}</small></button>`).join("")}</div>
    <div class="player" id="pl"><button id="pp" aria-label="Anhören">${PLAY}</button><div class="track"><b id="pt"></b></div><span id="ps">Anhören</span></div>
    <div class="txt ${level}">${txt}</div>
    ${t.dich?`<div class="you"><h3>Was hat das mit dir zu tun?</h3><p>${esc(t.dich)}</p></div>`:""}
-   <p class="src">Quellen: ${(t.quellen||[]).map(([nm,u,d])=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(nm)}</a>${d?" ("+esc(d)+")":""}`).join(", ")}</p></div>
-  ${hasW?`<div class="step" data-step="woerter"><h3 style="font-size:22px;margin-bottom:10px">Wortschatz – Wissen, was gemeint ist</h3><p class="hint">Tippe auf ein Wort.</p><div class="words">${t.woerter.map(([w,e])=>`<button aria-expanded="false">${esc(w)}<span>${esc(e)}</span></button>`).join("")}</div></div>`:""}
-  ${t.meinung?`<div class="step" data-step="meinung"><h3 style="font-size:22px;margin-bottom:10px">Deine Meinung zählt</h3><p>${esc(t.meinung)}</p><details class="help"><summary>Satzhilfen anzeigen</summary><ul>${HELP.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></details><textarea aria-label="Deine Antwort" placeholder="Deine Antwort (bleibt nur auf diesem Gerät)"></textarea></div>`:""}
-  ${t.quiz?`<div class="step side" data-step="check"><h3 style="font-size:22px;margin-bottom:10px">News-Check</h3><p style="font-weight:700">${esc(t.quiz.frage)}</p><div class="ans">${t.quiz.antworten.map((a,j)=>`<button data-j="${j}">${esc(a)}</button>`).join("")}</div><div class="fb" id="afb" aria-live="polite"></div></div>`:""}`;
-  const go=(k)=>{p.querySelectorAll("[data-st]").forEach(b=>b.setAttribute("aria-selected",b.dataset.st===k));p.querySelectorAll(".step").forEach(x=>x.classList.toggle("on",x.dataset.step===k));if(k!=="lesen")stopAudio();$("sheet").scrollTo({top:p.querySelector(".phead").offsetTop-10,behavior:"smooth"})};
-  p.querySelectorAll(".step").forEach((x,i)=>{if(STEPS[i+1]){const b=document.createElement("button");b.className="btn nextstep";b.textContent="Weiter: "+STEPS[i+1][1];b.onclick=()=>go(STEPS[i+1][0]);x.appendChild(b)}else{const b=document.createElement("button");b.className="btn ghost nextstep";b.textContent="Fertig – zurück zur Übersicht";b.onclick=closeArticle;x.appendChild(b)}});
-  p.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>go(b.dataset.st));
+   ${hasW?`<details class="fold"><summary>Wörter erklärt</summary><div class="words">${t.woerter.map(([w,e])=>`<button aria-expanded="false">${esc(w)}<span>${esc(e)}</span></button>`).join("")}</div></details>`:""}
+   ${t.quiz?`<div class="checkbox side"><h3>Hast du es verstanden?</h3><p style="font-weight:700;margin:0 0 4px">${esc(t.quiz.frage)}</p><div class="ans">${t.quiz.antworten.map((a,j)=>`<button data-j="${j}">${esc(a)}</button>`).join("")}</div><div class="fb" id="afb" aria-live="polite"></div></div>`:""}
+   ${t.meinung?`<details class="fold"><summary>Deine Meinung</summary><p>${esc(t.meinung)}</p><details class="help"><summary>Satzhilfen anzeigen</summary><ul>${HELP.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></details><textarea aria-label="Deine Antwort" placeholder="Deine Antwort (bleibt nur auf diesem Gerät)"></textarea></details>`:""}
+   <p class="src">Quellen: ${(t.quellen||[]).map(([nm,u,d])=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(nm)}</a>${d?" ("+esc(d)+")":""}`).join(", ")}</p>
+   <button class="btn ghost nextstep" id="xdone">Zurück zu allen Themen</button></div>`;
+  $("xdone").onclick=closeArticle;
   $("sheet").hidden=false;document.body.style.overflow="hidden";$("sheet").scrollTop=0;$("xclose").focus({preventScroll:true});
   $("xclose").onclick=closeArticle;
   p.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{level=b.dataset.l;store.set("stufe",level);openArticle(t.id,true)});
   p.querySelectorAll(".words button").forEach(b=>b.onclick=()=>b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true"));
   const ta=p.querySelector("textarea");if(ta){const k="notiz:"+DATA.ausgabe+":"+t.id;ta.value=store.get(k)||"";ta.oninput=()=>store.set(k,ta.value)}
-  p.querySelectorAll(".step.side .ans button").forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===t.quiz.richtig;b.classList.add(ok?"ok":"no");
-    if(ok){p.querySelectorAll(".step.side .ans button").forEach(x=>x.disabled=true);$("afb").innerHTML=`Richtig!<small>${esc(t.quiz.erklaerung||"")}</small>`}else{b.disabled=true;$("afb").innerHTML="Noch nicht ganz. Lies noch einmal nach und versuche es wieder."}});
+  p.querySelectorAll(".checkbox .ans button").forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===t.quiz.richtig;b.classList.add(ok?"ok":"no");
+    if(ok){p.querySelectorAll(".checkbox .ans button").forEach(x=>x.disabled=true);$("afb").innerHTML=`Richtig!<small>${esc(t.quiz.erklaerung||"")}</small>`}else{b.disabled=true;$("afb").innerHTML="Noch nicht ganz. Lies noch einmal nach und versuche es wieder."}});
   const au=audioFor(t.id+"-"+level),cur=(i)=>p.querySelectorAll(".txt .s").forEach(s=>s.classList.toggle("cur",+s.dataset.n===i));
   if(!au){$("pl").hidden=true;return}
   audio=au;const A=au.a,TM=au.tm,end=TM[TM.length-1][1];
