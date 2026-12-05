@@ -427,8 +427,8 @@ function openArticle(id,noHash){
   p.innerHTML=`<div style="position:relative">${art(t,true)}<button class="close" id="xclose">Schließen</button></div>
   <div class="phead"><span class="pill" style="--c:${col(t.rubrik)}">${esc(RUB[t.rubrik])}${t.top?" · Top-Story":""}${t.good?" · Good News":""}</span><h2>${esc(t.titel)}</h2></div>
   <div class="step on">
-   <p class="waysintro"><b>Wähle, wie du lesen willst.</b> Deutsch noch neu für dich? Starte mit A.</p>
-   <div class="ways" role="group" aria-label="Lernweg wählen">${WAYS.map(([k,a,b,n])=>`<button data-l="${k}" aria-pressed="${k===level}">${a}<small>${b}</small><span class="lvl" aria-label="Stufe ${n} von 3">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span></button>`).join("")}</div>
+   <p class="waysintro"><b>Wähle, wie du lesen willst.</b></p>
+   <div class="ways" role="group" aria-label="Lernweg wählen">${WAYS.map(([k,a,b,n])=>`<button data-l="${k}" aria-pressed="${k===level}">${a}<span class="lvl" aria-label="Stufe ${n} von 3">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span></button>`).join("")}</div>
    <div class="player" id="pl"><button id="pp" aria-label="Anhören">${PLAY}</button><div class="track"><b id="pt"></b></div><span id="ps">Anhören</span></div>
    <div class="txt ${level}">${txt}</div>
    ${t.dich?`<div class="you"><h3>Was hat das mit dir zu tun?</h3><p>${esc(t.dich)}</p></div>`:""}
