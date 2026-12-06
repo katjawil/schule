@@ -177,12 +177,18 @@ main.simple{max-width:860px;margin-inline:auto}
 .lexpop .lxx{position:absolute;top:6px;right:8px;width:36px;height:36px;border:0;background:transparent;font-size:24px;color:var(--soft);cursor:pointer}
 .lxl{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:15px}.lxl a{color:var(--petrol);font-weight:700}
 #kurz{margin-top:44px}
-.kgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.kbox{background:var(--card);border-radius:18px;padding:14px 16px 6px;border-top:5px solid var(--c);box-shadow:0 1px 0 var(--line)}
-.kbox ul{list-style:none;margin:10px 0 0;padding:0}
-.kbox li{padding:10px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}.kbox li:first-child{border-top:0;padding-top:2px}
-.kbox li b{display:block;font-family:Manrope,sans-serif;font-size:16.5px;margin-bottom:2px}
-.kbox li a{display:block;width:fit-content;margin-top:4px;font-size:14px;font-weight:700;color:var(--c);text-decoration:none}.kbox li a:hover{text-decoration:underline}
+.ktiles{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){.ktiles{grid-template-columns:1fr 1fr}}
+.ktile{text-align:left;min-height:76px;padding:12px 14px;border-radius:16px;border:0;border-left:6px solid var(--c);background:var(--card);box-shadow:0 1px 0 var(--line),0 4px 14px rgba(0,0,0,.05);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:transform .15s,background .2s}
+.ktile b{font-family:Manrope,sans-serif;font-size:16.5px;line-height:1.25;color:var(--ink)}.ktile small{font-size:14px;color:var(--c);font-weight:700}
+.ktile small::after{content:" ▾"}.ktile[aria-expanded=true]{background:color-mix(in srgb,var(--c) 12%,var(--card))}.ktile[aria-expanded=true] small::after{content:" ▴"}
+.ktile:hover{transform:translateY(-2px)}
+.kpanel{margin-top:12px;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--c) 7%,var(--bg));border:2px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.kphead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.kx{border:0;background:transparent;font-size:26px;width:40px;height:40px;color:var(--soft);cursor:pointer}
+.kcards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.kcard{background:var(--card);border-radius:14px;padding:12px 14px;border-top:4px solid var(--c)}
+.kcard b{display:block;font-family:Manrope,sans-serif;font-size:16.5px;margin-bottom:4px}.kcard p{margin:0 0 6px;font-size:16px;line-height:1.45}
+.kcard a{display:inline-block;line-height:1.4;font-size:14px;font-weight:700;color:var(--c);text-decoration:none}.kcard a:hover{text-decoration:underline}
 .task{padding:12px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0;padding-top:4px}
 .tq{font-weight:700;margin:0 0 8px;display:flex;gap:10px;align-items:baseline}.tn{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-size:14px}
 .rf{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:8px 0}.rf .fb{grid-column:1/-1;min-height:0}
@@ -274,7 +280,7 @@ footer details{color:var(--soft);font-size:16px;margin-bottom:40px}summary{curso
 
 <section aria-labelledby="kurzh" id="kurz" hidden>
   <h2 id="kurzh" style="font-size:clamp(24px,2.6vw,30px)">Kurz notiert</h2>
-  <p class="hint" style="margin:6px 0 16px">Was sonst noch los war, in ein bis zwei Sätzen. Wenn dich etwas interessiert: Weiterlesen bei der Quelle.</p>
+  <p class="hint" style="margin:6px 0 16px">Was sonst noch los war. Tippe auf eine Rubrik, dann siehst du die Meldungen.</p>
   <div class="kgrid" id="kgrid"></div>
 </section>
 
@@ -407,8 +413,16 @@ function renderHome(){
 function renderKurz(){const K=DATA.kurz||[];if(!K.length)return;
   const G=[["deutschland","Politik & Deutschland"],["wirtschaft","Wirtschaft"],["welt","Welt"],["wissen","Wissen & Umwelt"],["region","Region"],["jugend","Jugend"],["sport","Sport"]];
   const grp=r=>({zukunft:"wissen",umwelt:"wissen"})[r]||r;
-  $("kgrid").innerHTML=G.map(([k,lab])=>{const L=K.filter(x=>grp(x.rubrik)===k);if(!L.length)return "";const c=col(k==="wissen"?"zukunft":k);
-    return `<div class="kbox" style="--c:${c}"><span class="pill" style="--c:${c}">${esc(lab)}</span><ul>${L.map(x=>{const q=x.quelle||[];return `<li><b>${esc(x.titel)}</b> ${esc(x.text)}${q[1]?` <a href="${esc(safeUrl(q[1]))}" target="_blank" rel="noopener">Weiterlesen: ${esc(q[0])}${q[2]?", "+esc(q[2]):""}</a>`:""}</li>`}).join("")}</ul></div>`}).join("");
+  const R=G.map(([k,lab])=>({k,lab,c:col(k),L:K.filter(x=>grp(x.rubrik)===k)})).filter(r=>r.L.length);
+  $("kgrid").innerHTML=`<div class="ktiles">${R.map(r=>`<button class="ktile" style="--c:${r.c}" data-k="${r.k}" aria-expanded="false" aria-controls="kpanel"><b>${esc(r.lab)}</b><small>${r.L.length} ${r.L.length===1?"Meldung":"Meldungen"}</small></button>`).join("")}</div><div id="kpanel" class="kpanel" hidden></div>`;
+  const P=$("kpanel");
+  $("kgrid").querySelectorAll(".ktile").forEach(t=>t.onclick=()=>{const open=t.getAttribute("aria-expanded")==="true";
+    $("kgrid").querySelectorAll(".ktile").forEach(x=>x.setAttribute("aria-expanded","false"));
+    if(open){P.hidden=true;return}
+    const r=R.find(x=>x.k===t.dataset.k);t.setAttribute("aria-expanded","true");P.style.setProperty("--c",r.c);
+    P.innerHTML=`<div class="kphead"><span class="pill" style="--c:${r.c}">${esc(r.lab)}</span><button class="kx" aria-label="Schließen">×</button></div><div class="kcards">${r.L.map(x=>{const q=x.quelle||[];return `<article class="kcard"><b>${esc(x.titel)}</b><p>${esc(x.text)}</p>${q[1]?`<a href="${esc(safeUrl(q[1]))}" target="_blank" rel="noopener">Weiterlesen: ${esc(q[0])}${q[2]?", "+esc(q[2]):""}</a>`:""}</article>`}).join("")}</div>`;
+    P.hidden=false;P.querySelector(".kx").onclick=()=>{P.hidden=true;t.setAttribute("aria-expanded","false");t.focus()};
+    P.scrollIntoView({behavior:"smooth",block:"nearest"})});
   $("kurz").hidden=false}
 function renderGood(){
   const g=DATA.themen.find(t=>t.good);
