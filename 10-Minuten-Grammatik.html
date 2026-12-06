@@ -2749,7 +2749,8 @@ function finish() {
   $("quiz").hidden = true; $("result").hidden = false;
   const n = items.length, c = s => items.filter(i => i.st === s).length;
   const ok = c("ok"), help = c("help"), no = c("no");
-  if (!extraMode) { const d = ST.days[dayNo] || {}; ST.days[dayNo] = {check:d.check || CHECK, ok, help, no}; save(); }
+  /* Nur das Tagestraining bzw. der Wochen-Check zählt als erledigter Tag – nicht freies Üben oder Extra-Runden */
+  if (!extraMode && dailyNow) { const d = ST.days[dayNo] || {}; ST.days[dayNo] = {check:d.check || CHECK, ok, help, no}; save(); }
   scormResult(ok, help, n);
   $("rmsg").textContent = ok + help === n ? "🌟 Super, alles richtig!" : ok + help >= n - 2 ? "👍 Gut gemacht!" : ok + help >= n / 2 ? "🙂 Du bist auf dem richtigen Weg!" : "💪 Dranbleiben – morgen klappt es besser!";
   $("rscore").innerHTML = `<div class="tri"><div class="t1"><b>${ok}</b><span>🟢 selbstständig</span></div><div class="t2"><b>${help}</b><span>🟡 mit Hilfe</span></div><div class="t3"><b>${no}</b><span>🟠 noch üben</span></div></div>`;
