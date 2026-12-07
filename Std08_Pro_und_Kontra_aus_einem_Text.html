@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stunde 8: Pro und Kontra aus einem Text</title>
+<style>
+/* VOICE: freundlich, klar, wie eine gut gemachte Lernkarte – für sehr schwache Leser.
+   IDEA: Baustelle aus Bausteinen – jede Stunde ist ein Bauplan, jedes Argument ein Turm aus 3 Steinen.
+   PICTURE: Bausteinkarten mit Noppen, Fortschrittsleiste als Steinreihe.
+   COLOUR and TYPE: Pastell Grün/Blau/Gelb (3-B-Regel) + Flieder, Rosa, Apricot; Systemschrift (keine externen Fonts, DSGVO).
+   LAYOUT: eine Seite pro Schritt, zentriert, max. 980px; unten Navigation; Text als Schublade. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#1c1b20);--ink:light-dark(#2b2a33,#ecebf2);--mut:light-dark(#6b6878,#a9a6b6);--pane:light-dark(#ffffff,#2a2930);--line:light-dark(#e3ded6,#3b3a43);
+--G:#d5edd9;--B:#d6e6f5;--Y:#fff2c2;--L:#e6ddf0;--R:#f8dcdc;--P:#fce5cd;--Go:#8fc49b;--Bo:#8fb5dd;--Yo:#e0be55;--Lo:#b29fd6;--Ro:#de9c9c;--Po:#e8b077;--cardink:#2b2a33}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Avenir Next","Segoe UI","Helvetica Neue",Calibri,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(3vw,12px)}
+.toprow{display:flex;align-items:center;gap:8px;max-width:980px;margin:0 auto}
+.sec{font-size:14px;color:var(--mut);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{min-height:44px;min-width:44px;border:2px solid var(--line);background:var(--pane);border-radius:12px;padding:4px 10px;font-size:16px}
+.ib.help{background:var(--R);border-color:var(--Ro);color:var(--cardink)}
+.steps{display:flex;gap:4px;max-width:980px;margin:6px auto 0}
+.st{flex:1;font-size:12px;text-align:center;padding:3px 2px;border-radius:6px;background:var(--pane);border:1px solid var(--line);color:var(--mut);white-space:nowrap;overflow:hidden}
+.st.on{background:var(--Y);border-color:var(--Yo);color:var(--cardink);font-weight:700}.st.dn{color:var(--ink)}
+.st.dn::before{content:"✔ "}
+@media(max-width:560px){.st{font-size:0;line-height:0;height:8px;padding:0;border:0}.st::before,.st.dn::before{display:none}.st.dn{background:var(--Go)}.st.on{background:var(--Yo)}}
+</style>
+<header class="top"><div class="toprow"><button class="ib" id="home" aria-label="Zum Bauplan">🏠</button><div class="sec" id="sec"></div><button class="ib" id="chb" hidden>📊 Schaubild</button><button class="ib" id="txtb" hidden>📄 Text</button><button class="ib help" id="helpb" hidden>🆘 Hilfe</button></div><div class="steps" id="steps"></div></header>
+
+<style>
+main{max-width:980px;margin:0 auto;padding:18px max(3vw,12px) 110px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:.2em 0 .2em;text-wrap:balance}
+h2{font-size:clamp(24px,3.6vw,32px);line-height:1.15;margin:.1em 0 .6em;text-wrap:balance}
+.sub{color:var(--mut);font-size:19px;margin:0 0 18px}
+.card{position:relative;background:var(--c,var(--L));border:2px solid var(--o,var(--Lo));border-radius:14px;padding:14px 16px;margin:16px 0 12px;color:var(--cardink)}
+.card.stud::before{content:"";position:absolute;left:14px;right:14px;top:-9px;height:9px;background:radial-gradient(circle at 50% 100%,var(--c) 0 6px,transparent 7px) 0 0/34px 9px repeat-x}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.grid .card{margin:8px 0 0}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.foot{color:var(--mut);font-size:16px;margin-top:10px}
+.brick{display:block;border-radius:10px;padding:10px 14px;margin:12px 0 0;border:2px solid var(--o);background:var(--c);color:var(--cardink);position:relative;font-weight:600}
+.brick::before{content:"";position:absolute;left:12px;right:12px;top:-8px;height:8px;background:radial-gradient(circle at 50% 100%,var(--c) 0 5px,transparent 6px) 0 0/28px 8px repeat-x}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-size:15px;background:var(--pane);border:2px solid var(--line)}
+.chip.heft{background:var(--Y);border-color:var(--Yo);color:var(--cardink);font-weight:700}
+.chip.tm{min-height:40px}
+.done{display:flex;gap:8px;align-items:flex-start;background:var(--pane);border:2px dashed var(--Go);border-radius:12px;padding:10px 14px;margin-top:14px;font-size:17px}
+.tower{display:flex;flex-direction:column;gap:12px;max-width:340px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding:12px 0}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}}
+.start{background:var(--P);border:2px solid var(--Po);color:var(--cardink);border-radius:14px;padding:12px 16px;margin-top:14px}
+details{margin-top:22px;background:var(--pane);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--mut)}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:10px 0 18px}
+.plan button{border:2px solid var(--o);background:var(--c);color:var(--cardink);border-radius:14px;padding:14px 8px;min-height:96px;font-weight:700}
+.plan button span{display:block;font-size:30px}
+.goal{display:flex;gap:14px;align-items:center}.goal .e{font-size:30px;flex:none;width:52px;height:52px;border-radius:50%;background:var(--pane);display:grid;place-items:center}
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.words .card{margin:0}
+.tb{border-collapse:collapse;width:100%;margin:12px 0;background:var(--pane);font-size:17px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb th{background:var(--L);color:var(--cardink)}
+.chart{background:var(--pane);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}.ctitle{font-weight:700;margin-bottom:10px}
+.crow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 54px;gap:10px;align-items:center;margin:7px 0;font-size:16px}
+.cbar{background:var(--line);border-radius:6px;height:22px;overflow:hidden}.cbar span{display:block;height:100%;background:var(--Bo);border-radius:6px}
+.cv{text-align:right;font-weight:700;white-space:nowrap}.ccap{font-size:14px;color:var(--mut);margin-top:10px}
+@media(max-width:600px){.crow{grid-template-columns:minmax(0,1fr) 54px}.cbar{grid-column:1/-1;order:3}}.words .e{font-size:30px;display:block}
+</style>
+
+<style>
+.paper{background:var(--pane);border:1px solid var(--line);border-radius:14px;padding:16px 10px 16px 0;box-shadow:0 2px 0 var(--line)}
+.ttl{padding:0 16px 8px 64px;font-weight:700}.ttl small{display:block;color:var(--mut);font-weight:400}
+.tl{display:grid;grid-template-columns:52px minmax(0,1fr);font-size:19px;line-height:1.9}
+.tl .n{color:var(--mut);text-align:right;padding-right:12px;font-size:14px}
+.w{border-radius:4px;padding:1px 0}.w.hG{background:var(--G);box-shadow:0 0 0 2px var(--G);color:var(--cardink)}.w.hB{background:var(--B);box-shadow:0 0 0 2px var(--B);color:var(--cardink)}.w.hY{background:var(--Y);box-shadow:0 0 0 2px var(--Y);color:var(--cardink)}
+.pens{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:15px;color:var(--mut)}
+.pen{min-height:44px;min-width:44px;border-radius:12px;border:3px solid transparent;background:var(--pane);padding:4px 10px}
+.pen.on{border-color:var(--ink)}
+.drawer{position:fixed;inset:0;z-index:20;background:rgba(20,18,28,.45);display:flex;justify-content:flex-end}
+.drawer[hidden]{display:none}
+.dpane{background:var(--bg);width:min(760px,100%);height:100%;overflow:auto;padding:16px}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.lvl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+@media(max-width:600px){.lvl{grid-template-columns:minmax(0,1fr)}}
+.lvl button{border:3px solid var(--o);background:var(--c);color:var(--cardink);border-radius:16px;padding:18px 12px;min-height:150px;text-align:center}
+.lvl button.on{outline:4px solid var(--ink);outline-offset:3px}
+.lvl b{display:block;font-size:22px}.lvl .e{font-size:40px;display:block}
+.opts{display:grid;gap:12px;margin:14px 0}
+.opt{text-align:left;border:2px solid var(--line);background:var(--pane);color:var(--ink);border-radius:14px;padding:14px 16px;min-height:56px;font-size:18px}
+.opt.ok{color:var(--cardink);background:var(--G);border-color:#4f9a62;box-shadow:inset 0 0 0 2px #4f9a62}.opt.no{color:var(--cardink);background:var(--R);border-color:#c06a6a;opacity:.8}
+.fb{border-radius:12px;padding:12px 16px;font-weight:600;color:var(--cardink)}.fb.ok{background:var(--G)}.fb.no{background:var(--R)}
+.heft{background:var(--pane);border:1px solid var(--line);border-radius:6px 14px 14px 6px;padding:18px 20px 18px 54px;position:relative;background-image:linear-gradient(transparent calc(1.9em - 1px),var(--line) 1px);background-size:100% 1.9em;line-height:1.9;border-left:6px double var(--Ro)}
+.heft h3{margin:0;font-size:21px}.heft p{margin:0}
+.mk{border-radius:3px;padding:0 2px;color:var(--cardink)}
+.self{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.self button{border:2px solid var(--line);background:var(--pane);border-radius:14px;padding:12px 14px;min-height:56px}
+.self button.on{border-color:var(--ink);background:var(--Y);color:var(--cardink)}
+.big{display:inline-block;border:2px solid var(--Go);background:var(--G);color:var(--cardink);border-radius:14px;padding:12px 18px;font-weight:700;min-height:48px;margin:6px 8px 0 0}
+.stop{text-align:center;font-size:22px}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(20,18,28,.45);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mpane{background:var(--bg);border-radius:18px;width:min(820px,100%);max-height:90vh;overflow:auto;padding:18px}
+</style>
+<main id="app" aria-live="polite"></main>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom))}
+.navrow{display:flex;gap:10px;max-width:980px;margin:0 auto;align-items:center}
+.nb{min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--pane);padding:8px 18px;font-weight:700}
+.nb.next{margin-left:auto;background:var(--G);border-color:var(--Go);color:var(--cardink)}
+.nb[disabled]{opacity:.4;cursor:default}
+.cnt{font-size:14px;color:var(--mut)}
+</style>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="drawer" id="drawer" hidden><div class="dpane"><div class="dhead"><strong>📄 Der Text</strong><button class="ib" id="dclose">✕ Schließen</button></div><div id="dtext"></div></div></div>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+
+<script>
+{
+const S = {"file":"Std08_Pro_und_Kontra_aus_einem_Text.pptx","sec":"Stunde 8","title":"Stunde 8: Pro und Kontra aus einem Text","subtitle":"Argumentieren · Eine Frage von zwei Seiten betrachten ⚖️","bricks":["❓ Frage","👍 Pro","👎 Kontra"],"adt":"Sollte es an unserer Schule Schuluniformen geben?","ziele":[["❓","Du weißt, was „erörtern“ bedeutet."],["🔍","Du arbeitest Pro- und Kontra-Argumente aus einem Text heraus."],["💡","Du ergänzt eigene Argumente und formulierst eins vollständig."]],"wissen":[{"title":"Was heißt „erörtern“? ⚖️","cards":[{"c":"L","p":[["Erörtern ",{"bold":true}],"heißt: Du betrachtest eine Frage von ",["beiden Seiten",{"bold":true}],". Du sammelst Argumente dafür (Pro) und dagegen (Kontra). Am Ende ziehst du ein Fazit."],"h":1.3},{"c":"Y","p":[["Die Frage für heute: ",{"bold":true}],["„Sollte man direkt nach der Schule in eine eigene Wohnung ziehen?“",{"italic":true}]]},{"c":"G","p":[["Unterschied zur Stellungnahme: ",{"bold":true}],"Bei der Stellungnahme vertrittst du vor allem deine Seite. Bei der Erörterung stellst du beide Seiten dar und entscheidest dich am Ende."],"h":1.3}]},{"title":"Argumente in Texten finden 🔍","grid":[{"c":"G","p":[["👍 Signalwörter Pro",{"bold":true}],"\nein Vorteil ist … · dafür spricht … · Befürworter sagen …"]},{"c":"R","p":[["👎 Signalwörter Kontra",{"bold":true}],"\nallerdings … · ein Nachteil ist … · dagegen spricht … · Kritiker sagen …"]}],"foot":["Schreibe Argumente mit eigenen Worten in Stichpunkten auf – nicht ganze Sätze abschreiben."]}],"text":{"title":"Direkt nach der Schule eine eigene Wohnung?","author":"Übungstext für den Unterricht","lines":["Viele Jugendliche träumen davon, nach der Schule in eine eigene Wohnung","zu ziehen. Doch ist das eine gute Idee?","Dafür spricht, dass man selbstständig wird. Wer allein wohnt, lernt zu","kochen, zu waschen und mit Geld umzugehen. Außerdem kann man sein Leben","selbst bestimmen: Niemand sagt einem, wann man zu Hause sein muss. Viele","berichten auch, dass es weniger Streit mit den Eltern gibt.","Allerdings ist eine eigene Wohnung teuer. Miete, Strom, Internet und","Essen müssen bezahlt werden. Mit einem Ausbildungsgehalt reicht das Geld","oft nur knapp. Ein weiterer Nachteil ist, dass man die Familie seltener","sieht. Manche fühlen sich in der eigenen Wohnung einsam. Andere sind","überfordert, wenn sie Ausbildung und Haushalt gleichzeitig schaffen müssen.","Fachleute raten deshalb: Überlege dir gut, ob du dir eine Wohnung leisten","kannst. Eine Wohngemeinschaft kann ein guter Zwischenschritt sein."]},"wahlText":{"b":"Argumente zuordnen","m":"Argumente herausarbeiten","e":"herausarbeiten und erweitern"},"tracks":{"b":[{"title":"Teil 1: Argumente zuordnen","time":"8 Min.","cards":[{"c":"L","p":[["A1 ",{"bold":true}],"Zeichne eine Tabelle: 👍 Pro · 👎 Kontra. Ordne die Stichpunkte zu."]},{"c":"P","p":["1  selbstständig werden   2  Wohnung ist teuer   3  weniger Streit mit den Eltern   4  Familie seltener sehen   5  Leben selbst bestimmen   6  einsam fühlen"],"h":1.3}],"done":"Alle 6 Stichpunkte stehen in der Tabelle."},{"title":"Teil 2: Ein Argument ausformulieren","time":"7 Min.","cards":[{"c":"L","p":[["A2 ",{"bold":true}],"Wähle einen Stichpunkt. Schreibe ein ganzes Argument:"]},{"bricks":[["G","🟢 Ein Vorteil / Nachteil ist, dass …"],["B","🔵 Denn …"],["Y","🟡 Zum Beispiel …"]],"h":2.2}],"done":"Ein Argument mit 3 B steht im Heft."}],"m":[{"title":"Teil 1: Herausarbeiten","time":"8 Min.","cards":[{"c":"L","p":[["A1 ",{"bold":true}],"Arbeite alle Pro- und Kontra-Argumente heraus. Schreibe Stichpunkte in eine Tabelle (mit Zeilenangabe)."]},{"c":"B","p":[["A2 ",{"bold":true}],"Ergänze je ein eigenes Argument."]}],"done":"Die Tabelle ist vollständig."},{"title":"Teil 2: Ausformulieren","time":"7 Min.","cards":[{"c":"L","p":[["A3 ",{"bold":true}],"Formuliere ein Pro- und ein Kontra-Argument vollständig (3 B)."]},{"c":"Y","p":[["💡 ",{"bold":true}],"Das Beispiel darf aus deinem Leben kommen."]}],"done":"Zwei Argumente mit 3 B stehen im Heft."}],"e":[{"title":"Teil 1: Herausarbeiten","time":"7 Min.","cards":[{"c":"L","p":[["A1 ",{"bold":true}],"Arbeite alle Argumente heraus (Tabelle mit Zeilen). Ergänze 2 eigene."]},{"c":"B","p":[["A2 ",{"bold":true}],"Was raten die Fachleute (Z. 12–13)? Ist das Pro, Kontra oder etwas anderes? Begründe."]}],"done":"A1 und A2 stehen im Heft."},{"title":"Teil 2: Erweitern","time":"8 Min.","cards":[{"c":"L","p":[["A3 ",{"bold":true}],"Formuliere ein Pro- und ein Kontra-Argument vollständig (3 B)."]},{"c":"Y","p":[["A4 ",{"bold":true}],"Welche Seite überzeugt dich mehr? Schreibe ein kurzes Fazit (2–3 Sätze)."]}],"done":"A3 und A4 stehen im Heft."}]},"quiz":[{"f":"Was bedeutet „erörtern“?","o":["nur die eigene Meinung sagen","eine Frage von beiden Seiten betrachten und ein Fazit ziehen","einen Text zusammenfassen"],"ok":1,"r":"Richtig! Pro und Kontra – und am Ende ein Fazit.","tip":"Tipp: Beim Erörtern gibt es zwei Seiten."},{"f":"Welches Wort zeigt im Text ein Kontra-Argument an?","o":["Dafür spricht","Außerdem","Allerdings"],"ok":2,"r":"Genau! „Allerdings“ leitet die Gegenseite ein.","tip":"Tipp: Suche Z. 7 im Text."},{"f":"Welches ist ein Kontra-Argument?","o":["Man wird selbstständig.","Eine eigene Wohnung ist teuer.","Man bestimmt sein Leben selbst."],"ok":1,"r":"Richtig! Die Kosten sprechen gegen eine eigene Wohnung.","tip":"Tipp: Was spricht GEGEN eine eigene Wohnung?"}],"heft":{"title":"Pro und Kontra aus einem Text herausarbeiten","lines":[[["Erörtern ",{"bold":true}],"= eine Frage von beiden Seiten betrachten (Pro und Kontra) und ein Fazit ziehen."],[["So gehst du vor: ",{"bold":true}],"Text lesen · Signalwörter markieren · Argumente in Stichpunkten in eine Tabelle · eigene Argumente ergänzen"],[["Signalwörter: ",{"bold":true}],"Pro: dafür spricht, ein Vorteil ist · Kontra: allerdings, ein Nachteil ist"],[["Beispiel (Kontra): ",{"bold":true}],["Ein Nachteil ist, dass eine eigene Wohnung teuer ist. ",{"highlight":"D5EDD9"}],["Denn Miete, Strom und Essen müssen jeden Monat bezahlt werden. ",{"highlight":"D6E6F5"}],["Mit einem Ausbildungsgehalt reicht das Geld oft nur knapp.",{"highlight":"FFF2C2"}]]]},"hilfe":[["👍 Pro finden","Lies Z. 3–6. Achte auf „Dafür spricht“ und „Außerdem“."],["👎 Kontra finden","Lies Z. 7–11. Achte auf „Allerdings“ und „Ein weiterer Nachteil“."],["💡 Eigene Ideen","Pro: Freunde einladen, Ruhe · Kontra: keine Hilfe bei Problemen, putzen"],["🧱 3 B","Ein Vorteil ist, dass … · Denn … · Zum Beispiel …"]],"lsg":[{"title":"🔍 Lösung: Pro und Kontra","parts":[["G",[["👍 Pro: ",{"bold":true}],"selbstständig werden: kochen, waschen, mit Geld umgehen (Z. 3–4) · Leben selbst bestimmen (Z. 4–5) · weniger Streit mit den Eltern (Z. 5–6). ⭐ leicht: 1, 3, 5"]],["R",[["👎 Kontra: ",{"bold":true}],"teuer: Miete, Strom, Internet, Essen; Ausbildungsgehalt reicht knapp (Z. 7–9) · Familie seltener sehen (Z. 9–10) · einsam (Z. 10) · überfordert mit Ausbildung und Haushalt (Z. 10–11). ⭐ leicht: 2, 4, 6"]],["L",[["⭐⭐⭐ A2: ",{"bold":true}],"Der Rat der Fachleute ist weder Pro noch Kontra. Er ist ein Kompromiss bzw. eine Empfehlung (gut überlegen, WG als Zwischenschritt)."]]]},{"title":"🔍 Lösung: Argumente ausformulieren (Beispiele)","parts":[["G",[["Pro: ",{"bold":true}],"Ein Vorteil ist, dass man selbstständig wird. Denn man muss selbst kochen, waschen und mit Geld umgehen. Zum Beispiel lernt man, einen Wocheneinkauf zu planen."]],["R",[["Kontra: ",{"bold":true}],"Ein Nachteil ist, dass man die Familie seltener sieht. Denn man wohnt nicht mehr zusammen. Zum Beispiel fehlt dann das gemeinsame Abendessen."]],["Y",[["⭐⭐⭐ Fazit (Beispiel): ",{"bold":true}],"Beide Seiten haben gute Argumente. Für mich überwiegen aber die Kosten. Deshalb würde ich erst in eine WG ziehen."]]]}],"next":"Nächste Stunde: Argumente gewichten und entkräften 🏋️"};
+const KEY = "lern-" + (S.file || S.title);
+const COL = { G: 1, B: 1, Y: 1, L: 1, R: 1, P: 1 };
+const LV = S.daz ? { b: ["🌱", "Einstieg", "P"], m: ["🌿", "Basis", "L"], e: ["🌳", "Plus", "R"] } : { b: ["⭐", "leicht", "P"], m: ["⭐⭐", "mittel", "L"], e: ["⭐⭐⭐", "schwer", "R"] };
+const WHO = S.daz ? { b: "Deutsch ist noch ganz neu für mich. Ich brauche Satzbausteine und Hilfe.", m: "Ich verstehe schon viel Deutsch. Manchmal brauche ich noch Hilfe.", e: "Ich kann schon gut Deutsch. Ich will üben wie im Quali." }
+  : { b: "Lesen und Schreiben fallen mir noch schwer. Ich möchte Satzanfänge und Hilfen.", m: "Ich kann schon gut allein arbeiten. Ich brauche nur wenig Hilfe.", e: "Das Thema fällt mir leicht. Ich möchte eine Herausforderung." };
+const STP = S.steps || ["Start", "Wissen", "Text", "Aufgabe", "Quiz", "Hefteintrag"];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const HL = { D5EDD9: "G", D6E6F5: "B", FFF2C2: "Y", F8D7DA: "R", F8DCDC: "R" };
+const run = r => {
+  if (typeof r === "string") return esc(r).replace(/\n/g, "<br>");
+  const [t, o = {}] = r; let h = esc(t).replace(/\n/g, "<br>");
+  if (o.bold) h = "<b>" + h + "</b>"; if (o.italic) h = "<i>" + h + "</i>";
+  if (o.highlight) h = '<span class="mk" style="background:var(--' + (HL[String(o.highlight).toUpperCase()] || "Y") + ')">' + h + "</span>";
+  if (o.fontSize) h = '<span style="font-size:' + Math.round(o.fontSize * 1.25) + 'px;line-height:1.2">' + h + "</span>";
+  return h;
+};
+const R = p => (Array.isArray(p) ? p : [p]).map(run).join("");
+const cv = c => (COL[c] ? `--c:var(--${c});--o:var(--${c}o)` : "");
+const table = t => `<div style="overflow-x:auto"><table class="tb"><thead><tr>${t.head.map(h => `<th>${R(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((row, n) => `<tr>${row.map((c, m) => `<td style="${m === 0 && t.colors ? "background:var(--" + t.colors[n] + ");color:var(--cardink);font-weight:700" : ""}">${R(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const chart = c => { const mx = Math.max(...c.rows.map(r => r[1])); return `<div class="chart"><div class="ctitle">${esc(c.title)}</div>${c.rows.slice().sort((a, b) => b[1] - a[1]).map(([l, v]) => `<div class="crow"><span class="cl">${esc(l)}</span><span class="cbar"><span style="width:${(v / mx * 100).toFixed(1)}%"></span></span><span class="cv">${v} %</span></div>`).join("")}<div class="ccap">${esc(c.caption || "")}</div></div>`; };
+const card = (k, stud) => k.table ? table(k.table) : k.chart ? chart(k.chart) : k.bricks ? `<div class="tower" style="max-width:none">${k.bricks.map(([c, t]) => `<span class="brick" style="${cv(c)}">${esc(t)}</span>`).join("")}</div>`
+  : `<div class="card${stud ? " stud" : ""}" style="${cv(k.c || "L")}">${R(k.p)}</div>`;
+const cards = arr => arr.map(k => card(k, true)).join("");
+const grid = (g, n) => `<div class="grid" style="--n:${n}">${g.map(k => card(k, true)).join("")}</div>`;
+
+/* ---------- Zustand ---------- */
+let st = { at: null, lvl: null, hl: {}, q: {}, self: null };
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) st = Object.assign(st, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+let pen = null;
+
+/* ---------- Seiten ---------- */
+function seq() {
+  const a = [{ id: "titel", k: "titel", s: 0 }, { id: "plan", k: "plan", s: 0 }];
+  if (S.adt) a.push({ id: "adt", k: "adt", s: 0 });
+  if (S.einstieg) a.push({ id: "ein", k: "task", d: S.einstieg, s: 0 });
+  a.push({ id: "ziele", k: "ziele", s: 0 });
+  if (S.woerter) a.push({ id: "wo", k: "wo", s: 1 });
+  (S.wissen || []).forEach((w, i) => a.push({ id: "w" + i, k: "wissen", d: w, s: 1 }));
+  if (S.text && S.textScreen !== false) a.push({ id: "text", k: "text", s: 2 });
+  (S.alle || []).forEach((t, i) => a.push({ id: "a" + i, k: "task", d: t, s: 3 }));
+  a.push({ id: "wahl", k: "wahl", s: 3 });
+  if (st.lvl) S.tracks[st.lvl].forEach((t, i) => a.push({ id: "t" + st.lvl + i, k: "task", d: t, lv: st.lvl, s: 3 }));
+  if (st.lvl) a.push({ id: "fertig", k: "fertig", s: 3 });
+  (S.quiz || []).forEach((q, i) => a.push({ id: "q" + i, k: "quiz", d: q, n: i, s: 4 }));
+  (S.after || []).forEach((t, i) => a.push({ id: "x" + i, k: "task", d: t, s: 5 }));
+  a.push({ id: "heft", k: "heft", s: 5 }, { id: "ende", k: "ende", s: 5 });
+  (S.lsg || []).forEach((l, i) => a.push({ id: "l" + i, k: "lsg", d: l, s: 5 }));
+  return a;
+}
+let A = seq(), i = Math.max(0, A.findIndex(x => x.id === st.at));
+const app = document.getElementById("app");
+const go = id => { A = seq(); const j = A.findIndex(x => x.id === id); if (j >= 0) { i = j; draw(); } };
+
+function textHTML() {
+  const t = S.text; let wi = 0;
+  const lines = t.lines.map((ln, n) => `<div class="tl"><span class="n">${n + 1}</span><span>${ln.split(/(\s+)/).map(p => /^\s+$/.test(p) || !p ? esc(p) : `<span class="w${st.hl[wi] ? " h" + st.hl[wi] : ""}" data-w="${wi++}">${esc(p)}</span>`).join("")}</span></div>`).join("");
+  return `<div class="paper"><div class="ttl">📰 ${esc(t.title)}<small>${esc(t.author || "")}</small></div>${lines}</div>`;
+}
+const pens = () => `<div class="pens" role="group" aria-label="Markierstift">Markieren: ${[["G", "🟢 grün"], ["B", "🔵 blau"], ["Y", "🟡 gelb"], ["X", "🧽 löschen"]].map(([c, l]) => `<button class="pen${pen === c ? " on" : ""}" data-pen="${c}" style="${c !== "X" ? cv(c).replace("--c", "background") : ""}">${l}</button>`).join("")}</div>`;
+
+function taskHTML(t, lv) {
+  const head = lv ? LV[lv][0] + " " : "";
+  return `<h2>${head}${esc(t.title)}</h2><div class="chips"><span class="chip heft">✏️ Schreibe ins Heft</span>${t.time ? `<button class="chip tm" data-timer="${parseInt(t.time) || 0}">⏱️ ${esc(t.time)} · Start</button>` : ""}${lv ? `<button class="chip" data-go="wahl">Stufe wechseln</button>` : ""}</div>${cards(t.cards)}<div class="done">✅ <span><b>Fertig, wenn:</b> ${esc(t.done || "")}</span></div>`;
+}
+
+const V = {
+  titel: () => `<div class="hero"><div><h1>${esc(S.title)}</h1><p class="sub">${esc(S.subtitle || "")}</p><div class="start">👉 Tippe unten auf <b>Weiter</b>. Arbeite Schritt für Schritt.<br>✏️ Lege dein Heft und Stifte in Grün, Blau und Gelb bereit.</div></div><div class="tower">${(S.bricks || []).map((t, n) => `<span class="brick" style="${cv(["G", "B", "Y"][n])}">${esc(t)}</span>`).join("")}</div></div>`,
+  plan: () => { const it = [["🚀", "Start", S.adt ? "adt" : "ziele", "P"]]; if (S.woerter) it.push(["📚", "Wörter", "wo", "B"]); it.push(["💡", "Wissen", "w0", "G"]); if (S.text && S.textScreen !== false) it.push(["📄", "Text", "text", "L"]); it.push(["✏️", "Aufgabe", "wahl", "Y"], ["🧠", "Quiz", "q0", "R"], ["📒", "Heft", "heft", "P"]);
+    return `<h2>Dein Bauplan für heute 🗺️</h2><div class="plan">${it.map(([e, l, id, c]) => `<button data-go="${id}" style="${cv(c)}"><span>${e}</span>${l}</button>`).join("")}</div>${card({ c: "L", p: ["👉 Tippe auf ", ["Weiter", { bold: true }], ", um Schritt für Schritt zu arbeiten.\n✏️ Alles, was du aufschreibst, kommt in dein Heft.\n🖍️ Farben: 🟢 grün = Behauptung · 🔵 blau = Begründung · 🟡 gelb = Beispiel\n🏠 bringt dich hierher zurück." + (S.daz ? "\n🌐 Du darfst eine Übersetzer-App benutzen." : "") + "\n⏱️ 45 Minuten – am Ende hast du einen Hefteintrag."] })}`; },
+  adt: () => `<h2>💬 Das Argument des Tages</h2>${card({ c: "Y", p: [[S.adt, { bold: true }]] }, true)}<div class="tower" style="max-width:none"><span class="brick" style="${cv("G")}">🟢 Ich finde, …</span><span class="brick" style="${cv("B")}">🔵 …, weil …</span><span class="brick" style="${cv("Y")}">🟡 Zum Beispiel …</span></div>${card({ c: "P", p: ["🗣️ Sag deinem Partner dein Argument. Dann tauscht ihr. Hat dein Partner alle 3 Bausteine?"] })}<div class="done">✅ <span><b>Fertig, wenn:</b> Ihr habt beide ein Argument gesagt. ⏱️ 3 Min.</span></div>`,
+  ziele: () => `<h2>Am Ende kannst du … 🎯</h2>${S.ziele.map(([e, t], n) => `<div class="card goal" style="${cv(["G", "B", "Y"][n % 3])}"><span class="e">${e}</span><span>${esc(t)}</span></div>`).join("")}`,
+  wo: () => `<h2>📚 Neue Wörter</h2><div class="words">${S.woerter.map((w, n) => `<div class="card" style="${cv(["G", "B", "Y", "L", "P", "R"][n % 6])}"><span class="e">${w[0]}</span><b>${esc(w[1])}</b><br><span style="font-size:16px">${esc(w[2])}</span></div>`).join("")}</div>${card({ c: "P", p: [["✏️ Schreibe die Wörter mit Artikel ins Heft. ", { bold: true }], "🌐 Schreibe die Übersetzung in deiner Sprache dazu."] })}<div class="done">✅ <span><b>Fertig, wenn:</b> Alle Wörter stehen mit Artikel im Heft. ⏱️ 4 Min.</span></div>`,
+  wissen: w => `<h2>${esc(w.title)}</h2>${w.chart ? chart(w.chart) : ""}${w.grid ? grid(w.grid, w.cols || (w.grid.length === 3 ? 3 : 2)) : w.cards ? cards(w.cards) : ""}${w.foot ? `<p class="foot">${R(w.foot)}</p>` : ""}`,
+  text: () => `<h2>${esc(S.textTitle || "📄 Lies den Text zweimal")}</h2><div class="chips"><span class="chip">1. überfliegen</span><span class="chip">2. genau lesen</span></div>${pens()}${textHTML()}`,
+  task: (t, x) => taskHTML(t, x.lv),
+  wahl: () => `<h2>✏️ Wähle deine Stufe</h2><p style="margin:0 0 4px">Alle lernen dasselbe. Die Stufen sind nur verschieden schwer. <b>Lies und tippe auf die Stufe, die zu dir passt.</b></p><div class="lvl">${["b", "m", "e"].map(l => `<button data-lvl="${l}" class="${st.lvl === l ? "on" : ""}" style="${cv(LV[l][2])}"><span class="e">${LV[l][0]}</span><b>${LV[l][1]}</b><span style="display:block;margin:6px 0">„${esc(WHO[l])}“</span><span style="display:block;font-size:15px;opacity:.8">Hier: ${esc((S.wahlText || {})[l] || "")}</span></button>`).join("")}</div>${card({ c: "Y", p: [["💡 Du darfst jederzeit wechseln. ", { bold: true }], "Ist es zu schwer? Nimm eine leichtere Stufe. Ist es zu leicht? Nimm eine schwerere." + (S.text ? " Den Text findest du oben unter 📄 Text." : "")] })}`,
+  fertig: () => `<div class="stop"><h2>🏁 ${LV[st.lvl][0]} ${LV[st.lvl][1]} geschafft!</h2>${card({ c: LV[st.lvl][2], p: [["Super gearbeitet! 💪", { bold: true }], "\nJetzt kommt das Quiz. Tippe auf Weiter."] }, true)}</div>`,
+  quiz: (q, x) => { const a = st.q[x.n]; const tried = (a && a.t) || [];
+    return `<h2>🧠 Quiz ${x.n + 1}/${S.quiz.length}</h2><p style="font-size:20px;font-weight:600">${esc(q.f)}</p><div class="opts">${q.o.map((o, n) => `<button class="opt${tried.includes(n) ? (n === q.ok ? " ok" : " no") : ""}" data-opt="${n}">${"ABC"[n]}&nbsp; ${esc(o)}</button>`).join("")}</div>${tried.includes(q.ok) ? `<div class="fb ok">✅ ${esc(q.r)}</div>` : tried.length ? `<div class="fb no">🤔 Noch nicht. ${esc(q.tip)} Versuch es noch einmal!</div>` : `<p class="foot">👆 Tippe auf deine Antwort.</p>`}`; },
+  heft: () => { const h = S.heft; return `<h2>📒 Dein Hefteintrag</h2><div class="chips"><span class="chip heft">✏️ Schreibe ab. Datum dazu. Male in Farbe.</span><span class="chip">⏱️ ${esc(h.time || "5 Min.")}</span></div><div class="heft"><h3>${esc(h.title)}</h3>${h.lines.map(l => `<p>${R(l)}</p>`).join("")}</div><div class="done">✅ <span><b>Fertig, wenn:</b> Der Hefteintrag steht farbig in deinem Heft.</span></div>`; },
+  ende: () => { const n = (S.quiz || []).length, r = (S.quiz || []).filter((q, k) => st.q[k] && st.q[k].t && st.q[k].t[0] === q.ok).length;
+    return `<h2>🎉 Geschafft!</h2>${n ? card({ c: "G", p: [["🧠 Quiz: ", { bold: true }], r + " von " + n + " Fragen beim ersten Versuch richtig."] }) : ""}<p><b>Wie gut kannst du das Thema?</b></p><div class="self">${["😀 Das kann ich sicher", "🙂 Das kann ich meistens", "😐 Das übe ich noch"].map((t, k) => `<button data-self="${k}" class="${st.self === k ? "on" : ""}">${t}</button>`).join("")}</div>${card({ c: "B", p: [["🔍 Kontrolliere dich: ", { bold: true }], "Vergleiche deine Lösungen im Heft. Verbessere mit einer anderen Farbe."] })}${S.lsg && S.lsg.length ? `<button class="big" data-go="l0">🔍 Lösungen ansehen</button>` : ""}<button class="big" data-go="plan" style="background:var(--L);border-color:var(--Lo)">🏠 Zum Bauplan</button><a class="big" href="index.html" style="background:var(--B);border-color:var(--Bo);text-decoration:none">📚 Alle Stunden</a>${S.next ? `<p class="foot">➡️ ${esc(S.next)}</p>` : ""}`; },
+  lsg: l => `<h2>${esc(l.title)}</h2>${l.parts.map(([c, r]) => card({ c, p: r })).join("")}`,
+};
+
+function draw() {
+  const x = A[i]; st.at = x.id; save();
+  document.getElementById("sec").textContent = S.sec + " · " + S.title.replace(/^[^:]*:\s*/, "");
+  const hasT = S.text && S.textScreen !== false, stp = hasT ? STP : STP.filter((t, n) => n !== 2), xs = hasT || x.s < 2 ? x.s : x.s - 1;
+  document.getElementById("steps").innerHTML = stp.map((t, n) => `<span class="st${n === xs ? " on" : n < xs ? " dn" : ""}">${esc(t)}</span>`).join("");
+  app.innerHTML = V[x.k](x.d, x);
+  const isTask = x.k === "task" || x.k === "wahl";
+  document.getElementById("txtb").hidden = !(S.text && (isTask || x.k === "quiz"));
+  document.getElementById("chb").hidden = !(S.chart && (isTask || x.k === "quiz"));
+  document.getElementById("helpb").hidden = !(S.hilfe && isTask);
+  document.getElementById("prev").disabled = i === 0;
+  const nx = document.getElementById("next");
+  const lock = (x.k === "wahl" && !st.lvl) || (x.k === "quiz" && !(st.q[x.n] && st.q[x.n].t.includes(x.d.ok)));
+  nx.disabled = lock || i === A.length - 1;
+  nx.textContent = x.k === "wahl" && !st.lvl ? "Wähle eine Stufe" : x.k === "quiz" && lock ? "Erst antworten" : x.k === "ende" ? "Lösungen ▶" : "Weiter ▶";
+  if (x.k === "ende" && !(S.lsg || []).length) nx.disabled = true;
+  document.getElementById("cnt").textContent = (i + 1) + " / " + A.length;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Bedienung ---------- */
+let timer = null;
+document.addEventListener("click", e => {
+  const b = e.target.closest("button,[data-w]"); if (!b) return;
+  const d = b.dataset;
+  if (d.go) return go(d.go);
+  if (d.lvl) { st.lvl = d.lvl; A = seq(); i = A.findIndex(x => x.id === "wahl"); draw(); return; }
+  if (d.opt !== undefined) { const x = A[i], k = x.n, n = +d.opt; st.q[k] = st.q[k] || { t: [] }; if (!st.q[k].t.includes(x.d.ok) && !st.q[k].t.includes(n)) st.q[k].t.push(n); draw(); return; }
+  if (d.self !== undefined) { st.self = +d.self; draw(); return; }
+  if (d.pen) { pen = pen === d.pen ? null : d.pen; document.querySelectorAll(".pen").forEach(p => p.classList.toggle("on", p.dataset.pen === pen)); return; }
+  if (d.w !== undefined) { if (!pen) return; if (pen === "X") delete st.hl[d.w]; else st.hl[d.w] = pen; b.className = "w" + (st.hl[d.w] ? " h" + st.hl[d.w] : ""); save(); return; }
+  if (d.timer !== undefined) { clearInterval(timer); let s = (+d.timer || 5) * 60; const tick = () => { const m = Math.floor(s / 60), r = String(s % 60).padStart(2, "0"); b.textContent = s > 0 ? `⏱️ noch ${m}:${r}` : "⏰ Zeit ist um!"; if (s-- <= 0) clearInterval(timer); }; tick(); timer = setInterval(tick, 1000); return; }
+});
+document.getElementById("next").onclick = () => { if (i < A.length - 1) { i++; draw(); } };
+document.getElementById("prev").onclick = () => { if (i > 0) { i--; draw(); } };
+document.getElementById("home").onclick = () => go("plan");
+const drawer = document.getElementById("drawer");
+document.getElementById("txtb").onclick = () => { document.getElementById("dtext").innerHTML = pens() + textHTML(); drawer.hidden = false; };
+document.getElementById("dclose").onclick = () => { drawer.hidden = true; };
+drawer.onclick = e => { if (e.target === drawer) drawer.hidden = true; };
+const modal = document.getElementById("modal");
+document.getElementById("helpb").onclick = () => { document.getElementById("mpane").innerHTML = `<div class="dhead"><h2 style="margin:0">🧰 Werkzeugkasten</h2><button class="ib" id="mclose">✕ Schließen</button></div><div class="grid">${S.hilfe.map(([t, x], n) => card({ c: ["B", "Y", "G", "P"][n % 4], p: [[t, { bold: true }], "\n" + x] })).join("")}</div><p class="foot">Hilft das nicht? Frag zuerst deinen Nachbarn, dann deine Lehrkraft.</p>`; modal.hidden = false; };
+document.getElementById("chb").onclick = () => { document.getElementById("mpane").innerHTML = `<div class="dhead"><h2 style="margin:0">📊 Das Schaubild</h2><button class="ib" id="mclose">✕ Schließen</button></div>${chart(S.chart)}`; modal.hidden = false; };
+modal.onclick = e => { if (e.target === modal || e.target.id === "mclose") modal.hidden = true; };
+document.addEventListener("keydown", e => { if (e.key === "Escape") { modal.hidden = true; drawer.hidden = true; } if (!modal.hidden || !drawer.hidden) return; if (e.key === "ArrowRight" && !document.getElementById("next").disabled) document.getElementById("next").click(); if (e.key === "ArrowLeft") document.getElementById("prev").click(); });
+draw();
+}
+</script>
+</body>
+</html>
