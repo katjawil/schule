@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .st.dn::before{content:"✔ "}
 @media(max-width:560px){.st{font-size:0;line-height:0;height:8px;padding:0;border:0}.st::before,.st.dn::before{display:none}.st.dn{background:var(--Go)}.st.on{background:var(--Yo)}}
 </style>
-<header class="top"><div class="toprow"><a class="ib navhome" href="argumentieren.html">🏠 Startseite</a><button class="ib" id="home">🗺️ Bauplan</button><div class="sec" id="sec"></div><button class="ib" id="chb" hidden>📊 Schaubild</button><button class="ib" id="txtb" hidden>📄 Text</button><button class="ib help" id="helpb" hidden>🆘 Hilfe</button></div><div class="steps" id="steps"></div><div class="jumpbar"><label for="jump">Direkt zu:</label> <select id="jump"></select><button class="ib" id="toolbox">🧰 Werkzeugkoffer</button></div></header>
+<header class="top"><div class="toprow"><a class="ib navhome" href="argumentieren.html">🏠 Alle Stunden</a><button class="ib" id="home">🗺️ Stundenstart</button><div class="sec" id="sec"></div><button class="ib" id="chb" hidden>📊 Schaubild</button><button class="ib" id="txtb" hidden>📄 Text</button><button class="ib help" id="helpb" hidden>🆘 Hilfe</button></div><div class="steps" id="steps"></div><div class="jumpbar"><label for="jump">Direkt zu:</label> <select id="jump"></select><button class="ib" id="toolbox">🧰 Werkzeugkoffer</button></div></header>
 
 <style>
 main{max-width:980px;margin:0 auto;padding:18px max(3vw,12px) 110px}
@@ -206,7 +206,7 @@ const V = {
     return `<h2>🧠 Quiz ${x.n + 1}/${S.quiz.length}</h2><p style="font-size:20px;font-weight:600">${esc(q.f)}</p><div class="opts">${q.o.map((o, n) => `<button class="opt${tried.includes(n) ? (n === q.ok ? " ok" : " no") : ""}" data-opt="${n}">${"ABC"[n]}&nbsp; ${esc(o)}</button>`).join("")}</div>${tried.includes(q.ok) ? `<div class="fb ok">✅ ${esc(q.r)}</div>` : tried.length ? `<div class="fb no">🤔 Noch nicht. ${esc(q.tip)} Versuch es noch einmal!</div>` : `<p class="foot">👆 Tippe auf deine Antwort.</p>`}`; },
   heft: () => { const h = S.heft; return `<h2>📒 Dein Hefteintrag</h2><div class="chips"><span class="chip heft">✏️ Schreibe ab. Datum dazu. Male in Farbe.</span><span class="chip">⏱️ ${esc(h.time || "5 Min.")}</span></div><div class="heft"><h3>${esc(h.title)}</h3>${h.lines.map(l => `<p>${R(l)}</p>`).join("")}</div><div class="done">✅ <span><b>Fertig, wenn:</b> Der Hefteintrag steht farbig in deinem Heft.</span></div>`; },
   ende: () => { const n = (S.quiz || []).length, r = (S.quiz || []).filter((q, k) => st.q[k] && st.q[k].t && st.q[k].t[0] === q.ok).length;
-    return `<h2>🎉 Geschafft!</h2>${n ? card({ c: "G", p: [["🧠 Quiz: ", { bold: true }], r + " von " + n + " Fragen beim ersten Versuch richtig."] }) : ""}<p><b>Wie gut kannst du das Thema?</b></p><div class="self">${["😀 Das kann ich sicher", "🙂 Das kann ich meistens", "😐 Das übe ich noch"].map((t, k) => `<button data-self="${k}" class="${st.self === k ? "on" : ""}">${t}</button>`).join("")}</div>${card({ c: "B", p: [["🔍 Kontrolliere dich: ", { bold: true }], "Vergleiche deine Lösungen im Heft. Verbessere mit einer anderen Farbe."] })}${S.lsg && S.lsg.length ? `<button class="big" data-go="l0">🔍 Lösungen ansehen</button>` : ""}<button class="big" data-go="plan" style="background:var(--L);border-color:var(--Lo)">🏠 Zum Bauplan</button><a class="big" href="argumentieren.html" style="background:var(--B);border-color:var(--Bo);text-decoration:none">📚 Alle Stunden</a>${S.next ? `<p class="foot">➡️ ${esc(S.next)}</p>` : ""}`; },
+    return `<h2>🎉 Geschafft!</h2>${n ? card({ c: "G", p: [["🧠 Quiz: ", { bold: true }], r + " von " + n + " Fragen beim ersten Versuch richtig."] }) : ""}<p><b>Wie gut kannst du das Thema?</b></p><div class="self">${["😀 Das kann ich sicher", "🙂 Das kann ich meistens", "😐 Das übe ich noch"].map((t, k) => `<button data-self="${k}" class="${st.self === k ? "on" : ""}">${t}</button>`).join("")}</div>${card({ c: "B", p: [["🔍 Kontrolliere dich: ", { bold: true }], "Vergleiche deine Lösungen im Heft. Verbessere mit einer anderen Farbe."] })}${S.lsg && S.lsg.length ? `<button class="big" data-go="l0">🔍 Lösungen ansehen</button>` : ""}<button class="big" data-go="plan" style="background:var(--L);border-color:var(--Lo)">🗺️ Zum Stundenstart</button><a class="big" href="argumentieren.html" style="background:var(--B);border-color:var(--Bo);text-decoration:none">📚 Alle Stunden</a>${S.next ? `<p class="foot">➡️ ${esc(S.next)}</p>` : ""}`; },
   lsg: l => `<h2>${esc(l.title)}</h2>${l.parts.map(([c, r]) => card({ c, p: r })).join("")}`,
 };
 
@@ -214,7 +214,7 @@ function draw() {
   const x = A[i]; st.at = x.id; if(x.k === "ende" && st.self !== null) st.finished = true; save();
   document.getElementById("sec").textContent = S.sec + " · " + S.title.replace(/^[^:]*:\s*/, "");
   const hasT = S.text && S.textScreen !== false, stp = hasT ? STP : STP.filter((t, n) => n !== 2), xs = hasT || x.s < 2 ? x.s : x.s - 1;
-  document.getElementById("steps").innerHTML = stp.map((t,n)=>{const phase=hasT||n<2?n:n+1;const target=A.find(z=>z.s===phase);return target?`<button type="button" data-go="${target.id}" class="st${n===xs?' on':''}" ${n===xs?'aria-current="step"':''}>${esc(t)}</button>`:''}).join("");
+  document.getElementById("steps").innerHTML = stp.map((t,n)=>{const phase=hasT||n<2?n:n+1;const target=phase===5?A.find(z=>z.id==="heft"):A.find(z=>z.s===phase);return target?`<button type="button" data-go="${target.id}" class="st${n===xs?' on':''}" ${n===xs?'aria-current="step"':''}>${esc(t)}</button>`:''}).join("");
   const names={titel:'Titel',plan:'Bauplan',adt:'Argument des Tages',ein:'Einstieg',ziele:'Lernziele',wo:'Neue Wörter',text:'Lesetext',wahl:'Stufe wählen',fertig:'Stufe abgeschlossen',heft:'Hefteintrag',ende:'Lerncheck / Abschluss'};
   document.getElementById('jump').innerHTML=A.map(z=>`<option value="${z.id}" ${z.id===x.id?'selected':''}>${esc(names[z.id]||(z.k==='quiz'?'Quiz '+(z.n+1):z.d?.title||z.id))}</option>`).join('');
   app.innerHTML = V[x.k](x.d, x);
@@ -262,5 +262,5 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { modal.hidd
 draw();
 }
 </script>
-</body>
+<style>.top .navhome{background:var(--G);border-color:var(--Go);color:var(--cardink);font-weight:700;white-space:nowrap}.top .steps .st{font-size:14px;line-height:1.3;height:auto;min-height:36px;padding:6px;border:1px solid var(--line);cursor:pointer;white-space:normal}.top .steps .st:hover{outline:2px solid var(--Bo)}.top .steps .st:focus-visible,.navhome:focus-visible{outline:3px solid #2872b8}.top .steps .st.on{background:var(--Y);border-color:var(--Yo)}@media(max-width:560px){.top .steps .st{font-size:12px;min-width:65px}}</style></body>
 </html>
