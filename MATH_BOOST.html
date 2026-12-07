@@ -194,7 +194,7 @@ textarea.exp{width:100%;min-height:180px;font:15px/1.4 ui-monospace,Consolas,mon
   <div class="field"><span>🧭 Dein Lernweg</span></div>
   <div class="seg" role="group" aria-label="Lernweg">
     <button data-lv="A" aria-pressed="false">🌱 Lernweg A<small>Grundlagen</small></button>
-    <button data-lv="B" aria-pressed="true">🚀 Lernweg B<small>Training</small></button>
+    <button data-lv="B" aria-pressed="true">🚀 Lernweg B<small>Klasse 9</small></button>
     <button data-lv="C" aria-pressed="false">⭐ Lernweg C<small>Herausforderung</small></button>
   </div>
   <p class="muted segnote">Du darfst deinen Lernweg jederzeit wechseln.</p>
@@ -365,6 +365,11 @@ function visTri(rv, lens, col) {
     return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${col ? (isH ? "hy" : "ka") : "tl"}"/><text x="${mx + off[0]}" y="${my + off[1]}" text-anchor="${anc}" class="tlab">${s}${lens && lens[s] ? " = " + lens[s] : ""}</text>`; };
   return `<svg class="vis" viewBox="-70 0 370 185" style="max-width:380px" role="img" aria-label="Rechtwinkliges Dreieck, rechter Winkel bei ${rv}"><rect x="40" y="128" width="22" height="22" class="${col ? "rw" : "rw0"}"/><circle cx="51" cy="139" r="2.5" class="dt"/>${seg(rv, others[0])}${seg(rv, others[1])}${seg(others[0], others[1])}${["A", "B", "C"].map(v => `<text x="${lab[v][0]}" y="${lab[v][1]}" class="tlab b">${v}</text>`).join("")}</svg>`;
 }
+/* zusammengesetzte Figur: Rechteck a × b mit aufgesetztem Dreieck (Grundseite a, Höhe h) */
+function visHouse(a, b, h) {
+  const sc = Math.min(200 / a, 120 / (b + h)), W = a * sc, B = b * sc, H = h * sc, x0 = 95, yb = 20 + H + B, yr = 20 + H;
+  return `<svg class="vis" viewBox="0 0 ${x0 + W + 90} ${yb + 30}" style="max-width:340px" role="img" aria-label="Rechteck mit aufgesetztem Dreieck"><polygon points="${x0},${yb} ${x0 + W},${yb} ${x0 + W},${yr} ${x0},${yr}" class="tl" fill="none"/><polygon points="${x0},${yr} ${x0 + W},${yr} ${x0 + W / 2},20" class="tl" fill="none"/><line x1="${x0 + W / 2}" y1="20" x2="${x0 + W / 2}" y2="${yr}" class="tl" stroke-dasharray="4 3"/><text x="${x0 + W / 2}" y="${yb + 20}" text-anchor="middle" class="tlab">${a} cm</text><text x="${x0 + W + 8}" y="${(yr + yb) / 2 + 5}" class="tlab">${b} cm</text><text x="${x0 - 8}" y="${(20 + yr) / 2 + 5}" text-anchor="end" class="tlab">h = ${h} cm</text></svg>`;
+}
 /* drei kleine Graphen A, B, C: kinds aus "prop","lin","fall","const","stufe" */
 function visGraphs(kinds) {
   const one = (k, L) => {
@@ -432,27 +437,41 @@ const G = {};
 G.gr_add = (r, l) => {
   let a, b, k = 0, op = r() < 0.5 ? "+" : "−";
   if (l === 1) { a = ri(r, 21, 89); b = ri(r, 3, 29); if (op === "+" && a + b > 100) a = 100 - b - ri(r, 0, 10); if (op === "−" && b > a) [a, b] = [b, a]; }
-  else if (l === 2) { a = ri(r, 120, 899); b = r() < 0.5 ? ri(r, 12, 99) : ri(r, 101, 399); if (op === "−" && b > a) [a, b] = [b, a]; }
-  else { k = 2; a = ri(r, 15, 199) * 10; b = ri(r, 25, 975); if (op === "−" && b > a) [a, b] = [b, a]; }
+  else if (l === 2) { /* Klasse 9: Dezimalzahlen, auch ganze Zahl ± Kommazahl (wie Quali 2025: 1256 − 6,7) */
+    if (r() < 0.5) { k = 2; a = ri(r, 15, 199) * 10; b = ri(r, 25, 975); }
+    else { k = 1; a = ri(r, 120, 2999) * 10; b = ri(r, 11, 99); if (b % 10 === 0) b += 3; }
+    if (op === "−" && b > a) [a, b] = [b, a]; }
+  else { /* Herausforderung: verschiedene Stellenzahlen, Ergänzen über Ganze hinweg */
+    k = 2; const w = ri(r, 0, 2);
+    if (w === 0) { a = ri(r, 101, 999) * 10; b = ri(r, 1001, 9999); }
+    else if (w === 1) { a = pk(r, [10, 100, 1000]) * 100; b = ri(r, 11, 999); if (b % 10 === 0) b += 7; op = "−"; }
+    else { a = ri(r, 10001, 99999); b = ri(r, 101, 999) * 10; }
+    if (op === "−" && b > a) [a, b] = [b, a]; }
   const res = op === "+" ? a + b : a - b;
   const S = x => fd(x, k);
   let tip, e;
   if (k === 0) { const t = Math.floor(b / 10) * 10, o = b % 10; tip = t && o ? `Rechne in zwei Schritten: ${S(a)} ${op} ${S(t)} ${op} ${o}.` : `Rechne Schritt für Schritt.`; const m = op === "+" ? a + t : a - t; e = t && o ? `${S(a)} ${op} ${S(t)} = ${S(m)}, dann ${S(m)} ${op} ${o} = ${S(res)}.` : `${S(a)} ${op} ${S(b)} = ${S(res)}`; }
-  else { const bi = Math.floor(b / 100) * 100, bd = b % 100;
-    if (bi === 0) { tip = `Schreibe beide Zahlen mit gleich vielen Stellen nach dem Komma: ${fd(a, 2, true)} ${op} ${fd(b, 2, true)}.`; e = `${fd(a, 2, true)} ${op} ${fd(b, 2, true)} = ${S(res)}`; }
+  else { const F = P10(k), bi = Math.floor(b / F) * F, bd = b % F;
+    if (bi === 0 || bd === 0) { tip = `Schreibe beide Zahlen mit gleich vielen Stellen nach dem Komma: ${fd(a, k, true)} ${op} ${fd(b, k, true)}. Komma unter Komma.`; e = `${fd(a, k, true)} ${op} ${fd(b, k, true)} = ${fd(res, k, true)}` + (fd(res, k, true) !== S(res) ? ` = ${S(res)}` : ""); }
     else { tip = `Rechne erst mit den Ganzen, dann mit den Kommastellen: ${S(a)} ${op} ${S(bi)} ${op} ${S(bd)}.`; const m = op === "+" ? a + bi : a - bi; e = `${S(a)} ${op} ${S(bi)} = ${S(m)}, dann ${S(m)} ${op} ${S(bd)} = ${S(res)}.`; } }
-  return { q: "Rechne im Kopf.", s: `${S(a)} ${op} ${S(b)} = ▢`, ans: A.num(res, k), tip, e, v: op };
+  return { q: "Rechne im Kopf.", s: `${S(a)} ${op} ${S(b)} = ▢`, ans: A.num(...nrm(res, k)), tip, e, v: op + (l > 1 ? k : "") };
 };
 G.gr_mul = (r, l) => {
   const v = ri(r, 0, 1);
   if (l === 1) { const a = ri(r, 2, 9), b = ri(r, 2, 9);
     if (!v) return { q: "Rechne im Kopf.", s: `${a * 10} · ${b} = ▢`, ans: A.num(a * b * 10), tip: `Rechne erst ${a} · ${b}. Dann hänge eine 0 an.`, e: `${a} · ${b} = ${a * b}, also ${a * 10} · ${b} = ${a * b * 10}.`, v: "m" };
     return { q: "Rechne im Kopf.", s: `${a * b * 10} : ${b} = ▢`, ans: A.num(a * 10), tip: `Rechne erst ${a * b} : ${b}. Dann hänge eine 0 an.`, e: `${a * b} : ${b} = ${a}, also ${a * b * 10} : ${b} = ${a * 10}.`, v: "d" }; }
-  if (l === 2) {
-    if (!v) { const n = ri(r, 12, 29), d = ri(r, 3, 9), t = Math.floor(n / 10) * 10, o = n % 10;
-      return { q: "Rechne im Kopf.", s: `${n} · ${d} = ▢`, ans: A.num(n * d), tip: `Zerlege: ${n} · ${d} = ${t} · ${d} + ${o} · ${d}.`, e: `${t} · ${d} = ${t * d}, ${o} · ${d} = ${o * d}, zusammen ${n * d}.`, v: "m" }; }
-    const q = ri(r, 12, 29), d = ri(r, 3, 9), c = q * d, t = Math.floor(q / 10) * 10, o = q - t;
-    return { q: "Rechne im Kopf.", s: `${c} : ${d} = ▢`, ans: A.num(q), tip: `Zerlege ${c} in ${t * d} + ${o * d}. Teile beide Teile durch ${d}.`, e: `${t * d} : ${d} = ${t}, ${o * d} : ${d} = ${o}, zusammen ${q}.`, v: "d" }; }
+  if (l === 3) { /* Herausforderung: Kommazahl mal/geteilt durch Kommazahl (Quali-Niveau ohne Taschenrechner) */
+    const w = ri(r, 0, 3);
+    if (w === 0) { const a = ri(r, 2, 9), b = ri(r, 2, 9), [pu, pk2] = nrm(a * b, 2);
+      return { q: "Rechne im Kopf.", s: `${fd(a, 1)} · ${fd(b, 1)} = ▢`, ans: A.num(pu, pk2), tip: `Rechne ohne Komma: ${a} · ${b} = ${a * b}. Zähle die Stellen nach dem Komma: 1 + 1 = 2. Das Ergebnis hat 2 Stellen nach dem Komma.`, e: `${a} · ${b} = ${a * b}, 2 Stellen nach dem Komma: ${fd(a, 1)} · ${fd(b, 1)} = ${fd(a * b, 2, true)}${pk2 < 2 ? " = " + fd(pu, pk2) : ""}`, v: "dd2" }; }
+    if (w === 1) { const q = ri(r, 2, 9), d = ri(r, 2, 9);
+      return { q: "Rechne im Kopf.", s: `${fd(q * d, 1)} : ${fd(d, 1)} = ▢`, ans: A.num(q), tip: `Verschiebe bei beiden Zahlen das Komma um 1 Stelle nach rechts. Das Ergebnis bleibt gleich: ${q * d} : ${d}.`, e: `${fd(q * d, 1)} : ${fd(d, 1)} = ${q * d} : ${d} = ${q}`, v: "ddiv" }; }
+    if (w === 2) { let a = ri(r, 11, 99); if (a % 10 === 0) a += 3; const f = pk(r, [20, 50]), [pu, pk2] = nrm(a * f, 1);
+      return { q: "Rechne im Kopf.", s: `${fd(a, 1)} · ${f} = ▢`, ans: A.num(pu, pk2), tip: `Rechne erst ${fd(a, 1)} · ${f / 10}. Dann mal 10.`, e: `${fd(a, 1)} · ${f / 10} = ${fd(a * f / 10, 1)}, mal 10 = ${fd(pu, pk2)}`, v: "m50" }; }
+    const [a, b] = pk(r, [[25, 16], [25, 12], [15, 12], [125, 8], [25, 24], [15, 14], [50, 18], [45, 4]]);
+    return { q: "Rechne im Kopf.", s: `${a} · ${b} = ▢`, ans: A.num(a * b), tip: a === 25 ? `25 · 4 = 100. Zerlege ${b} in 4 · ${b / 4}.` : a === 125 ? "125 · 8 = 1000. Das ist eine gute Zahl zum Merken." : `Zerlege eine Zahl: ${a} · ${b} = ${a} · 10 + ${a} · ${b - 10}.`, e: `${a} · ${b} = ${a * b}`, v: "m3" }; }
+  /* Lernweg B (Klasse 9): Rechnen mit größeren Zahlen und Kommazahlen */
   const w = ri(r, 0, 3);
   if (w === 0) { const [a, b] = pk(r, [[25, 16], [25, 12], [15, 12], [125, 8], [25, 24], [15, 14], [50, 18], [45, 4]]);
     return { q: "Rechne im Kopf.", s: `${a} · ${b} = ▢`, ans: A.num(a * b), tip: a === 25 ? `25 · 4 = 100. Zerlege ${b} in 4 · ${b / 4}.` : a === 125 ? "125 · 8 = 1000. Das ist eine gute Zahl zum Merken." : `Zerlege eine Zahl: ${a} · ${b} = ${a} · 10 + ${a} · ${b - 10}.`, e: `${a} · ${b} = ${a * b}`, v: "m3" }; }
@@ -467,8 +486,14 @@ G.gr_zp = (r, l) => {
   const mul = r() < 0.5;
   let u, k, p;
   if (l === 1) { p = ri(r, 1, 2); if (mul) { u = ri(r, 3, 99); k = 0; } else { u = ri(r, 2, 99) * P10(p); k = 0; } }
-  else if (l === 2) { p = ri(r, 1, 2); u = ri(r, 11, 999); k = ri(r, 0, 1); if (!mul && k === 0 && u % 10 === 0) u += 1; }
-  else { p = ri(r, 1, 3); u = ri(r, 2, 999); k = ri(r, 0, 3); }
+  else if (l === 2) { p = ri(r, 1, 3); u = ri(r, 2, 999); k = ri(r, 0, 2); }
+  else if (r() < 0.5) { /* mal 0,1 / 0,01 und geteilt durch 0,1 / 0,01 */
+    const q = ri(r, 1, 2); u = ri(r, 2, 999); k = ri(r, 0, 2); const [qu, qk] = nrm(u, k), [ru, rk] = shift(u, k, mul ? -q : q);
+    const D = fd(1, q), op = mul ? "·" : ":";
+    return { q: "Rechne im Kopf.", s: `${fd(qu, qk)} ${op} ${D} = ▢`, ans: A.num(ru, rk),
+      tip: mul ? `Mal ${D} ist dasselbe wie geteilt durch ${N(P10(q))}. Das Komma rutscht ${q} Stelle${q > 1 ? "n" : ""} nach links.` : `Geteilt durch ${D} ist dasselbe wie mal ${N(P10(q))}. Das Komma rutscht ${q} Stelle${q > 1 ? "n" : ""} nach rechts.`,
+      e: `${fd(qu, qk)} ${op} ${D} = ${fd(qu, qk)} ${mul ? ":" : "·"} ${N(P10(q))} = ${fd(ru, rk)}`, visHelp: visSWT(swtOf(qu, qk)), vis: "", v: (mul ? "m" : "d") + "0" + q }; }
+  else { p = ri(r, 1, 3); u = ri(r, 2, 9999); k = ri(r, 1, 3); }
   const F = P10(p), [ru, rk] = shift(u, k, mul ? p : -p), [qu, qk] = nrm(u, k);
   const op = mul ? "·" : ":";
   return { q: "Rechne im Kopf.", s: `${fd(qu, qk)} ${op} ${N(F)} = ▢`, ans: A.num(ru, rk),
@@ -478,26 +503,38 @@ G.gr_zp = (r, l) => {
 G.gr_dh = (r, l) => {
   const dbl = r() < 0.5; let u, k = 0;
   if (l === 1) u = dbl ? ri(r, 12, 49) : ri(r, 6, 49) * 2;
-  else if (l === 2) u = dbl ? ri(r, 120, 499) : ri(r, 60, 499) * 2;
-  else { k = 1; u = dbl ? ri(r, 15, 99) : ri(r, 11, 199); if (!dbl && u % 10 === 0) u += 1; }
+  else if (l === 2) { k = 1; u = dbl ? ri(r, 15, 99) : ri(r, 11, 199); if (!dbl && u % 10 === 0) u += 1; }
+  else { if (dbl) { k = 2; u = ri(r, 105, 999); if (u % 10 === 0) u += 5; } else { k = 1; u = ri(r, 201, 1999); if (u % 10 === 0) u += 3; } }
   let res, rk = k;
   if (dbl) res = u * 2; else if (u % 2 === 0) res = u / 2; else { res = u * 5; rk = k + 1; }
   const [ru, rkk] = nrm(res, rk), [qu, qk] = nrm(u, k);
   const T = Math.floor(qu / P10(qk) / 10) * 10;
   return { q: dbl ? "Verdopple die Zahl." : "Halbiere die Zahl.", s: dbl ? `Das Doppelte von ${fd(qu, qk)} = ▢` : `Die Hälfte von ${fd(qu, qk)} = ▢`, ans: A.num(ru, rkk),
-    tip: dbl ? `Verdopple in Teilen. Beispiel: Das Doppelte von 37 ist 30 + 30 + 7 + 7.` : `Halbiere in Teilen. Beispiel: Die Hälfte von 74 ist die Hälfte von 60 und von 14: 30 + 7.`,
+    tip: k === 0 ? (dbl ? `Verdopple in Teilen. Beispiel: Das Doppelte von 37 ist 30 + 30 + 7 + 7.` : `Halbiere in Teilen. Beispiel: Die Hälfte von 74 ist die Hälfte von 60 und von 14: 30 + 7.`) : (dbl ? `Verdopple in Teilen: erst die Ganzen, dann den Rest nach dem Komma. Beispiel: Das Doppelte von 3,7 ist 6 + 1,4 = 7,4.` : `Halbiere in Teilen: erst die Ganzen, dann den Rest nach dem Komma. Beispiel: Die Hälfte von 7,4 ist 3,5 + 0,2 = 3,7.`),
     e: `${dbl ? "Das Doppelte" : "Die Hälfte"} von ${fd(qu, qk)} ist ${fd(ru, rkk)}.`, v: dbl ? "d" : "h" };
 };
 G.gr_erg = (r, l) => {
   let a, tot, k = 0;
   if (l === 1) { tot = 100; a = ri(r, 11, 89); }
-  else if (l === 2) { tot = 1000; a = r() < 0.5 ? ri(r, 11, 99) * 10 : ri(r, 101, 899); }
-  else if (r() < 0.5) { k = 2; tot = 100; a = ri(r, 5, 95); } else { k = 1; tot = 100; a = ri(r, 11, 89); if (a % 10 === 0) a += 4; }
+  else if (l === 2) { if (r() < 0.5) { k = 2; tot = 100; a = ri(r, 5, 95); } else { k = 1; tot = 100; a = ri(r, 11, 89); if (a % 10 === 0) a += 4; } }
+  else if (r() < 0.5) { k = 1; tot = 10000; a = ri(r, 1001, 9989); if (a % 10 === 0) a += 3; } else { k = 3; tot = 1000; a = ri(r, 5, 995); if (a % 10 === 0) a += 1; }
   const res = tot - a;
   return { q: "Ergänze.", s: `${fd(a, k)} + ▢ = ${fd(tot, k)}`, ans: A.num(res, k), tip: k ? `Ergänze erst bis zur nächsten ganzen Zahl, dann weiter bis ${fd(tot, k)}. Beispiel: 6,3 + 0,7 = 7, dann 7 + 3 = 10.` : `Ergänze erst bis zum nächsten Zehner, dann weiter bis ${fd(tot, k)}.`, e: `${fd(a, k)} + ${fd(res, k)} = ${fd(tot, k)}`, v: "t" + tot + k };
 };
 G.gr_stw = (r, l) => {
   const v = ri(r, 0, 1);
+  if (l === 3 && v === 0) { /* große Zahl mit Kommastellen und Nullen aus Stellenwerten zusammensetzen */
+    const dig = { T: ri(r, 1, 9), H: ri(r, 0, 9), Z: ri(r, 0, 9), E: ri(r, 0, 9), z: ri(r, 0, 9), h: ri(r, 0, 9), t: ri(r, 1, 9) };
+    for (const c of pk(r, [["H", "z"], ["Z", "h"], ["E", "z"], ["H", "h"]])) dig[c] = 0;
+    const u = dig.T * 1e6 + dig.H * 1e5 + dig.Z * 1e4 + dig.E * 1e3 + dig.z * 100 + dig.h * 10 + dig.t, [vu, vk] = nrm(u, 3);
+    const txt = Object.entries(dig).map(([c, x]) => `${x} ${c}`).join("  ");
+    return { q: "Schreibe als Dezimalzahl.", s: txt, ans: A.num(vu, vk), tip: "Großbuchstaben stehen vor dem Komma: T H Z E. Kleinbuchstaben nach dem Komma: z = Zehntel, h = Hundertstel, t = Tausendstel. Eine 0 bleibt stehen.", e: `${txt} = ${fd(vu, vk)}`, visHelp: visSWT(dig), v: "bigdec" }; }
+  if (l === 2) { /* Lernweg B: Dezimalzahlen */
+    const u = ri(r, 1001, 99999), d = swtOf(u, 3);
+    if (v === 0) { const c = pk(r, ["z", "h", "t"]), nm = { z: "Zehntelstelle", h: "Hundertstelstelle", t: "Tausendstelstelle" };
+      return { q: "Welche Ziffer steht an dieser Stelle?", s: `${nm[c]} von ${fd(u, 3, true)}`, ans: A.num(+d[c]), tip: "Nach dem Komma: Zehntel, Hundertstel, Tausendstel.", e: `In ${fd(u, 3, true)} steht an der ${nm[c]} die ${d[c]}.`, visHelp: visSWT(d), v: "ddigit" }; }
+    const e1 = ri(r, 1, 9), z = ri(r, 0, 9), h = ri(r, 1, 9), [vu, vk] = nrm(e1 * 100 + z * 10 + h, 2);
+    return { q: "Schreibe als Dezimalzahl.", s: `${e1} E  ${z} z  ${h} h`, ans: A.num(vu, vk), tip: "E = Einer, z = Zehntel, h = Hundertstel. Die Zehntel stehen direkt nach dem Komma.", e: `${e1} E ${z} z ${h} h = ${fd(vu, vk)}`, visHelp: visSWT({ E: e1, z, h }), v: "dwrite" }; }
   if (l <= 2 && v === 0) {
     const n = l === 1 ? ri(r, 101, 999) : ri(r, 1001, 9999); const d = swtOf(n, 0);
     if (l === 2 && r() < 0.5) d.H = "0";
@@ -511,25 +548,24 @@ G.gr_stw = (r, l) => {
     const c = pk(r, Object.keys(d));
     return { q: "Welche Ziffer steht an dieser Stelle?", s: `${names[c]} von ${N(n)}`, ans: A.num(+d[c]), tip: "Von rechts nach links: Einer, Zehner, Hunderter, Tausender.", e: `In ${N(n)} steht an der ${names[c]} die ${d[c]}.`, visHelp: visSWT(d), v: "digit" };
   }
-  const u = ri(r, 1001, 99999), k = 3, d = swtOf(u, k);
-  if (v === 0) { const c = pk(r, ["z", "h", "t"]), nm = { z: "Zehntelstelle", h: "Hundertstelstelle", t: "Tausendstelstelle" };
-    return { q: "Welche Ziffer steht an dieser Stelle?", s: `${nm[c]} von ${fd(u, 3, true)}`, ans: A.num(+d[c]), tip: "Nach dem Komma: Zehntel, Hundertstel, Tausendstel.", e: `In ${fd(u, 3, true)} steht an der ${nm[c]} die ${d[c]}.`, visHelp: visSWT(d), v: "ddigit" }; }
-  const e1 = ri(r, 1, 9), z = ri(r, 0, 9), h = ri(r, 1, 9), [vu, vk] = nrm(e1 * 100 + z * 10 + h, 2);
-  return { q: "Schreibe als Dezimalzahl.", s: `${e1} E  ${z} z  ${h} h`, ans: A.num(vu, vk), tip: "E = Einer, z = Zehntel, h = Hundertstel. Die Zehntel stehen direkt nach dem Komma.", e: `${e1} E ${z} z ${h} h = ${fd(vu, vk)}`, visHelp: visSWT({ E: e1, z, h }), v: "dwrite" };
+  /* Lernweg C: alle Stellen einer großen Dezimalzahl */
+  const u = ri(r, 1000001, 9999999), d = swtOf(u, 3), c = pk(r, ["T", "H", "Z", "E", "z", "h", "t"]);
+  const nm = { T: "Tausenderstelle", H: "Hunderterstelle", Z: "Zehnerstelle", E: "Einerstelle", z: "Zehntelstelle", h: "Hundertstelstelle", t: "Tausendstelstelle" };
+  return { q: "Welche Ziffer steht an dieser Stelle?", s: `${nm[c]} von ${fd(u, 3, true)}`, ans: A.num(+d[c]), tip: "Vor dem Komma von rechts nach links: Einer, Zehner, Hunderter, Tausender. Nach dem Komma: Zehntel, Hundertstel, Tausendstel.", e: `In ${fd(u, 3, true)} steht an der ${nm[c]} die ${d[c]}.`, visHelp: visSWT(d), v: "alldigit" };
 };
 G.gr_rund = (r, l) => {
   let u, k = 0, p, name;
   if (l === 1) { u = ri(r, 12, 998); p = u > 99 && r() < 0.5 ? 2 : 1; if (u % P10(p) === 0) u += 3; }
-  else if (l === 2) { u = ri(r, 1001, 98999); p = pk(r, [1, 2, 3]); }
-  else { if (r() < 0.5) { u = ri(r, 10001, 999999); p = pk(r, [2, 3]); } else { k = 2; u = ri(r, 101, 9999); p = pk(r, [1, 2]); } }
+  else if (l === 2) { if (r() < 0.5) { u = ri(r, 10001, 999999); p = pk(r, [2, 3]); } else { k = 2; u = ri(r, 101, 9999); p = pk(r, [1, 2]); } }
+  else { if (r() < 0.4) { u = ri(r, 100001, 9999999); p = pk(r, [3, 4]); } else { k = 3; u = ri(r, 1001, 99999); p = pk(r, [1, 2]); } }
   if (k === 0 && u % P10(p) === 0) u += p === 1 ? 3 : 7 * P10(p - 1) + 3;
-  if (k === 2 && u % (p === 1 ? 10 : 100) === 0) u += 7;
-  if (k === 0) { name = { 1: "Zehner", 2: "Hunderter", 3: "Tausender" }[p]; const F = P10(p); const res = Math.round(u / F) * F; const look = Math.floor(u / P10(p - 1)) % 10;
+  if (k > 0 && u % P10(p) === 0) u += 7;
+  if (k === 0) { name = { 1: "Zehner", 2: "Hunderter", 3: "Tausender", 4: "Zehntausender" }[p]; const F = P10(p); const res = Math.round(u / F) * F; const look = Math.floor(u / P10(p - 1)) % 10;
     return { q: `Runde auf ${name}.`, s: `${N(u)} ≈ ▢`, ans: A.num(res), tip: `Schau auf die Ziffer rechts neben der ${name}stelle: 0 bis 4 → abrunden, 5 bis 9 → aufrunden.`, e: `Die Ziffer rechts daneben ist ${look}. ${look >= 5 ? "Aufrunden" : "Abrunden"}: ${N(u)} ≈ ${N(res)}.`, v: "r" + p }; }
-  /* Dezimalzahl mit 2 Stellen: p=1 auf Zehntel, p=2 auf Ganze */
-  const F = p === 1 ? 10 : 100, res = Math.round(u / F) * F, look = p === 1 ? u % 10 : Math.floor(u / 10) % 10, [ru, rk] = [res / F, p === 1 ? 1 : 0];
-  name = p === 1 ? "Zehntel (eine Stelle nach dem Komma)" : "Ganze";
-  return { q: `Runde auf ${name}.`, s: `${fd(u, 2, true)} ≈ ▢`, ans: A.num(ru, rk), tip: "Schau auf die Ziffer rechts neben der Stelle, auf die du rundest: 0 bis 4 → abrunden, 5 bis 9 → aufrunden.", e: `Die Ziffer rechts daneben ist ${look}. ${look >= 5 ? "Aufrunden" : "Abrunden"}: ${fd(u, 2, true)} ≈ ${fd(ru, rk, p === 1)}.`, v: "rd" + p };
+  /* Dezimalzahl mit k Stellen: es bleiben k − p Stellen nach dem Komma */
+  const F = P10(p), res = Math.round(u / F), look = Math.floor(u / P10(p - 1)) % 10, rk = k - p;
+  name = rk === 0 ? "Ganze" : rk === 1 ? "Zehntel (eine Stelle nach dem Komma)" : "Hundertstel (zwei Stellen nach dem Komma)";
+  return { q: `Runde auf ${name}.`, s: `${fd(u, k, true)} ≈ ▢`, ans: A.num(res, rk), tip: "Schau auf die Ziffer rechts neben der Stelle, auf die du rundest: 0 bis 4 → abrunden, 5 bis 9 → aufrunden.", e: `Die Ziffer rechts daneben ist ${look}. ${look >= 5 ? "Aufrunden" : "Abrunden"}: ${fd(u, k, true)} ≈ ${fd(res, rk, true)}.`, v: "rd" + k + p };
 };
 G.gr_ueb = (r, l) => {
   let a, b, ka = 0, kb = 0, ra, rb;
@@ -564,20 +600,27 @@ G.gr_pvs = (r, l) => {
   return { q: "Rechne. Achte auf die Reihenfolge.", s: s + " = ▢", ans: A.num(res), tip, e, v: "p" + f };
 };
 G.gr_vgl = (r, l) => {
-  let L, Rr, lv, rv, tip = "Rechne beide Seiten aus. Dann vergleiche.";
-  const f = ri(r, 0, 1);
+  let L, Rr, lv, rv, tip = "Rechne beide Seiten aus. Dann vergleiche.", e = null, f = ri(r, 0, 1);
   if (l === 1) { const a = ri(r, 11, 60), b = ri(r, 5, 39), c = a + b + pk(r, [-10, -1, 0, 0, 1, 10]); L = `${a} + ${b}`; lv = a + b; Rr = N(c); rv = c; }
-  else if (l === 2) {
-    if (f === 0) { const u1 = ri(r, 1, 9), u2 = u1 * 10 + pk(r, [-5, -3, 0, 2, 4, 5]); L = fd(u1, 1); lv = u1 * 10; Rr = fd(u2, 2); rv = u2; tip = "Hänge Nullen an, damit beide Zahlen gleich viele Stellen nach dem Komma haben. Beispiel: 0,5 = 0,50."; }
-    else { const a = ri(r, 3, 9), b = ri(r, 3, 12), c = a * b + pk(r, [-2, 0, 0, 3]) + 4; L = `${a} · ${b}`; lv = a * b; Rr = `${c} − 4`; rv = c - 4; }
-  } else {
-    const opts = [[3, 4, 70], [1, 2, 50], [1, 4, 30], [3, 5, 60], [2, 5, 40], [1, 3, 33], [2, 3, 67], [1, 5, 25], [7, 10, 70], [3, 4, 75], [4, 5, 80], [1, 8, 125]];
-    const [n, d, x] = pk(r, opts); /* x in Hundertstel, außer 125 → Tausendstel */
-    const xk = x === 125 ? 3 : 2; L = fr(n, d); lv = n / d; Rr = fd(x, xk); rv = x / P10(xk);
-    tip = "Wandle den Bruch in eine Dezimalzahl um: Zähler geteilt durch Nenner.";
-  }
-  const sign = Math.abs(lv - rv) < 1e-12 ? "=" : lv < rv ? "<" : ">";
-  return { q: "Setze das richtige Zeichen ein.", s: `${L} &nbsp;▢&nbsp; ${Rr}`, ans: A.mc(sign, ["<", ">", "="].filter(x => x !== sign)), keepOrder: ["<", "=", ">"], tip, e: l === 3 ? `${L} = ${bdec(lv)}, also ${L} ${sign} ${Rr}` : `${L} = ${l === 2 && f === 0 ? fd(lv, 2, true) : fdz(lv)} und ${Rr} = ${l === 2 && f === 0 ? fd(rv, 2, true) : fdz(rv)}, also ${L} ${sign} ${Rr}`, v: "c" + f };
+  else if (l === 2) { f = ri(r, 0, 2);
+    if (f === 0) { const u1 = ri(r, 1, 9), u2 = u1 * 10 + pk(r, [-5, -3, 0, 2, 4, 5]); L = fd(u1, 1); lv = u1 * 10; Rr = fd(u2, 2); rv = u2; tip = "Hänge Nullen an, damit beide Zahlen gleich viele Stellen nach dem Komma haben. Beispiel: 0,5 = 0,50."; e = `${L} = ${fd(lv, 2, true)} und ${Rr} = ${fd(rv, 2, true)}`; }
+    else if (f === 1) { const a = ri(r, 3, 9), b = ri(r, 3, 12), c = a * b + pk(r, [-2, 0, 0, 3]) + 4; L = `${a} · ${b}`; lv = a * b; Rr = `${c} − 4`; rv = c - 4; }
+    else { const opts = [[3, 4, 70], [1, 2, 50], [1, 4, 30], [3, 5, 60], [2, 5, 40], [1, 5, 25], [7, 10, 70], [3, 4, 75], [4, 5, 80], [1, 4, 25], [1, 2, 45], [9, 10, 95]];
+      const [n, d, x] = pk(r, opts); L = fr(n, d); lv = n * 100 / d; Rr = fd(x, 2); rv = x; /* Werte in Hundertstel */
+      tip = "Wandle den Bruch in eine Dezimalzahl um: Erweitere auf Hundertstel oder rechne Zähler geteilt durch Nenner."; e = `${L} = ${fd(lv, 2)}`; } }
+  else { f = ri(r, 0, 3); /* Quali-Aufgabenart „Vergleiche“ (z. B. 2017): Wurzel/Quadrat, Bruch/Dezimalzahl, Zehnerpotenz, Einheiten */
+    if (f === 0) { const a = ri(r, 4, 15), b = ri(r, 2, 12); L = `√${a * a}`; lv = a; Rr = `${b}²`; rv = b * b; tip = "√ fragt: Welche Zahl mal sich selbst ergibt die Zahl? Das Quadrat ² heißt: Zahl mal sich selbst."; e = `√${a * a} = ${a}, denn ${a} · ${a} = ${a * a}. ${b}² = ${b} · ${b} = ${b * b}`; }
+    else if (f === 1) { const d = pk(r, [20, 25, 50]), n = ri(r, 1, d - 1), m = 100 / d, xu = n * m + pk(r, [0, 0, -1, 1, 10, -10].filter(t => n * m + t > 0)); L = fr(n, d); lv = n * m; Rr = fd(xu, 2); rv = xu; tip = `Erweitere den Bruch auf den Nenner 100: mal ${m}.`; e = `${fr(n, d)} = ${fr(n * m, 100)} = ${fd(n * m, 2)}`; }
+    else if (f === 2) { const m = ri(r, 11, 99), ex = ri(r, 2, 5), [vu] = shift(m, 1, ex), other = vu + pk(r, [0, 0, -1, 1]) * pk(r, [1, P10(ex - 1), P10(ex)]);
+      if (other <= 0) return G.gr_vgl(r, l);
+      L = `${fd(m, 1)} · ${sup(ex)}`; lv = vu; Rr = N(other); rv = other; tip = `Mal ${sup(ex)}: Das Komma rutscht ${ex} Stellen nach rechts.`; e = `${fd(m, 1)} · ${sup(ex)} = ${N(vu)}`; }
+    else { const [u1, u2, F] = pk(r, [["m", "cm", 100], ["kg", "g", 1000], ["l", "ml", 1000], ["km", "m", 1000], ["cm", "mm", 10]]); const ku = pk(r, [1, 2]), a = ri(r, 1, 99);
+      const [cu, ck] = nrm(a * F, ku); /* Wert in der kleinen Einheit */
+      const facs = [1, 1, 10, 100].concat(cu % 10 === 0 ? [0.1] : []), t = pk(r, facs), shown = Math.round(cu * t);
+      L = `${fd(a, ku)} ${u1}`; lv = a * F * P10(3 - ku); Rr = `${fd(shown, ck)} ${u2}`; rv = shown * P10(3 - ck); /* gemeinsame Basis: Tausendstel der kleinen Einheit */
+      tip = `Wandle in die gleiche Einheit um: 1 ${u1} = ${N(F)} ${u2}.`; e = `${L} = ${fd(cu, ck)} ${u2}`; } }
+  const sign = lv === rv ? "=" : lv < rv ? "<" : ">";
+  return { q: "Setze das richtige Zeichen ein.", s: `${L} &nbsp;▢&nbsp; ${Rr}`, ans: A.mc(sign, ["<", ">", "="].filter(x => x !== sign)), keepOrder: ["<", "=", ">"], tip, e: `${e ? e : `${L} = ${fdz(lv)} und ${Rr} = ${fdz(rv)}`}, also ${L} ${sign} ${Rr}`, v: "c" + l + f };
 };
 function fdz(x) { return fd(x); }
 function bdec(x) { const t = Math.round(x * 1000); if (Math.abs(x * 1000 - t) > 1e-6) { const d = Math.floor(x * 1000); return "0," + String(d).padStart(3, "0") + "…"; } return fd(t, 3); }
@@ -622,11 +665,14 @@ G.gr_schr = (r, l) => {
     else if (f === 1) { const a = ri(r, 1203, 9876), b = ri(r, 123, 987); s = `${N(a)} − ${b}`; res = a - b; rk = 0; tip = "Einer unter Einer. Rechne von rechts nach links. Denke an den Übertrag."; }
     else if (f === 2) { const a = ri(r, 112, 489), d = ri(r, 3, 8); s = `${a} · ${d}`; res = a * d; rk = 0; tip = `Rechne von rechts nach links: Einer · ${d}, Zehner · ${d}, Hunderter · ${d}. Denke an den Übertrag.`; }
     else { const q = ri(r, 112, 999), d = ri(r, 2, 8); s = `${N(q * d)} : ${d}`; res = q; rk = 0; tip = "Teile von links nach rechts Stelle für Stelle. Schreibe den Rest vor die nächste Ziffer."; }
-  } else if (l === 2) {
-    if (f === 0) { const a = ri(r, 30001, 99999), b = ri(r, 501, 9999); s = `${fd(a, 2)} − ${fd(b, 2)}`; res = a - b; rk = 2; tip = "Komma unter Komma. Fülle fehlende Stellen mit 0 auf. Rechne von rechts nach links."; }
+  } else if (l === 2) { /* Niveau Quali Teil A, Aufgabe 1 (z. B. 2025: 1256 − 6,7 und 240,5 : 13) */
+    if (f === 0) { if (r() < 0.5) { const a = ri(r, 1001, 9999), b = ri(r, 11, 999), kb = b < 100 ? 1 : 2; s = `${N(a)} − ${fd(b, kb)}`; res = a * P10(kb) - b; rk = kb; tip = "Komma unter Komma. Die ganze Zahl bekommt hinten ,0 oder ,00 dazu. Rechne von rechts nach links."; }
+      else { const a = ri(r, 30001, 99999), b = ri(r, 501, 9999); s = `${fd(a, 2)} − ${fd(b, 2)}`; res = a - b; rk = 2; tip = "Komma unter Komma. Fülle fehlende Stellen mit 0 auf. Rechne von rechts nach links."; } }
     else if (f === 1) { const a = ri(r, 101, 999), b = ri(r, 1001, 9999), c = ri(r, 1001, 19999); s = `${fd(a, 1)} + ${fd(b, 3)} + ${fd(c, 2)}`; res = a * 100 + b + c * 10; rk = 3; tip = "Komma unter Komma. Fülle fehlende Stellen mit 0 auf, z. B. 34,5 = 34,500."; }
-    else if (f === 2) { const d = ri(r, 2, 9), a = ri(r, 1101, 4999); s = `${d} · ${fd(a, 2)}`; res = d * a; rk = 2; tip = "Rechne zuerst ohne Komma. Setze dann das Komma: genauso viele Stellen nach dem Komma wie in der Aufgabe."; }
-    else { const d = ri(r, 3, 9), q = ri(r, 1201, 9999); s = `${fd(q * d, 2, true)} : ${d}`; res = q; rk = 2; tip = "Teile wie gewohnt. Wenn du das Komma überschreitest, setze auch im Ergebnis das Komma."; }
+    else if (f === 2) { if (r() < 0.5) { const d = ri(r, 2, 9), a = ri(r, 1101, 4999); s = `${d} · ${fd(a, 2)}`; res = d * a; rk = 2; }
+      else { const d = ri(r, 12, 39), a = ri(r, 11, 99); s = `${d} · ${fd(a, 1)}`; res = d * a; rk = 1; }
+      tip = "Rechne zuerst ohne Komma. Setze dann das Komma: genauso viele Stellen nach dem Komma wie in der Aufgabe."; }
+    else { const d = pk(r, [11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 23, 24, 25]), small = r() < 0.3, q0 = small ? ri(r, 11, 99) : ri(r, 51, 999), q = q0 % 10 === 0 ? q0 + 1 : q0, kq = small ? 2 : 1; s = `${fd(q * d, kq)} : ${d}`; res = q; rk = kq; tip = `Teile durch ${d} Stelle für Stelle. Schreibe dir zuerst die Reihe auf: ${d}, ${2 * d}, ${3 * d}, ${4 * d}, ${5 * d}, … Wenn du das Komma überschreitest, setze auch im Ergebnis das Komma.`; }
   } else {
     if (f === 0) { let aa = ri(r, 11, 99); if (aa % 10 === 0) aa += 1; const b = ri(r, 10001, 19999); s = `${fd(aa, 1)} · ${fd(b, 2)}`; res = aa * b; rk = 3; tip = "Rechne ohne Komma. Zähle die Stellen nach dem Komma in beiden Zahlen zusammen. So viele Stellen hat das Ergebnis."; }
     else if (f === 1) { const d = pk(r, [11, 12, 13, 14, 15, 16, 25]), q = ri(r, 51, 99); s = `${fd(q * d, 2)} : ${d}`; res = q; rk = 2; tip = `Teile durch ${d} Stelle für Stelle. Kleines Einmaleins mit ${d}: ${d}, ${2 * d}, ${3 * d}, ${4 * d}, …`; }
@@ -840,16 +886,32 @@ G.k_zins = (r, l) => {
       return { q: "Wie heißt der Fachbegriff?", s: d, ans: A.mc(a, ["Kapital", "Zinsen", "Zinssatz"].filter(x => x !== a)), tip: "Kapital = Geld. Zinsen = Geld dazu. Zinssatz = Prozent.", e: `${d}: ${a}`, v: "begr" }; }
     const K = ri(r, 1, 9) * 100, p = pk(r, [1, 2, 3, 5]);
     return { q: "Berechne die Jahreszinsen.", s: `Kapital: ${N(K)} € · Zinssatz: ${p} %`, ans: A.num(K * p / 100, 0, "€"), tip: `1 % von ${N(K)} € = ${N(K / 100)} €. Rechne mal ${p}.`, e: `${p} % von ${N(K)} € = ${N(K * p / 100)} €`, v: "z" }; }
-  const f = l === 2 ? ri(r, 0, 2) : ri(r, 0, 3);
+  /* Lernweg B: Grundaufgaben + Monatszinsen; Lernweg C zusätzlich Tageszinsen, Zinseszins, Vergleich, Rückschluss (LehrplanPLUS R9, LB 1) */
+  const f = l === 2 ? ri(r, 0, 3) : pk(r, [0, 1, 2, 3, 4, 4, 5, 5, 6, 7]);
   if (f === 0) { const K = ri(r, 2, 30) * 100, p = pk(r, [1.5, 2, 2.5, 3, 4]), pu = Math.round(p * 10), Zc = K * pu * 10 / 100; /* in Cent */
     return { q: "Berechne die Jahreszinsen.", s: `Kapital: ${N(K)} € · Zinssatz: ${String(p).replace(".", ",")} %`, ans: A.num(Zc, 2, "€"), tip: `1 % von ${N(K)} € = ${N(K / 100)} €.`, e: `${String(p).replace(".", ",")} % von ${N(K)} € = ${fd(Zc, 2)} €`, v: "z" }; }
   if (f === 1) { const K = ri(r, 2, 20) * 100, p = pk(r, [2, 3, 4, 5]), Z = K * p / 100;
     return { q: "Berechne das Kapital.", s: `Jahreszinsen: ${Z} € · Zinssatz: ${p} %`, ans: A.num(K, 0, "€"), tip: `${p} % sind ${Z} €. Rechne zuerst 1 %: ${Z} : ${p}.`, e: `1 % = ${Z / p} €. 100 % = ${N(K)} €`, v: "k" }; }
   if (f === 2) { const K = pk(r, [200, 400, 500, 800, 1000, 2000]), p = pk(r, [1, 2, 3, 4, 5]), Z = K * p / 100;
     return { q: "Berechne den Zinssatz.", s: `Kapital: ${N(K)} € · Jahreszinsen: ${Z} €`, ans: A.num(p, 0, "%"), tip: `Wie viel ist 1 % von ${N(K)} €? Wie oft passt das in ${Z} €?`, e: `1 % = ${N(K / 100)} €. ${Z} : ${N(K / 100)} = ${p} → ${p} %`, v: "p" }; }
-  const K = pk(r, [1200, 2400, 3600, 600]), p = pk(r, [2, 3, 4, 5]), m = pk(r, [1, 2, 3, 4, 6, 8, 9]), Zc = K * p * m / 1200; /* in € */
-  if (!Number.isInteger(Zc)) return G.k_zins(r, 2);
-  return { q: "Berechne die Zinsen für diese Monate.", s: `Kapital: ${N(K)} € · Zinssatz: ${p} % · Zeit: ${m} Monat${m > 1 ? "e" : ""}`, ans: A.num(Zc, 0, "€"), tip: `Rechne erst die Jahreszinsen. Ein Jahr hat 12 Monate. Teile durch 12 und nimm mal ${m}.`, e: `Jahreszinsen: ${N(K * p / 100)} €. Für ${m} Monat${m > 1 ? "e" : ""}: ${N(K * p / 100)} € : 12 · ${m} = ${N(Zc)} €`, v: "m" };
+  if (f === 3) { const K = pk(r, [1200, 2400, 3600, 600]), p = pk(r, [2, 3, 4, 5]), m = pk(r, [1, 2, 3, 4, 6, 8, 9]), Zc = K * p * m / 1200; /* in € */
+    if (!Number.isInteger(Zc)) return G.k_zins(r, l);
+    return { q: "Berechne die Zinsen für diese Monate.", s: `Kapital: ${N(K)} € · Zinssatz: ${p} % · Zeit: ${m} Monat${m > 1 ? "e" : ""}`, ans: A.num(Zc, 0, "€"), tip: `Rechne erst die Jahreszinsen. Ein Jahr hat 12 Monate. Teile durch 12 und nimm mal ${m}.`, e: `Jahreszinsen: ${N(K * p / 100)} €. Für ${m} Monat${m > 1 ? "e" : ""}: ${N(K * p / 100)} € : 12 · ${m} = ${N(Zc)} €`, v: "m" }; }
+  if (f === 4) { /* Tageszinsen, Bankjahr mit 360 Tagen */
+    const K = pk(r, [1800, 3600, 7200, 900, 2400, 4800]), p = pk(r, [2, 3, 4, 5]), t = pk(r, [10, 20, 30, 45, 60, 90, 120, 180]), ZJ = K * p / 100;
+    if ((ZJ * t) % 360 !== 0) return G.k_zins(r, l);
+    const Zt = ZJ * t / 360;
+    return { q: "Berechne die Zinsen für diese Tage. Rechne mit 360 Tagen für ein Jahr.", s: `Kapital: ${N(K)} € · Zinssatz: ${p} % · Zeit: ${t} Tage`, ans: A.num(Zt, 0, "€"), tip: `Rechne erst die Jahreszinsen. Teile durch 360 und nimm mal ${t}.`, e: `Jahreszinsen: ${p} % von ${N(K)} € = ${N(ZJ)} €. Für ${t} Tage: ${N(ZJ)} € : 360 · ${t} = ${N(Zt)} €`, v: "tag" }; }
+  if (f === 5) { /* Zinseszins, schrittweise über 2 Jahre */
+    const K = pk(r, [1000, 2000, 5000, 4000]), p = pk(r, [2, 3, 4, 5, 10]), K1 = K * (100 + p) / 100, K2c = K1 * (100 + p); /* K2 in Cent */
+    return { q: "Zinseszins: Die Zinsen bleiben auf dem Konto und werden mitverzinst. Wie viel Geld ist nach 2 Jahren auf dem Konto?", s: `Kapital: ${N(K)} € · Zinssatz: ${p} % pro Jahr · Zeit: 2 Jahre`, ans: A.num(...nrm(K2c, 2), "€"), tip: `Jahr 1: Rechne ${p} % von ${N(K)} € und zähle sie dazu. Jahr 2: Rechne ${p} % vom neuen Betrag.`, e: `Jahr 1: ${N(K)} € + ${N(K * p / 100)} € = ${N(K1)} €. Jahr 2: ${N(K1)} € + ${Eo(K1 * p)} = ${Eo(K2c)}`, v: "zz" }; }
+  if (f === 6) { /* Zinsvergleich (Quali 2025) */
+    const K = pk(r, [2000, 3000, 4000, 5000]), [p1, p2] = sh([1, 2, 3, 4, 5], r).slice(0, 2).sort((x, y) => x - y), d = K * (p2 - p1) / 100;
+    return { q: "Zinsvergleich: Wie viel Euro Zinsen bekommt man bei Bank B in einem Jahr mehr als bei Bank A?", s: `Kapital: ${N(K)} € · Bank A: ${p1} % · Bank B: ${p2} %`, ans: A.num(d, 0, "€"), tip: `Bank B zahlt ${p2 - p1} % mehr. Rechne ${p2 - p1} % von ${N(K)} €.`, e: `Bank A: ${N(K * p1 / 100)} €. Bank B: ${N(K * p2 / 100)} €. Unterschied: ${N(d)} €`, v: "vgl" }; }
+  /* Rückschluss von Monatszinsen auf Jahreszinsen */
+  const m = pk(r, [1, 2, 3, 4, 6]), Zm = ri(r, 2, 30), ZJ = Zm * 12 / m;
+  if (!Number.isInteger(ZJ)) return G.k_zins(r, l);
+  return { q: "Wie viel Zinsen gäbe es für ein ganzes Jahr?", s: `Für ${m} Monat${m > 1 ? "e" : ""} gibt es ${Zm} € Zinsen. Jahreszinsen = ▢`, ans: A.num(ZJ, 0, "€"), tip: `Ein Jahr hat 12 Monate. 12 Monate sind ${12 / m}-mal so lang wie ${m} Monat${m > 1 ? "e" : ""}.`, e: `12 : ${m} = ${12 / m}. ${Zm} € · ${12 / m} = ${ZJ} €`, v: "rueck" };
 };
 G.k_pot = (r, l) => {
   if (l === 1) { const f = ri(r, 0, 2);
@@ -857,7 +919,15 @@ G.k_pot = (r, l) => {
     if (f === 1) { const e = ri(r, 2, 6); return { q: "Schreibe als Zehnerpotenz. Welche Hochzahl fehlt?", s: `${N(P10(e))} = 10<sup>▢</sup>`, ans: A.num(e), tip: "Zähle die Nullen.", e: `${N(P10(e))} = ${sup(e)}`, v: "hz" }; }
     const [b, e] = pk(r, [[2, 2], [2, 3], [3, 2], [4, 2], [5, 2], [2, 4], [3, 3], [5, 3], [6, 2]]);
     return { q: "Rechne.", s: `${b}<sup>${e}</sup> = ▢`, ans: A.num(Math.pow(b, e)), tip: `${b}<sup>${e}</sup> heißt: ${Array(e).fill(b).join(" · ")}.`, e: `${Array(e).fill(b).join(" · ")} = ${Math.pow(b, e)}`, v: "pw" }; }
-  const f = l === 2 ? ri(r, 0, 3) : ri(r, 0, 5);
+  const f = l === 2 ? pk(r, [0, 1, 2, 3, 7]) : ri(r, 0, 7);
+  if (f === 7) { const [u1, u2, ex] = pk(r, [["dm²", "cm²", 2], ["m²", "dm²", 2], ["m²", "cm²", 4], ["m³", "dm³", 3], ["dm³", "cm³", 3], ["km", "m", 3], ["m", "mm", 3], ["kg", "g", 3]]), m = ri(r, 2, 9);
+    const wrong = [...new Set([ex - 1, ex + 1, ex * 2, ex + 2])].filter(e2 => e2 !== ex && e2 > 0), w = sh(wrong, r).slice(0, 2);
+    const supU = e2 => "10" + String(e2).split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join(""), opt = e2 => `${m} · ${supU(e2)} ${u2}`;
+    return { q: "Welche Schreibweise passt?", s: `${m} ${u1} = ? ${u2}`, ans: A.mc(opt(ex), w.map(opt)), tip: `1 ${u1} = ${N(P10(ex))} ${u2}. ${N(P10(ex))} ist eine 1 mit ${ex} Nullen.`, e: `1 ${u1} = ${N(P10(ex))} ${u2} = ${sup(ex)} ${u2}. Also ${m} ${u1} = ${opt(ex)} = ${N(m * P10(ex))} ${u2}`, v: "einhpot", quali: true }; }
+  if (f === 6) { /* Größen in Zehnerpotenz-Schreibweise umrechnen (R9, LB 2: Maßzahlen in Sachsituationen) */
+    const [u1, u2, F] = pk(r, [["t", "kg", 3], ["kg", "g", 3], ["km", "m", 3], ["m", "mm", 3], ["g", "kg", -3], ["m", "km", -3]]);
+    const m = ri(r, 2, 9), e = F > 0 ? ri(r, -3, 2) : ri(r, 2, 6), tot = e + F, [ru, rk] = shift(m, 0, tot);
+    return { q: "Rechne in die andere Einheit um.", s: `${m} · ${sup(e)} ${u1} = ▢ ${u2}`, ans: A.num(ru, rk, u2), tip: `Schreibe die Zahl zuerst normal: ${m} · ${sup(e)} = ${fd(...shift(m, 0, e))}. Dann: 1 ${u1} = ${F > 0 ? N(1000) + " " + u2 : "0,001 " + u2}.`, e: `${m} · ${sup(e)} ${u1} = ${fd(...shift(m, 0, e))} ${u1} = ${fd(ru, rk)} ${u2}`, v: "einh" }; }
   if (f === 0) { let m = ri(r, 11, 99); if (m % 10 === 0) m += 1; const e = ri(r, 2, 6), [ru, rk] = shift(m, 1, e);
     return { q: "Schreibe als normale Zahl.", s: `${fd(m, 1)} · ${sup(e)} = ▢`, ans: A.num(ru, rk), tip: `Mal ${sup(e)}: Das Komma rutscht ${e} Stellen nach rechts.`, e: `${fd(m, 1)} · ${sup(e)} = ${fd(ru, rk)}`, v: "pos" }; }
   if (f === 1) { let m = ri(r, 11, 99); if (m % 10 === 0) m += 1; const e = ri(r, 3, 7), [nu, nk] = shift(m, 1, e);
@@ -913,17 +983,31 @@ G.k_pyth = (r, l) => {
 G.k_vieleck = (r, l) => {
   const NM = { 3: "Dreieck (gleichseitig)", 4: "Viereck (Quadrat)", 5: "Fünfeck", 6: "Sechseck", 8: "Achteck", 9: "Neuneck", 10: "Zehneck", 12: "Zwölfeck" };
   const n = pk(r, l === 1 ? [4, 6, 3] : [3, 4, 5, 6, 8, 9, 10, 12]), M = 360 / n;
-  const f = l === 1 ? 0 : l === 2 ? ri(r, 0, 1) : ri(r, 0, 2);
+  /* LehrplanPLUS R9, LB 4: regelmäßige Vielecke (Zerlegen in gleichschenklige Dreiecke) und zusammengesetzte Figuren */
+  const f = l === 1 ? 0 : l === 2 ? ri(r, 0, 3) : pk(r, [0, 1, 2, 3, 4, 4, 5, 6]);
   if (f === 0) return { q: "Regelmäßiges Vieleck: Berechne den Mittelpunktswinkel.", s: `regelmäßiges ${NM[n]} · Mittelpunktswinkel = ▢`, ans: A.num(M, 0, "°"), tip: `Ein voller Kreis hat 360°. Er wird in ${n} gleiche Teile geteilt.`, e: `360° : ${n} = ${M}°`, v: "m" };
   if (f === 1) { const s = ri(r, 2, 15); return { q: "Regelmäßiges Vieleck: Berechne den Umfang.", s: `regelmäßiges ${NM[n]} · Seitenlänge s = ${s} cm`, ans: A.num(n * s, 0, "cm"), tip: `Ein regelmäßiges ${NM[n].split(" ")[0]} hat ${n} gleich lange Seiten.`, e: `U = ${n} · ${s} cm = ${n * s} cm`, v: "u" }; }
-  const b = (180 - M) / 2, [bu, bk] = nrm(Math.round(b * 10), 1);
-  return { q: "Regelmäßiges Vieleck: Berechne einen Basiswinkel der Teildreiecke.", s: `regelmäßiges ${NM[n]} · Mittelpunktswinkel = ${M}° · Basiswinkel = ▢`, ans: A.num(bu, bk, "°"), tip: "Die Teildreiecke sind gleichschenklig. Winkelsumme 180°. Die beiden Basiswinkel sind gleich groß.", e: `(180° − ${M}°) : 2 = ${fd(bu, bk)}°`, v: "b" };
+  if (f === 2 && l === 3) { const b = (180 - M) / 2, [bu, bk] = nrm(Math.round(b * 10), 1);
+    return { q: "Regelmäßiges Vieleck: Berechne einen Basiswinkel der Teildreiecke.", s: `regelmäßiges ${NM[n]} · Mittelpunktswinkel = ${M}° · Basiswinkel = ▢`, ans: A.num(bu, bk, "°"), tip: "Die Teildreiecke sind gleichschenklig. Winkelsumme 180°. Die beiden Basiswinkel sind gleich groß.", e: `(180° − ${M}°) : 2 = ${fd(bu, bk)}°`, v: "b" }; }
+  if (f === 2) { const AT = ri(r, 2, 15); /* Flächeninhalt aus einem Teildreieck – passt zu jedem regelmäßigen Vieleck */
+    return { q: "Regelmäßiges Vieleck: Berechne den Flächeninhalt.", s: `regelmäßiges ${NM[n]} · Es besteht aus ${n} gleichen Teildreiecken. · Ein Teildreieck hat ${AT} cm².`, ans: A.num(n * AT, 0, "cm²"), tip: `Das Vieleck besteht aus ${n} gleichen Dreiecken. Nimm die Fläche eines Dreiecks mal ${n}.`, e: `A = ${n} · ${AT} cm² = ${n * AT} cm²`, v: "at" }; }
+  if (f === 3) { const a = ri(r, 2, 6) * 2, b = ri(r, 2, 8), h = ri(r, 2, 6), A0 = a * b + a * h / 2;
+    return { q: "Zusammengesetzte Figur: Berechne den Flächeninhalt.", s: `Rechteck: ${a} cm × ${b} cm · darauf ein Dreieck: Grundseite ${a} cm, Höhe ${h} cm`, vis: visHouse(a, b, h), ans: A.num(A0, 0, "cm²"), tip: "Zerlege die Figur: Rechteck A = a · b. Dreieck A = g · h : 2. Zähle beide Flächen zusammen.", e: `Rechteck: ${a} · ${b} = ${a * b} cm². Dreieck: ${a} · ${h} : 2 = ${a * h / 2} cm². Zusammen: ${A0} cm²`, v: "haus" }; }
+  if (f === 4) { const nn = pk(r, [4, 5, 6, 8]), s = pk(r, [2, 4, 6, 8, 10]), hT = s / (2 * Math.tan(Math.PI / nn)), h10 = Math.round(hT * 10), exact = nn === 4;
+    const A10 = nn * s * h10 / 2, [au, ak] = nrm(A10, 1);
+    return { q: `Regelmäßiges Vieleck: Berechne den Flächeninhalt.${exact ? "" : " Rechne mit dem gerundeten Wert für h."}`, s: `regelmäßiges ${NM[nn]} · Seitenlänge s = ${s} cm · Höhe eines Teildreiecks h ${exact ? "=" : "≈"} ${fd(h10, 1)} cm`, ans: A.num(au, ak, "cm²"), tip: `Das Vieleck besteht aus ${nn} gleichen Teildreiecken. Ein Teildreieck: A = s · h : 2. Dann mal ${nn}.`, e: `Teildreieck: ${s} · ${fd(h10, 1)} : 2 = ${fd(s * h10 / 2, 1)} cm². Vieleck: ${nn} · ${fd(s * h10 / 2, 1)} cm² ${exact ? "=" : "≈"} ${fd(au, ak)} cm²`, v: "sh" }; }
+  if (f === 5) { const a = ri(r, 6, 12), b = ri(r, 4, 9), c = ri(r, 1, Math.min(4, b - 2));
+    return { q: "Zusammengesetzte Figur: Aus einem Rechteck wird an einer Ecke ein Quadrat ausgeschnitten. Berechne den Flächeninhalt der Restfigur.", s: `Rechteck: ${a} cm × ${b} cm · ausgeschnittenes Quadrat: Seite ${c} cm`, ans: A.num(a * b - c * c, 0, "cm²"), tip: "Ergänzen: Rechne die Fläche des ganzen Rechtecks. Ziehe die Fläche des Quadrats ab.", e: `${a} · ${b} = ${a * b} cm². Quadrat: ${c} · ${c} = ${c * c} cm². Rest: ${a * b} − ${c * c} = ${a * b - c * c} cm²`, v: "erg" }; }
+  const s = ri(r, 2, 15); return { q: "Regelmäßiges Vieleck: Wie lang ist eine Seite?", s: `regelmäßiges ${NM[n]} · Umfang U = ${n * s} cm · s = ▢`, ans: A.num(s, 0, "cm"), tip: `Ein regelmäßiges ${NM[n].split(" ")[0]} hat ${n} gleich lange Seiten. Teile den Umfang durch ${n}.`, e: `s = ${n * s} cm : ${n} = ${s} cm`, v: "su" };
 };
 G.k_vol = (r, l) => {
   if (l === 1) { const a = ri(r, 2, 9), b = ri(r, 2, 6), c = ri(r, 2, 5), w = r() < 0.3;
     if (w) return { q: "Würfel: Berechne das Volumen.", s: `Kantenlänge a = ${a} cm`, ans: A.num(a ** 3, 0, "cm³"), tip: "V = a · a · a.", e: `V = ${a} · ${a} · ${a} = ${a ** 3} cm³`, v: "w" };
     return { q: "Quader: Berechne das Volumen.", s: `a = ${a} cm · b = ${b} cm · c = ${c} cm`, ans: A.num(a * b * c, 0, "cm³"), tip: "V = a · b · c (Länge · Breite · Höhe).", e: `V = ${a} · ${b} · ${c} = ${a * b * c} cm³`, v: "q" }; }
-  const f = l === 2 ? ri(r, 0, 2) : ri(r, 0, 4);
+  const f = l === 2 ? ri(r, 0, 2) : ri(r, 0, 5);
+  if (f === 5) { /* zusammengesetzter Körper (LehrplanPLUS R9, LB 5) */
+    const a = ri(r, 2, 6), b = ri(r, 2, 6), h1 = ri(r, 2, 8), h2 = ri(r, 1, 4) * 3, Vq = a * b * h1, Vp = a * b * h2 / 3;
+    return { q: "Zusammengesetzter Körper: Auf einem Quader steht eine Pyramide mit der gleichen Grundfläche. Berechne das gesamte Volumen.", s: `Grundfläche: ${a} cm × ${b} cm · Höhe Quader: ${h1} cm · Höhe Pyramide: ${h2} cm`, ans: A.num(Vq + Vp, 0, "cm³"), tip: "Zerlege den Körper. Quader: V = a · b · h. Pyramide: V = G · h : 3. Zähle beide Volumen zusammen.", e: `Quader: ${a} · ${b} · ${h1} = ${Vq} cm³. Pyramide: ${a * b} · ${h2} : 3 = ${Vp} cm³. Zusammen: ${Vq + Vp} cm³`, v: "zus" }; }
   if (f === 0) { const G0 = ri(r, 4, 30), h = ri(r, 2, 12); return { q: "Prisma: Berechne das Volumen.", s: `Grundfläche G = ${G0} cm² · Höhe h = ${h} cm`, ans: A.num(G0 * h, 0, "cm³"), tip: "Prisma: V = G · h.", e: `V = ${G0} · ${h} = ${G0 * h} cm³`, v: "pr" }; }
   if (f === 1) { const G0 = ri(r, 2, 12) * 3, h = ri(r, 2, 12); return { q: "Pyramide: Berechne das Volumen.", s: `Grundfläche G = ${G0} cm² · Höhe h = ${h} cm`, ans: A.num(G0 * h / 3, 0, "cm³"), tip: "Pyramide: V = G · h : 3.", e: `V = ${G0} · ${h} : 3 = ${G0 * h / 3} cm³`, v: "py" }; }
   if (f === 2) { const Vq = ri(r, 4, 30) * 3; return { q: "In einem Quader steht eine Pyramide. Sie hat die gleiche Grundfläche und die gleiche Höhe. Berechne das Volumen der Pyramide.", s: `Volumen des Quaders: ${Vq} cm³`, ans: A.num(Vq / 3, 0, "cm³"), tip: "Eine Pyramide hat ein Drittel vom Volumen des Quaders mit gleicher Grundfläche und Höhe.", e: `${Vq} cm³ : 3 = ${Vq / 3} cm³`, v: "pq", quali: true }; }
@@ -950,7 +1034,30 @@ G.k_gl = (r, l) => {
     if (f === 0) { const a = ri(r, 2, 20); return { q: "Löse die Gleichung.", s: `x + ${a} = ${x + a} &nbsp; x = ▢`, ans: A.num(x), tip: `Rechne auf beiden Seiten − ${a}.`, e: `x = ${x + a} − ${a} = ${x}`, v: "p" }; }
     if (f === 1) { const a = ri(r, 2, 9); return { q: "Löse die Gleichung.", s: `${a}x = ${a * x} &nbsp; x = ▢`, ans: A.num(x), tip: `${a}x heißt ${a} · x. Rechne auf beiden Seiten : ${a}.`, e: `x = ${a * x} : ${a} = ${x}`, v: "m" }; }
     const a = ri(r, 2, 20); return { q: "Löse die Gleichung.", s: `x − ${a} = ${x} &nbsp; x = ▢`, ans: A.num(x + a), tip: `Rechne auf beiden Seiten + ${a}.`, e: `x = ${x} + ${a} = ${x + a}`, v: "mi" }; }
-  const f = l === 2 ? ri(r, 0, 2) : ri(r, 0, 4);
+  /* LehrplanPLUS R9, LB 7: Klammern, Brüche, Variable auf beiden Seiten; Fehlersuche wie Quali 2017/2025 */
+  const f = l === 2 ? pk(r, [0, 1, 2, 3, 9]) : pk(r, [0, 2, 3, 4, 5, 6, 7, 8, 9]);
+  if (f === 9) { const a = ri(r, 4, 9), c = ri(r, 1, a - 2), x = ri(r, 3, 20), b = ri(r, 5, 40), d = (a - c) * x + b;
+    const cx = n => (n === 1 ? "" : n) + "x";
+    return { q: "Ergänze die fehlende Zahl in der Rechnung.", s: `<div class="steps"><div>${a}x + ${b} = ${d} + ${cx(c)} &nbsp;| − ${cx(c)}</div><div>${cx(a - c)} + ${b} = ${d} &nbsp;| − ${b}</div><div>${cx(a - c)} = ▢</div></div>`, ans: A.num((a - c) * x), tip: `Rechne in der zweiten Zeile auf beiden Seiten − ${b}.`, e: `${d} − ${b} = ${(a - c) * x}. Also ${cx(a - c)} = ${(a - c) * x} und x = ${x}.`, v: "zeile", quali: true }; }
+  if (f === 3 && l === 2 || f === 5) { /* Bruchgleichung: x im Zähler */
+    const a = pk(r, [2, 3, 4, 5, 6]), m = ri(r, 2, 12), x = a * m, b = ri(r, 1, 15), add = r() < 0.6;
+    if (!add && m - b < 1) return G.k_gl(r, l);
+    const rhs = add ? m + b : m - b;
+    return { q: "Löse die Gleichung.", s: `${fr("x", a)} ${add ? "+" : "−"} ${b} = ${rhs} &nbsp; x = ▢`, ans: A.num(x), tip: `Erst ${add ? "−" : "+"} ${b} auf beiden Seiten. Dann mal ${a}, denn ${fr("x", a)} heißt x : ${a}.`, e: `${fr("x", a)} = ${m} | · ${a} → x = ${x}`, v: "bruch" }; }
+  if (f === 6) { /* Bruchgleichung: x im Nenner */
+    const x = ri(r, 2, 12), q = ri(r, 2, 9), c = x * q;
+    return { q: "Löse die Gleichung.", s: `${fr(c, "x")} = ${q} &nbsp; x = ▢`, ans: A.num(x), tip: `${fr(c, "x")} heißt ${c} : x. Frage: ${c} geteilt durch welche Zahl ergibt ${q}?`, e: `${c} : x = ${q} → x = ${c} : ${q} = ${x}`, v: "nenner" }; }
+  if (f === 7) { /* Klammer und x auf beiden Seiten, auch Minus in der Klammer */
+    const a = ri(r, 3, 6), c = ri(r, 1, a - 1), x = ri(r, 2, 12), b = ri(r, 1, 9), d = a * (x - b) - c * x;
+    const cx = n => (n === 1 ? "" : n) + "x", rs = d === 0 ? cx(c) : `${cx(c)} ${d < 0 ? "−" : "+"} ${Math.abs(d)}`;
+    return { q: "Löse die Gleichung.", s: `${a} · (x − ${b}) = ${rs} &nbsp; x = ▢`, ans: A.num(x), tip: `Löse zuerst die Klammer auf: ${a} · x − ${a} · ${b}. Bring dann alle x auf eine Seite.`, e: `${a}x − ${a * b} = ${rs} | − ${cx(c)} → ${cx(a - c)} − ${a * b} = ${d} | + ${a * b} → ${cx(a - c)} = ${d + a * b}${a - c > 1 ? ` | : ${a - c} → x = ${x}` : ""}`, v: "kl2" }; }
+  if (f === 8) { /* Fehlersuche mit negativer Zahl vor der Klammer (wie Quali 2025) */
+    const a = ri(r, 2, 5), b = ri(r, 1, 9), x = ri(r, -6, 12), c = -a * (x - b), kind = ri(r, 0, 2);
+    const S = n => n < 0 ? `− ${-n}` : `+ ${n}`, Ns = n => n < 0 ? `−${-n}` : `${n}`;
+    let row1 = `−${a}x ${S(a * b)} = ${Ns(c)}`, row2 = `x = ${Ns(x)}`, right = "Es gibt keinen Fehler.", why = `−${a} · (x − ${b}) = −${a}x + ${a * b}. Dann −${a}x = ${Ns(c - a * b)} und x = ${Ns(x)}. Alles richtig.`;
+    if (kind === 1) { const wx = (c + a * b) / -a; if (!Number.isInteger(wx) || wx === x) return G.k_gl(r, l); row1 = `−${a}x ${S(-a * b)} = ${Ns(c)}`; row2 = `x = ${Ns(wx)}`; right = "Zeile 1"; why = `In Zeile 1 ist das Vorzeichen falsch: −${a} · (−${b}) = +${a * b}. Richtig: −${a}x + ${a * b} = ${Ns(c)}, also x = ${Ns(x)}.`; }
+    if (kind === 2) { if (x === 0) return G.k_gl(r, l); row2 = `x = ${Ns(-x)}`; right = "Zeile 2"; why = `In Zeile 2 ist das Vorzeichen falsch. −${a}x = ${Ns(c - a * b)} | : (−${a}) → x = ${Ns(x)}.`; }
+    return { q: "Prüfe die Rechnung. In welcher Zeile ist ein Fehler?", s: `<div class="steps"><div>−${a} · (x − ${b}) = ${Ns(c)}</div><div>Zeile 1: ${row1}</div><div>Zeile 2: ${row2}</div></div>`, ans: A.mc(right, ["Zeile 1", "Zeile 2", "Es gibt keinen Fehler."].filter(o => o !== right)), keepOrder: ["Zeile 1", "Zeile 2", "Es gibt keinen Fehler."], tip: "Minus mal Minus ergibt Plus. Minus mal Plus ergibt Minus. Mache die Probe: Setze x in die erste Zeile ein.", e: why, v: "fehler2", quali: true }; }
   if (f === 0) { const a = ri(r, 2, 9), x = ri(r, 2, 20), b = ri(r, 3, 40), neg = r() < 0.4 && b < a * x; const rhs = neg ? a * x - b : a * x + b;
     return { q: "Löse die Gleichung.", s: `${a}x ${neg ? "−" : "+"} ${b} = ${rhs} &nbsp; x = ▢`, ans: A.num(x), tip: `Erst ${neg ? "+" : "−"} ${b} auf beiden Seiten. Dann : ${a}.`, e: `${a}x ${neg ? "−" : "+"} ${b} = ${rhs} | ${neg ? "+" : "−"} ${b} → ${a}x = ${a * x} | : ${a} → x = ${x}`, v: "2s", quali: true }; }
   if (f === 1) { const a = ri(r, 2, 9), x = ri(r, 2, 20), b = ri(r, 3, 40);
@@ -988,7 +1095,19 @@ G.k_fkt = (r, l) => {
 G.k_daten = (r, l) => {
   if (l === 1) { const [n, d, deg] = pk(r, [[1, 2, 180], [1, 4, 90], [3, 4, 270]]);
     return { q: "Kreisdiagramm: Wie groß ist der Winkel?", s: `Anteil ${fr(n, d)} · Winkel = ▢`, ans: A.num(deg, 0, "°"), tip: `Der ganze Kreis hat 360°. ${fr(n, d)} von 360°.`, e: `360° : ${d} · ${n} = ${deg}°`, v: "k1" }; }
-  const f = l === 2 ? ri(r, 0, 1) : ri(r, 0, 2);
+  const f = l === 2 ? pk(r, [0, 1, 3, 4, 5]) : ri(r, 0, 5);
+  if (f === 4) { /* Anteil in Prozent aus absoluten Zahlen (Quali 2024: Stadion) */
+    const tot = pk(r, [25000, 20000, 50000, 2500, 500, 200]), p = ri(r, 1, 19) * (tot % 400 === 0 || tot === 200 ? 1 : 2) , part = tot * p / 100;
+    if (!Number.isInteger(part) || p >= 100) return G.k_daten(r, l);
+    return { q: "Wie viel Prozent sind das?", s: `Ein Stadion hat ${N(tot)} Plätze. ${N(part)} Plätze sind in Block C. Anteil = ▢ %`, ans: A.num(p, 0, "%"), tip: `Rechne aus, wie viel 1 % von ${N(tot)} ist. Wie oft passt das in ${N(part)}?`, e: `1 % von ${N(tot)} = ${N(tot / 100)}. ${N(part)} : ${N(tot / 100)} = ${p} → ${p} %`, v: "anteil", quali: true }; }
+  if (f === 5) { /* relative Häufigkeit (Quali 2023: Klassensprecherwahl) */
+    const tot = pk(r, [20, 25, 50]), a = ri(r, 1, tot - 2), m = 100 / tot;
+    return { q: "Relative Häufigkeit: Gib den Anteil in Prozent an.", s: `Bei einer Wahl gibt es ${tot} Stimmen. Tina bekommt ${a} Stimmen. Anteil = ▢ %`, ans: A.num(a * m, 0, "%"), tip: `Relative Häufigkeit = Anzahl : alle. Schreibe als Bruch und erweitere auf den Nenner 100: mal ${m}.`, e: `${fr(a, tot)} = ${fr(a * m, 100)} = ${a * m} %`, v: "relh", quali: true }; }
+  if (f === 3) { /* fehlender Winkel im Kreisdiagramm (Quali 2025) */
+    const nn = ri(r, 3, 5), ang = []; let sum = 0;
+    for (let i = 0; i < nn; i++) { const w = ri(r, 2, 18) * 5; ang.push(w); sum += w; }
+    if (sum >= 340) return G.k_daten(r, l);
+    return { q: "Kreisdiagramm: Wie groß ist der fehlende Winkel α?", s: `Die anderen Winkel: ${ang.map(w => w + "°").join(", ")} · α = ▢`, ans: A.num(360 - sum, 0, "°"), tip: "Alle Winkel im Kreis ergeben zusammen 360°. Addiere die Winkel. Ziehe die Summe von 360° ab.", e: `${ang.map(w => w + "°").join(" + ")} = ${sum}°. α = 360° − ${sum}° = ${360 - sum}°`, v: "rest", quali: true }; }
   if (f === 0) { const tot = pk(r, [120, 240, 360, 480, 600, 720]), [n, d] = pk(r, [[1, 2], [1, 4], [1, 3], [1, 6], [1, 10], [1, 5], [3, 4]].filter(([nn, dd]) => tot % dd === 0)), part = tot / d * n;
     return { q: "Kreisdiagramm: Wie groß ist der Winkel?", s: `${tot} Schüler wurden befragt. ${part} fahren mit dem Bus. Winkel = ▢`, ans: A.num(360 * n / d, 0, "°"), tip: `Welcher Anteil ist das? ${fr(part, tot)}. Kürze. Nimm dann diesen Anteil von 360°.`, e: `${fr(part, tot)} = ${fr(n, d)}. ${fr(n, d)} von 360° = ${360 * n / d}°`, v: "k2", quali: true }; }
   if (f === 1) { const nn = ri(r, 3, 5), m = ri(r, 3, 15), vals = []; let s = 0; for (let i = 0; i < nn - 1; i++) { const v = m + ri(r, -3, 3); vals.push(v); s += v; } vals.push(m * nn - s);
@@ -1000,7 +1119,18 @@ G.k_daten = (r, l) => {
 G.k_raetsel = (r, l) => {
   if (l === 1) { const a = ri(r, 2, 12);
     return { q: "Zahlenrätsel: Welche Zahl ist der Stern?", s: `★ + ★ = ${2 * a} &nbsp; ★ = ▢`, ans: A.num(a), tip: "Zwei gleiche Zahlen ergeben zusammen diese Zahl. Halbiere.", e: `★ = ${2 * a} : 2 = ${a}`, v: "s1" }; }
-  const f = l === 2 ? ri(r, 0, 2) : ri(r, 0, 4);
+  const f = l === 2 ? pk(r, [0, 1, 2, 5, 6, 7]) : ri(r, 0, 7);
+  if (f === 5) { /* Zahl einsetzen, damit die Rechnung stimmt (Quali 2022) */
+    const a = ri(r, 2, 5), x = ri(r, 11, 39), b = ri(r, 2, 4), c = ri(r, 11, 59), d = ri(r, 11, 19), e = ri(r, 2, 5), tot = a * x * 10 + b * c * 10 + d * e * 10; /* alles in Hundertsteln */
+    const t = fd(tot, 2);
+    return { q: "Welche Zahl muss in das Kästchen, damit die Rechnung stimmt?", s: `${a} · ▢ + ${b} · ${fd(c, 1)} + ${fd(d, 1)} · ${e} = ${t}`, ans: A.num(...nrm(x, 1)), tip: "Punkt vor Strich. Rechne zuerst die beiden bekannten Malaufgaben aus. Ziehe sie vom Ergebnis ab. Teile dann durch die Zahl vor dem Kästchen.", e: `${b} · ${fd(c, 1)} = ${fd(b * c, 1)} und ${fd(d, 1)} · ${e} = ${fd(d * e, 1)}. ${t} − ${fd(b * c, 1)} − ${fd(d * e, 1)} = ${fd(a * x, 1)}. ${fd(a * x, 1)} : ${a} = ${fd(x, 1)}`, v: "einsetz", quali: true }; }
+  if (f === 6) { /* Symbolrätsel mit Kommazahlen (Quali 2023) */
+    const k = ri(r, 2, 4), st = ri(r, 2, 9) * 10, ci = ri(r, 1, 12) * 10; /* in Hundertsteln, Vielfache von 0,10 */
+    return { q: "Zahlenrätsel: Gleiche Zeichen sind gleiche Zahlen. Welche Zahl ist ●?", s: `<div class="steps"><div>${k} · ★ = ${fd(k * st, 2, true)}</div><div>★ + ● = ${fd(st + ci, 2, true)}</div><div>● = ▢</div></div>`, ans: A.num(...nrm(ci, 2)), tip: `Finde zuerst ★: ${fd(k * st, 2, true)} : ${k}. Dann ● aus der zweiten Zeile.`, e: `★ = ${fd(k * st, 2, true)} : ${k} = ${fd(st, 2, true)}. ● = ${fd(st + ci, 2, true)} − ${fd(st, 2, true)} = ${fd(ci, 2, true)}`, v: "symdez", quali: true }; }
+  if (f === 7) { /* Zahlenfolge mit Vorzeichenwechsel (Quali 2024) */
+    const s0 = pk(r, [1, 2, 3]), q = pk(r, [-2, -3]), seq = [0, 1, 2, 3, 4].map(i => s0 * q ** i), nx = s0 * q ** 5;
+    const Ns = n => n < 0 ? "−" + N(-n) : N(n);
+    return { q: "Setze die Zahlenfolge fort.", s: `${seq.map(Ns).join(", ")}, ▢`, ans: A.num(nx), tip: `Schau, womit du immer malnimmst. Achte auf das Vorzeichen: Es wechselt immer zwischen Plus und Minus.`, e: `Immer mal (${Ns(q)}): ${Ns(seq[4])} · (${Ns(q)}) = ${Ns(nx)}`, v: "folgeneg", quali: true }; }
   if (f === 0) { const a = ri(r, 2, 9), b = ri(r, 2, 15), res = a * b + a;
     return { q: "Zahlenrätsel: Gleiche Zeichen sind gleiche Zahlen. Welche Zahl fehlt?", s: `<div class="steps"><div>★ · ★ = ${a * a}</div><div>★ + ● = ${a + b}</div><div>★ · ● + ★ = ▢</div></div>`, ans: A.num(res), tip: "Finde zuerst ★ aus der ersten Zeile. Dann ● aus der zweiten Zeile.", e: `★ = ${a}, ● = ${b}. ${a} · ${b} + ${a} = ${res}`, v: "sym", quali: true }; }
   if (f === 1) { const a = ri(r, 2, 9), b = ri(r, 2, 9), c = ri(r, 2, 9), good = (a + b) * c, bad = a + b * c;
@@ -1065,10 +1195,10 @@ const TOPICS = [
   { id: "k_pot", area: "D", t: "Zehnerpotenzen", sub: "auch negative Hochzahlen, Vorsilben" },
   { id: "k_wurz", area: "D", t: "Quadratzahlen und Wurzeln", sub: "" },
   { id: "k_pyth", area: "D", t: "Satz des Pythagoras", sub: "" },
-  { id: "k_vieleck", area: "D", t: "Regelmäßige Vielecke", sub: "Winkel, Umfang" },
-  { id: "k_vol", area: "D", t: "Volumen von Prisma, Pyramide, Kegel", sub: "" },
+  { id: "k_vieleck", area: "D", t: "Vielecke und zusammengesetzte Figuren", sub: "Winkel, Umfang, Flächeninhalt" },
+  { id: "k_vol", area: "D", t: "Volumen von Prisma, Pyramide, Kegel", sub: "auch zusammengesetzte Körper" },
   { id: "k_wahr", area: "D", t: "Wahrscheinlichkeit", sub: "Laplace, Gegenereignis, Baumdiagramm" },
-  { id: "k_gl", area: "D", t: "Gleichungen", sub: "mit Klammern, x auf beiden Seiten, Fehler finden" },
+  { id: "k_gl", area: "D", t: "Gleichungen", sub: "mit Klammern, Brüchen, x auf beiden Seiten, Fehler finden" },
   { id: "k_fkt", area: "D", t: "Funktionale Zusammenhänge", sub: "linear, umgekehrt proportional, Graphen" },
 ];
 
@@ -1102,6 +1232,7 @@ gr_add: KT("➕ Plus und Minus im Kopf",
   BS("Beispiel 47 + 28", "28 = 20 + 8<br>47 + 20 = 67<br>67 + 8 = <b>75</b>"),
   BS("Beispiel 83 − 27", "27 = 20 + 7<br>83 − 20 = 63<br>63 − 7 = <b>56</b>"),
   BS("Beispiel mit Komma: 4,5 + 2,35", "Erst die ganze Zahl: 4,5 + 2 = 6,5<br>Dann den Rest: 6,5 + 0,35 = <b>6,85</b>"),
+  BS("Beispiel 1256 − 6,7", "Erst die ganze Zahl: 1256 − 6 = 1250<br>Dann den Rest: 1250 − 0,7 = <b>1249,3</b>"),
   MK("Kontrolliere Minus mit Plus: 56 + 27 = 83 ✔")),
 
 gr_mul: KT("✖️ Mal und Geteilt mit großen Zahlen",
@@ -1111,12 +1242,16 @@ gr_mul: KT("✖️ Mal und Geteilt mit großen Zahlen",
   BS("Beispiel 14 · 6", "14 = 10 + 4<br>10 · 6 = 60<br>4 · 6 = 24<br>60 + 24 = <b>84</b>"),
   BS("Beispiel 126 : 3", "126 = 120 + 6<br>120 : 3 = 40<br>6 : 3 = 2<br>40 + 2 = <b>42</b>"),
   BS("Beispiel mit Komma: 4,5 · 4", "Ohne Komma: 45 · 4 = 180<br>In der Aufgabe steht 1 Stelle nach dem Komma → 18,0 = <b>18</b>"),
+  BS("Beispiel Komma mal Komma: 0,6 · 0,5", "Ohne Komma: 6 · 5 = 30<br>Stellen nach dem Komma: 1 + 1 = 2<br>0,30 = <b>0,3</b>"),
+  BS("Beispiel geteilt durch eine Kommazahl: 4,8 : 0,6", "Verschiebe bei <b>beiden</b> Zahlen das Komma um 1 Stelle nach rechts.<br>Das Ergebnis bleibt gleich: 48 : 6 = <b>8</b>"),
+  AC("0,6 · 0,5 ist nicht 3,0 und nicht 0,03. Zähle die Stellen nach dem Komma in beiden Zahlen zusammen."),
   MK("Probe: 42 · 3 = 126 ✔")),
 
 gr_zp: KT("🔟 Mal und geteilt durch 10, 100, 1000",
   "Mit 10, 100 oder 1000 rechnest du ganz schnell: Du verschiebst nur das Komma.",
   ST2("Zähle die Nullen: 10 hat 1 Null, 100 hat 2 Nullen, 1000 hat 3 Nullen.", "<b>Mal</b>: Das Komma rutscht so viele Stellen nach <b>rechts</b>. Die Zahl wird größer.", "<b>Geteilt</b>: Das Komma rutscht so viele Stellen nach <b>links</b>. Die Zahl wird kleiner.", "Fehlt eine Stelle, schreibst du eine 0 dazu."),
   BS("Beispiele", "3,7 · 10 = <b>37</b> &nbsp;(1 Stelle nach rechts)<br>2,5 · 100 = <b>250</b> &nbsp;(2 Stellen nach rechts, eine 0 dazu)<br>45 : 100 = <b>0,45</b> &nbsp;(2 Stellen nach links)<br>7 : 1000 = <b>0,007</b> &nbsp;(3 Stellen nach links, Nullen dazu)"),
+  BS("Mal 0,1 und geteilt durch 0,1", "Mal 0,1 ist dasselbe wie geteilt durch 10: 35 · 0,1 = <b>3,5</b><br>Geteilt durch 0,1 ist dasselbe wie mal 10: 3,5 : 0,1 = <b>35</b><br>Mal 0,01 ist dasselbe wie geteilt durch 100."),
   MK("Eine ganze Zahl hat ihr Komma unsichtbar am Ende: 45 = 45,0")),
 
 gr_dh: KT("↔️ Verdoppeln und Halbieren",
@@ -1124,6 +1259,7 @@ gr_dh: KT("↔️ Verdoppeln und Halbieren",
   ST2("Zerlege die Zahl in Zehner und Einer.", "Verdopple (oder halbiere) jeden Teil.", "Zähle die Teile wieder zusammen."),
   BS("Beispiel: das Doppelte von 37", "30 + 30 = 60<br>7 + 7 = 14<br>60 + 14 = <b>74</b>"),
   BS("Beispiel: die Hälfte von 74", "70 : 2 = 35<br>4 : 2 = 2<br>35 + 2 = <b>37</b>"),
+  BS("Beispiel mit Komma: die Hälfte von 14,7", "14 : 2 = 7<br>0,7 : 2 = 0,35<br>7 + 0,35 = <b>7,35</b>"),
   MK("Die Hälfte einer ungeraden Zahl hat ,5: Die Hälfte von 9 ist 4,5.")),
 
 gr_erg: KT("🧩 Ergänzen",
@@ -1131,6 +1267,7 @@ gr_erg: KT("🧩 Ergänzen",
   ST2("Rechne zuerst bis zum nächsten Zehner.", "Rechne dann weiter bis zum Ziel.", "Zähle die beiden Schritte zusammen."),
   BS("Beispiel 37 + ▢ = 100", "37 + 3 = 40<br>40 + 60 = 100<br>3 + 60 = <b>63</b>"),
   BS("Beispiel 0,35 + ▢ = 1", "0,35 + 0,05 = 0,4<br>0,4 + 0,6 = 1<br>0,05 + 0,6 = <b>0,65</b>"),
+  BS("Beispiel 456,7 + ▢ = 1000", "456,7 + 0,3 = 457<br>457 + 3 = 460<br>460 + 540 = 1000<br>0,3 + 3 + 540 = <b>543,3</b>"),
   MK("Probe: 37 + 63 = 100 ✔")),
 
 gr_stw: KT("🏠 Stellenwerte",
@@ -1145,6 +1282,7 @@ gr_rund: KT("🎯 Runden",
   ST2("Suche die Stelle, auf die du runden sollst.", "Schau auf die Ziffer <b>rechts daneben</b>.", "Ist sie 0, 1, 2, 3 oder 4: Die Ziffer bleibt (abrunden).<br>Ist sie 5, 6, 7, 8 oder 9: Die Ziffer wird um 1 größer (aufrunden). Aus einer 9 wird dabei eine 0, und die Stelle davor wird um 1 größer: 4972 ≈ 5000.", "Alle Ziffern danach werden 0. Nach dem Komma lässt du sie weg."),
   BS("Beispiel: 4372 auf Hunderter", "Hunderterstelle: 3<br>Rechts daneben: 7 → aufrunden<br>Die 3 wird zur 4: 4372 ≈ <b>4400</b>"),
   BS("Beispiel: 2,348 auf Zehntel", "Zehntelstelle: 3<br>Rechts daneben: 4 → abrunden<br>2,348 ≈ <b>2,3</b>"),
+  BS("Beispiel: 7,196 auf Hundertstel", "Hundertstelstelle: 9<br>Rechts daneben: 6 → aufrunden<br>Aus 19 Hundertsteln werden 20: 7,196 ≈ <b>7,20</b>"),
   AC("Du schaust nur auf die eine Ziffer rechts daneben – nicht auf alle Ziffern.")),
 
 gr_ueb: KT("🔍 Überschlagen",
@@ -1164,6 +1302,7 @@ gr_vgl: KT("⚖️ Zahlen vergleichen",
   "Du findest heraus, welche Zahl größer ist. Dafür gibt es drei Zeichen: &lt; kleiner als, &gt; größer als, = gleich.",
   ST2("Rechne beide Seiten aus, wenn dort eine Rechnung steht.", "Bei Kommazahlen: Hänge Nullen an, bis beide gleich viele Stellen nach dem Komma haben.", "Vergleiche. Die offene Seite des Zeichens zeigt zur größeren Zahl."),
   BS("Beispiele", "5 &lt; 8 &nbsp;(5 ist kleiner als 8)<br>0,5 → 0,50 &nbsp;also 0,50 &gt; 0,45<br>3/4 = 0,75 &nbsp;also 3/4 &gt; 0,7"),
+  BS("Beispiele wie im Quali", "√144 = 12 und 5² = 25 → √144 &lt; 5²<br>2/50 = 4/100 = 0,04 → 2/50 = 0,04<br>2,7 · 10⁴ = 27 000 → 2,7 · 10⁴ &gt; 4300<br>0,02 m = 2 cm → 0,02 m = 2 cm (erst in die gleiche Einheit umwandeln)"),
   AC("0,45 ist nicht größer als 0,5, nur weil 45 mehr ist als 5. Mach erst gleich viele Stellen: 0,45 und 0,50.")),
 
 gr_vort: KT("💡 Geschickt rechnen",
@@ -1184,6 +1323,8 @@ gr_schr: KT("✍️ Schriftlich rechnen (Quali Teil A)",
   BS("Beispiel Minus", "5278,90 − 435,69 = <b>4843,21</b>"),
   BS("Beispiel Mal: 2,3 · 1,4", "Ohne Komma: 23 · 14 = 322<br>Stellen nach dem Komma: 1 + 1 = 2<br>Ergebnis: <b>3,22</b>"),
   BS("Beispiel Geteilt: 15,6 : 8", "15 : 8 = 1, Rest 7<br>Komma setzen → 1,<br>76 : 8 = 9, Rest 4<br>40 : 8 = 5<br>Ergebnis: <b>1,95</b>"),
+  BS("Beispiel Geteilt durch eine zweistellige Zahl: 240,5 : 13", "Schreibe die 13er-Reihe auf: 13, 26, 39, 52, 65, 78, 91, 104, 117<br>24 : 13 = 1, Rest 11<br>110 : 13 = 8, Rest 6 &nbsp;(8 · 13 = 104)<br>Komma setzen → 18,<br>65 : 13 = 5, Rest 0<br>Ergebnis: <b>18,5</b>"),
+  BS("Beispiel Minus: 1256 − 6,7", "Die ganze Zahl bekommt ,0: 1256,0 − 6,7<br>Komma unter Komma: <b>1249,3</b>"),
   MK("Mach vorher einen Überschlag: 15,6 : 8 ≈ 16 : 8 = 2. Das Ergebnis 1,95 passt.")),
 
 gw_bruch: KT("🍕 Brüche",
@@ -1271,15 +1412,21 @@ k_proz: KT("🏷️ Prozentrechnung: Preisnachlass",
 
 k_daten: KT("📊 Daten und Diagramme",
   "Der <b>Mittelwert</b> (Durchschnitt) ist der Wert, den jeder hätte, wenn man alles gerecht verteilt. Ein <b>Kreisdiagramm</b> zeigt Anteile als Tortenstücke.",
-  ST2("<b>Mittelwert:</b> Zähle alle Werte zusammen. Teile durch die Anzahl der Werte.", "<b>Kreisdiagramm:</b> Der ganze Kreis hat 360°. Ein Anteil bekommt denselben Anteil von 360°."),
+  ST2("<b>Mittelwert:</b> Zähle alle Werte zusammen. Teile durch die Anzahl der Werte.", "<b>Kreisdiagramm:</b> Der ganze Kreis hat 360°. Ein Anteil bekommt denselben Anteil von 360°.", "<b>Fehlender Winkel:</b> Alle Winkel im Kreis ergeben zusammen 360°. Rechne 360° minus alle anderen Winkel."),
   BS("Beispiel Mittelwert", "4, 6 und 8<br>4 + 6 + 8 = 18<br>18 : 3 = <b>6</b>"),
-  BS("Beispiel Kreisdiagramm: 120 von 480 Schülern", DSx([["480 Schüler", "360°", ": 480"], ["1 Schüler", "0,75°", "· 120"], ["120 Schüler", "90°", ""]]) + "Oder kurz: 120/480 = 1/4, und 1/4 von 360° = <b>90°</b>")),
+  BS("Beispiel Kreisdiagramm: 120 von 480 Schülern", DSx([["480 Schüler", "360°", ": 480"], ["1 Schüler", "0,75°", "· 120"], ["120 Schüler", "90°", ""]]) + "Oder kurz: 120/480 = 1/4, und 1/4 von 360° = <b>90°</b>"),
+  BS("Anteil in Prozent: 11 000 von 25 000 Plätzen", "1 % von 25 000 = 250<br>11 000 : 250 = 44 → <b>44 %</b>"),
+  BS("Relative Häufigkeit: 5 von 25 Stimmen", "Relative Häufigkeit = Anzahl : alle = 5/25<br>Erweitern auf 100: 5/25 = 20/100 = <b>20 %</b>"),
+  BS("Beispiel fehlender Winkel", "Andere Winkel: 80°, 100°, 60°<br>80° + 100° + 60° = 240°<br>360° − 240° = <b>120°</b>")),
 
 k_raetsel: KT("🧠 Zahlenrätsel",
   "Bei einem Zahlenrätsel ist eine Zahl versteckt. Gleiche Zeichen bedeuten immer dieselbe Zahl.",
   ST2("Fang mit der Zeile an, in der nur ein Zeichen vorkommt.", "Setze die gefundene Zahl in die nächste Zeile ein.", "Bei „Ich denke mir eine Zahl …“ rechnest du rückwärts – mit dem Gegenteil."),
   BS("Beispiel Zeichen", "★ · ★ = 9 → ★ = 3 (denn 3 · 3 = 9)<br>★ + ● = 13 → 3 + ● = 13 → ● = 10"),
   BS("Beispiel rückwärts", "Ich nehme eine Zahl mal 3 und rechne plus 5. Ich erhalte 20.<br>Rückwärts: 20 − 5 = 15, dann 15 : 3 = <b>5</b>"),
+  BS("Beispiel mit Komma", "3 · ★ = 1,80 → ★ = 1,80 : 3 = 0,60<br>★ + ● = 1,40 → ● = 1,40 − 0,60 = <b>0,80</b>"),
+  BS("Beispiel Zahl einsetzen: 3 · ▢ + 2 · 4,5 + 1,1 · 4 = 20", "Bekannte Teile: 2 · 4,5 = 9 und 1,1 · 4 = 4,4<br>20 − 9 − 4,4 = 6,6<br>6,6 : 3 = <b>2,2</b>"),
+  BS("Zahlenfolge mit Minus: 1, −2, 4, −8, 16, …", "Immer mal (−2). Das Vorzeichen wechselt.<br>16 · (−2) = <b>−32</b>"),
   MK("Probe: 5 · 3 + 5 = 20 ✔")),
 
 gw_gl: KT("⚖️ Einfache Gleichungen",
@@ -1311,8 +1458,11 @@ gw_zuo: KT("📈 Proportionale Zuordnungen",
 k_zins: KT("🏦 Zinsrechnung",
   "Bringst du Geld auf die Bank, bekommst du nach einem Jahr Geld dazu. Das sind die Zinsen. Zinsrechnung ist Prozentrechnung mit anderen Wörtern.",
   PIC(`<table><tr><th>Zinsrechnung</th><th>bedeutet</th><th>Prozentrechnung</th></tr><tr><td>Kapital K</td><td>das Geld auf der Bank</td><td>Grundwert (100 %)</td></tr><tr><td>Zinssatz p %</td><td>die Prozentzahl der Bank</td><td>Prozentsatz</td></tr><tr><td>Zinsen Z</td><td>das Geld, das dazukommt</td><td>Prozentwert</td></tr></table>`),
-  ST2("Schreibe auf: 100 % ≙ Kapital.", "Rechne auf 1 %, dann auf den Zinssatz.", "Für einige Monate: Jahreszinsen : 12 · Anzahl der Monate."),
+  ST2("Schreibe auf: 100 % ≙ Kapital.", "Rechne auf 1 %, dann auf den Zinssatz.", "Für einige Monate: Jahreszinsen : 12 · Anzahl der Monate.", "Für einige Tage: Jahreszinsen : 360 · Anzahl der Tage. In der Zinsrechnung hat ein Jahr 360 Tage, wenn es in der Aufgabe so steht."),
   BS("Beispiel: 500 € zu 3 %", DSx([["100 %", "500 €", ": 100"], ["1 %", "5 €", "· 3"], ["3 %", "15 €", ""]]) + "Jahreszinsen: <b>15 €</b><br>Für 4 Monate: 15 € : 12 · 4 = <b>5 €</b>"),
+  BS("Beispiel Tageszinsen: 3600 € zu 2 % für 90 Tage", "Jahreszinsen: 2 % von 3600 € = 72 €<br>Für 90 Tage: 72 € : 360 · 90 = <b>18 €</b>"),
+  BS("Beispiel Zinseszins: 2000 € zu 5 % für 2 Jahre", "Die Zinsen bleiben auf dem Konto und bekommen im nächsten Jahr auch Zinsen.<br>Jahr 1: 2000 € + 100 € = 2100 €<br>Jahr 2: 2100 € + 105 € = <b>2205 €</b>"),
+  BS("Rückwärts: Für 3 Monate gibt es 15 € Zinsen", "Ein Jahr hat 12 Monate. 12 : 3 = 4<br>Jahreszinsen: 15 € · 4 = <b>60 €</b>"),
   MK("Formeln:<br>Z = K · p : 100<br>K = Z · 100 : p<br>p = Z · 100 : K")),
 
 k_pot: KT("🔢 Potenzen und Zehnerpotenzen",
@@ -1320,6 +1470,8 @@ k_pot: KT("🔢 Potenzen und Zehnerpotenzen",
   AC("2³ ist nicht 2 · 3 = 6. Richtig ist 2 · 2 · 2 = 8."),
   ST2("<b>Zehnerpotenz:</b> 10³ ist eine 1 mit 3 Nullen = 1000.", "<b>Große Zahl kurz schreiben:</b> Schiebe das Komma, bis genau eine Ziffer (keine 0) vor dem Komma steht. Zähle die Stellen: Das ist die Hochzahl.", "<b>Kleine Zahl</b> (kleiner als 1): Die Hochzahl ist negativ."),
   BS("Beispiele", "10⁶ = 1 000 000<br>4500 = 4,5 · 10³ &nbsp;(Komma 3 Stellen)<br>0,0057 = 5,7 · 10⁻³ &nbsp;(Komma 3 Stellen nach rechts → negativ)<br>10⁻² = 0,01"),
+  BS("Einheiten als Zehnerpotenz: 4 dm² = ? cm²", "1 dm² = 100 cm² = 10² cm²<br>4 dm² = <b>4 · 10² cm²</b> = 400 cm²"),
+  BS("Mit Einheiten: 3 · 10⁻² t = ? kg", "Erst normal schreiben: 3 · 10⁻² = 0,03, also 0,03 t<br>1 t = 1000 kg: 0,03 · 1000 = <b>30 kg</b>"),
   PIC(`<table><tr><th>Vorsilbe</th><th>Zeichen</th><th>bedeutet</th></tr><tr><td>Giga</td><td>G</td><td>10⁹ = Milliarde</td></tr><tr><td>Mega</td><td>M</td><td>10⁶ = Million</td></tr><tr><td>Kilo</td><td>k</td><td>10³ = Tausend</td></tr><tr><td>Zenti</td><td>c</td><td>10⁻² = Hundertstel</td></tr><tr><td>Milli</td><td>m</td><td>10⁻³ = Tausendstel</td></tr><tr><td>Mikro</td><td>µ</td><td>10⁻⁶ = Millionstel</td></tr></table>`)),
 
 k_wurz: KT("√ Quadratzahlen und Wurzeln",
@@ -1340,16 +1492,20 @@ k_pyth: KT("📐 Satz des Pythagoras",
   AC("Die Hypotenuse steht in der Formel immer allein: Hypotenuse² = Kathete² + Kathete². Ist der rechte Winkel bei A, heißt die Formel a² = b² + c²."),
   MK("Ist ein Dreieck rechtwinklig? Prüfe: (längste Seite)² = Summe der anderen beiden Quadrate.")),
 
-k_vieleck: KT("⬡ Regelmäßige Vielecke",
+k_vieleck: KT("⬡ Vielecke und zusammengesetzte Figuren",
   "In einem regelmäßigen Vieleck sind alle Seiten gleich lang und alle Winkel gleich groß. Beispiele: Quadrat, gleichseitiges Dreieck, Sechseck.",
   ST2("Zieh vom Mittelpunkt Linien zu allen Ecken. So entstehen gleich große Dreiecke.", "<b>Mittelpunktswinkel</b> = 360° : Anzahl der Ecken (ein voller Kreis hat 360°).", "<b>Basiswinkel</b> = (180° − Mittelpunktswinkel) : 2 (die Dreiecke haben zwei gleiche Winkel).", "<b>Umfang</b> = Anzahl der Ecken · Seitenlänge."),
-  BS("Beispiel: regelmäßiges Sechseck, s = 4 cm", "Mittelpunktswinkel: 360° : 6 = <b>60°</b><br>Basiswinkel: (180° − 60°) : 2 = <b>60°</b><br>Umfang: 6 · 4 cm = <b>24 cm</b>")),
+  BS("Beispiel: regelmäßiges Sechseck, s = 4 cm", "Mittelpunktswinkel: 360° : 6 = <b>60°</b><br>Basiswinkel: (180° − 60°) : 2 = <b>60°</b><br>Umfang: 6 · 4 cm = <b>24 cm</b>"),
+  BS("Flächeninhalt eines regelmäßigen Vielecks", "Das Vieleck besteht aus gleichen Teildreiecken.<br>Ein Teildreieck: A = s · h : 2 &nbsp;(h ist die Höhe vom Mittelpunkt zur Seite)<br>Vieleck: A = Anzahl der Ecken · Fläche eines Teildreiecks<br>Fünfeck, s = 10 cm, h ≈ 6,9 cm: 10 · 6,9 : 2 = 34,5 cm², dann 5 · 34,5 cm² ≈ <b>172,5 cm²</b>"),
+  BS("Zusammengesetzte Figuren", "<b>Zerlegen:</b> Teile die Figur in Rechtecke und Dreiecke. Rechne jede Fläche einzeln und zähle zusammen.<br>Rechteck 8 cm × 5 cm mit Dreieck darauf (g = 8 cm, h = 3 cm): 40 cm² + 12 cm² = <b>52 cm²</b><br><b>Ergänzen:</b> Rechne das große Rechteck und ziehe das fehlende Stück ab.<br>Rechteck 10 cm × 6 cm ohne Quadrat (2 cm): 60 cm² − 4 cm² = <b>56 cm²</b>"),
+  MK("Rechteck: A = a · b. Dreieck: A = g · h : 2.")),
 
 k_vol: KT("🧊 Volumen von Prisma, Pyramide und Kegel",
   "Das Volumen sagt, wie viel in einen Körper hineinpasst. G ist die Grundfläche (der Boden), h ist die Höhe.",
   PIC(`<table><tr><td>Würfel</td><td>V = a · a · a</td></tr><tr><td>Quader</td><td>V = a · b · c</td></tr><tr><td>Prisma, Zylinder</td><td>V = G · h</td></tr><tr><td>Pyramide, Kegel</td><td>V = G · h : 3</td></tr></table>`),
   ST2("Schau, welcher Körper es ist, und suche die Formel.", "Berechne die Grundfläche G (falls sie nicht gegeben ist).", "Nimm G mal die Höhe h. Bei Pyramide und Kegel teilst du danach durch 3."),
   BS("Beispiele", "Prisma: G = 12 cm², h = 5 cm → V = 12 · 5 = <b>60 cm³</b><br>Pyramide: G = 30 cm², h = 8 cm → V = 30 · 8 : 3 = <b>80 cm³</b><br>Kegel (π = 3): r = 2 cm, h = 6 cm → V = 3 · 2 · 2 · 6 : 3 = <b>24 cm³</b>"),
+  BS("Zusammengesetzter Körper: Quader mit Pyramide darauf", "Grundfläche 3 cm × 4 cm = 12 cm², Quader 5 cm hoch, Pyramide 6 cm hoch<br>Quader: 12 · 5 = 60 cm³<br>Pyramide: 12 · 6 : 3 = 24 cm³<br>Zusammen: <b>84 cm³</b>"),
   MK("Das Volumen einer Pyramide ist ein Drittel vom Volumen eines Prismas mit gleicher Grundfläche und gleicher Höhe.")),
 
 k_wahr: KT("🎲 Wahrscheinlichkeit",
@@ -1365,7 +1521,11 @@ k_gl: KT("⚖️ Gleichungen",
   ST2("Gibt es Klammern? Teile beide Seiten oder löse die Klammer auf.", "Steht x auf beiden Seiten? Bring alle x auf eine Seite.", "Bring die Zahlen ohne x auf die andere Seite (Gegenteil rechnen).", "Teile durch die Zahl vor dem x. Mach die Probe."),
   BS("Beispiel 4x + 25 = 89", "4x + 25 = 89 &nbsp;| − 25<br>4x = 64 &nbsp;| : 4<br>x = <b>16</b><br>Probe: 4 · 16 + 25 = 89 ✔"),
   BS("Beispiel 7x − 3 = 4x + 9", "| − 4x → 3x − 3 = 9<br>| + 3 → 3x = 12<br>| : 3 → x = <b>4</b>"),
-  BS("Beispiel 2 · (x + 3) = 14", "| : 2 → x + 3 = 7<br>| − 3 → x = <b>4</b>")),
+  BS("Beispiel 2 · (x + 3) = 14", "| : 2 → x + 3 = 7<br>| − 3 → x = <b>4</b>"),
+  BS("Beispiel 3 · (x − 4) = x + 2", "Klammer auflösen: 3x − 12 = x + 2<br>| − x → 2x − 12 = 2<br>| + 12 → 2x = 14<br>| : 2 → x = <b>7</b>"),
+  BS("Beispiel mit Bruch: x/4 + 3 = 8", "x/4 heißt x : 4.<br>| − 3 → x/4 = 5<br>| · 4 → x = <b>20</b>"),
+  BS("Beispiel x im Nenner: 24/x = 6", "24 : x = 6<br>24 geteilt durch welche Zahl ergibt 6? x = 24 : 6 = <b>4</b>"),
+  AC("Minus vor der Klammer: −2 · (x − 4) = −2x <b>+</b> 8. Minus mal Minus ergibt Plus.")),
 
 k_fkt: KT("📈 Zuordnungen und Funktionen",
   "Eine Zuordnung sagt, wie zwei Größen zusammenhängen, zum Beispiel Stunden und Kosten.",
@@ -1554,6 +1714,7 @@ function speakText(html) {
   /* längere Einheiten zuerst ersetzen (dm² vor m²) */
   const U = [["km²", " Quadratkilometer"], ["dm²", " Quadratdezimeter"], ["cm²", " Quadratzentimeter"], ["mm²", " Quadratmillimeter"], ["m²", " Quadratmeter"], ["dm³", " Kubikdezimeter"], ["cm³", " Kubikzentimeter"], ["m³", " Kubikmeter"]];
   U.forEach(([a, b]) => t = t.split(a).join(b));
+  t = t.replace(/(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, mi, d) => " hoch " + (mi ? "minus " : "") + [...d].map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join("") + " ").replace(/×/g, " mal ");
   return t.replace(/(\d)²/g, "$1 hoch 2").replace(/√/g, " Wurzel aus ").replace(/▢/g, " wie viel? ").replace(/·/g, " mal ").replace(/ : /g, " geteilt durch ").replace(/−/g, " minus ").replace(/%/g, " Prozent").replace(/€/g, " Euro").replace(/°/g, " Grad").replace(/≈/g, " ungefähr ").replace(/≙/g, " entspricht ").replace(/(\d)³/g, "$1 hoch 3").replace(/⁻/g, " minus ").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => " hoch " + "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).replace(/<(?!\s*kleiner)/g, " kleiner als ").replace(/<\s*(?=kleiner)/g, " ").replace(/>(?!\s*größer)/g, " größer als ").replace(/>\s*(?=größer)/g, " ").replace(/★/g, " Stern ").replace(/●/g, " Kreis ").replace(/\s+/g, " ");
 }
 function say(text) {
