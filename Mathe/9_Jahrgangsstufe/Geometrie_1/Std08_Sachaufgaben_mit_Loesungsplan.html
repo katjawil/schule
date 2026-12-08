@@ -32,9 +32,14 @@ window.S = {
   story: [["🟨 Das Ende der Halle. ", { b: 1 }], "Eine Leiter, ein umgestürzter Baum und ein Holzbalken versperren den Weg. Wer die Rätsel löst, verlässt die Halle der Quadrate."],
   material: "Heft, Bleistift, Taschenrechner",
   kopf: {
-    text: "Beschreibe mithilfe der Planfigur und den Angaben die Konstruktion des Dreiecks (Maße in cm).",
+    text: "Schau dir die Planfigur an. Beantworte die Fragen zur Konstruktion.",
     img: "img/kopf08.png", alt: "Planfigur eines Dreiecks mit c = 6, a = 4 und β = 60° und drei Zeichenschritte.",
-    lsg: [["Gegeben: ", { b: 1 }], "a = 4 cm · c = 6 cm · β = 60°\n① c = 6 cm zeichnen, in B den Winkel β = 60° antragen · ② a = 4 cm auf dem Schenkel abtragen → C · ③ C mit A verbinden (b)"]
+    lsg: [["Gegeben: ", { b: 1 }], "a = 4 cm · c = 6 cm · β = 60°\n① c = 6 cm zeichnen, in B den Winkel β = 60° antragen · ② a = 4 cm auf dem Schenkel abtragen → C · ③ C mit A verbinden (b)"],
+    items: [
+      { nr: "1", f: "a = ?", a: ["4"], u: "cm" }, { nr: "2", f: "c = ?", a: ["6"], u: "cm" }, { nr: "3", f: "β = ?", a: ["60"], u: "°" },
+      { nr: "4", f: "Was machst du nach c = 6 cm?", o: ["in B den Winkel β = 60° antragen", "in A einen rechten Winkel anlegen", "b messen"], ok: 0 },
+      { nr: "5", f: "Wie findest du C?", o: ["a = 4 cm auf dem Schenkel von β abtragen", "Mitte von c suchen", "Zirkel auf 6 cm"], ok: 0 }
+    ]
   },
   einstieg: {
     title: "Probier es aus! 🪜", time: "5 Min.", heft: "Schätzen und reden",

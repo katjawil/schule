@@ -38,9 +38,16 @@ window.S = {
   story: [["🏺 Eine Wand voller Zeichnungen. ", { b: 1 }], "Die Baumeister haben hier rechtwinklige Dreiecke in den Stein geritzt. Wer sie genau nachzeichnet, findet den Code für die nächste Tür."],
   material: "Heft, Geodreieck, spitzer Bleistift",
   kopf: {
-    text: "Berechne die fehlenden Winkelgrößen im Dreieck. Tipp: Alle drei Winkel zusammen sind 180°.",
+    text: "Berechne den fehlenden Winkel. Alle drei Winkel zusammen sind 180°.",
     img: "img/kopf02.png", alt: "Tabelle mit 10 Dreiecken. Zwei Winkel sind gegeben, der dritte fehlt.",
-    lsg: [["Lösung: ", { b: 1 }], "1: γ = 90° · 2: β = 70° · 3: α = 50° · 4: γ = 95° · 5: γ = 40° · 6: α = 75° · 7: β = 35° · 8: γ = 70° · 9: α = 66° · 10: α = 33°"]
+    lsg: [["Lösung: ", { b: 1 }], "1: γ = 90° · 2: β = 70° · 3: α = 50° · 4: γ = 95° · 5: γ = 40° · 6: α = 75° · 7: β = 35° · 8: γ = 70° · 9: α = 66° · 10: α = 33°"],
+    items: [
+      { nr: "1", f: "α = 30°, β = 60°. γ = ?", a: ["90"], u: "°" }, { nr: "2", f: "α = 40°, γ = 70°. β = ?", a: ["70"], u: "°" },
+      { nr: "3", f: "β = 50°, γ = 80°. α = ?", a: ["50"], u: "°" }, { nr: "4", f: "α = 25°, β = 60°. γ = ?", a: ["95"], u: "°" },
+      { nr: "5", f: "α = 105°, β = 35°. γ = ?", a: ["40"], u: "°" }, { nr: "6", f: "β = 35°, γ = 70°. α = ?", a: ["75"], u: "°" },
+      { nr: "7", f: "α = 125°, γ = 20°. β = ?", a: ["35"], u: "°" }, { nr: "8", f: "α = 85°, β = 25°. γ = ?", a: ["70"], u: "°" },
+      { nr: "9", f: "β = 35°, γ = 79°. α = ?", a: ["66"], u: "°" }, { nr: "10", f: "β = 68°, γ = 79°. α = ?", a: ["33"], u: "°" }
+    ]
   },
   einstieg: {
     title: "Probier es aus! ✏️", time: "5 Min.", heft: "Zeichne auf ein Schmierblatt",

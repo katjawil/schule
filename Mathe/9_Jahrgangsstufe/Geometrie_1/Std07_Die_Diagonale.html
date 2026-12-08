@@ -37,9 +37,15 @@ window.S = {
   story: [["🟨 Eine rechteckige Steintür. ", { b: 1 }], "Ein Riegel muss quer von Ecke zu Ecke passen. Wie lang muss er sein?"],
   material: "Heft, Lineal, Taschenrechner",
   kopf: {
-    text: "Beschreibe mithilfe der Planfigur und den Angaben die Konstruktion des Dreiecks.",
+    text: "Schau dir die Planfigur an. Beantworte die Fragen zur Konstruktion.",
     img: "img/kopf07.png", alt: "Planfigur eines rechtwinkligen Dreiecks mit a = 3, c = 4 und β = 90° und drei Zeichenschritte.",
-    lsg: [["Gegeben: ", { b: 1 }], "a = 3 cm · c = 4 cm · β = 90°\n① c = 4 cm zeichnen (A und B) · ② in B den rechten Winkel anlegen und a = 3 cm zeichnen → C · ③ C mit A verbinden (b)"]
+    lsg: [["Gegeben: ", { b: 1 }], "a = 3 cm · c = 4 cm · β = 90°\n① c = 4 cm zeichnen (A und B) · ② in B den rechten Winkel anlegen und a = 3 cm zeichnen → C · ③ C mit A verbinden (b)"],
+    items: [
+      { nr: "1", f: "a = ?", a: ["3"], u: "cm" }, { nr: "2", f: "c = ?", a: ["4"], u: "cm" }, { nr: "3", f: "β = ?", a: ["90"], u: "°" },
+      { nr: "4", f: "Was zeichnest du zuerst?", o: ["die Seite c", "die Seite a", "die Seite b"], ok: 0 },
+      { nr: "5", f: "Was machst du in B?", o: ["Bogen mit dem Zirkel", "rechten Winkel anlegen und a zeichnen", "C mit A verbinden"], ok: 1 },
+      { nr: "6", f: "Was ist der letzte Schritt?", o: ["c zeichnen", "C mit A verbinden", "Winkel messen"], ok: 1 }
+    ]
   },
   einstieg: {
     title: "Probier es aus! 📏", time: "5 Min.", heft: "Schätzen und messen",

@@ -32,9 +32,19 @@ window.S = {
   story: [["🏺 Drei Türen. ", { b: 1 }], "Auf jeder Tür steht ein Dreieck mit Zahlen. Nur hinter der Tür mit dem rechten Winkel geht es weiter. Aber welche ist es? Messen ist zu ungenau. Ihr müsst rechnen."],
   material: "Heft, Geodreieck, Zirkel, Taschenrechner",
   kopf: {
-    text: "Löse im Kopf. Schreibe nur die Antwort ins Heft, zum Beispiel: Nr. 1: …",
+    text: "Löse im Kopf. Tippe an oder gib die Zahl ein. Prüfe dann.",
     img: "img/kopf04.png", alt: "Kopfgeometrie mit 8 Aufgaben zu Dreiecksarten und Quadraten.",
-    lsg: [["Nr. 1 ", { b: 1 }], "rechtwinklig · ", ["Nr. 2 ", { b: 1 }], "stumpfwinklig · ", ["Nr. 3 ", { b: 1 }], "spitzwinklig · ", ["Nr. 4 ", { b: 1 }], "Hypotenuse\n", ["Nr. 5 ", { b: 1 }], "36 Kästchen (6 · 6 = 36) · ", ["Nr. 6 ", { b: 1 }], "7 cm (7 · 7 = 49)\n", ["Nr. 7 ", { b: 1 }], "stumpfwinklig · ", ["Nr. 8 ", { b: 1 }], "spitzwinklig"]
+    lsg: [["Nr. 1 ", { b: 1 }], "rechtwinklig · ", ["Nr. 2 ", { b: 1 }], "stumpfwinklig · ", ["Nr. 3 ", { b: 1 }], "spitzwinklig · ", ["Nr. 4 ", { b: 1 }], "Hypotenuse\n", ["Nr. 5 ", { b: 1 }], "36 Kästchen (6 · 6 = 36) · ", ["Nr. 6 ", { b: 1 }], "7 cm (7 · 7 = 49)\n", ["Nr. 7 ", { b: 1 }], "stumpfwinklig · ", ["Nr. 8 ", { b: 1 }], "spitzwinklig"],
+    items: [
+      { nr: "Nr. 1", f: "Ein Winkel ist genau 90°. Welche Dreiecksart?", o: ["spitzwinklig", "rechtwinklig", "stumpfwinklig"], ok: 1 },
+      { nr: "Nr. 2", f: "Ein Winkel ist 120°. Welche Dreiecksart?", o: ["spitzwinklig", "rechtwinklig", "stumpfwinklig"], ok: 2 },
+      { nr: "Nr. 3", f: "Alle drei Winkel sind 60°. Welche Dreiecksart?", o: ["spitzwinklig", "rechtwinklig", "stumpfwinklig"], ok: 0, w: "Es ist auch gleichseitig." },
+      { nr: "Nr. 4", f: "Wie heißt die Seite gegenüber vom rechten Winkel?", o: ["Kathete", "Hypotenuse", "Basis"], ok: 1 },
+      { nr: "Nr. 5", f: "Quadrat mit 6 cm Seitenlänge: Wie viele 1-cm-Kästchen passen hinein?", a: ["36"], u: "Kästchen" },
+      { nr: "Nr. 6", f: "Ein Quadrat hat 49 Kästchen (1 cm). Wie lang ist eine Seite?", a: ["7"], u: "cm" },
+      { nr: "Nr. 7", f: "Welche Dreiecksart ist Nr. 7 (rosa)?", o: ["spitzwinklig", "rechtwinklig", "stumpfwinklig"], ok: 2 },
+      { nr: "Nr. 8", f: "Welche Dreiecksart ist Nr. 8 (grün)?", o: ["spitzwinklig", "rechtwinklig", "stumpfwinklig"], ok: 0 }
+    ]
   },
   einstieg: {
     title: "Probier es aus! 🧩", time: "5 Min.", heft: "Nur ausprobieren und reden",

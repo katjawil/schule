@@ -32,8 +32,8 @@ const TRI = `<svg viewBox="0 0 320 210" role="img" aria-label="Rechtwinkliges Dr
 <text x="140" y="203" fill="#c4566c">Hypotenuse c</text>
 <text x="10" y="112" fill="#3f73ab">Kathete b</text>
 <text x="200" y="110" fill="#3f73ab">Kathete a</text></g></svg>`;
-const RST = `<svg viewBox="0 0 300 190" role="img" aria-label="Dreieck RST mit rechtem Winkel bei S."><polygon points="30,160 250,160 250,40" fill="#fbf7ef" stroke="#272640" stroke-width="3"/><polygon points="250,160 232,160 232,142 250,142" fill="#ffe08a" stroke="#272640" stroke-width="1.5"/><circle cx="241" cy="151" r="2" fill="#272640"/><g font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#272640"><text x="10" y="178">R</text><text x="256" y="182">S</text><text x="256" y="40">T</text></g></svg>`;
-const XYZ = `<svg viewBox="0 0 300 200" role="img" aria-label="Dreieck XYZ mit rechtem Winkel bei Z, Z liegt oben."><polygon points="20,170 280,170 85,57.4" fill="#fbf7ef" stroke="#272640" stroke-width="3"/><polygon points="85,57.4 78,69.5 90.1,76.5 97.1,64.4" fill="#ffe08a" stroke="#272640" stroke-width="1.5"/><g font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#272640"><text x="2" y="190">X</text><text x="282" y="190">Y</text><text x="78" y="47">Z</text></g></svg>`;
+const RST = `<svg viewBox="0 0 300 190" role="img" aria-label="Dreieck RST mit rechtem Winkel bei S."><polygon points="30,160 250,160 250,40" fill="#fbf7ef" stroke="#272640" stroke-width="3"/><polygon points="250,160 232,160 232,142 250,142" fill="#ffe08a" stroke="#272640" stroke-width="1.5"/><circle cx="241" cy="151" r="2" fill="#272640"/><g font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#272640"><text x="10" y="178">R</text><text x="256" y="182">S</text><text x="256" y="40">T</text></g><g font-family="system-ui,sans-serif" font-size="18" font-style="italic" fill="#555"><text x="258" y="106">r</text><text x="124" y="92">s</text><text x="136" y="182">t</text></g></svg>`;
+const XYZ = `<svg viewBox="0 0 300 200" role="img" aria-label="Dreieck XYZ mit rechtem Winkel bei Z, Z liegt oben."><polygon points="20,170 280,170 85,57.4" fill="#fbf7ef" stroke="#272640" stroke-width="3"/><polygon points="85,57.4 78,69.5 90.1,76.5 97.1,64.4" fill="#ffe08a" stroke="#272640" stroke-width="1.5"/><g font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#272640"><text x="2" y="190">X</text><text x="282" y="190">Y</text><text x="78" y="47">Z</text></g><g font-family="system-ui,sans-serif" font-size="18" font-style="italic" fill="#555"><text x="190" y="106">x</text><text x="32" y="106">y</text><text x="146" y="192">z</text></g></svg>`;
 window.S = {
   id: "Std01",
   datei: "Std01_Rechtwinklige_Dreiecke_erkennen.html",
@@ -46,9 +46,15 @@ window.S = {
   story: [["🏺 Der Eingang zur Pyramide. ", { b: 1 }], "Auf dem Boden liegen viele Steinplatten in Dreiecksform. Nur auf den Platten mit einem rechten Winkel kommt ihr sicher über den Vorhof."],
   material: "Heft, Geodreieck, Bleistift, Buntstifte (rosa und blau)",
   kopf: {
-    text: "Beschreibe die Merkmale eines gleichseitigen und eines gleichschenkligen Dreiecks.",
+    text: "Tippe die richtige Antwort an. Prüfe dann.",
     img: "img/kopf01.png", alt: "Ein gleichseitiges Dreieck mit drei Seiten s und ein gleichschenkliges Dreieck mit den Seiten a, b und c.",
-    lsg: [["Gleichseitig: ", { b: 1 }], "Alle drei Seiten s sind gleich lang. Alle drei Winkel sind gleich groß (je 60°).\n", ["Gleichschenklig: ", { b: 1 }], "c ist die Basis. Die Schenkel a und b sind gleich lang. Die Basiswinkel α und β sind gleich groß."]
+    lsg: [["Gleichseitig: ", { b: 1 }], "Alle drei Seiten s sind gleich lang. Alle drei Winkel sind gleich groß (je 60°).\n", ["Gleichschenklig: ", { b: 1 }], "c ist die Basis. Die Schenkel a und b sind gleich lang. Die Basiswinkel α und β sind gleich groß."],
+    items: [
+      { nr: "Gleichseitig", f: "Wie viele Seiten sind gleich lang?", o: ["2", "3", "keine"], ok: 1 },
+      { nr: "Gleichseitig", f: "Wie groß ist jeder Winkel?", o: ["45°", "60°", "90°"], ok: 1, w: "180° : 3 = 60°" },
+      { nr: "Gleichschenklig", f: "Welche Seiten sind gleich lang?", o: ["a und b", "a und c", "alle drei"], ok: 0 },
+      { nr: "Gleichschenklig", f: "Welche Winkel sind gleich groß?", o: ["α und β", "α und γ", "β und γ"], ok: 0, w: "die Basiswinkel an der Basis c" }
+    ]
   },
   einstieg: {
     title: "Probier es aus! 📐", time: "5 Min.", heft: "Nur ausprobieren und reden",
@@ -65,7 +71,7 @@ window.S = {
       { svg: TRI },
       { c: "B", p: ["Die beiden Seiten ", ["am rechten Winkel", { b: 1 }], " heißen ", ["Katheten", { b: 1 }], "."] },
       { c: "R", p: ["Die Seite ", ["gegenüber vom rechten Winkel", { b: 1 }], " heißt ", ["Hypotenuse", { b: 1 }], ". Sie ist immer die ", ["längste Seite", { b: 1 }], "."] },
-      { c: "Y", p: [["Tipp: ", { b: 1 }], "Prüfe rechte Winkel mit dem Geodreieck."] }
+      { c: "Y", p: [["So heißen die Seiten: ", { b: 1 }], "Jede Seite heißt wie die Ecke gegenüber, nur mit kleinem Buchstaben: a liegt gegenüber von A, b gegenüber von B, c gegenüber von C."] }
     ]},
     { title: "🎬 Erklärvideo", cards: [
       { link: "https://youtu.be/KKRIIWx6vFg", yt: 1, t: "Satz des Pythagoras – Dreieck richtig beschriften", src: "Lehrerschmidt (YouTube)" },
@@ -106,8 +112,8 @@ window.S = {
   },
   tresor: {
     b: { frage: `Schau dir das Dreieck an. <b>An welcher Ecke</b> ist der rechte Winkel?<br>${RST.replace('<svg', '<svg style="background:#fff;border-radius:12px;max-width:260px;display:block;margin:10px 0"')}`, felder: [["Ecke mit dem rechten Winkel", ["S"], "text"]], tipp: "Suche das kleine gelbe Quadrat mit dem Punkt." },
-    m: { frage: `Schau dir das Dreieck an. <b>Welche Seite</b> ist die Hypotenuse? Gib die zwei Eckpunkte ein.<br>${RST.replace('<svg', '<svg style="background:#fff;border-radius:12px;max-width:260px;display:block;margin:10px 0"')}`, felder: [["Hypotenuse", ["RT"], "text", "set"]], tipp: "Die Hypotenuse liegt gegenüber vom rechten Winkel." },
-    e: { frage: `Hier liegt das Dreieck anders. Der rechte Winkel ist bei Z.<br>${XYZ.replace('<svg', '<svg style="background:#fff;border-radius:12px;max-width:260px;display:block;margin:10px 0"')}`, felder: [["Hypotenuse (zwei Eckpunkte)", ["XY"], "text", "set"], ["Wie viele Katheten hat das Dreieck?", ["2"]]], tipp: "Die Hypotenuse berührt die Ecke mit dem rechten Winkel nicht." }
+    m: { frage: `Schau dir das Dreieck an. <b>Wie heißt die Hypotenuse?</b> Gib den kleinen Buchstaben ein.<br>${RST.replace('<svg', '<svg style="background:#fff;border-radius:12px;max-width:260px;display:block;margin:10px 0"')}`, felder: [["Hypotenuse", ["s"], "text"]], tipp: "Die Hypotenuse liegt gegenüber vom rechten Winkel. Eine Seite heißt wie die gegenüberliegende Ecke, nur klein." },
+    e: { frage: `Hier liegt das Dreieck anders. Der rechte Winkel ist bei Z.<br>${XYZ.replace('<svg', '<svg style="background:#fff;border-radius:12px;max-width:260px;display:block;margin:10px 0"')}`, felder: [["Hypotenuse (kleiner Buchstabe)", ["z"], "text"], ["eine Kathete (kleiner Buchstabe)", ["x", "y"], "text"]], tipp: "Die Hypotenuse liegt gegenüber vom rechten Winkel. Die Katheten bilden den rechten Winkel." }
   },
   siegel: ["🔺", "Dreieck"],
   quiz: [
@@ -128,7 +134,7 @@ window.S = {
     { title: "🔍 Lösung", cards: [
       { c: "G", p: [["Nr. 1 b: ", { b: 1 }], "Die längste Seite (Hypotenuse) liegt immer gegenüber vom rechten Winkel."] },
       { c: "L", p: [["Nr. 1 a, 3, 4 und 5: ", { b: 1 }], "Vergleiche mit deinem Nachbarn. Prüft gemeinsam mit dem Geodreieck. Deine Lehrkraft hat die Lösungen aus dem Buch."] },
-      { c: "Y", p: [["Tresor: ", { b: 1 }], "Rechter Winkel bei S, Hypotenuse RT. Im Dreieck XYZ ist XY die Hypotenuse."] }
+      { c: "Y", p: [["Tresor: ", { b: 1 }], "Rechter Winkel bei S, Hypotenuse s. Im Dreieck XYZ ist z die Hypotenuse, x und y sind die Katheten."] }
     ]}
   ],
   next: "Nächste Kammer: Rechtwinklige Dreiecke zeichnen (Buch S. 51)"

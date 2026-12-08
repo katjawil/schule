@@ -48,7 +48,9 @@ const V = {
   titel: () => `<section class="hero" style="background-image:url('${esc(S.bild)}')"><div class="in"><p class="kick">${esc(S.kammer)}</p><h1>${esc(S.titel)}</h1><p class="q">${esc(S.frage)}</p><div class="pills">${S.pills.map(p => `<span class="pill">${esc(p)}</span>`).join("")}</div></div></section>${card({ c: "L", p: S.story })}<div class="start">👉 Tippe unten auf <b>Weiter</b>. Arbeite Schritt für Schritt.<br>✏️ Lege bereit: ${esc(S.material)}</div>`,
   plan: () => { const it = [["🚀", "Start", S.kopf ? "kopf" : "ziele", "P"], ["💡", "Wissen", "w0", "G"], ["✏️", "Aufgabe", "wahl", "Y"], ["🔐", "Tresor", st.lvl ? "tresor" : "wahl", "L"], ["🧠", "Quiz", "q0", "R"], ["📒", "Heft", "heft", "B"]];
     return `<h2>Dein Plan für die Kammer 🗺️</h2><div class="plan">${it.map(([e, l, id, c]) => `<button data-go="${id}" style="${cv(c)}"><span>${e}</span>${l}</button>`).join("")}</div>${card({ c: "L", p: ["👉 Tippe auf ", ["Weiter", { b: 1 }], " und arbeite Schritt für Schritt.\n✏️ Alles, was du rechnest und zeichnest, kommt in dein ", ["Heft", { b: 1 }], ".\n🔐 Am Ende öffnest du den Tresor mit einem Code.\n🏠 bringt dich zur Übersicht mit allen Kammern."] })}`; },
-  kopf: () => `<h2>🧠 Kopfgeometrie</h2><div class="chips"><span class="chip heft">✏️ Schreibe nur die Antwort ins Heft</span><span class="chip">⏱️ 5 Min.</span></div>${card({ c: "Y", p: [[S.kopf.text, { b: 1 }]] })}${S.kopf.img ? card({ img: S.kopf.img, alt: S.kopf.alt, cap: S.kopf.cap }) : ""}<details class="sol"><summary>🔍 Lösung zeigen (erst nach dem Lösen!)</summary>${R(S.kopf.lsg)}</details>`,
+  kopf: () => { const K = S.kopf, it = K.items;
+    if (!it) return `<h2>🧠 Kopfgeometrie</h2><div class="chips"><span class="chip heft">✏️ Schreibe nur die Antwort ins Heft</span><span class="chip">⏱️ 5 Min.</span></div>${card({ c: "Y", p: [[K.text, { b: 1 }]] })}${K.img ? card({ img: K.img, alt: K.alt, cap: K.cap }) : ""}<details class="sol"><summary>🔍 Lösung zeigen (erst nach dem Lösen!)</summary>${R(K.lsg)}</details>`;
+    return `<h2>🧠 Kopfgeometrie</h2><div class="chips"><span class="chip">🧠 Löse im Kopf</span><span class="chip">⏱️ 5 Min.</span></div>${card({ c: "Y", p: [[K.text, { b: 1 }]] })}${K.img ? card({ img: K.img, alt: K.alt, cap: K.cap }) : ""}<div class="kg">${it.map((q, n) => `<div class="kq" data-k="${n}"><div class="kt"><b>${esc(q.nr || "Nr. " + (n + 1))}</b> ${esc(q.f)}</div><div class="ka">${q.o ? q.o.map((o, m) => `<button class="kc" data-kc="${m}">${esc(o)}</button>`).join("") : `<input class="kin" inputmode="${q.t || "decimal"}" autocomplete="off" aria-label="Antwort ${n + 1}">${q.u ? `<span class="ku">${esc(q.u)}</span>` : ""}`}</div><div class="kf"></div></div>`).join("")}</div><button class="vbtn" id="kok">✔ Prüfen</button><div id="kres"></div>`; },
   task: (t, x) => `<h2>${x.lv ? LV[x.lv][0] + " " : ""}${esc(t.title)}</h2><div class="chips"><span class="chip heft">✏️ ${esc(t.heft || "Arbeite im Heft")}</span>${t.time ? `<button class="chip tm" data-timer="${parseInt(t.time) || 0}">⏱️ ${esc(t.time)} · Start</button>` : ""}${x.lv ? `<button class="chip" data-go="wahl">Lernweg wechseln</button>` : ""}</div>${cards(t.cards)}<div class="done">✅ <span><b>Fertig, wenn:</b> ${esc(t.done || "")}</span></div>`,
   ziele: () => `<h2>Am Ende kannst du … 🎯</h2>${S.ziele.map(([e, t], n) => `<div class="card goal" style="${cv(["G", "B", "Y"][n % 3])}"><span class="e">${e}</span><span>${esc(t)}</span></div>`).join("")}`,
   wissen: w => `<h2>${esc(w.title)}</h2>${cards(w.cards)}`,
@@ -88,12 +90,24 @@ function openVault() {
   else document.getElementById("vfb").innerHTML = `<div class="fb no">🤔 Der Tresor bleibt zu. ${esc(t.tipp)}</div>`;
 }
 
+function checkKopf() {
+  let r = 0; const it = S.kopf.items;
+  document.querySelectorAll(".kq").forEach(box => { const q = it[+box.dataset.k]; let ok;
+    if (q.o) { const sel = [...box.querySelectorAll(".kc.on")].map(x => +x.dataset.kc).sort().join(","); ok = sel === [].concat(q.ok).sort().join(","); }
+    else { const v = norm(box.querySelector(".kin").value); ok = q.a.map(norm).includes(v); }
+    if (ok) r++;
+    box.classList.toggle("good", ok); box.classList.toggle("bad", !ok);
+    box.querySelector(".kf").textContent = ok ? "✅ richtig" : "❌ Richtig ist: " + (q.o ? [].concat(q.ok).map(m => q.o[m]).join(", ") : q.a[0] + (q.u ? " " + q.u : "")) + (q.w ? " · " + q.w : ""); });
+  document.getElementById("kres").innerHTML = `<div class="fb ${r === it.length ? "ok" : "no"}">${r} von ${it.length} richtig. ${r === it.length ? "Super! 🎉" : "Schau dir die roten Aufgaben noch einmal an."}</div>`;
+}
 let timer = null;
 const modal = document.getElementById("modal"), mp = document.getElementById("mpane");
 const show = (title, html) => { mp.innerHTML = `<div class="dhead"><h2 style="margin:0">${title}</h2><button class="ib" id="mclose">✕ Schließen</button></div>${html}`; modal.hidden = false; };
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if (b.id === "vok") return openVault();
+  if (d.kc !== undefined) { const box = b.closest(".kq"), q = S.kopf.items[+box.dataset.k]; if (!q.multi) box.querySelectorAll(".kc").forEach(x => x.classList.remove("on")); b.classList.toggle("on"); return; }
+  if (b.id === "kok") return checkKopf();
   if (d.go) return go(d.go);
   if (d.lvl) { st.lvl = d.lvl; A = seq(); i = A.findIndex(x => x.id === "wahl"); draw(); return; }
   if (d.opt !== undefined) { const x = A[i], k = x.n, n = +d.opt; st.q[k] = st.q[k] || { t: [] }; if (!st.q[k].t.includes(x.d.ok) && !st.q[k].t.includes(n)) st.q[k].t.push(n); draw(); return; }

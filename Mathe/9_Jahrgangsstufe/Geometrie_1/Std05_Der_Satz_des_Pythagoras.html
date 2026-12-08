@@ -41,9 +41,13 @@ window.S = {
   story: [["🟨 Die Halle der Quadrate. ", { b: 1 }], "Der Boden ist mit quadratischen Platten belegt. In der Mitte liegt ein rechtwinkliges Dreieck. Eine Platte fehlt. Wie groß muss sie sein?"],
   material: "Heft (Karos), Bleistift, Buntstifte, Taschenrechner",
   kopf: {
-    text: "Bestimme die Länge der Quadratseiten.",
+    text: "Bestimme die Länge der Quadratseiten. Gib nur die Zahl ein.",
     img: "img/kopf05.png", alt: "Acht Quadrate mit Flächeninhalten: 16 cm², 9 m², 25 cm², 1 600 m², 900 m², 400 m², 36 m², 49 m².",
-    lsg: [["Lösung: ", { b: 1 }], "a) 4 cm · b) 3 m · c) 5 cm · d) 40 m · e) 30 m · f) 20 m · g) 6 m · h) 7 m"]
+    lsg: [["Lösung: ", { b: 1 }], "a) 4 cm · b) 3 m · c) 5 cm · d) 40 m · e) 30 m · f) 20 m · g) 6 m · h) 7 m"],
+    items: [
+      { nr: "a)", f: "16 cm²", a: ["4"], u: "cm" }, { nr: "b)", f: "9 m²", a: ["3"], u: "m" }, { nr: "c)", f: "25 cm²", a: ["5"], u: "cm" }, { nr: "d)", f: "1 600 m²", a: ["40"], u: "m" },
+      { nr: "e)", f: "900 m²", a: ["30"], u: "m" }, { nr: "f)", f: "400 m²", a: ["20"], u: "m" }, { nr: "g)", f: "36 m²", a: ["6"], u: "m" }, { nr: "h)", f: "49 m²", a: ["7"], u: "m" }
+    ]
   },
   einstieg: {
     title: "Probier es aus! 🟦", time: "5 Min.", heft: "Zeichne in dein Heft",

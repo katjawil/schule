@@ -32,10 +32,14 @@ window.S = {
   story: [["🏺 Ihr steht in einer hohen Halle. ", { b: 1 }], "An der Wand hängt ein Seil mit 12 Knoten. Darunter steht eine Inschrift: ", ["„Nur wer mit diesem Seil einen rechten Winkel baut, findet den Weg weiter.“", { i: 1 }]],
   material: "Heft, Geodreieck, Zirkel, Bleistift, 12 Streichhölzer, Vorlage Koordinatensystem",
   kopf: {
-    text: "Notiere die Dreiecke, die gleichschenklig oder rechtwinklig sind.",
+    text: "Schau dir die Figur an. Tippe alle passenden Dreiecke an. Prüfe dann.",
     img: "img/kopf03.png", alt: "Großes Dreieck ABC mit Spitze C. Auf der Grundseite liegen die Punkte D, E und F. Von C gehen Linien zu D, E und F.",
     cap: "Aufgabe: © C.C.Buchner Verlag, Bamberg",
-    lsg: [["Gleichschenklige Dreiecke: ", { b: 1 }], "AEC, EBC, ABC, DFC\n", ["Rechtwinklige Dreiecke: ", { b: 1 }], "AEC, EBC, ABC, DEC, EFC"]
+    lsg: [["Gleichschenklige Dreiecke: ", { b: 1 }], "AEC, EBC, ABC, DFC\n", ["Rechtwinklige Dreiecke: ", { b: 1 }], "AEC, EBC, ABC, DEC, EFC"],
+    items: [
+      { nr: "Gleichschenklig", f: "Welche Dreiecke sind gleichschenklig? (Mehrere sind richtig.)", o: ["ABC", "ADC", "AEC", "DEC", "DFC", "EBC", "EFC", "FBC"], ok: [0, 2, 4, 5], multi: 1 },
+      { nr: "Rechtwinklig", f: "Welche Dreiecke sind rechtwinklig? (Mehrere sind richtig.)", o: ["ABC", "ADC", "AEC", "DEC", "DFC", "EBC", "EFC", "FBC"], ok: [0, 2, 3, 5, 6], multi: 1 }
+    ]
   },
   einstieg: {
     title: "Probier es aus! 🧩", time: "5 Min.", heft: "Nur ausprobieren und reden",
