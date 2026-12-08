@@ -495,7 +495,7 @@ body.solo-mode .solo{box-shadow:0 0 0 3px #F5C04A;background:#FFF6D9}
   <button class="iconbtn" id="lexBtn" aria-label="SmartLexikon">📖<span class="long" style="display:none"></span></button>
 </header>
 <!-- KI-Hinweis -->
-<p class="ki-hinweis" role="note" style="box-sizing:border-box;max-width:1100px;margin:10px auto;padding:9px 14px;width:calc(100% - 24px);background:rgba(110,120,160,.09);border:1px solid rgba(110,120,160,.22);border-left:4px solid rgba(110,120,160,.45);border-radius:10px;font:inherit;font-size:.88em;line-height:1.45;color:inherit;position:relative;z-index:1">ℹ️ Die Inhalte dieser Seite wurden mit KI erstellt, mit dem Schulbuch abgeglichen und fachlich gegengeprüft. Wenn dir trotzdem etwas komisch vorkommt, sprich mich an. Gemeinsam finden wir es heraus.</p>
+<p class="ki-hinweis" role="note" style="box-sizing:border-box;max-width:1100px;margin:10px auto;padding:9px 14px;width:calc(100% - 24px);background:rgba(110,120,160,.09);border:1px solid rgba(110,120,160,.22);border-left:4px solid rgba(110,120,160,.45);border-radius:10px;font:inherit;font-size:.88em;line-height:1.45;color:inherit;position:relative;z-index:1">ℹ️ Die Inhalte dieser Seite wurden mit KI erstellt und von zwei unabhängigen KI-Systemen gegengeprüft. Wenn dir trotzdem etwas komisch vorkommt, sprich mich an. Gemeinsam finden wir es heraus.</p>
 <div class="layout">
   <nav class="side" id="side" aria-label="Navigation"></nav>
   <div class="scrim" id="scrim"></div>
@@ -2626,6 +2626,167 @@ var gt=F("gentechnik");if(gt)gt.mission.C.forEach(function(m){m.s=m.s.map(functi
 "Hypothese":["die Hypothese","die Hypothesen","Eine Vermutung, die man prüfen kann.","Eine Hypothese ist eine begründete Vermutung, die man mit einem Versuch überprüfen kann.","Wird durch Beobachtungen bestätigt oder widerlegt.","Formuliere eine Hypothese.","hypothesis","hipotez","فرضية","гіпотеза"],
 "Mendel":["Gregor Mendel","—","Ein Mönch. Er hat herausgefunden, wie Merkmale vererbt werden.","Gregor Mendel war ein Mönch und Naturforscher. Er untersuchte 1865 mit Kreuzungsversuchen an Gartenerbsen, wie Merkmale vererbt werden.","Stellte Vererbungsregeln auf, ohne Gene oder DNA zu kennen (Mendel'sche Regeln: M-Zug-Inhalt).","Mendel forschte im Klostergarten.","Gregor Mendel","Gregor Mendel","غريغور مندل","Грегор Мендель"]};
 for(var k in X)LEX[k]=X[k];})();
+
+/* Fachliche Präzisierungen nach externer Prüfung (gilt für beide Labore) */
+(function(){
+var RP=[
+[/Jede Körperzelle hat 46 Chromosomen\./g,"Die meisten Körperzellen des Menschen haben 46 Chromosomen."],
+[/Jede Körperzelle hat wieder 46 Chromosomen\./g,"Seine Körperzellen haben normalerweise wieder 46 Chromosomen."],
+[/^46 Chromosomen in jeder Körperzelle$/g,"meist 46 Chromosomen in Körperzellen"],
+[/Menschliche Körperzellen haben 46 Chromosomen \(doppelter Satz\)/g,"Die meisten menschlichen Körperzellen haben 46 Chromosomen (doppelter Satz)"],
+[/Eine menschliche Körperzelle hat 46 Chromosomen \(23 Paare\)\./g,"Menschliche Körperzellen haben normalerweise 46 Chromosomen (23 Paare)."],
+[/^Körperzelle: 46 \(doppelter Satz\)\./g,"Körperzelle: meist 46 (doppelter Satz)."],
+[/Körperzellen: 46 Chromosomen, Keimzellen: 23\. Frauen XX, Männer XY\./g,"Körperzellen: normalerweise 46 Chromosomen, Keimzellen: 23. Meist gilt: Frauen XX, Männer XY."],
+[/hat 46 \[\[Chromosomen\|Chromosom\]\]\. Je zwei sehen gleich aus und bilden ein \[\[Chromosomenpaar\]\]\./g,"hat normalerweise 46 [[Chromosomen|Chromosom]]. Je zwei ähneln sich in Größe und Aufbau und bilden ein [[Chromosomenpaar]]. Eine Ausnahme sind X- und Y-Chromosom beim Mann: Sie unterscheiden sich deutlich."],
+[/Bei der \[\[Befruchtung\]\] wird sie wieder verdoppelt\./g,"Bei der [[Befruchtung]] vereinigen sich zwei einfache Chromosomensätze wieder zu einem doppelten Satz."],
+[/^Halbieren und Verdoppeln$/g,"Halbieren und Vereinigen"],
+[/^Frauen haben XX\.$/g,"Meistens gilt: Frauen haben XX, Männer XY."],
+[/ob ein Mädchen \(XX\) oder ein Junge \(XY\) entsteht\./g,"ob ein Mädchen (XX) oder ein Junge (XY) entsteht. (Das ist ein vereinfachtes Modell – es gibt seltene Ausnahmen.)"],
+[/Trägt es das veränderte Gen, sind sie krank\./g,"Trägt es das veränderte Gen, haben sie die Bluterkrankheit."],
+[/Erkläre, warum eine kranke Tochter nur selten vorkommt\./g,"Erkläre, warum eine Tochter mit Bluterkrankheit nur selten vorkommt."],
+[/^alle krank$/g,"alle haben die Bluterkrankheit"],
+[/Söhne 50 % krank/g,"jeder Sohn mit 50 % Wahrscheinlichkeit Bluter"],
+[/\(z\. B\. Vater krank\)/g,"(z. B. Vater hat die Bluterkrankheit)"],
+[/Eine Frau hat das kranke Gen, ist aber selbst nicht krank\./g,"Eine Frau hat das veränderte Gen, hat die Krankheit aber selbst nicht."],
+[/Menschen mit Diabetes Typ 1 müssen Insulin spritzen\./g,"Menschen mit Diabetes Typ 1 müssen ihrem Körper Insulin zuführen (Spritze, Pen oder Pumpe)."],
+[/(^|[.!?]\s+|\d\.\s+)Körperzellen haben 46 (Chromosomen|\[\[Chromosomen\|Chromosom\]\])/g,"$1Die meisten Körperzellen des Menschen haben 46 $2"],[/(^|[.!?]\s+|\d\.\s+)Körperzellen haben 46 Chromosomen/g,"$1Die meisten Körperzellen des Menschen haben 46 Chromosomen"],
+[/Eine Körperzelle hat …/g,"Eine Körperzelle des Menschen hat normalerweise …"],
+[/46 Chromosomen in Körperzellen und 23 in Keimzellen/g,"normalerweise 46 Chromosomen in Körperzellen mit Zellkern und 23 in Keimzellen"],
+[/Halbierung bei Keimzellbildung, Verdopplung bei Befruchtung/g,"Keimzellen haben einen einfachen Satz; bei der Befruchtung vereinigen sich zwei einfache Sätze zu einem doppelten"],
+[/Richtig\. Jedes Eiweiß hat seine eigene Bauanleitung \(Gen\)\./g,"Richtig. Man braucht das passende Gen mit der Bauanleitung für genau dieses Eiweiß."],
+[/Ein \[\[Gen\]\] enthält die Bauanleitung für ein Eiweiß\. Insulin ist ein Eiweiß\./g,"Viele [[Gene|Gen]] enthalten die Bauanleitung für ein Eiweiß. Das Insulin-Gen enthält die Bauanleitung für Insulin – und Insulin ist ein Eiweiß."],
+[/Menschen mit \[\[Diabetes\]\] Typ 1 müssen es spritzen\./g,"Menschen mit [[Diabetes]] Typ 1 müssen es ihrem Körper zuführen – mit Spritze, Pen oder Insulinpumpe."],
+[/Betroffene müssen weiterhin Insulin spritzen\./g,"Betroffene müssen ihrem Körper weiterhin Insulin zuführen (Spritze, Pen oder Insulinpumpe)."],
+[/Betroffene müssen weiter Insulin spritzen\.“/g,"Betroffene müssen weiter Insulin zuführen.“"],
+[/sodass man nicht mehr spritzen muss/g,"sodass man kein Insulin mehr braucht"],
+[/Lena muss Insulin spritzen\./g,"Lena braucht jeden Tag Insulin (Spritze oder Pumpe)."],
+[/Mithilfe der Gentechnik kann man Ernteerträge steigern\./g,"Gentechnik kann – je nach Pflanze – helfen, Ernteerträge zu steigern."],
+[/^mehr Ernte$/g,"vielleicht mehr Ernte"],[/^weniger Schädlinge$/g,"vielleicht weniger Schädlinge"],[/^Bauern werden abhängig$/g,"Bauern könnten abhängig werden"],
+[/Chancen: weniger Fraßschäden, weniger Spritzmittel gegen diese Insekten\./g,"Mögliche Chancen: weniger Fraßschäden und weniger Spritzmittel gegen diese Insekten."],
+[/Er wird nur dann auf Mutationen untersucht, wenn das Risiko besteht, ein Kind mit einer schweren Erbkrankheit zu bekommen\. Nur Embryonen ohne die gesuchte Mutation werden in die Gebärmutter eingesetzt\./g,"In Deutschland ist die PID grundsätzlich verboten. Erlaubt ist sie nur in Ausnahmefällen: wenn ein hohes Risiko für eine schwerwiegende Erbkrankheit besteht oder wenn eine schwere Schädigung des Embryos erkannt werden soll, die sehr wahrscheinlich zu einer Tot- oder Fehlgeburt führt. Vorher muss die Frau aufgeklärt und beraten werden und schriftlich zustimmen; außerdem muss eine Ethikkommission zustimmen. Nur Embryonen ohne die gesuchte Veränderung werden in die Gebärmutter eingesetzt."],
+[/^nur bei Risiko einer schweren Erbkrankheit$/g,"nur in gesetzlich geregelten Ausnahmefällen"],
+[/Nur wenn das Risiko einer schweren Erbkrankheit besteht\./g,"Nur in gesetzlich geregelten Ausnahmefällen, z. B. bei hohem Risiko einer schwerwiegenden Erbkrankheit."],
+[/^Bei hohem Risiko einer schweren Erbkrankheit, mit Zustimmung einer Ethikkommission$/g,"In Ausnahmefällen (z. B. hohes Risiko einer schwerwiegenden Erbkrankheit) – nach Beratung, mit Einwilligung der Frau und Zustimmung einer Ethikkommission"],
+[/(Man untersucht ihn, bevor er in den Bauch der Frau kommt\.)/g,"$1 Das ist in Deutschland nur in Ausnahmefällen erlaubt."],
+[/Mutter Überträgerin, Vater bluterkrank\. Wahrscheinlichkeit für eine kranke Tochter\?/g,"Mutter Überträgerin, Vater hat Hämophilie. Wie wahrscheinlich hat eine Tochter dieses Paares Hämophilie?"],
+[/Alle Töchter sind Bluterinnen, weil/g,"Alle Töchter haben Hämophilie, weil"],
+[/^Jungen haben XY\.$/g,"Meistens gilt: Jungen haben XY, Mädchen XX. Es gibt seltene Ausnahmen."],
+[/^Gezielte Veränderung der DNA im Labor$/g,"Gezielte Veränderung der Erbsubstanz, z. B. Übertragung einzelner Gene"],
+[/Nein\. Gentechnik passiert im Labor\./g,"Nein. Er wählt nur aus. Bei der Gentechnik wird die DNA gezielt verändert."],
+[/^findet im Labor statt$/g,"ein einzelnes Gen gezielt einbauen"],[/^dauert viele Generationen$/g,"Eltern mit gewünschten Merkmalen kreuzen"],[/^Feld, Stall, Garten$/g,"vorhandene Gene werden neu kombiniert"]];
+function fx(s){RP.forEach(function(r){s=s.replace(r[0],r[1]);});return s;}
+function walk(o){if(typeof o==="string")return fx(o);if(Array.isArray(o)){for(var i=0;i<o.length;i++)o[i]=walk(o[i]);return o;}if(o&&typeof o==="object"){for(var k in o)o[k]=walk(o[k]);}return o;}
+walk(LESSONS);walk(LEX);["ESCAPE","QUALI","QUALI_A","POSTERS","MEMORY","CANDO"].forEach(function(n){try{walk(eval(n));}catch(e){}});
+LESSONS.forEach(function(L){["A","B","C"].forEach(function(p){(L.know[p]||[]).forEach(function(b){
+ if(b.t==="table"&&b.h==="Vergleich: Züchtung und Gentechnik"){b.rows=[["Wie?","Eltern mit gewünschten Merkmalen auswählen und miteinander kreuzen","Erbsubstanz gezielt verändern, z. B. ein einzelnes Gen übertragen"],["Was passiert mit den Genen?","Vorhandene Gene werden neu kombiniert; die DNA wird nicht gezielt verändert.","Einzelne Gene werden gezielt eingebaut, entfernt oder verändert."],["Artgrenzen","meist nur innerhalb einer Art oder nah verwandter Arten","Gene auch zwischen ganz verschiedenen Arten übertragbar"]];b.cap="Der Unterschied liegt im Verfahren: Auswählen und Kreuzen oder gezielt die DNA verändern.";}
+ if(b.t==="compare"&&b.h==="Züchtung oder Gentechnik?"){b.cols=[{h:"🌱 Züchtung",items:["Menschen wählen Eltern aus.","Die Eltern bekommen Nachwuchs.","Die DNA wird nicht gezielt verändert."]},{h:"🧪 Gentechnik",items:["Forscher verändern die DNA gezielt.","Sie bauen zum Beispiel ein Gen ein.","Das Gen kann von einer anderen Art kommen."]}];}
+ if(b.t==="case"&&/Sara und Tim/.test(b.h||"")&&!/sehr selten/.test(b.p))b.p+=" Auch Frauen können Hämophilie haben, wenn beide X-Chromosomen verändert sind – das ist aber sehr selten.";
+});});
+ (L.quiz.C||[]).forEach(function(q){if(/Tochter dieses Paares Hämophilie/.test(q.q)){q.o=["50 %","25 %","100 %"];q.a=0;q.f="Jede Tochter bekommt vom Vater ein verändertes X und von der Mutter mit 50 % Wahrscheinlichkeit ein verändertes X. Bezogen auf alle Kinder (Söhne und Töchter) wären es 25 %.";}});});
+if(LAB===1){function F(k){for(var i=0;i<LESSONS.length;i++){if(String(LESSONS[i].key||LESSONS[i].oldn)===String(k))return LESSONS[i];}}
+var PB={zelle:["Alle Lebewesen bestehen aus …","Die Pflanzenzelle hat zusätzlich …","Der Zellkern …","Die Mitochondrien …"],
+1:["Die Erbinformation liegt im …","Die DNA sieht aus wie …","Ein Gen ist …","Ein Merkmal wird auch von der Umwelt beeinflusst, zum Beispiel …"],
+2:["Ein Chromosom besteht aus …","Körperzellen haben normalerweise …, Keimzellen …","Bei der Befruchtung …","Von jedem Chromosomenpaar stammt …"],
+mikro:["Zuerst stelle ich … ein.","Die Vergrößerung berechne ich so: …","Ich erkenne eine Pflanzenzelle an …","Luftblasen vermeide ich, indem …"],
+3:["Jede Eizelle enthält …","Ein Spermium enthält …","Das Geschlecht bestimmt …","Die Wahrscheinlichkeit für einen Jungen ist …, weil …"],
+dna:["Das Spülmittel …","Das Kochsalz …","Der Filter …","Im Spiritus wird die DNA sichtbar, weil …"],
+4:["Eine Mutation ist …","Mutationen können entstehen durch …","Vererbt wird eine Mutation nur, wenn …","Ein Beispiel für eine Mutation mit Vorteil ist …"],
+5:["Beim Down-Syndrom …","Die Bluterkrankheit wird … vererbt.","Männer sind häufiger betroffen, weil …","Das ist eine naturwissenschaftliche Aussage, weil …"],
+zcheck:["Im Zellkern liegt …","Ein Chromosom enthält …","Eine Mutation in einer Keimzelle …","Das Geschlecht wird bestimmt durch …"]};
+for(var k in PB){var L=F(k);if(L&&!L.know.B.some(function(b){return b.t==="phrases";}))L.know.B.push({t:"phrases",items:PB[k]});}
+LESSONS.forEach(function(L){["A","B","C"].forEach(function(p){var h=L.help[p];if(h&&h.length<3)h.push(p==="A"?"Noch unklar? Lies im Science Book (Schritt 08) den Merksatz. Dann frag deinen Lernbegleiter.":"Noch unklar? Lies den Merkeintrag dieser Mission (Schritt 08 „Sichern“) und vergleiche mit deiner Antwort. Hilft das nicht, frag erst einen Mitschüler, dann deinen Lernbegleiter.");});});}
+})();
+
+/* Fachliche Präzisierungen Runde 2 (beide Labore) */
+(function(){
+var RP=[
+/* Mutationsarten */
+[/^Genmutation = ein Gen\. Chromosomenmutation = Zahl oder Bau\.$/,"Genmutation = ein Gen verändert. Chromosomenmutation = Bau eines Chromosoms verändert. Genommutation = Zahl der Chromosomen verändert."],
+[/Genmutationen verändern ein Gen, Chromosomenmutationen die Zahl oder den Bau von Chromosomen\./g,"Genmutationen verändern ein Gen, Chromosomenmutationen den Bau eines Chromosoms, Genommutationen die Zahl der Chromosomen."],
+[/^Zahl oder Bau der Chromosomen ist verändert\.$/,"Der Bau eines Chromosoms ist verändert (Chromosomenmutation) – oder die Zahl der Chromosomen (Genommutation)."],
+[/^Ein ganzes Chromosom 21 ist zusätzlich vorhanden\.$/,"Ein ganzes Chromosom 21 ist zusätzlich vorhanden – die Chromosomenzahl ist verändert. Fachbegriff: Genommutation."],
+[/\[\[Trisomie 21\]\] ist eine Chromosomenmutation:/g,"Bei der häufigsten Form der [[Trisomie 21]] ist die Chromosomenzahl verändert (Fachbegriff: Genommutation):"],
+[/\(meist 47 Chromosomen\); Chromosomenmutation\./g,"(meist 47 Chromosomen); die Chromosomenzahl ist verändert."],
+[/Genmutationen \(ein Gen verändert\) und Chromosomenmutationen \(Zahl oder Bau der Chromosomen verändert\)\. Nur Mutationen in Keimzellen können vererbt werden\./g,"Genmutationen (ein Gen verändert), Chromosomenmutationen (Bau eines Chromosoms verändert) und Genommutationen (Zahl der Chromosomen verändert). Beim Menschen werden nur Mutationen in Keimzellen an Kinder vererbt."],
+[/^Chromosomenmutation \(numerische Abweichung\)\./,"Genommutation: Die Zahl der Chromosomen ist verändert."],
+[/^Chromosomenmutation\.$/,"Die Chromosomenzahl ist verändert."],
+/* Mutagene */
+[/chemische Stoffe wie Nikotin, Asbest/g,"chemische Stoffe wie bestimmte Schadstoffe im Tabakrauch, Asbest"],
+[/^Nikotin aus Zigarettenrauch$/,"Schadstoffe im Zigarettenrauch"],
+[/Radioaktivität, Nikotin oder Asbest/g,"Radioaktivität, Schadstoffe im Tabakrauch oder Asbest"],
+/* Albinismus */
+[/Durch eine Mutation kann kein Farbstoff \(Melanin\) gebildet werden\./g,"Durch eine Mutation wird wenig oder kein Farbstoff (Melanin) gebildet."],
+[/Der Farbstoff Melanin wird nicht gebildet:/g,"Der Farbstoff Melanin wird vermindert oder gar nicht gebildet:"],
+[/Albinismus \(kein Melanin\)/g,"Albinismus (wenig oder kein Melanin)"],
+[/Bei Albinismus wird der Farbstoff Melanin nicht gebildet\./g,"Bei Albinismus wird der Farbstoff Melanin vermindert oder gar nicht gebildet."],
+[/^Bei Albinismus fehlt das Melanin\.$/,"Bei Albinismus fehlt das Melanin ganz oder teilweise."],
+[/fehlt es durch eine Mutation, spricht man/g,"fehlt es durch eine Mutation ganz oder teilweise, spricht man"],
+/* Chromatiden */
+[/Ein Chromosom besteht aus zwei \{Chromatiden\}\./g,"Vor der Zellteilung besteht ein Chromosom aus zwei {Chromatiden}."],
+[/^Chromosomen bestehen aus zwei Chromatiden, die/,"Vor der Zellteilung bestehen Chromosomen aus zwei Chromatiden, die"],
+[/^Es hat zwei Hälften\. Die Hälften heißen Chromatiden\.$/,"Vor der Teilung hat es zwei Hälften. Die Hälften heißen Chromatiden."],
+/* Blattgrünkörner */
+[/^Blattgrünkörner bilden sich in belichteten, grünen Pflanzenteilen\.$/,"Blattgrünkörner gibt es vor allem in grünen Pflanzenteilen, die Licht bekommen."],
+[/Blattgrünkörner nur in belichteten Teilen/g,"Blattgrünkörner vor allem in grünen, belichteten Pflanzenteilen"],
+[/Nur in belichteten, grünen Pflanzenteilen\./g,"Vor allem in grünen Pflanzenteilen, die Licht bekommen."],
+/* Zelle / Stoffwechsel */
+[/Mitochondrien \(Energie\)/g,"Mitochondrien (machen Energie aus Nährstoffen nutzbar)"],
+[/Aufbau, Umbau und Abgabe von Stoffen fasst man als/g,"Die Aufnahme, Umwandlung und Abgabe von Stoffen fasst man als"],
+[/Stoffwechsel = Aufbau, Umbau und Abgabe von Stoffen/g,"Stoffwechsel = Aufnahme, Umwandlung und Abgabe von Stoffen"],
+[/Stoffwechsel ist der Aufbau, Umbau und die Abgabe von Stoffen im Körper\./g,"Stoffwechsel ist die Aufnahme, Umwandlung und Abgabe von Stoffen im Körper."],
+[/^In der Zelle ist der Zellkern\. Im Zellkern sind Chromosomen\. Chromosomen bestehen aus DNA\./,"In fast jeder Zelle ist ein Zellkern. Im Zellkern sind Chromosomen. Chromosomen bestehen aus DNA und Eiweißen."],
+[/^Die Erbinformation ist im Zellkern in der DNA gespeichert/,"Die Erbinformation ist vor allem im Zellkern in der DNA gespeichert"],
+[/bei vielen Fällen kaum\./g,"bei vielen Fällen nähert sich der Anteil 50 : 50 an."],
+[/Die weißen Fäden sind DNA\./g,"Die weißen Fäden sind vor allem DNA."],
+/* Mutation: Definition und Vererbung */
+[/Eine Mutation ist eine Veränderung der DNA\./g,"Eine Mutation ist eine dauerhafte Veränderung der DNA."],
+[/^eine Veränderung der DNA$/,"eine dauerhafte Veränderung der DNA"],
+[/Mutation = Veränderung der DNA\./g,"Mutation = dauerhafte Veränderung der DNA."],
+[/(^|\s)Nur Mutationen in Keimzellen werden vererbt\./g,"$1Beim Menschen und bei Tieren werden nur Mutationen in Keimzellen vererbt."],
+[/; nur Mutationen in Keimzellen werden vererbt\./g,"; beim Menschen werden nur Mutationen in Keimzellen vererbt."],
+[/\(nur Keimzell-Mutationen werden/g,"(beim Menschen werden nur Keimzell-Mutationen"],
+[/^nur Keimzell-Mutationen werden vererbt$/,"Mensch und Tier: nur Keimzell-Mutationen werden vererbt"],
+[/Das Chromosom 21 ist dreimal da \(47 Chromosomen\)\./g,"Das Chromosom 21 ist dreimal da (meist 47 Chromosomen)."],
+/* Hämophilie */
+[/Die Rot-Grün-Sehschwäche betrifft fast nur Männer\./g,"Die Rot-Grün-Sehschwäche betrifft überwiegend Männer."],[/Sie betrifft fast nur Männer\./g,"Sie betrifft überwiegend Männer; Frauen sind sehr selten betroffen."],
+[/fast nur Männer erkranken\./g,"überwiegend Männer erkranken."],
+[/(Heute können Betroffene mit Medikamenten \(Gerinnungsfaktoren\) gut leben\.)/g,"Sehr selten haben auch Frauen die Bluterkrankheit, z. B. wenn beide X-Chromosomen das veränderte Gen tragen. $1"],
+/* GEN */
+[/DNA = Erbinformation\./g,"Die DNA enthält die Erbinformation."],
+[/^das Aussehen$/,"das Aussehen und andere Merkmale"],
+[/Die Langzeitfolgen der Gentechnik sind noch nicht ausreichend bekannt\./g,"Bei vielen Anwendungen der Gentechnik sind die Langzeitfolgen noch nicht ausreichend bekannt; sie müssen für jede Anwendung einzeln untersucht werden."],
+[/^Langzeitfolgen der Gentechnik sind noch nicht ausreichend bekannt\.$/,"Bei vielen Anwendungen sind die Langzeitfolgen noch nicht ausreichend bekannt."],
+[/^Langzeitfolgen sind noch nicht ausreichend bekannt\.$/,"Bei vielen Anwendungen sind Langzeitfolgen noch nicht ausreichend bekannt."],
+[/^Die Langzeitfolgen sind noch nicht ausreichend bekannt\.$/,"Bei vielen Anwendungen sind die Langzeitfolgen noch nicht ausreichend bekannt."],
+[/Stoffe aus GV-Mikroorganismen\./g,"bestimmte Stoffe, die mithilfe gentechnisch veränderter Mikroorganismen hergestellt wurden."],
+[/^Der genetische Code ist universell\.$/,"Der genetische Code ist bei fast allen Lebewesen gleich (weitgehend universell)."],
+[/Möglich durch den universellen genetischen Code\./g,"Möglich, weil der genetische Code weitgehend universell ist."],
+[/Universeller genetischer Code/g,"Weitgehend universeller genetischer Code"],
+[/und denselben genetischen Code nutzen/g,"und fast alle denselben genetischen Code nutzen"],
+[/^Alle Lebewesen nutzen denselben genetischen Code\.$/,"Fast alle Lebewesen nutzen denselben genetischen Code."],
+[/Er gelingt, weil die Erbsubstanz aller Lebewesen aus dem gleichen Baustein besteht: der DNA\./g,"Er gelingt, weil die Erbsubstanz aller Lebewesen aus dem gleichen Baustein besteht – der DNA – und weil fast alle Lebewesen die Gene auf die gleiche Weise ablesen."],
+[/Er gelingt, weil die Erbsubstanz aller Lebewesen aus DNA besteht\./g,"Er gelingt, weil alle Lebewesen DNA als Erbsubstanz haben und die Gene fast auf die gleiche Weise ablesen."],
+[/Die Blütenfarben werden durch Tubenfarben dargestellt\./g,"Die Blütenfarben werden durch Tubenfarben dargestellt. Achtung, Grenze des Modells: Farben vermischen sich für immer – Erbanlagen dagegen bleiben getrennt erhalten. Das Modell ist also nur eine Vereinfachung."],
+[/Das Tier ist gesund und fühlt sich wohl\./g,"Das Tier ist gesund, fühlt sich wohl und kann sich artgerecht verhalten."],
+[/Gene legen einen Rahmen fest, die Umwelt bestimmt die Ausprägung/g,"Gene legen einen Rahmen fest; innerhalb dieses Rahmens beeinflusst die Umwelt die Ausprägung"],
+[/^Ein Paar spricht mit einer Fachärztin\./,"Eine Person oder ein Paar spricht mit einer Fachärztin."],
+[/Genetische Beratung: Ein Paar spricht mit Fachleuten/g,"Genetische Beratung: Eine Person oder ein Paar spricht mit Fachleuten"],
+[/Wollen Paare wissen, ob bei ihnen/g,"Wollen Einzelpersonen oder Paare wissen, ob bei ihnen"],
+[/^Keimbahneingriffe beim Menschen sind in Deutschland …$/,"Die künstliche Veränderung der Erbinformation menschlicher Keimbahnzellen ist in Deutschland …"],
+[/^verboten \(Embryonenschutzgesetz\)$/,"grundsätzlich verboten (Embryonenschutzgesetz)"],
+[/Keimbahneingriffe sind in Deutschland verboten\./g,"die künstliche Veränderung menschlicher Keimbahnzellen ist in Deutschland grundsätzlich verboten."],
+[/Eingriffe in die menschliche Keimbahn sind in Deutschland durch das Embryonenschutzgesetz verboten\./g,"Die künstliche Veränderung der Erbinformation menschlicher Keimbahnzellen ist in Deutschland durch das Embryonenschutzgesetz grundsätzlich verboten."],
+[/verbietet u\. a\. die Veränderung der Keimbahn\./g,"verbietet u. a. grundsätzlich die künstliche Veränderung menschlicher Keimbahnzellen."],
+[/sie sind in Deutschland durch das Embryonenschutzgesetz verboten\./g,"die künstliche Veränderung menschlicher Keimbahnzellen ist in Deutschland durch das Embryonenschutzgesetz grundsätzlich verboten."]];
+function fx(s){RP.forEach(function(r){s=s.replace(r[0],r[1]);});return s;}
+function walk(o){if(typeof o==="string")return fx(o);if(Array.isArray(o)){for(var i=0;i<o.length;i++)o[i]=walk(o[i]);return o;}if(o&&typeof o==="object"){for(var k in o)o[k]=walk(o[k]);}return o;}
+walk(LESSONS);walk(LEX);["ESCAPE","QUALI","QUALI_A","POSTERS","MEMORY","CANDO"].forEach(function(n){try{walk(eval(n));}catch(e){}});
+LESSONS.forEach(function(L){
+ (L.know.C||[]).forEach(function(b){if(b.t==="compare"&&b.cols)b.cols.forEach(function(c){if(c.h==="Chromosomenmutation")c.h="Chromosomen- und Genommutation";});});
+ (L.quiz.C||[]).forEach(function(q){if(q.q==="Trisomie 21 ist eine …"){q.o=q.o.map(function(o){return o==="Chromosomenmutation"?"Genommutation (veränderte Chromosomenzahl)":o;});}});
+ if(L.title==="Fehler im Code?"){var c=L.know.C[0];if(c&&c.p&&!/Veredeln/.test(c.p))c.p+="\n\nBei Pflanzen gibt es eine Ausnahme: Wird eine Pflanze ungeschlechtlich vermehrt, z. B. durch Veredeln, kann auch eine Mutation in Körperzellen weitergegeben werden. So kann man zum Beispiel einen Obstbaum mit einer neuen, durch Mutation entstandenen Eigenschaft erhalten.";}
+});
+})();
 
 /* Illustrationen (eigene SVG-Lernillustrationen) */
 const ART = (function(){
