@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammer 8: Sachaufgaben mit Lösungsplan</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 aus der Escape-Lernwelt Mission Pyramide: Kammer 8: Sachaufgaben mit Lösungsplan. Schülerinnen und Schüler arbeiten Schritt für Schritt im Heft, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Dunkles Titelbild mit Pyramiden-Motiv, helle Pastellkarten.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="toprow">
+<a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
+<button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
+<div class="sec" id="sec"></div>
+<button class="ib" id="vorl" aria-label="Vorlesen">🔊</button>
+<button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
+<button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
+</div><div class="steps" id="steps"></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+<script>
+window.S = {
+  id: "Std08",
+  datei: "Std08_Sachaufgaben_mit_Loesungsplan.html",
+  vorher: "Std07",
+  kammer: "Kammer 8",
+  titel: "Sachaufgaben mit Lösungsplan",
+  frage: "Wo steckt im Alltag ein rechtwinkliges Dreieck?",
+  pills: ["Kapitel 2 · Halle der Quadrate", "Buch S. 55 Nr. 3–8", "✏️ Heft"],
+  bild: "img/titel_kap2.jpg",
+  story: [["🟨 Das Ende der Halle. ", { b: 1 }], "Eine Leiter, ein umgestürzter Baum und ein Holzbalken versperren den Weg. Wer die Rätsel löst, verlässt die Halle der Quadrate."],
+  material: "Heft, Bleistift, Taschenrechner",
+  kopf: {
+    text: "Beschreibe mithilfe der Planfigur und den Angaben die Konstruktion des Dreiecks (Maße in cm).",
+    img: "img/kopf08.png", alt: "Planfigur eines Dreiecks mit c = 6, a = 4 und β = 60° und drei Zeichenschritte.",
+    lsg: [["Gegeben: ", { b: 1 }], "a = 4 cm · c = 6 cm · β = 60°\n① c = 6 cm zeichnen, in B den Winkel β = 60° antragen · ② a = 4 cm auf dem Schenkel abtragen → C · ③ C mit A verbinden (b)"]
+  },
+  einstieg: {
+    title: "Probier es aus! 🪜", time: "5 Min.", heft: "Schätzen und reden",
+    cards: [
+      { c: "P", p: ["Eine ", ["3 m lange Leiter", { b: 1 }], " lehnt an einer Wand. Unten steht sie ", ["1,5 m", { b: 1 }], " von der Wand weg."] },
+      { c: "Y", p: [["👉 Reicht die Leiter bis zu einem Fenster in 2,5 m Höhe?", { b: 1 }], "\nSchätze. Tausche dich mit einem Mitschüler aus."] }
+    ],
+    done: "Ihr habt geschätzt und eure Schätzung begründet."
+  },
+  ziele: [["✏️", "Du zeichnest zu einer Sachaufgabe eine Skizze."], ["🔍", "Du findest darin das rechtwinklige Dreieck."], ["🧮", "Du rechnest mit Lösungsplan und schreibst einen Antwortsatz."]],
+  wissen: [
+    { title: "Der Lösungsplan in 4 Schritten", cards: [
+      { c: "G", p: [["1  Skizze: ", { b: 1 }], "Zeichne die Situation. Markiere den rechten Winkel."] },
+      { c: "B", p: [["2  Gegeben und gesucht: ", { b: 1 }], "Schreibe die Längen dazu. Wo ist die Hypotenuse? Ist sie gesucht oder gegeben?"] },
+      { c: "Y", p: [["3  Rechnen: ", { b: 1 }], "Hypotenuse gesucht → plus. Kathete gesucht → minus. Dann Wurzel."] },
+      { c: "P", p: [["4  Antwortsatz: ", { b: 1 }], "Schreibe einen ganzen Satz mit Einheit."] }
+    ]},
+    { title: "👀 Musterbeispiel: Die Leiter", cards: [
+      { c: "L", p: ["Leiter 3 m (Hypotenuse, sie ist schräg). Abstand zur Wand 1,5 m (Kathete). Gesucht: die Höhe h (Kathete)."] },
+      { c: "G", p: ["h² = 3² − 1,5²\nh² = 9 − 2,25\nh² = 6,75\nh = √6,75\n", ["h ≈ 2,60 m", { b: 1 }]] },
+      { c: "P", p: [["Antwort: ", { b: 1 }], "Die Leiter reicht etwa 2,60 m hoch. Das Fenster in 2,5 m Höhe erreicht sie."] }
+    ]}
+  ],
+  wahlText: { b: "Buch S. 55 Nr. 4 mit Lösungsplan", m: "Buch S. 55 Nr. 3, 4 und 5", e: "Buch S. 55 Nr. 5 bis 8" },
+  tracks: {
+    b: [
+      { title: "Teil 1: Der Baum (Nr. 4)", time: "12 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Schau dir das Musterbeispiel mit der Leiter noch einmal an (🗺️ → Wissen)."] },
+        { c: "L", p: [["Buch S. 55 Nr. 4: ", { b: 1 }], "Der Stamm steht 4,5 m senkrecht. Die Spitze liegt 6 m entfernt am Boden. Wie lang ist die abgebrochene Spitze?\n☐ Skizze ☐ Gegeben/gesucht ☐ Rechnen ☐ Antwortsatz"] },
+        { c: "Y", p: [["Tipp: ", { b: 1 }], "Die abgebrochene Spitze liegt schräg. Sie ist die Hypotenuse."] }
+      ], done: "Alle 4 Schritte sind im Heft abgehakt." },
+      { title: "Teil 2: Die Leiter (Nr. 3)", time: "12 Min.", cards: [
+        { c: "L", p: [["Buch S. 55 Nr. 3: ", { b: 1 }], "Schreibe das Musterbeispiel mit der Leiter ab: Skizze, Rechnung und Antwortsatz."] }
+      ], done: "Nr. 3 steht vollständig im Heft." }
+    ],
+    m: [
+      { title: "Teil 1: Buch S. 55 Nr. 3 und 4", time: "12 Min.", cards: [
+        { c: "L", p: ["Löse beide Aufgaben mit dem Lösungsplan: Skizze, gegeben/gesucht, Rechnung, Antwortsatz. Runde auf zwei Stellen."] }
+      ], done: "Nr. 3 und 4 stehen mit Antwortsatz im Heft." },
+      { title: "Teil 2: Buch S. 55 Nr. 5", time: "12 Min.", cards: [
+        { c: "L", p: ["Der Balken ist 18 cm × 18 cm. Zeichne den Querschnitt: ein Quadrat im Kreis. Welche Strecke ist der Durchmesser?"] },
+        { c: "Y", p: [["Tipp: ", { b: 1 }], "Der Durchmesser ist die Diagonale des Quadrats."] }
+      ], done: "Nr. 5 steht mit Skizze und Antwortsatz im Heft." }
+    ],
+    e: [
+      { title: "Teil 1: Buch S. 55 Nr. 5 und 6", time: "15 Min.", cards: [
+        { c: "L", p: ["Löse Nr. 5 und Nr. 6 a, b mit Lösungsplan. Bei 6 b: Vergleiche die Diagonale des Fensters mit der Breite der Platte."] }
+      ], done: "Nr. 5 und 6 stehen mit Antwortsatz im Heft." },
+      { title: "Teil 2: Buch S. 55 Nr. 7 und 8", time: "12 Min.", cards: [
+        { c: "L", p: [["Nr. 7: ", { b: 1 }], "Die Standbreite verteilt sich auf beide Seiten der Klappleiter."] },
+        { c: "B", p: [["Nr. 8: ", { b: 1 }], "Gleichschenklig-rechtwinklig heißt: Beide Katheten sind gleich lang. Also a² + a² = 512 cm²."] }
+      ], done: "Nr. 7 und 8 stehen mit Antwortsatz im Heft." }
+    ]
+  },
+  tresor: {
+    b: { frage: "Buch S. 55 Nr. 4: Wie lang ist die abgebrochene Spitze?", felder: [["Länge in m", ["7,5", "7,50"], "decimal"]], tipp: "Spitze² = 4,5² + 6². Ziehe dann die Wurzel." },
+    m: { frage: "Gib deine Ergebnisse ein (auf zwei Stellen gerundet).", felder: [["Nr. 3: Höhe in m", ["2,6", "2,60"], "decimal"], ["Nr. 5: Durchmesser in cm", ["25,46", "25,5"], "decimal"]], tipp: "Nr. 3: Die Leiter ist die Hypotenuse. Nr. 5: d² = 18² + 18²." },
+    e: { frage: "Gib deine Ergebnisse ein.", felder: [["Nr. 6 a: Schrankhöhe in m", ["2,32"], "decimal"], ["Nr. 8: Kathete in cm", ["16"]]], tipp: "6 a: Die Schrank-Diagonale darf höchstens 2,4 m sein. Nr. 8: 2 · a² = 512." }
+  },
+  siegel: ["🪜", "Leiter"],
+  quiz: [
+    { f: "Eine Leiter lehnt an der Wand. Welche Strecke ist die Hypotenuse?", o: ["die Leiter", "der Abstand zur Wand", "die Höhe an der Wand"], ok: 0, r: "Richtig! Die Leiter liegt schräg, gegenüber vom rechten Winkel zwischen Wand und Boden.", tip: "Tipp: Wo ist der rechte Winkel? Die Seite gegenüber ist die Hypotenuse." },
+    { f: "Was gehört an das Ende jeder Sachaufgabe?", o: ["eine neue Skizze", "ein Antwortsatz mit Einheit", "nur die Zahl"], ok: 1, r: "Genau! Ein ganzer Antwortsatz mit Einheit.", tip: "Tipp: Schau dir Schritt 4 im Lösungsplan an." },
+    { f: "Die Hypotenuse ist gegeben, eine Kathete ist gesucht. Wie rechnest du?", o: ["plus", "minus", "mal"], ok: 1, r: "Richtig! Hypotenuse² minus Kathete², dann Wurzel.", tip: "Tipp: Die gesuchte Kathete ist kürzer als die Hypotenuse." }
+  ],
+  heftHTML: `<h3>Sachaufgaben mit Lösungsplan</h3><p>1. <b>Skizze</b> zeichnen, rechten Winkel markieren</p><p>2. <b>Gegeben/gesucht</b> notieren: Wo ist die Hypotenuse?</p><p>3. <b>Rechnen:</b> Hypotenuse gesucht → plus, Kathete gesucht → minus, dann Wurzel</p><p>4. <b>Antwortsatz</b> mit Einheit</p><p><b>Beispiel Leiter:</b> 3 m lang, unten 1,5 m Abstand</p><div class="eq"><span>h²</span><span>=</span><span>3² − 1,5²</span><span>h²</span><span>=</span><span>9 − 2,25 = 6,75</span><span>h</span><span>=</span><span>√6,75 ≈ 2,60 m</span></div><p>Die Leiter reicht etwa 2,60 m hoch.</p>`,
+  arbeitsheft: "Schau in deinem Arbeitsheft nach Sachaufgaben zum Satz des Pythagoras.",
+  hilfe: [
+    ["Hilfe 1: Die Skizze", "Zeichne Wand oder Boden als gerade Linien. Wo sie sich treffen, ist der rechte Winkel. Die schräge Strecke ist die Hypotenuse."],
+    ["Hilfe 2: Plus oder minus?", "Ist die schräge Strecke gesucht? Dann plus. Ist sie gegeben und eine gerade Strecke gesucht? Dann minus."],
+    ["Hilfe 3: Der Antwortsatz", "Nimm die Wörter aus der Frage. Frage: Wie hoch reicht die Leiter? Antwort: Die Leiter reicht … m hoch."]
+  ],
+  woerter: [["die Skizze", "eine schnelle Zeichnung"], ["die Leiter", "damit steigt man nach oben"], ["senkrecht", "gerade nach oben (90° zum Boden)"], ["der Abstand", "wie weit etwas entfernt ist"], ["der Durchmesser", "einmal quer durch den Kreis"], ["der Antwortsatz", "ganzer Satz mit Ergebnis und Einheit"]],
+  saetze: ["Die Leiter ist die Hypotenuse.", "Gesucht ist die Höhe. Ich rechne minus.", "Die Leiter reicht … m hoch."],
+  lsg: [
+    { title: "🔍 Lösung: Nr. 3 bis 5", cards: [
+      { c: "G", p: [["Nr. 3: ", { b: 1 }], "h² = 9 − 2,25 = 6,75 → h ≈ 2,60 m. Die Leiter reicht etwa 2,60 m hoch."] },
+      { c: "G", p: [["Nr. 4: ", { b: 1 }], "x² = 4,5² + 6² = 20,25 + 36 = 56,25 → x = 7,5 m. Die Spitze ist 7,5 m lang."] },
+      { c: "G", p: [["Nr. 5: ", { b: 1 }], "d² = 18² + 18² = 648 → d ≈ 25,46 cm. Der Stamm braucht etwa 25,5 cm Durchmesser."] }
+    ]},
+    { title: "🔍 Lösung: Nr. 6 bis 8 (Experten)", cards: [
+      { c: "L", p: [["Nr. 6 a: ", { b: 1 }], "h² = 2,4² − 0,6² = 5,76 − 0,36 = 5,4 → h ≈ 2,32 m. Der Schrank darf höchstens etwa 2,32 m hoch sein."] },
+      { c: "L", p: [["Nr. 6 b: ", { b: 1 }], "Fensterdiagonale² = 1,25² + 1,35² = 3,385 → ≈ 1,84 m. Die Platte ist 1,85 m breit. Sie passt knapp nicht hindurch."] },
+      { c: "L", p: [["Nr. 7: ", { b: 1 }], "Halbe Standbreite 0,6 m: h² = 2² − 0,6² = 3,64 → h ≈ 1,91 m."] },
+      { c: "L", p: [["Nr. 8: ", { b: 1 }], "a² + a² = 512 → a² = 256 → a = 16 cm. Beide Katheten sind 16 cm lang."] }
+    ]}
+  ],
+  next: "Nächste Kammer: Versteckte Dreiecke (Buch S. 56) – kommt bald"
+};
+</script>
+<script src="assets/lab.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>

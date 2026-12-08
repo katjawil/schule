@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammer 1: Rechtwinklige Dreiecke erkennen</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 aus der Escape-Lernwelt Mission Pyramide: Kammer 1: Rechtwinklige Dreiecke erkennen. Schülerinnen und Schüler arbeiten Schritt für Schritt im Heft, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Dunkles Titelbild mit Pyramiden-Motiv, helle Pastellkarten.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="toprow">
+<a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
+<button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
+<div class="sec" id="sec"></div>
+<button class="ib" id="vorl" aria-label="Vorlesen">🔊</button>
+<button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
+<button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
+</div><div class="steps" id="steps"></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+<script>
+const TRI = `<svg viewBox="0 0 320 210" role="img" aria-label="Rechtwinkliges Dreieck ABC, rechter Winkel bei C. Hypotenuse c gegenüber dem rechten Winkel, Katheten a und b am rechten Winkel.">
+<polygon points="20,180 300,180 90,58.8" fill="#fbf7ef" stroke="none"/>
+<line x1="20" y1="180" x2="300" y2="180" stroke="#e8879b" stroke-width="6" stroke-linecap="round"/>
+<line x1="20" y1="180" x2="90" y2="58.8" stroke="#6f9fd3" stroke-width="5" stroke-linecap="round"/>
+<line x1="300" y1="180" x2="90" y2="58.8" stroke="#6f9fd3" stroke-width="5" stroke-linecap="round"/>
+<polygon points="90,58.8 83,70.9 95.1,77.9 102.1,65.8" fill="#ffe08a" stroke="#c9a530" stroke-width="1.5"/>
+<circle cx="92.5" cy="68.4" r="2" fill="#272640"/>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#272640" font-weight="700">
+<text x="6" y="200">A</text><text x="302" y="200">B</text><text x="84" y="48">C</text>
+<text x="140" y="203" fill="#c4566c">Hypotenuse c</text>
+<text x="10" y="112" fill="#3f73ab">Kathete b</text>
+<text x="200" y="110" fill="#3f73ab">Kathete a</text></g></svg>`;
+const RST = `<svg viewBox="0 0 300 190" role="img" aria-label="Dreieck RST mit rechtem Winkel bei S."><polygon points="30,160 250,160 250,40" fill="#fbf7ef" stroke="#272640" stroke-width="3"/><polygon points="250,160 232,160 232,142 250,142" fill="#ffe08a" stroke="#272640" stroke-width="1.5"/><circle cx="241" cy="151" r="2" fill="#272640"/><g font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#272640"><text x="10" y="178">R</text><text x="256" y="182">S</text><text x="256" y="40">T</text></g></svg>`;
+const XYZ = `<svg viewBox="0 0 300 200" role="img" aria-label="Dreieck XYZ mit rechtem Winkel bei Z, Z liegt oben."><polygon points="20,170 280,170 85,57.4" fill="#fbf7ef" stroke="#272640" stroke-width="3"/><polygon points="85,57.4 78,69.5 90.1,76.5 97.1,64.4" fill="#ffe08a" stroke="#272640" stroke-width="1.5"/><g font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#272640"><text x="2" y="190">X</text><text x="282" y="190">Y</text><text x="78" y="47">Z</text></g></svg>`;
+window.S = {
+  id: "Std01",
+  datei: "Std01_Rechtwinklige_Dreiecke_erkennen.html",
+  vorher: "",
+  kammer: "Kammer 1",
+  titel: "Rechtwinklige Dreiecke erkennen",
+  frage: "Woran erkennst du ein rechtwinkliges Dreieck?",
+  pills: ["Kapitel 1 · Vorhof der Seilspanner", "Buch S. 50", "✏️ Heft"],
+  bild: "img/titel_std03.jpg",
+  story: [["🏺 Der Eingang zur Pyramide. ", { b: 1 }], "Auf dem Boden liegen viele Steinplatten in Dreiecksform. Nur auf den Platten mit einem rechten Winkel kommt ihr sicher über den Vorhof."],
+  material: "Heft, Geodreieck, Bleistift, Buntstifte (rosa und blau)",
+  kopf: {
+    text: "Beschreibe die Merkmale eines gleichseitigen und eines gleichschenkligen Dreiecks.",
+    img: "img/kopf01.png", alt: "Ein gleichseitiges Dreieck mit drei Seiten s und ein gleichschenkliges Dreieck mit den Seiten a, b und c.",
+    lsg: [["Gleichseitig: ", { b: 1 }], "Alle drei Seiten s sind gleich lang. Alle drei Winkel sind gleich groß (je 60°).\n", ["Gleichschenklig: ", { b: 1 }], "c ist die Basis. Die Schenkel a und b sind gleich lang. Die Basiswinkel α und β sind gleich groß."]
+  },
+  einstieg: {
+    title: "Probier es aus! 📐", time: "5 Min.", heft: "Nur ausprobieren und reden",
+    cards: [
+      { c: "P", p: ["Nimm dein ", ["Geodreieck", { b: 1 }], ". Suche daran einen rechten Winkel (90°)."] },
+      { c: "L", p: ["Suche im Klassenzimmer ", ["3 Dinge mit einem rechten Winkel", { b: 1 }], ". Prüfe mit dem Geodreieck."] },
+      { c: "Y", p: [["👉 Wo findest du Dreiecke mit einem rechten Winkel?", { b: 1 }], "\nTausche dich mit einem Mitschüler aus."] }
+    ],
+    done: "Ihr habt 3 rechte Winkel gefunden und darüber gesprochen."
+  },
+  ziele: [["🔍", "Du erkennst rechtwinklige Dreiecke."], ["🏷️", "Du benennst Hypotenuse und Katheten."], ["📍", "Du findest die Hypotenuse immer gegenüber vom rechten Winkel."]],
+  wissen: [
+    { title: "Hypotenuse und Katheten", cards: [
+      { svg: TRI },
+      { c: "B", p: ["Die beiden Seiten ", ["am rechten Winkel", { b: 1 }], " heißen ", ["Katheten", { b: 1 }], "."] },
+      { c: "R", p: ["Die Seite ", ["gegenüber vom rechten Winkel", { b: 1 }], " heißt ", ["Hypotenuse", { b: 1 }], ". Sie ist immer die ", ["längste Seite", { b: 1 }], "."] },
+      { c: "Y", p: [["Tipp: ", { b: 1 }], "Prüfe rechte Winkel mit dem Geodreieck."] }
+    ]},
+    { title: "🎬 Erklärvideo", cards: [
+      { link: "https://youtu.be/KKRIIWx6vFg", yt: 1, t: "Satz des Pythagoras – Dreieck richtig beschriften", src: "Lehrerschmidt (YouTube)" },
+      { c: "P", p: ["Schau das Video bis zur ", ["Formel", { b: 1 }], ". Die Formel lernst du erst später. Heute geht es nur um ", ["Hypotenuse und Katheten", { b: 1 }], "."] }
+    ]}
+  ],
+  wahlText: { b: "Buch S. 50 Nr. 1 a und Nr. 2 mit Beispiel", m: "Buch S. 50 Nr. 1, 2 und 3", e: "Buch S. 50 Nr. 1 bis 5" },
+  tracks: {
+    b: [
+      { title: "Teil 1: Rechte Winkel finden", time: "10 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Lege das Geodreieck mit der Mittellinie an eine Seite. Liegt die andere Seite genau auf der 90°-Linie? Dann ist es ein rechter Winkel."] },
+        { c: "L", p: [["Buch S. 50 Nr. 1 a: ", { b: 1 }], "Prüfe jedes Dreieck A bis F mit dem Geodreieck. Schreibe ins Heft: ", ["A: ja / nein", { i: 1 }], "."] }
+      ], done: "Zu A bis F steht ja oder nein im Heft." },
+      { title: "Teil 2: Hypotenuse und Katheten", time: "15 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Suche den rechten Winkel. Die Seite gegenüber ist die Hypotenuse. Male sie rosa. Die zwei anderen Seiten male blau."] },
+        { c: "L", p: [["Buch S. 50 Nr. 2: ", { b: 1 }], "Zeichne 2 rechtwinklige Dreiecke aus Nr. 1 ab. Male die Hypotenuse rosa und die Katheten blau. Schreibe die Namen dazu."] }
+      ], done: "2 Dreiecke mit rosa Hypotenuse und blauen Katheten sind im Heft." }
+    ],
+    m: [
+      { title: "Teil 1: Buch S. 50 Nr. 1", time: "10 Min.", cards: [
+        { c: "L", p: [["a) ", { b: 1 }], "Welche Dreiecke sind rechtwinklig? Prüfe mit dem Geodreieck und begründe."] },
+        { c: "B", p: [["b) ", { b: 1 }], "Wo liegt bei den rechtwinkligen Dreiecken die längste Seite? Schreibe einen Satz: ", ["Die längste Seite liegt …", { i: 1 }]] }
+      ], done: "Nr. 1 a und b stehen im Heft." },
+      { title: "Teil 2: Buch S. 50 Nr. 2 und 3", time: "15 Min.", cards: [
+        { c: "L", p: [["Nr. 2: ", { b: 1 }], "Zeige deinem Nachbarn bei den rechtwinkligen Dreiecken die Hypotenuse und die Katheten. Zeichne eins ab und beschrifte es."] },
+        { c: "B", p: [["Nr. 3: ", { b: 1 }], "Welche Bilder enthalten rechtwinklige Dreiecke? Finde 2 weitere Beispiele in deiner Umgebung."] }
+      ], done: "Ein beschriftetes Dreieck und Nr. 3 stehen im Heft." }
+    ],
+    e: [
+      { title: "Teil 1: Buch S. 50 Nr. 1 bis 3", time: "12 Min.", cards: [
+        { c: "L", p: ["Bearbeite Nr. 1 a und b, Nr. 2 und Nr. 3 zügig. Begründe bei Nr. 1 mit dem Geodreieck."] }
+      ], done: "Nr. 1 bis 3 stehen im Heft." },
+      { title: "Teil 2: Buch S. 50 Nr. 4 und 5", time: "15 Min.", cards: [
+        { c: "L", p: [["Nr. 4: ", { b: 1 }], "Teile die Figuren in rechtwinklige Dreiecke auf. Zeichne sie ins Heft."] },
+        { c: "B", p: [["Nr. 5 a: ", { b: 1 }], "Suche in den Flaggen alle rechtwinkligen Dreiecke. Male bei einem die Hypotenuse rosa und die Katheten blau."] }
+      ], done: "Nr. 4 und Nr. 5 a stehen im Heft." }
+    ]
+  },
+  tresor: {
+    b: { frage: `Schau dir das Dreieck an. <b>An welcher Ecke</b> ist der rechte Winkel?<br>${RST.replace('<svg', '<svg style="background:#fff;border-radius:12px;max-width:260px;display:block;margin:10px 0"')}`, felder: [["Ecke mit dem rechten Winkel", ["S"], "text"]], tipp: "Suche das kleine gelbe Quadrat mit dem Punkt." },
+    m: { frage: `Schau dir das Dreieck an. <b>Welche Seite</b> ist die Hypotenuse? Gib die zwei Eckpunkte ein.<br>${RST.replace('<svg', '<svg style="background:#fff;border-radius:12px;max-width:260px;display:block;margin:10px 0"')}`, felder: [["Hypotenuse", ["RT"], "text", "set"]], tipp: "Die Hypotenuse liegt gegenüber vom rechten Winkel." },
+    e: { frage: `Hier liegt das Dreieck anders. Der rechte Winkel ist bei Z.<br>${XYZ.replace('<svg', '<svg style="background:#fff;border-radius:12px;max-width:260px;display:block;margin:10px 0"')}`, felder: [["Hypotenuse (zwei Eckpunkte)", ["XY"], "text", "set"], ["Wie viele Katheten hat das Dreieck?", ["2"]]], tipp: "Die Hypotenuse berührt die Ecke mit dem rechten Winkel nicht." }
+  },
+  siegel: ["🔺", "Dreieck"],
+  quiz: [
+    { f: "Wie heißt die Seite gegenüber vom rechten Winkel?", o: ["Kathete", "Hypotenuse", "Basis"], ok: 1, r: "Richtig! Die Hypotenuse liegt gegenüber vom rechten Winkel.", tip: "Tipp: Die Seiten am rechten Winkel heißen Katheten." },
+    { f: "Wie viele Katheten hat ein rechtwinkliges Dreieck?", o: ["1", "2", "3"], ok: 1, r: "Genau! Zwei Katheten bilden den rechten Winkel.", tip: "Tipp: Zähle die Seiten, die den rechten Winkel bilden." },
+    { f: "Welche Seite ist im rechtwinkligen Dreieck immer die längste?", o: ["die Hypotenuse", "die kürzere Kathete", "Das ist jedes Mal anders."], ok: 0, r: "Richtig! Die Hypotenuse ist immer die längste Seite.", tip: "Tipp: Schau dir Nr. 1 b noch einmal an." }
+  ],
+  heftHTML: `<h3>Rechtwinklige Dreiecke</h3><p>Ein rechtwinkliges Dreieck hat einen rechten Winkel (90°).</p>${TRI}<p><b>Katheten:</b> die zwei Seiten am rechten Winkel</p><p><b>Hypotenuse:</b> die Seite gegenüber vom rechten Winkel.</p><p>Die Hypotenuse ist immer die <span class="mk">längste Seite</span>.</p>`,
+  arbeitsheft: "Schau in deinem Arbeitsheft nach Übungen zu rechtwinkligen Dreiecken.",
+  hilfe: [
+    ["Hilfe 1: Rechter Winkel?", "Lege die Mittellinie des Geodreiecks an eine Seite. Der Scheitel liegt am Nullpunkt. Liegt die andere Seite auf der 90°-Linie, ist der Winkel rechtwinklig."],
+    ["Hilfe 2: Wo ist die Hypotenuse?", "Finde zuerst den rechten Winkel. Schau dann auf die gegenüberliegende Seite. Sie berührt den rechten Winkel nicht. Das ist die Hypotenuse."],
+    ["Hilfe 3: Nr. 3 und 5", "Suche Ecken wie bei einem Blatt Papier oder einem Fenster. Wird ein Rechteck schräg geteilt, entstehen zwei rechtwinklige Dreiecke."]
+  ],
+  woerter: [["der rechte Winkel", "ein Winkel mit genau 90°"], ["das Geodreieck", "damit prüfst du Winkel"], ["die Hypotenuse", "die längste Seite, gegenüber vom rechten Winkel"], ["die Kathete", "eine Seite am rechten Winkel"], ["gegenüber", "auf der anderen Seite"], ["prüfen", "genau nachschauen"]],
+  saetze: ["Das Dreieck ist rechtwinklig, weil …", "Der rechte Winkel liegt bei …", "Die Hypotenuse liegt gegenüber vom rechten Winkel."],
+  lsg: [
+    { title: "🔍 Lösung", cards: [
+      { c: "G", p: [["Nr. 1 b: ", { b: 1 }], "Die längste Seite (Hypotenuse) liegt immer gegenüber vom rechten Winkel."] },
+      { c: "L", p: [["Nr. 1 a, 3, 4 und 5: ", { b: 1 }], "Vergleiche mit deinem Nachbarn. Prüft gemeinsam mit dem Geodreieck. Deine Lehrkraft hat die Lösungen aus dem Buch."] },
+      { c: "Y", p: [["Tresor: ", { b: 1 }], "Rechter Winkel bei S, Hypotenuse RT. Im Dreieck XYZ ist XY die Hypotenuse."] }
+    ]}
+  ],
+  next: "Nächste Kammer: Rechtwinklige Dreiecke zeichnen (Buch S. 51)"
+};
+</script>
+<script src="assets/lab.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>

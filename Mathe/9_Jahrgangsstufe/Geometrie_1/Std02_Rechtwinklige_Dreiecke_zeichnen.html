@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammer 2: Rechtwinklige Dreiecke zeichnen</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 aus der Escape-Lernwelt Mission Pyramide: Kammer 2: Rechtwinklige Dreiecke zeichnen. Schülerinnen und Schüler arbeiten Schritt für Schritt im Heft, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Dunkles Titelbild mit Pyramiden-Motiv, helle Pastellkarten.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="toprow">
+<a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
+<button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
+<div class="sec" id="sec"></div>
+<button class="ib" id="vorl" aria-label="Vorlesen">🔊</button>
+<button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
+<button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
+</div><div class="steps" id="steps"></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+<script>
+const STEP = (n, inner) => `<g transform="translate(${n * 220},0)"><rect x="4" y="4" width="212" height="200" rx="14" fill="#fff" stroke="#e4ded3"/><circle cx="26" cy="26" r="14" fill="#d5edd9" stroke="#8fc49b"/><text x="21" y="32" font-size="16" font-weight="700" fill="#272640">${n + 1}</text>${inner}</g>`;
+const DR = `<svg viewBox="0 0 660 210" role="img" aria-label="Drei Zeichenschritte: 1. Seite c = 4 cm zeichnen. 2. In B einen rechten Winkel anlegen und a = 3 cm zeichnen. 3. C mit A verbinden." font-family="system-ui,sans-serif">
+${STEP(0, `<line x1="30" y1="170" x2="190" y2="170" stroke="#e05a5a" stroke-width="4"/><text x="22" y="192" font-size="15">A</text><text x="186" y="192" font-size="15">B</text><text x="96" y="162" font-size="15" fill="#e05a5a">c = 4 cm</text>`)}
+${STEP(1, `<line x1="30" y1="170" x2="190" y2="170" stroke="#272640" stroke-width="3"/><line x1="190" y1="170" x2="190" y2="50" stroke="#e05a5a" stroke-width="4"/><polygon points="190,170 174,170 174,154 190,154" fill="#ffe08a" stroke="#272640"/><text x="22" y="192" font-size="15">A</text><text x="186" y="192" font-size="15">B</text><text x="196" y="46" font-size="15">C</text><text x="128" y="112" font-size="15" fill="#e05a5a">a = 3 cm</text>`)}
+${STEP(2, `<line x1="30" y1="170" x2="190" y2="170" stroke="#272640" stroke-width="3"/><line x1="190" y1="170" x2="190" y2="50" stroke="#272640" stroke-width="3"/><line x1="30" y1="170" x2="190" y2="50" stroke="#e05a5a" stroke-width="4"/><polygon points="190,170 174,170 174,154 190,154" fill="#ffe08a" stroke="#272640"/><text x="22" y="192" font-size="15">A</text><text x="186" y="192" font-size="15">B</text><text x="196" y="46" font-size="15">C</text><text x="70" y="98" font-size="15" fill="#e05a5a">b</text>`)}
+</svg>`;
+window.S = {
+  id: "Std02",
+  datei: "Std02_Rechtwinklige_Dreiecke_zeichnen.html",
+  vorher: "",
+  kammer: "Kammer 2",
+  titel: "Rechtwinklige Dreiecke zeichnen",
+  frage: "Wie zeichnest du ein rechtwinkliges Dreieck ganz genau?",
+  pills: ["Kapitel 1 · Vorhof der Seilspanner", "Buch S. 51", "✏️ Heft"],
+  bild: "img/titel_std03.jpg",
+  story: [["🏺 Eine Wand voller Zeichnungen. ", { b: 1 }], "Die Baumeister haben hier rechtwinklige Dreiecke in den Stein geritzt. Wer sie genau nachzeichnet, findet den Code für die nächste Tür."],
+  material: "Heft, Geodreieck, spitzer Bleistift",
+  kopf: {
+    text: "Berechne die fehlenden Winkelgrößen im Dreieck. Tipp: Alle drei Winkel zusammen sind 180°.",
+    img: "img/kopf02.png", alt: "Tabelle mit 10 Dreiecken. Zwei Winkel sind gegeben, der dritte fehlt.",
+    lsg: [["Lösung: ", { b: 1 }], "1: γ = 90° · 2: β = 70° · 3: α = 50° · 4: γ = 95° · 5: γ = 40° · 6: α = 75° · 7: β = 35° · 8: γ = 70° · 9: α = 66° · 10: α = 33°"]
+  },
+  einstieg: {
+    title: "Probier es aus! ✏️", time: "5 Min.", heft: "Zeichne auf ein Schmierblatt",
+    cards: [
+      { c: "P", p: ["Zeichne mit dem Geodreieck einen ", ["rechten Winkel", { b: 1 }], "."] },
+      { c: "Y", p: [["👉 Wie machst du daraus ein Dreieck mit den Seiten 4 cm und 3 cm am rechten Winkel?", { b: 1 }], "\nTausche dich mit einem Mitschüler aus."] }
+    ],
+    done: "Ihr habt eine Idee besprochen."
+  },
+  ziele: [["🗺️", "Du liest eine Planfigur."], ["📐", "Du zeichnest ein rechtwinkliges Dreieck in 3 Schritten."], ["📏", "Du misst die dritte Seite genau."]],
+  wissen: [
+    { title: "Die Planfigur", cards: [
+      { c: "B", p: ["Eine ", ["Planfigur", { b: 1 }], " ist eine schnelle Skizze. Du schreibst alle gegebenen Werte dazu und markierst sie rot."] },
+      { c: "L", p: [["Gegeben: ", { b: 1 }], "a = 3 cm, c = 4 cm, β = 90°. Der rechte Winkel liegt also bei B."] }
+    ]},
+    { title: "In 3 Schritten zeichnen", cards: [
+      { svg: DR },
+      { c: "G", p: ["1  Zeichne ", ["c = 4 cm", { b: 1 }], " (A und B).\n2  Lege in B einen ", ["rechten Winkel", { b: 1 }], " an. Zeichne ", ["a = 3 cm", { b: 1 }], ". Das ist C.\n3  ", ["Verbinde C mit A", { b: 1 }], "."] },
+      { c: "Y", p: [["Achtung: ", { b: 1 }], "Spitzer Bleistift! Miss vom Nullpunkt des Geodreiecks."] }
+    ]}
+  ],
+  wahlText: { b: "Buch S. 51 Nr. 2 Schritt für Schritt", m: "Buch S. 51 Nr. 1, 2 und 3 a, b", e: "Buch S. 51 Nr. 2, 3, 4 und 5" },
+  tracks: {
+    b: [
+      { title: "Teil 1: Zeichnen wie im Beispiel", time: "12 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Schau dir die 3 Schritte noch einmal an (🗺️ Plan → Wissen)."] },
+        { c: "L", p: [["Buch S. 51 Nr. 2: ", { b: 1 }], "Zeichne das Dreieck mit a = 3 cm, c = 4 cm, β = 90°. Hake jeden Schritt ab: ☐ 1 ☐ 2 ☐ 3.\nMiss danach b."] }
+      ], done: "Das Dreieck ist im Heft. b ist gemessen." },
+      { title: "Teil 2: Doppelt so groß", time: "12 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Doppelt so lang heißt: mal 2. Aus 3 cm werden 6 cm."] },
+        { c: "L", p: ["Zeichne das Dreieck noch einmal mit ", ["a = 6 cm und c = 8 cm", { b: 1 }], ", β = 90°. Miss b."] }
+      ], done: "Das große Dreieck ist im Heft. b ist gemessen." }
+    ],
+    m: [
+      { title: "Teil 1: Buch S. 51 Nr. 1 und 2", time: "12 Min.", cards: [
+        { c: "L", p: [["Nr. 1: ", { b: 1 }], "Bringe Kevins Videobilder in die richtige Reihenfolge. Beschreibe jeden Schritt in einem Satz."] },
+        { c: "B", p: [["Nr. 2: ", { b: 1 }], "Zeichne das Dreieck aus dem Merkkasten. Zeichne es dann mit doppelt so langen Seiten. Miss jeweils b."] }
+      ], done: "Nr. 1 und zwei Dreiecke mit gemessenem b sind im Heft." },
+      { title: "Teil 2: Buch S. 51 Nr. 3 a, b", time: "15 Min.", cards: [
+        { c: "L", p: ["Die Planfigur ist gegeben (Einheit cm). Zeichne die rechtwinkligen Dreiecke a) und b)."] }
+      ], done: "Die Dreiecke a) und b) sind sauber gezeichnet." }
+    ],
+    e: [
+      { title: "Teil 1: Buch S. 51 Nr. 2 und 3", time: "12 Min.", cards: [
+        { c: "L", p: ["Zeichne Nr. 2 (beide Größen) und Nr. 3 a) bis d)."] }
+      ], done: "Nr. 2 und Nr. 3 sind im Heft." },
+      { title: "Teil 2: Buch S. 51 Nr. 4 und 5", time: "15 Min.", cards: [
+        { c: "L", p: [["Nr. 4: ", { b: 1 }], "Erstelle zuerst eine Planfigur. Zeichne dann. Achte darauf, wo der rechte Winkel liegt."] },
+        { c: "B", p: [["Nr. 5: ", { b: 1 }], "Zeichne ins Koordinatensystem (Einheit cm). Notiere die Koordinaten des dritten Punktes."] }
+      ], done: "Nr. 4 und mindestens zwei Teile von Nr. 5 sind im Heft." }
+    ]
+  },
+  tresor: {
+    b: { frage: "Dein Dreieck aus Teil 1: a = 3 cm, c = 4 cm, β = 90°. <b>Wie lang ist b?</b>", felder: [["b in cm", ["5"]]], tipp: "Miss noch einmal genau vom Nullpunkt aus. Ist dein rechter Winkel wirklich 90°?" },
+    m: { frage: "Dein großes Dreieck aus Nr. 2: a = 6 cm, c = 8 cm, β = 90°. <b>Wie lang ist b?</b>", felder: [["b in cm", ["10"]]], tipp: "Miss noch einmal genau. Ist der Winkel bei B wirklich 90°?" },
+    e: { frage: "Buch S. 51 Nr. 4 c: a = 7 cm, c = 5,5 cm, β = 90°. <b>Wie lang ist b?</b> (auf 1 mm genau)", felder: [["b in cm", ["8,8", "8,9", "9,0", "9"], "decimal"]], tipp: "Prüfe deine Planfigur: Der rechte Winkel liegt bei B, zwischen a und c." }
+  },
+  siegel: ["📐", "Winkelmaß"],
+  quiz: [
+    { f: "Was zeichnest du bei a = 3 cm, c = 4 cm, β = 90° zuerst?", o: ["die Seite c = 4 cm", "die Seite b", "den Winkel bei A"], ok: 0, r: "Richtig! Zuerst c mit A und B, dann der rechte Winkel in B.", tip: "Tipp: Schau dir Schritt 1 im Wissen noch einmal an." },
+    { f: "β = 90° bedeutet: Der rechte Winkel liegt …", o: ["bei A", "bei B", "bei C"], ok: 1, r: "Genau! β ist der Winkel bei B.", tip: "Tipp: α gehört zu A, β zu B, γ zu C." },
+    { f: "Wozu brauchst du eine Planfigur?", o: ["Sie ist die genaue Zeichnung.", "Sie zeigt, welche Werte gegeben sind und wo sie liegen.", "Man braucht sie nicht."], ok: 1, r: "Richtig! Die Planfigur ist eine Skizze mit allen gegebenen Werten.", tip: "Tipp: Eine Planfigur ist eine schnelle Skizze." }
+  ],
+  heftHTML: `<h3>Rechtwinklige Dreiecke zeichnen</h3><p><b>Gegeben:</b> a = 3 cm, c = 4 cm, β = 90°</p><p>1. Planfigur zeichnen, Gegebenes rot markieren</p><p>2. c = 4 cm zeichnen (A und B)</p><p>3. In B den rechten Winkel anlegen, a = 3 cm zeichnen → C</p><p>4. C mit A verbinden</p>${DR.replace("<svg", "<svg class=\"w\"")}`,
+  arbeitsheft: "Schau in deinem Arbeitsheft nach Übungen zum Zeichnen von rechtwinkligen Dreiecken.",
+  hilfe: [
+    ["Hilfe 1: Rechten Winkel anlegen", "Lege die Mittellinie des Geodreiecks auf c. Der Nullpunkt liegt genau auf B. Zeichne an der langen Kante nach oben."],
+    ["Hilfe 2: Wo liegt der rechte Winkel?", "α liegt bei A, β bei B, γ bei C. Bei β = 90° ist der rechte Winkel bei B."],
+    ["Hilfe 3: Genau messen", "Lege den Nullpunkt genau auf den Anfangspunkt. Lies in mm ab: 4,9 cm = 4 cm und 9 mm."]
+  ],
+  woerter: [["die Planfigur", "eine Skizze mit allen Werten"], ["zeichnen", "mit Bleistift und Geodreieck malen"], ["anlegen", "das Geodreieck genau hinlegen"], ["der Punkt", "eine Ecke, z. B. A"], ["verbinden", "eine Linie von Punkt zu Punkt ziehen"], ["messen", "die Länge mit dem Lineal ablesen"]],
+  saetze: ["Zuerst zeichne ich c = 4 cm.", "In B lege ich den rechten Winkel an.", "Ich verbinde C mit A. Ich messe b."],
+  lsg: [
+    { title: "🔍 Lösung", cards: [
+      { c: "G", p: [["Nr. 2: ", { b: 1 }], "a = 3 cm, c = 4 cm → b = 5 cm. Doppelt so groß: a = 6 cm, c = 8 cm → b = 10 cm."] },
+      { c: "G", p: [["Nr. 4 (Messwerte, ± 1 mm): ", { b: 1 }], "a) b ≈ 4,9 cm · c) b ≈ 8,9 cm"] },
+      { c: "L", p: [["Nr. 1, 3 und 5: ", { b: 1 }], "Vergleiche deine Zeichnung mit deinem Nachbarn. Legt eure Hefte übereinander oder messt nach."] }
+    ]}
+  ],
+  next: "Nächste Kammer: Der Trick der Seilspanner (Buch S. 52)"
+};
+</script>
+<script src="assets/lab.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>

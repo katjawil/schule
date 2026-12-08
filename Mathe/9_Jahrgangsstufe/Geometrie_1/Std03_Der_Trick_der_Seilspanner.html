@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kammer 3: Der Trick der Seilspanner</title>
-<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 zum rechtwinkligen Dreieck mit 3, 4 und 5 Teilen. Schülerinnen und Schüler legen Streichholz-Dreiecke, schauen ein Anleitungsvideo, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Teil einer Escape-Lernwelt mit Pyramiden-Thema, dunklem Titelbild und hellen Pastellkarten.">
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 aus der Escape-Lernwelt Mission Pyramide: Kammer 3: Der Trick der Seilspanner. Schülerinnen und Schüler arbeiten Schritt für Schritt im Heft, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Dunkles Titelbild mit Pyramiden-Motiv, helle Pastellkarten.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -12,6 +12,7 @@
 <a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
 <button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
 <div class="sec" id="sec"></div>
+<button class="ib" id="vorl" aria-label="Vorlesen">🔊</button>
 <button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
 <button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
 </div><div class="steps" id="steps"></div></header>
@@ -21,6 +22,8 @@
 <script>
 window.S = {
   id: "Std03",
+  datei: "Std03_Der_Trick_der_Seilspanner.html",
+  vorher: "",
   kammer: "Kammer 3",
   titel: "Der Trick der Seilspanner",
   frage: "Wie baut man einen rechten Winkel nur mit einem Seil?",
@@ -129,6 +132,7 @@ window.S = {
   next: "Nächste Kammer: Rechtwinklig, spitz- oder stumpfwinklig? (Buch S. 52 Nr. 4)"
 };
 </script>
+<script src="assets/lab.js"></script>
 <script src="assets/engine.js"></script>
 </body>
 </html>

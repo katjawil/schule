@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammer 4: Rechtwinklig, spitz- oder stumpfwinklig?</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 aus der Escape-Lernwelt Mission Pyramide: Kammer 4: Rechtwinklig, spitz- oder stumpfwinklig?. Schülerinnen und Schüler arbeiten Schritt für Schritt im Heft, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Dunkles Titelbild mit Pyramiden-Motiv, helle Pastellkarten.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="toprow">
+<a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
+<button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
+<div class="sec" id="sec"></div>
+<button class="ib" id="vorl" aria-label="Vorlesen">🔊</button>
+<button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
+<button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
+</div><div class="steps" id="steps"></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+<script>
+window.S = {
+  id: "Std04",
+  datei: "Std04_Rechtwinklig_spitz_oder_stumpfwinklig.html",
+  vorher: "Std03",
+  kammer: "Kammer 4",
+  titel: "Rechtwinklig, spitz- oder stumpfwinklig?",
+  frage: "Wie erkennst du am Rechnen, ob ein Dreieck einen rechten Winkel hat?",
+  pills: ["Kapitel 1 · Vorhof der Seilspanner", "Buch S. 52", "✏️ Heft"],
+  bild: "img/titel_std03.jpg",
+  story: [["🏺 Drei Türen. ", { b: 1 }], "Auf jeder Tür steht ein Dreieck mit Zahlen. Nur hinter der Tür mit dem rechten Winkel geht es weiter. Aber welche ist es? Messen ist zu ungenau. Ihr müsst rechnen."],
+  material: "Heft, Geodreieck, Zirkel, Taschenrechner",
+  kopf: {
+    text: "Löse im Kopf. Schreibe nur die Antwort ins Heft, zum Beispiel: Nr. 1: …",
+    img: "img/kopf04.png", alt: "Kopfgeometrie mit 8 Aufgaben zu Dreiecksarten und Quadraten.",
+    lsg: [["Nr. 1 ", { b: 1 }], "rechtwinklig · ", ["Nr. 2 ", { b: 1 }], "stumpfwinklig · ", ["Nr. 3 ", { b: 1 }], "spitzwinklig · ", ["Nr. 4 ", { b: 1 }], "Hypotenuse\n", ["Nr. 5 ", { b: 1 }], "36 Kästchen (6 · 6 = 36) · ", ["Nr. 6 ", { b: 1 }], "7 cm (7 · 7 = 49)\n", ["Nr. 7 ", { b: 1 }], "stumpfwinklig · ", ["Nr. 8 ", { b: 1 }], "spitzwinklig"]
+  },
+  einstieg: {
+    title: "Probier es aus! 🧩", time: "5 Min.", heft: "Nur ausprobieren und reden",
+    cards: [
+      { c: "P", p: ["Lege mit Streichhölzern ein Dreieck mit ", ["3, 4 und 6 Hölzern", { b: 1 }], "."] },
+      { c: "L", p: ["Prüfe den Winkel gegenüber der längsten Seite mit dem Geodreieck."] },
+      { c: "Y", p: [["👉 Ist es noch ein rechter Winkel? Was hat sich verändert?", { b: 1 }], "\nTausche dich mit einem Mitschüler aus."] }
+    ],
+    done: "Ihr habt das Dreieck gelegt und über den Winkel gesprochen."
+  },
+  ziele: [["🔢", "Du berechnest a², b² und c²."], ["⚖️", "Du vergleichst a² + b² mit c²."], ["🔺", "Du bestimmst damit die Dreiecksform."]],
+  wissen: [
+    { title: "🎬 Das Anleitungsvideo", cards: [
+      { video: "media/041_Anleitungsvideo.mp4" },
+      { c: "P", p: [["Schau das Video einmal ganz. ", { b: 1 }], "Es zeigt dir Zeile a) der Tabelle Schritt für Schritt."] }
+    ]},
+    { title: "Winkelarten zum Nachschauen", cards: [
+      { img: "img/lernkarte04.png", alt: "Lernkarte: spitzer Winkel kleiner als 90°, rechter Winkel genau 90°, stumpfer Winkel größer als 90°; spitzwinkliges, rechtwinkliges und stumpfwinkliges Dreieck; Winkel messen in 3 Schritten." },
+      { c: "Y", p: [["Wichtig: ", { b: 1 }], "c ist immer die ", ["längste Seite", { b: 1 }], ". Der größte Winkel liegt gegenüber von c."] },
+      { link: "https://youtu.be/ThlIIimCuPQ", yt: 1, t: "Satz des Pythagoras – Ist das Dreieck rechtwinklig?", src: "Lehrerschmidt (YouTube) · zusätzlich, wenn du willst" }
+    ]}
+  ],
+  wahlText: { b: "Buch S. 52 Nr. 4, Zeilen c) und d)", m: "Buch S. 52 Nr. 4, alle Zeilen", e: "Buch S. 52 Nr. 4 und Nr. 5" },
+  tracks: {
+    b: [
+      { title: "Teil 1: Zeile c) rechnen", time: "12 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel Zeile a): ", { b: 1 }], "a² = 4 · 4 = 16 · b² = 5 · 5 = 25 · a² + b² = 41 · c² = 7 · 7 = 49 · 41 < 49 → stumpfwinklig"] },
+        { c: "L", p: ["Übertrage die Tabelle aus dem Buch ins Heft. Rechne ", ["Zeile c)", { b: 1 }], " genauso. Du darfst den Taschenrechner benutzen."] }
+      ], done: "Zeile c) ist komplett ausgefüllt." },
+      { title: "Teil 2: Zeile d) rechnen und zeichnen", time: "15 Min.", cards: [
+        { c: "L", p: ["Rechne ", ["Zeile d)", { b: 1 }], " wie Zeile c)."] },
+        { c: "B", p: ["Zeichne das Dreieck aus Zeile c): Zeichne c = 5 cm (A und B). Zirkel auf a = 4 cm, in B einstechen, Bogen. Zirkel auf b = 3 cm, in A einstechen, Bogen. Wo sich die Bögen treffen, ist C."] }
+      ], done: "Zeile d) ist ausgefüllt und das Dreieck aus Zeile c) ist gezeichnet." }
+    ],
+    m: [
+      { title: "Teil 1: Die Tabelle", time: "15 Min.", cards: [
+        { c: "L", p: [["Buch S. 52 Nr. 4: ", { b: 1 }], "Übertrage die Tabelle ins Heft. Fülle alle Zeilen a) bis f) aus."] },
+        { c: "P", p: [["Tipp: ", { b: 1 }], "Gleich (=): rechtwinklig. Kleiner (<): stumpfwinklig. Größer (>): spitzwinklig."] }
+      ], done: "Die Tabelle ist in allen Zeilen ausgefüllt." },
+      { title: "Teil 2: Zeichnen und erklären", time: "12 Min.", cards: [
+        { c: "L", p: ["Zeichne die Dreiecke aus den Zeilen c) und d). Prüfe den Winkel bei C mit dem Geodreieck."] },
+        { c: "B", p: ["Was fällt dir bei den rechtwinkligen Dreiecken auf? Schreibe einen Satz: ", ["Bei rechtwinkligen Dreiecken gilt …", { i: 1 }]] }
+      ], done: "Zwei Dreiecke und dein Satz stehen im Heft." }
+    ],
+    e: [
+      { title: "Teil 1: Buch S. 52 Nr. 4", time: "15 Min.", cards: [
+        { c: "L", p: ["Fülle die Tabelle aus. Zeichne zwei Dreiecke zur Kontrolle. Schreibe dein Ergebnis als Regel auf."] }
+      ], done: "Tabelle, zwei Dreiecke und eine Regel stehen im Heft." },
+      { title: "Teil 2: Buch S. 52 Nr. 5", time: "10 Min.", cards: [
+        { c: "L", p: ["Welche Dreiecke sind rechtwinklig? Rechne a² + b² und c². Zeichne zwei Dreiecke zur Kontrolle."] },
+        { c: "Y", p: [["⭐ Profi: ", { b: 1 }], "Finde selbst ein Dreieck mit ganzen Zahlen, das rechtwinklig ist. Es darf nicht 3, 4, 5 sein."] }
+      ], done: "Zu allen Dreiecken a) bis f) steht rechtwinklig ja oder nein mit Rechnung im Heft." }
+    ]
+  },
+  tresor: {
+    b: { frage: "Schau in deine Tabelle.", felder: [["a² + b² in Zeile c) (cm²)", ["25"]], ["c² in Zeile d) (cm²)", ["100"]]], tipp: "Rechne a · a und b · b und zähle sie zusammen. Für c² rechnest du c · c." },
+    m: { frage: "Welche Zeilen aus Nr. 4 sind <b>rechtwinklig</b>? Gib die Buchstaben ein, zum Beispiel AB.", felder: [["Rechtwinklige Zeilen", ["CDF"], "text", "set"]], tipp: "Rechtwinklig heißt: a² + b² ist genau gleich c². Es sind drei Zeilen." },
+    e: { frage: "Welche Dreiecke aus Nr. 5 sind <b>rechtwinklig</b>? Gib die Buchstaben ein.", felder: [["Rechtwinklige Dreiecke", ["ACEF"], "text", "set"]], tipp: "Rechne bei jedem Dreieck a² + b² und c². Es sind vier Dreiecke." }
+  },
+  siegel: ["🏺", "Krug"],
+  quiz: [
+    { f: "a² + b² = 41 und c² = 49. Welche Dreiecksform ist das?", o: ["rechtwinklig", "spitzwinklig", "stumpfwinklig"], ok: 2, r: "Richtig! 41 ist kleiner als 49. Das Dreieck ist stumpfwinklig.", tip: "Tipp: Kleiner (<) bedeutet stumpfwinklig." },
+    { f: "Bei welchen Dreiecken gilt a² + b² = c²?", o: ["bei allen Dreiecken", "nur bei rechtwinkligen Dreiecken", "nur bei gleichseitigen Dreiecken"], ok: 1, r: "Genau! a² + b² = c² gilt nur bei rechtwinkligen Dreiecken.", tip: "Tipp: Schau dir die Zeilen c), d) und f) an." },
+    { f: "Ein Dreieck hat die Seiten 5 cm, 5 cm und 5 cm. Was stimmt?", o: ["a² + b² = 50 und c² = 25. Es ist spitzwinklig.", "a² + b² = 25. Es ist rechtwinklig.", "a² + b² = 15. Es ist stumpfwinklig."], ok: 0, r: "Richtig! 50 ist größer als 25. Das gleichseitige Dreieck ist spitzwinklig.", tip: "Tipp: Rechne 5 · 5 + 5 · 5 und vergleiche mit 5 · 5." }
+  ],
+  heftHTML: `<h3>Welche Dreiecksform?</h3><p>c ist die längste Seite. Vergleiche a² + b² mit c²:</p><p>a² + b² <b>=</b> c² → <span class="mk">rechtwinklig</span></p><p>a² + b² <b>&lt;</b> c² → stumpfwinklig</p><p>a² + b² <b>&gt;</b> c² → spitzwinklig</p><p><b>Beispiel:</b> a = 6 cm, b = 8 cm, c = 10 cm</p><div class="eq"><span>a² + b²</span><span>=</span><span>36 + 64 = 100</span><span>c²</span><span>=</span><span>10 · 10 = 100</span></div><p>100 = 100 → rechtwinklig</p>`,
+  arbeitsheft: "Schau in deinem Arbeitsheft nach Übungen zum Satz des Pythagoras: Ist das Dreieck rechtwinklig?",
+  hilfe: [
+    ["Hilfekarte 1: Die Tabelle (S. 52 Nr. 4)", "Rechne a · a, b · b und c · c. Rechne dann a² + b². Vergleiche a² + b² mit c²: kleiner (<), gleich (=) oder größer (>)? Gleich heißt: rechtwinklig. Kleiner: stumpfwinklig. Größer: spitzwinklig."],
+    ["Hilfekarte 2: Dreieck aus 3 Seiten zeichnen", "Zeichne zuerst c. Das sind die Punkte A und B. Zirkel auf a: in B einstechen, Bogen zeichnen. Zirkel auf b: in A einstechen, Bogen zeichnen. Wo sich die Bögen treffen, ist C. Verbinde C mit A und B."],
+    ["Hilfekarte 3: Den Winkel bei C messen", "Der größte Winkel liegt immer gegenüber der längsten Seite c. Das ist der Winkel bei C. Lege den Nullpunkt des Geodreiecks auf C und die lange Kante auf eine Seite. Lies den Winkel an der anderen Seite ab. Kleiner als 90°, genau 90° oder größer als 90°? Schau auf die Lernkarte zu den Winkelarten."]
+  ],
+  woerter: [["rechtwinklig", "ein Winkel ist genau 90°"], ["stumpfwinklig", "ein Winkel ist größer als 90°"], ["spitzwinklig", "alle Winkel sind kleiner als 90°"], ["das Quadrat", "4 gleich lange Seiten"], ["die Fläche", "so viele Kästchen passen hinein"], ["vergleichen", "kleiner (<), gleich (=), größer (>)"]],
+  saetze: ["a² + b² ist gleich c². Das Dreieck ist rechtwinklig.", "a² + b² ist kleiner als c². Das Dreieck ist stumpfwinklig.", "a² + b² ist größer als c². Das Dreieck ist spitzwinklig."],
+  lsg: [
+    { title: "🔍 Lösung: Nr. 4", cards: [
+      { table: { head: ["", "a²", "b²", "c²", "a² + b²", "", "Dreiecksform"], rows: [["a)", "16", "25", "49", "41", "<", "stumpfwinklig"], ["b)", "25", "25", "25", "50", ">", "gleichseitig (spitzwinklig)"], ["c)", "16", "9", "25", "25", "=", "rechtwinklig"], ["d)", "36", "64", "100", "100", "=", "rechtwinklig"], ["e)", "16", "49", "49", "65", ">", "spitzwinklig"], ["f)", "17,64", "31,36", "49", "49", "=", "rechtwinklig"]] } },
+      { c: "G", p: [["Ergebnis: ", { b: 1 }], "Bei rechtwinkligen Dreiecken gilt a² + b² = c². (alle Werte in cm²)"] }
+    ]},
+    { title: "🔍 Lösung: Nr. 5 (Experten)", cards: [
+      { c: "G", p: [["Rechtwinklig sind a), c), e) und f).", { b: 1 }], "\na) 9 + 16 = 25 · c) 25 + 144 = 169 · e) 20,25 + 36 = 56,25 · f) 12,96 + 23,04 = 36"] },
+      { c: "R", p: [["Nicht rechtwinklig: ", { b: 1 }], "b) 16 + 25 = 41, aber 8 · 8 = 64 · d) 4 + 16 = 20, aber 5 · 5 = 25"] }
+    ]}
+  ],
+  next: "Nächste Kammer: Der Satz des Pythagoras (Buch S. 53)"
+};
+</script>
+<script src="assets/lab.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>

@@ -14,6 +14,9 @@ const table = t => `<div style="overflow-x:auto"><table class="tb"><thead><tr>${
 const card = k => k.table ? table(k.table)
   : k.img ? `<figure class="fig"><img src="${esc(k.img)}" alt="${esc(k.alt || "")}" loading="lazy">${k.cap ? `<figcaption>${esc(k.cap)}</figcaption>` : ""}</figure>`
   : k.video ? `<video controls playsinline preload="metadata" src="${esc(k.video)}"></video>`
+  : k.svg ? `<figure class="fig">${k.svg}${k.cap ? `<figcaption>${esc(k.cap)}</figcaption>` : ""}</figure>`
+  : k.link ? `<a class="lnk" href="${esc(k.link)}" target="_blank" rel="noopener"><span class="le">${k.yt ? "▶️" : "🔗"}</span><span><b>${esc(k.t)}</b><small>${esc(k.src)} · öffnet sich in einem neuen Fenster</small></span></a>`
+  : k.steps ? PYR.blocks.steps(k) : k.fill ? PYR.blocks.fill(k) : k.lab ? PYR.blocks.lab(k)
   : `<div class="card stud" style="${cv(k.c || "L")}">${R(k.p)}</div>`;
 const cards = a => a.map(card).join("");
 
@@ -28,6 +31,7 @@ function seq() {
   a.push({ id: "ziele", k: "ziele", s: 0 });
   (S.wissen || []).forEach((w, n) => a.push({ id: "w" + n, k: "wissen", d: w, s: 1 }));
   a.push({ id: "wahl", k: "wahl", s: 2 });
+  if (st.lvl && S.trainer) a.push({ id: "trn", k: "trainer", s: 2 });
   if (st.lvl) S.tracks[st.lvl].forEach((t, n) => a.push({ id: "t" + st.lvl + n, k: "task", d: t, lv: st.lvl, s: 2 }));
   if (st.lvl) a.push({ id: "tresor", k: "tresor", s: 3 });
   (S.quiz || []).forEach((q, n) => a.push({ id: "q" + n, k: "quiz", d: q, n, s: 4 }));
@@ -48,13 +52,14 @@ const V = {
   task: (t, x) => `<h2>${x.lv ? LV[x.lv][0] + " " : ""}${esc(t.title)}</h2><div class="chips"><span class="chip heft">✏️ ${esc(t.heft || "Arbeite im Heft")}</span>${t.time ? `<button class="chip tm" data-timer="${parseInt(t.time) || 0}">⏱️ ${esc(t.time)} · Start</button>` : ""}${x.lv ? `<button class="chip" data-go="wahl">Lernweg wechseln</button>` : ""}</div>${cards(t.cards)}<div class="done">✅ <span><b>Fertig, wenn:</b> ${esc(t.done || "")}</span></div>`,
   ziele: () => `<h2>Am Ende kannst du … 🎯</h2>${S.ziele.map(([e, t], n) => `<div class="card goal" style="${cv(["G", "B", "Y"][n % 3])}"><span class="e">${e}</span><span>${esc(t)}</span></div>`).join("")}`,
   wissen: w => `<h2>${esc(w.title)}</h2>${cards(w.cards)}`,
+  trainer: () => `<h2>🎯 Übungstrainer</h2><div class="chips"><span class="chip heft">✏️ Rechenweg ins Heft</span><button class="chip" data-go="wahl">Lernweg wechseln</button></div>${card({ c: "L", p: S.trainer.info })}${PYR.trainerHTML(S.trainer, st.lvl, st)}<div class="done">✅ <span><b>Fertig, wenn:</b> Du hast ${S.trainer.ziel || 5} Aufgaben richtig gelöst.</span></div>`,
   wahl: () => `<h2>✏️ Wähle deinen Lernweg</h2><p style="margin:0 0 4px">Alle lernen dasselbe. Die Wege sind verschieden schwer. <b>Lies und tippe auf den Weg, der zu dir passt.</b></p><div class="lvl">${["b", "m", "e"].map(l => `<button data-lvl="${l}" class="${st.lvl === l ? "on" : ""}" style="${cv(LV[l][2])}"><span class="e">${LV[l][0]}</span><b>${LV[l][1]}</b><span style="display:block;margin:6px 0">„${esc(WHO[l])}“</span><span style="display:block;font-size:15px;opacity:.8">Heute: ${esc(S.wahlText[l])}</span></button>`).join("")}</div>${card({ c: "Y", p: [["💡 Du darfst jederzeit wechseln. ", { b: 1 }], "Zu schwer? Nimm einen leichteren Weg. Zu leicht? Nimm einen schwereren."] })}`,
   tresor: () => { const t = S.tresor[st.lvl];
     if (st.tr) return `<h2>🔓 Kammer geöffnet!</h2><div class="vault" style="text-align:center"><div class="seal">${S.siegel[0]}</div><p class="q"><b>Du hast das Siegel „${esc(S.siegel[1])}“ gefunden.</b><br>Es ist jetzt auf deinem Pyramiden-Plan.</p></div>${card({ c: "G", p: ["Weiter geht es mit dem ", ["Quiz", { b: 1 }], ". Tippe auf Weiter."] })}`;
     return `<h2>🔐 Der Tresor der Kammer</h2><div class="vault"><p class="q">${t.frage}</p>${t.felder.map((f, n) => `<div class="vrow"><label for="v${n}">${esc(f[0])}</label><input id="v${n}" inputmode="${f[2] || "numeric"}" autocomplete="off" maxlength="6"></div>`).join("")}<button class="vbtn" id="vok">🔑 Tresor öffnen</button><div id="vfb"></div></div><p class="foot">Den Code findest du in deinen Ergebnissen im Heft.</p>`; },
   quiz: (q, x) => { const a = st.q[x.n]; const tried = (a && a.t) || [];
     return `<h2>🧠 Quiz ${x.n + 1}/${S.quiz.length}</h2><p style="font-size:20px;font-weight:600">${esc(q.f)}</p><div class="opts">${q.o.map((o, n) => `<button class="opt${tried.includes(n) ? (n === q.ok ? " ok" : " no") : ""}" data-opt="${n}">${"ABC"[n]}&nbsp; ${esc(o)}</button>`).join("")}</div>${tried.includes(q.ok) ? `<div class="fb ok">✅ ${esc(q.r)}</div>` : tried.length ? `<div class="fb no">🤔 Noch nicht. ${esc(q.tip)} Versuch es noch einmal!</div>` : `<p class="foot">👆 Tippe auf deine Antwort.</p>`}`; },
-  heft: () => `<h2>📒 Dein Merkhefteintrag</h2><div class="chips"><span class="chip heft">✏️ Schreibe schön und ordentlich ab. Datum dazu.</span><span class="chip">⏱️ 7 Min.</span></div><div class="heft"><img src="${esc(S.heft)}" alt="${esc(S.heftAlt)}"></div><div class="done">✅ <span><b>Fertig, wenn:</b> Der Eintrag steht vollständig in deinem Merkheft.</span></div>`,
+  heft: () => `<h2>📒 Dein Merkhefteintrag</h2><div class="chips"><span class="chip heft">✏️ Schreibe schön und ordentlich ab. Datum dazu.</span><span class="chip">⏱️ 7 Min.</span></div>${S.heftHTML ? `<div class="heftl">${S.heftHTML}</div>` : `<div class="heft"><img src="${esc(S.heft)}" alt="${esc(S.heftAlt)}"></div>`}<div class="done">✅ <span><b>Fertig, wenn:</b> Der Eintrag steht vollständig in deinem Merkheft.</span></div>`,
   ende: () => { const n = S.quiz.length, r = S.quiz.filter((q, k) => st.q[k] && st.q[k].t[0] === q.ok).length;
     return `<h2>🎉 Kammer geschafft!</h2>${card({ c: "G", p: [["🧠 Quiz: ", { b: 1 }], r + " von " + n + " Fragen beim ersten Versuch richtig."] })}<p><b>Wie gut kannst du das?</b></p><div class="self">${["😀 Das kann ich sicher", "🙂 Das kann ich meistens", "😐 Das übe ich noch"].map((t, k) => `<button data-self="${k}" class="${st.self === k ? "on" : ""}">${t}</button>`).join("")}</div>${card({ c: "B", p: [["🔍 Kontrolliere dich: ", { b: 1 }], "Vergleiche deine Lösungen im Heft. Verbessere mit einer anderen Farbe."] })}${card({ c: "Y", p: [["📓 Noch Zeit? ", { b: 1 }], S.arbeitsheft] })}<button class="big" data-go="l0">🔍 Lösungen ansehen</button><a class="big" href="index.html" style="background:var(--L);border-color:var(--Lo)">🏠 Pyramiden-Plan</a>${S.next ? `<p class="foot">➡️ ${esc(S.next)}</p>` : ""}`; },
   lsg: l => `<h2>${esc(l.title)}</h2>${cards(l.cards)}`,
@@ -65,6 +70,8 @@ function draw() {
   document.getElementById("sec").textContent = S.kammer + " · " + S.titel;
   document.getElementById("steps").innerHTML = STP.map((t, n) => `<span class="st${n === x.s ? " on" : n < x.s ? " dn" : ""}">${t}</span>`).join("");
   app.innerHTML = V[x.k](x.d, x);
+  app.querySelectorAll(".labor").forEach(PYR.initLab);
+  const tr = app.querySelector(".trn"); if (tr) PYR.initTrainer(tr, st, save, S.trainer);
   document.getElementById("prev").disabled = i === 0;
   const nx = document.getElementById("next");
   const lock = (x.k === "wahl" && !st.lvl) || (x.k === "quiz" && !(st.q[x.n] && st.q[x.n].t.includes(x.d.ok))) || (x.k === "tresor" && !st.tr);
@@ -75,7 +82,8 @@ function draw() {
 }
 
 function openVault() {
-  const t = S.tresor[st.lvl]; const ok = t.felder.every((f, n) => (f[1]).map(norm).includes(norm(document.getElementById("v" + n).value)));
+  const t = S.tresor[st.lvl]; const nz = (v, f) => { const x = norm(v); return f[3] === "set" ? x.split("").sort().join("") : x; };
+  const ok = t.felder.every((f, n) => f[1].map(a => nz(a, f)).includes(nz(document.getElementById("v" + n).value, f)));
   if (ok) { st.tr = true; save(); try { const s = JSON.parse(localStorage.getItem("pyr-siegel") || "{}"); s[S.id] = true; localStorage.setItem("pyr-siegel", JSON.stringify(s)); } catch (e) {} draw(); }
   else document.getElementById("vfb").innerHTML = `<div class="fb no">🤔 Der Tresor bleibt zu. ${esc(t.tipp)}</div>`;
 }
@@ -93,6 +101,7 @@ document.addEventListener("click", e => {
   if (d.timer !== undefined) { clearInterval(timer); let s = (+d.timer || 5) * 60; const tick = () => { const m = Math.floor(s / 60), r = String(s % 60).padStart(2, "0"); b.textContent = s > 0 ? `⏱️ noch ${m}:${r}` : "⏰ Zeit ist um!"; if (s-- <= 0) clearInterval(timer); }; tick(); timer = setInterval(tick, 1000); }
 });
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.closest(".vault")) openVault(); });
+const vb = document.getElementById("vorl"); if (vb) { if (!("speechSynthesis" in window)) vb.hidden = true; else vb.onclick = () => PYR.speak(app.innerText.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, "")); }
 document.getElementById("next").onclick = () => { if (i < A.length - 1) { i++; draw(); } };
 document.getElementById("prev").onclick = () => { if (i > 0) { i--; draw(); } };
 document.getElementById("plan").onclick = () => go("plan");
@@ -100,5 +109,16 @@ document.getElementById("helpb").onclick = () => show("🆘 Hilfekarten", `<p cl
 document.getElementById("wortb").onclick = () => show("📚 Wörter", `${table({ head: ["Wort", "Das bedeutet", "In meiner Sprache"], rows: S.woerter.map(w => [[w[0], { b: 1 }], w[1], "…"]) })}${card({ c: "Y", p: [["Satzbausteine\n", { b: 1 }], S.saetze.join("\n")] })}<p class="foot">✏️ Schreibe die Wörter ins Heft und das Wort in deiner Sprache daneben. 🌐 Du darfst eine Übersetzer-App benutzen.</p>`);
 modal.onclick = e => { if (e.target === modal || e.target.id === "mclose") modal.hidden = true; };
 document.addEventListener("keydown", e => { if (e.key === "Escape") modal.hidden = true; if (!modal.hidden || e.target.tagName === "INPUT") return; if (e.key === "ArrowRight" && !document.getElementById("next").disabled) document.getElementById("next").click(); if (e.key === "ArrowLeft") document.getElementById("prev").click(); });
-draw();
+/* ---------- Sperre: Kammer öffnet erst nach dem Tresor der vorherigen ---------- */
+const LKEY = "PHARAO"; // Lehrer-Schlüssel (hier ändern)
+function locked() {
+  if (!S.vorher) return false;
+  try { if (localStorage.getItem("pyr-key") === "1") return false; const s = JSON.parse(localStorage.getItem("pyr-siegel") || "{}"); return !s[S.vorher]; } catch (e) { return false; }
+}
+if (locked()) {
+  document.querySelector(".nav").hidden = true; document.getElementById("steps").hidden = true;
+  document.getElementById("sec").textContent = S.kammer + " · " + S.titel;
+  app.innerHTML = `<h2>🔒 Diese Kammer ist noch verschlossen</h2>${card({ c: "Y", p: ["Öffne zuerst den ", ["Tresor der vorherigen Kammer", { b: 1 }], ". Dann geht diese Tür auf."] })}<a class="big" href="index.html">🏠 Zum Pyramiden-Plan</a><details class="sol"><summary>🔑 Lehrer-Schlüssel</summary><div class="vrow"><label for="lk">Schlüssel</label><input id="lk" autocomplete="off"></div><button class="vbtn" id="lkok">Öffnen</button></details>`;
+  document.getElementById("lkok").onclick = () => { if (norm(document.getElementById("lk").value) === LKEY) { try { localStorage.setItem("pyr-key", "1"); } catch (e) {} location.reload(); } };
+} else draw();
 }

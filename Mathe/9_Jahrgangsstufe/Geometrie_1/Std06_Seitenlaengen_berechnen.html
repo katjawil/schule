@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammer 6: Seitenlängen berechnen</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 aus der Escape-Lernwelt Mission Pyramide: Kammer 6: Seitenlängen berechnen. Schülerinnen und Schüler arbeiten Schritt für Schritt im Heft, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Dunkles Titelbild mit Pyramiden-Motiv, helle Pastellkarten.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="toprow">
+<a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
+<button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
+<div class="sec" id="sec"></div>
+<button class="ib" id="vorl" aria-label="Vorlesen">🔊</button>
+<button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
+<button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
+</div><div class="steps" id="steps"></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+<script>
+window.S = {
+  id: "Std06",
+  datei: "Std06_Seitenlaengen_berechnen.html",
+  vorher: "Std05",
+  kammer: "Kammer 6",
+  titel: "Seitenlängen berechnen",
+  frage: "Wie kommst du vom Quadrat zur Länge der Seite?",
+  pills: ["Kapitel 2 · Halle der Quadrate", "Buch S. 53 Nr. 3", "✏️ Heft"],
+  bild: "img/titel_kap2.jpg",
+  story: [["🟨 Ein Gang mit Messlatten. ", { b: 1 }], "An der Wand stehen Zahlen, aber es fehlen Längen. Nur wer die fehlende Seite berechnet, kann die Tür richtig vermessen."],
+  material: "Heft, Bleistift, Taschenrechner (mit √-Taste)",
+  kopf: {
+    text: "Welche Dreiecke sind rechtwinklig? Kreuze an. Tipp: Die längste Seite ist die Hypotenuse. Rechne: kurz² + kurz² = lang²?",
+    img: "img/kopf06.png", alt: "Tabelle mit 10 Dreiecken und ihren Seitenlängen a, b und c.",
+    lsg: [["Rechtwinklig: ", { b: 1 }], "Nr. 1, 3, 4, 6, 8, 9, 10\n", ["Nicht rechtwinklig: ", { b: 1 }], "Nr. 2, 5, 7\nAchtung bei Nr. 3, 4 und 8: Dort ist die längste Seite nicht c."]
+  },
+  einstieg: {
+    title: "Probier es aus! 🔢", time: "5 Min.", heft: "Rechne im Kopf",
+    cards: [
+      { c: "P", p: ["Ein Quadrat hat ", ["100 Kästchen", { b: 1 }], " mit je 1 cm Seitenlänge."] },
+      { c: "Y", p: [["👉 Wie lang ist eine Seite des Quadrats?", { b: 1 }], "\nRechne im Kopf. Tausche dich mit einem Mitschüler aus."] }
+    ],
+    done: "Ihr habt die Seitenlänge besprochen."
+  },
+  ziele: [["🧮", "Du berechnest die Hypotenuse mit dem Satz des Pythagoras."], ["📏", "Du berechnest eine Kathete."], ["🖩", "Du ziehst die Wurzel mit dem Taschenrechner."]],
+  wissen: [
+    { title: "Die Hypotenuse berechnen", cards: [
+      { c: "L", p: [["Gegeben: ", { b: 1 }], "a = 6 cm, b = 8 cm · ", ["Gesucht: ", { b: 1 }], "c"] },
+      { steps: [["c² = a² + b²", "Die Hypotenuse ist gesucht. Darum rechnest du plus."], ["c² = 6² + 8²", "Setze die Längen ein."], ["c² = 36 + 64", "Quadriere: 6 · 6 = 36 und 8 · 8 = 64."], ["c² = 100", "Zähle zusammen. Das ist die Fläche des Hypotenusenquadrats."], ["c = √100 = 10 cm", "Gesucht ist die Seite, nicht die Fläche. Darum ziehst du die Wurzel. Probe: 10 · 10 = 100 ✔"]] },
+      { link: "https://youtu.be/2SmXe2BkCgU", yt: 1, t: "Satz des Pythagoras – Hypotenuse berechnen", src: "Lehrerschmidt (YouTube)" }
+    ]},
+    { title: "Eine Kathete berechnen", cards: [
+      { c: "L", p: [["Gegeben: ", { b: 1 }], "b = 9 cm, c = 15 cm · ", ["Gesucht: ", { b: 1 }], "a"] },
+      { c: "B", p: ["a² = c² − b²\na² = 15² − 9²\na² = 225 − 81\na² = 144\na = √144\n", ["a = 12 cm", { b: 1 }]] },
+      { c: "P", p: [["✍️ Jetzt du: ", { b: 1 }], "a = 5 cm, b = 12 cm. Berechne c."] },
+      { fill: [["c² = 5² + 12² = 25 + ", "144", ""], ["c² = ", "169", ""], ["c = √169 = ", "13", " cm"]] },
+      { c: "Y", p: [["Merke: ", { b: 1 }], "Hypotenuse gesucht → ", ["plus", { b: 1 }], ". Kathete gesucht → ", ["minus", { b: 1 }], ". Am Ende immer die ", ["Wurzel", { b: 1 }], " ziehen."] },
+      { link: "https://youtu.be/66LCWQlzM_g", yt: 1, t: "Satz des Pythagoras – Kathete berechnen", src: "Lehrerschmidt (YouTube)" }
+    ]}
+  ],
+  trainer: { type: "seiten", ziel: 5, info: ["Löse 5 Aufgaben richtig. Schreibe jede Aufgabe mit allen Zeilen ins Heft: Formel, einsetzen, quadrieren, Wurzel. Danach kommen die Buchaufgaben."] },
+  wahlText: { b: "Buch S. 53 Nr. 3 a und c (Hypotenuse)", m: "Buch S. 53 Nr. 3 a–d", e: "Buch S. 53 Nr. 3 a–f" },
+  tracks: {
+    b: [
+      { title: "Teil 1: Hypotenuse mit Lückenplan", time: "12 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a = 6 cm, b = 8 cm → c² = 36 + 64 = 100 → c = √100 = 10 cm"] },
+        { c: "L", p: [["Buch S. 53 Nr. 3 a: ", { b: 1 }], "a = 9 cm, b = 12 cm. Schreibe den Plan ab und fülle die Lücken:\nc² = a² + b²\nc² = 9² + 12²\nc² = … + …\nc² = …\nc = √…\nc = … cm"] }
+      ], done: "Nr. 3 a ist mit allen Zeilen im Heft." },
+      { title: "Teil 2: Noch eine Hypotenuse", time: "12 Min.", cards: [
+        { c: "L", p: [["Buch S. 53 Nr. 3 c: ", { b: 1 }], "a = 12 cm, b = 16 cm. Rechne genauso wie bei a)."] }
+      ], done: "Nr. 3 c ist mit allen Zeilen im Heft." }
+    ],
+    m: [
+      { title: "Teil 1: Hypotenuse berechnen", time: "12 Min.", cards: [
+        { c: "L", p: [["Buch S. 53 Nr. 3 a und c: ", { b: 1 }], "Erkläre zuerst in einem Satz, wie im Merkkasten c berechnet wird. Rechne dann a) und c) wie im Beispiel."] }
+      ], done: "Dein Satz und a), c) stehen im Heft." },
+      { title: "Teil 2: Kathete berechnen", time: "12 Min.", cards: [
+        { c: "L", p: [["Buch S. 53 Nr. 3 b und d: ", { b: 1 }], "Jetzt fehlt eine Kathete. Rechne mit minus. ", ["Achtung bei b):", { b: 1 }], " Hier fehlt a."] }
+      ], done: "b) und d) stehen mit Rechnung im Heft." }
+    ],
+    e: [
+      { title: "Teil 1: Buch S. 53 Nr. 3 a–d", time: "12 Min.", cards: [
+        { c: "L", p: ["Erkläre, wie im Merkkasten die fehlende Seite berechnet wird. Rechne a) bis d)."] }
+      ], done: "Erklärung und a) bis d) stehen im Heft." },
+      { title: "Teil 2: Buch S. 53 Nr. 3 e, f", time: "10 Min.", cards: [
+        { c: "L", p: ["Rechne e) und f). Mache zu f) eine Probe: Setze alle drei Seiten in a² + b² = c² ein."] },
+        { c: "Y", p: [["⭐ Profi: ", { b: 1 }], "Die Hypotenuse ist 13 cm, eine Kathete 5 cm. Wie lang ist die andere Kathete?"] }
+      ], done: "e), f) und die Probe stehen im Heft." }
+    ]
+  },
+  tresor: {
+    b: { frage: "Buch S. 53 Nr. 3 a: a = 9 cm, b = 12 cm.", felder: [["c in cm", ["15"]]], tipp: "c² = 81 + 144. Ziehe dann die Wurzel." },
+    m: { frage: "Gib deine Ergebnisse aus Nr. 3 ein.", felder: [["a) c in cm", ["15"]], ["b) a in dm", ["24"]]], tipp: "Bei b) fehlt eine Kathete: a² = 30² − 18²." },
+    e: { frage: "Gib deine Ergebnisse aus Nr. 3 ein.", felder: [["e) b in m", ["9"]], ["f) b in cm", ["10"]]], tipp: "Kathete gesucht: Hypotenuse² minus Kathete², dann Wurzel." }
+  },
+  siegel: ["📏", "Messlatte"],
+  quiz: [
+    { f: "Die Hypotenuse c ist gesucht. Wie rechnest du?", o: ["c² = a² + b²", "c² = a² − b²", "c = a + b"], ok: 0, r: "Richtig! Hypotenuse gesucht → plus.", tip: "Tipp: Die Hypotenuse ist die längste Seite. Sie entsteht mit plus." },
+    { f: "c² = 49 cm². Wie lang ist c?", o: ["24,5 cm", "7 cm", "49 cm"], ok: 1, r: "Genau! √49 = 7, denn 7 · 7 = 49.", tip: "Tipp: Ziehe die Wurzel: Welche Zahl mal sich selbst ergibt 49?" },
+    { f: "c = 10 cm, a = 8 cm. Wie lang ist b?", o: ["6 cm", "2 cm", "12,8 cm"], ok: 0, r: "Richtig! b² = 100 − 64 = 36, b = 6 cm.", tip: "Tipp: Kathete gesucht → minus: 10² − 8²." }
+  ],
+  heftHTML: `<h3>Seitenlängen berechnen</h3><p><b>Hypotenuse gesucht:</b> a = 6 cm, b = 8 cm</p><div class="eq"><span>c²</span><span>=</span><span>a² + b²</span><span>c²</span><span>=</span><span>6² + 8²</span><span>c²</span><span>=</span><span>36 + 64</span><span>c²</span><span>=</span><span>100</span><span>c</span><span>=</span><span>√100</span><span>c</span><span>=</span><span>10 cm</span></div><p><b>Kathete gesucht:</b> b = 9 cm, c = 15 cm</p><div class="eq"><span>a²</span><span>=</span><span>c² − b²</span><span>a²</span><span>=</span><span>15² − 9²</span><span>a²</span><span>=</span><span>225 − 81</span><span>a²</span><span>=</span><span>144</span><span>a</span><span>=</span><span>√144</span><span>a</span><span>=</span><span>12 cm</span></div>`,
+  arbeitsheft: "Schau in deinem Arbeitsheft nach Übungen zum Berechnen von Hypotenuse und Kathete.",
+  hilfe: [
+    ["Hilfe 1: Plus oder minus?", "Suche zuerst die Hypotenuse (gegenüber vom rechten Winkel). Ist sie gesucht? Dann plus. Ist eine Kathete gesucht? Dann Hypotenuse² minus Kathete²."],
+    ["Hilfe 2: Wurzel mit dem Taschenrechner", "Tippe zuerst √, dann die Zahl, dann =. Bei manchen Rechnern: erst die Zahl, dann √. Probe: Ergebnis mal Ergebnis muss die Zahl ergeben."],
+    ["Hilfe 3: Der Rechenplan", "Schreibe immer untereinander: Formel, Zahlen einsetzen, Quadrate ausrechnen, zusammenrechnen, Wurzel, Ergebnis mit Einheit."]
+  ],
+  woerter: [["die Wurzel (√)", "welche Zahl mal sich selbst ergibt …?"], ["berechnen", "mit Zahlen ausrechnen"], ["gesucht", "das willst du herausfinden"], ["gegeben", "das weißt du schon"], ["plus (+)", "zusammenzählen"], ["minus (−)", "abziehen"]],
+  saetze: ["Gegeben ist … Gesucht ist …", "Die Hypotenuse ist gesucht. Ich rechne plus.", "Ich ziehe die Wurzel. c ist … cm lang."],
+  lsg: [
+    { title: "🔍 Lösung: Nr. 3", cards: [
+      { table: { head: ["", "Rechnung", "Ergebnis"], rows: [["a)", "c² = 81 + 144 = 225", "c = 15 cm"], ["b)", "a² = 900 − 324 = 576", "a = 24 dm"], ["c)", "c² = 144 + 256 = 400", "c = 20 cm"], ["d)", "a² = 169 − 144 = 25", "a = 5 cm"], ["e)", "b² = 225 − 144 = 81", "b = 9 m"], ["f)", "b² = 676 − 576 = 100", "b = 10 cm"]] } },
+      { c: "Y", p: [["Profi: ", { b: 1 }], "√(169 − 25) = √144 = 12 cm"] }
+    ]}
+  ],
+  next: "Nächste Kammer: Die Diagonale (Buch S. 55)"
+};
+</script>
+<script src="assets/lab.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>

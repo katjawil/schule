@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammer 5: Der Satz des Pythagoras</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 aus der Escape-Lernwelt Mission Pyramide: Kammer 5: Der Satz des Pythagoras. Schülerinnen und Schüler arbeiten Schritt für Schritt im Heft, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Dunkles Titelbild mit Pyramiden-Motiv, helle Pastellkarten.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="toprow">
+<a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
+<button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
+<div class="sec" id="sec"></div>
+<button class="ib" id="vorl" aria-label="Vorlesen">🔊</button>
+<button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
+<button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
+</div><div class="steps" id="steps"></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+<script>
+const grid = (x0, y0, n, u) => Array.from({ length: n - 1 }, (_, k) => `<line x1="${x0 + (k + 1) * u}" y1="${y0}" x2="${x0 + (k + 1) * u}" y2="${y0 + n * u}"/><line x1="${x0}" y1="${y0 + (k + 1) * u}" x2="${x0 + n * u}" y2="${y0 + (k + 1) * u}"/>`).join("");
+const PY = `<svg viewBox="0 0 370 350" role="img" aria-label="Rechtwinkliges Dreieck mit Katheten 3 und 4 und Hypotenuse 5. An jeder Seite ein Quadrat: 9, 16 und 25 Kästchen." font-family="system-ui,sans-serif">
+<polygon points="140,220 260,220 260,340 140,340" fill="#d6e6f5" stroke="#6f9fd3" stroke-width="3"/><g stroke="#9cc0e6" stroke-width="1">${grid(140, 220, 4, 30)}</g>
+<polygon points="140,130 140,220 50,220 50,130" fill="#d6e6f5" stroke="#6f9fd3" stroke-width="3"/><g stroke="#9cc0e6" stroke-width="1">${grid(50, 130, 3, 30)}</g>
+<polygon points="140,130 260,220 350,100 230,10" fill="#f8dce3" stroke="#e8879b" stroke-width="3"/>
+<polygon points="140,220 260,220 140,130" fill="#fff" stroke="#272640" stroke-width="3"/>
+<polygon points="140,220 154,220 154,206 140,206" fill="#ffe08a" stroke="#272640" stroke-width="1"/>
+<g font-size="17" font-weight="700" fill="#272640"><text x="168" y="288">a² = 16</text><text x="66" y="183">b² = 9</text><text x="210" y="120">c² = 25</text>
+<text x="196" y="214" fill="#3f73ab">a</text><text x="146" y="185" fill="#3f73ab">b</text><text x="205" y="196" fill="#c4566c">c</text></g></svg>`;
+window.S = {
+  id: "Std05",
+  datei: "Std05_Der_Satz_des_Pythagoras.html",
+  vorher: "Std04",
+  kammer: "Kammer 5",
+  titel: "Der Satz des Pythagoras",
+  frage: "Was haben die Quadrate an den Seiten miteinander zu tun?",
+  pills: ["Kapitel 2 · Halle der Quadrate", "Buch S. 53", "✏️ Heft"],
+  bild: "img/titel_kap2.jpg",
+  story: [["🟨 Die Halle der Quadrate. ", { b: 1 }], "Der Boden ist mit quadratischen Platten belegt. In der Mitte liegt ein rechtwinkliges Dreieck. Eine Platte fehlt. Wie groß muss sie sein?"],
+  material: "Heft (Karos), Bleistift, Buntstifte, Taschenrechner",
+  kopf: {
+    text: "Bestimme die Länge der Quadratseiten.",
+    img: "img/kopf05.png", alt: "Acht Quadrate mit Flächeninhalten: 16 cm², 9 m², 25 cm², 1 600 m², 900 m², 400 m², 36 m², 49 m².",
+    lsg: [["Lösung: ", { b: 1 }], "a) 4 cm · b) 3 m · c) 5 cm · d) 40 m · e) 30 m · f) 20 m · g) 6 m · h) 7 m"]
+  },
+  einstieg: {
+    title: "Probier es aus! 🟦", time: "5 Min.", heft: "Zeichne in dein Heft",
+    cards: [
+      { c: "P", p: ["Zeichne ein rechtwinkliges Dreieck: ", ["3 Kästchen hoch, 4 Kästchen breit", { b: 1 }], "."] },
+      { c: "L", p: ["Zeichne an die zwei kurzen Seiten je ein Quadrat. Zähle die Kästchen."] },
+      { c: "Y", p: [["👉 Wie viele Kästchen hat wohl das Quadrat an der längsten Seite?", { b: 1 }], "\nTausche dich mit einem Mitschüler aus."] }
+    ],
+    done: "Die zwei kleinen Quadrate sind gezeichnet und ihr habt eine Vermutung besprochen."
+  },
+  ziele: [["🟦", "Du kennst Kathetenquadrate und Hypotenusenquadrat."], ["🧮", "Du schreibst den Satz des Pythagoras auf."], ["🔍", "Du berechnest die Fläche des fehlenden Quadrats."]],
+  wissen: [
+    { title: "🔬 Entdecke selbst", cards: [
+      { lab: "pyth" },
+      { c: "L", p: [["1 ", { b: 1 }], "Stelle a = 4 und b = 3 ein. Vergleiche a² + b² mit c².\n", ["2 ", { b: 1 }], "Probiere zwei andere Dreiecke mit 90° aus.\n", ["3 ", { b: 1 }], "Stelle den Winkel auf 100° und dann auf 70°. Was passiert?"] },
+      { c: "Y", p: [["✏️ Schreibe ins Heft: ", { b: 1 }], ["Wenn der Winkel 90° ist, dann ist a² + b² … c².", { i: 1 }]] }
+    ]},
+    { title: "Die Quadrate an den Seiten", cards: [
+      { svg: PY },
+      { c: "B", p: ["Die Quadrate an den Katheten heißen ", ["Kathetenquadrate", { b: 1 }], " (a² und b²)."] },
+      { c: "R", p: ["Das Quadrat an der Hypotenuse heißt ", ["Hypotenusenquadrat", { b: 1 }], " (c²)."] },
+      { c: "Y", p: [["Satz des Pythagoras: ", { b: 1 }], "Im rechtwinkligen Dreieck sind die beiden Kathetenquadrate zusammen genauso groß wie das Hypotenusenquadrat: ", ["a² + b² = c²", { b: 1 }], "\nHier: 9 + 16 = 25"] }
+    ]},
+    { title: "👣 Beispiel Schritt für Schritt", cards: [
+      { c: "L", p: [["Gegeben: ", { b: 1 }], "c² = 117 cm², b² = 36 cm² · ", ["Gesucht: ", { b: 1 }], "a²"] },
+      { steps: [["Welches Quadrat fehlt? a² – ein kleines Quadrat.", "Das große Quadrat c² ist schon gegeben. Darum rechnest du minus."], ["a² = c² − b²", "Vom großen Quadrat ziehst du das andere kleine Quadrat ab."], ["a² = 117 cm² − 36 cm²", "Setze die Zahlen ein."], ["a² = 81 cm²", "Ausrechnen. Probe: 81 + 36 = 117 ✔"]] }
+    ]},
+    { title: "✍️ Jetzt du", cards: [
+      { c: "P", p: [["c² fehlt: ", { b: 1 }], "a² = 36 cm², b² = 64 cm²"] },
+      { fill: [["c² = ", "36", " cm² + 64 cm²"], ["c² = ", "100", " cm²"]] },
+      { c: "B", p: [["a² fehlt: ", { b: 1 }], "c² = 169 cm², b² = 144 cm²"] },
+      { fill: [["a² = 169 cm² − ", "144", " cm²"], ["a² = ", "25", " cm²"]] }
+    ]},
+    { title: "Ein Quadrat fehlt", cards: [
+      { c: "G", p: [["c² fehlt? ", { b: 1 }], "Zähle zusammen: c² = a² + b²"] },
+      { c: "L", p: [["a² oder b² fehlt? ", { b: 1 }], "Ziehe ab: a² = c² − b² · b² = c² − a²"] },
+      { link: "https://youtu.be/akgYT4Ol3CE", yt: 1, t: "Satz des Pythagoras – eine einfache Einführung", src: "Lehrerschmidt (YouTube)" }
+    ]}
+  ],
+  trainer: { type: "flaechen", ziel: 5, info: ["Löse 5 Aufgaben richtig. Schreibe jede Aufgabe mit Rechnung ins Heft, zum Beispiel: ", ["c² = 25 + 36 = 61 cm²", { i: 1 }], ". Danach kommen die Buchaufgaben."] },
+  wahlText: { b: "Buch S. 53 Nr. 1 und Nr. 2 a–c", m: "Buch S. 53 Nr. 1 und Nr. 2 a–d", e: "Buch S. 53 Nr. 2 und S. 54 Nr. 1" },
+  tracks: {
+    b: [
+      { title: "Teil 1: Kästchen zählen", time: "10 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Im Bild im Wissen hat a² 16 Kästchen und b² 9 Kästchen. Zusammen: 16 + 9 = 25. Das große Quadrat hat auch 25."] },
+        { c: "L", p: [["Buch S. 53 Nr. 1: ", { b: 1 }], "Zähle bei jedem Bild A bis D die Kästchen der zwei kleinen Quadrate und des großen Quadrats. Schreibe auf: ", ["A: … + … = …?", { i: 1 }]] }
+      ], done: "Zu A bis D stehen die Kästchenzahlen im Heft." },
+      { title: "Teil 2: Das fehlende Quadrat", time: "15 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a² = 9 cm², b² = 16 cm². c² fehlt → c² = 9 + 16 = 25 cm²."] },
+        { c: "L", p: [["Buch S. 53 Nr. 2 a, b, c: ", { b: 1 }], "Übertrage die Spalten ins Heft. Fehlt c²? Rechne plus. Fehlt a² oder b²? Rechne c² minus."] }
+      ], done: "a), b) und c) sind gerechnet." }
+    ],
+    m: [
+      { title: "Teil 1: Buch S. 53 Nr. 1", time: "10 Min.", cards: [
+        { c: "L", p: ["Bei welchem Dreieck müsste a² + b² = c² gelten? Vermute zuerst. Prüfe dann durch Auszählen der Kästchen."] }
+      ], done: "Vermutung und Prüfung stehen im Heft." },
+      { title: "Teil 2: Buch S. 53 Nr. 2 a–d", time: "15 Min.", cards: [
+        { c: "L", p: ["Berechne den Flächeninhalt des dritten Quadrats. Schreibe jedes Mal die Rechnung auf, zum Beispiel: ", ["c² = 25 cm² + 36 cm² = …", { i: 1 }]] }
+      ], done: "a) bis d) sind mit Rechnung im Heft." }
+    ],
+    e: [
+      { title: "Teil 1: Buch S. 53 Nr. 2 a–g", time: "15 Min.", cards: [
+        { c: "L", p: ["Berechne alle fehlenden Quadrate. ", ["Achtung bei g):", { b: 1 }], " Die Einheiten sind verschieden. Rechne zuerst um (1 m² = 100 dm²)."] }
+      ], done: "a) bis g) sind mit Rechnung im Heft." },
+      { title: "Teil 2: Buch S. 54 Nr. 1", time: "10 Min.", cards: [
+        { c: "L", p: ["Beweis über Auszählen von Kästchen: Erkläre in 3 Sätzen, warum das Bild den Satz des Pythagoras zeigt."] }
+      ], done: "Deine Erklärung steht im Heft." }
+    ]
+  },
+  tresor: {
+    b: { frage: "Buch S. 53 Nr. 2 a): a² = 25 cm², b² = 36 cm².", felder: [["c² in cm²", ["61"]]], tipp: "c² fehlt. Rechne a² + b²." },
+    m: { frage: "Buch S. 53 Nr. 2: Gib deine Ergebnisse ein.", felder: [["b) a² in cm²", ["81"]], ["d) a² in cm²", ["121"]]], tipp: "a² fehlt. Rechne c² − b²." },
+    e: { frage: "Buch S. 53 Nr. 2: Gib deine Ergebnisse ein.", felder: [["e) c² in dm²", ["18,25"], "decimal"], ["g) a² in m²", ["0,56"], "decimal"]], tipp: "Bei g) zuerst umrechnen: 2,25 m² = 225 dm²." }
+  },
+  siegel: ["🟨", "Quadrat"],
+  quiz: [
+    { f: "Was sagt der Satz des Pythagoras?", o: ["a + b = c", "a² + b² = c²", "a² · b² = c²"], ok: 1, r: "Richtig! Die beiden Kathetenquadrate sind zusammen so groß wie das Hypotenusenquadrat.", tip: "Tipp: Es geht um Quadrate, also um a², b² und c²." },
+    { f: "a² = 9 cm² und b² = 16 cm². Wie groß ist c²?", o: ["7 cm²", "25 cm²", "144 cm²"], ok: 1, r: "Genau! 9 + 16 = 25.", tip: "Tipp: c² fehlt. Rechne plus." },
+    { f: "c² = 100 cm² und a² = 64 cm². Wie groß ist b²?", o: ["36 cm²", "164 cm²", "8 cm²"], ok: 0, r: "Richtig! 100 − 64 = 36.", tip: "Tipp: Eine Kathete fehlt. Rechne c² minus a²." }
+  ],
+  heftHTML: `<h3>Der Satz des Pythagoras</h3><p><b>Kathetenquadrate:</b> a² und b² · <b>Hypotenusenquadrat:</b> c²</p><p>Im rechtwinkligen Dreieck gilt:</p><p><span class="mk">a² + b² = c²</span></p><p>Fehlt ein Quadrat:</p><div class="eq"><span>c²</span><span>=</span><span>a² + b²</span><span>a²</span><span>=</span><span>c² − b²</span><span>b²</span><span>=</span><span>c² − a²</span></div><p><b>Beispiel:</b> c² = 117 cm², b² = 36 cm²</p><div class="eq"><span>a²</span><span>=</span><span>117 cm² − 36 cm²</span><span>a²</span><span>=</span><span>81 cm²</span></div>`,
+  arbeitsheft: "Schau in deinem Arbeitsheft nach Übungen zum Satz des Pythagoras mit Flächen.",
+  hilfe: [
+    ["Hilfe 1: Welches Quadrat ist welches?", "Das größte Quadrat liegt an der längsten Seite. Das ist c², das Hypotenusenquadrat. Die zwei kleineren sind a² und b²."],
+    ["Hilfe 2: Plus oder minus?", "Fehlt das große Quadrat c²? Dann plus: a² + b². Fehlt ein kleines Quadrat? Dann minus: c² − das andere kleine."],
+    ["Hilfe 3: Einheiten bei g)", "1 m² = 100 dm². 2,25 m² = 225 dm². Rechne 225 dm² − 169 dm² = 56 dm². 56 dm² = 0,56 m²."]
+  ],
+  woerter: [["das Quadrat", "4 gleich lange Seiten, 4 rechte Winkel"], ["die Fläche", "so viele Kästchen passen hinein"], ["das Kathetenquadrat", "Quadrat an einer Kathete"], ["das Hypotenusenquadrat", "Quadrat an der Hypotenuse"], ["zusammen", "plus (+)"], ["genauso groß", "gleich (=)"]],
+  saetze: ["Die Kathetenquadrate sind zusammen genauso groß wie das Hypotenusenquadrat.", "c² fehlt. Ich rechne a² plus b².", "a² fehlt. Ich rechne c² minus b²."],
+  lsg: [
+    { title: "🔍 Lösung: Nr. 2", cards: [
+      { table: { head: ["", "a)", "b)", "c)", "d)", "e)", "f)", "g)"], rows: [["fehlt", "c²", "a²", "b²", "a²", "c²", "b²", "a²"], ["Rechnung", "25 + 36", "117 − 36", "113 − 49", "157 − 36", "16 + 2,25", "1,57 − 1,21", "225 − 169"], ["Ergebnis", "61 cm²", "81 cm²", "64 cm²", "121 cm²", "18,25 dm²", "0,36 m²", "56 dm² = 0,56 m²"]] } }
+    ]},
+    { title: "🔍 Lösung: Nr. 1 und S. 54", cards: [
+      { c: "G", p: [["Nr. 1: ", { b: 1 }], "a² + b² = c² gilt nur bei dem Dreieck mit dem rechten Winkel. Vergleicht eure Kästchenzahlen."] },
+      { c: "L", p: [["S. 54 Nr. 1: ", { b: 1 }], "Die Kästchen der zwei kleinen Quadrate passen zusammen genau in das große Quadrat. Also a² + b² = c²."] }
+    ]}
+  ],
+  next: "Nächste Kammer: Seitenlängen berechnen (Buch S. 53 Nr. 3)"
+};
+</script>
+<script src="assets/lab.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>
