@@ -80,12 +80,12 @@ window.S = {
   ],
   wahlText: { b: "Buch S. 50 Nr. 1 a und Nr. 2 mit Beispiel", m: "Buch S. 50 Nr. 1, 2 und 3", e: "Buch S. 50 Nr. 1 bis 5" },
   buch: {
-    n1a: { s: "S. 50", nr: "Nr. 1 a", text: "Welche der Dreiecke A bis F sind rechtwinklig? Prüfe jeden Winkel mit dem Geodreieck und begründe." },
+    n1a: { s: "S. 50", nr: "Nr. 1 a", text: "Welche der Dreiecke A bis F sind rechtwinklig? Prüfe jeden Winkel mit dem Geodreieck und begründe.", lsg: ["Die Dreiecke A, C und F sind rechtwinklig.", "Begründung: Sie haben einen 90°-Winkel."] },
     n1b: { s: "S. 50", nr: "Nr. 1 b", text: "Beschreibe bei den rechtwinkligen Dreiecken: Wo liegt die längste Seite?", lsg: ["Die längste Seite liegt immer gegenüber vom rechten Winkel.", "Sie heißt Hypotenuse."] },
-    n2: { s: "S. 50", nr: "Nr. 2", text: "Zeichne zwei rechtwinklige Dreiecke aus Nr. 1 ab. Male die Hypotenuse rosa und die Katheten blau.", lsg: ["Hypotenuse (rosa): die Seite gegenüber vom rechten Winkel.", "Katheten (blau): die zwei Seiten, die den rechten Winkel bilden."] },
-    n3: { s: "S. 50", nr: "Nr. 3", text: "Welche Bilder enthalten rechtwinklige Dreiecke? Finde 2 weitere Beispiele in deiner Umgebung." },
-    n4: { s: "S. 50", nr: "Nr. 4", text: "Teile die Figuren (Quadrat, Rechteck, Trapez, Raute) in rechtwinklige Dreiecke auf." , lsg: ["Quadrat und Rechteck: eine Diagonale teilt sie in 2 rechtwinklige Dreiecke.", "Raute: die beiden Diagonalen stehen senkrecht aufeinander → 4 rechtwinklige Dreiecke.", "Trapez: von den oberen Ecken die Höhe nach unten zeichnen → rechtwinklige Dreiecke an den Seiten.", "Andere richtige Aufteilungen sind auch möglich."] },
-    n5: { s: "S. 50", nr: "Nr. 5 a", text: "Suche in den Flaggen alle rechtwinkligen Dreiecke. Bestimme jeweils Hypotenuse und Katheten." }
+    n2: { s: "S. 50", nr: "Nr. 2", text: "Zeichne zwei rechtwinklige Dreiecke aus Nr. 1 ab. Male die Hypotenuse rosa und die Katheten blau.", lsg: ["Bei A, C und F: Die Hypotenuse (rosa) liegt gegenüber vom rechten Winkel. Sie ist die längste Seite.", "Die Katheten (blau) sind die zwei Seiten, die den rechten Winkel bilden."] },
+    n3: { s: "S. 50", nr: "Nr. 3", text: "Welche Bilder enthalten rechtwinklige Dreiecke? Finde 2 weitere Beispiele in deiner Umgebung.", lsg: ["a) Jedes der Bilder A bis D enthält rechtwinklige Dreiecke.", "b) zum Beispiel: Geodreieck, Bodenfliesen. Andere Beispiele sind auch richtig."] },
+    n4: { s: "S. 50", nr: "Nr. 4", text: "Teile die Figuren (Quadrat, Rechteck, Trapez, Raute) in rechtwinklige Dreiecke auf." , lsg: ["a) Doris ist noch nicht fertig. Sie könnte noch die Diagonale des Quadrats in der Mitte einzeichnen. So erhält sie zwei weitere rechtwinklige Dreiecke.", "c) Quadrat und Rechteck: eine Diagonale teilt sie in 2 rechtwinklige Dreiecke.", "Raute: die beiden Diagonalen stehen senkrecht aufeinander → 4 rechtwinklige Dreiecke.", "Trapez: von den oberen Ecken die Höhe nach unten zeichnen → rechtwinklige Dreiecke an den Seiten.", "Andere richtige Aufteilungen sind auch möglich."] },
+    n5: { s: "S. 50", nr: "Nr. 5 a", text: "Suche in den Flaggen alle rechtwinkligen Dreiecke. Bestimme jeweils Hypotenuse und Katheten.", lsg: ["Großbritannien: Alle dunkelblauen Dreiecke sind rechtwinklig.", "Eritrea: Das blaue und das grüne Dreieck sind rechtwinklig.", "Republik Kongo: Das rote und das grüne Dreieck sind rechtwinklig.", "Immer gilt: Die längste Seite ist die Hypotenuse, die anderen beiden sind die Katheten."] }
   },
   tracks: {
     b: [
@@ -119,7 +119,7 @@ window.S = {
     { f: "Welche Seite ist im rechtwinkligen Dreieck immer die längste?", o: ["die Hypotenuse", "die kürzere Kathete", "Das ist jedes Mal anders."], ok: 0, r: "Richtig! Die Hypotenuse ist immer die längste Seite.", tip: "Tipp: Schau dir Nr. 1 b noch einmal an." }
   ],
   heftHTML: `<h3>Rechtwinklige Dreiecke</h3><p>Ein rechtwinkliges Dreieck hat einen rechten Winkel (90°).</p>${TRI}<p><b>Katheten:</b> die zwei Seiten am rechten Winkel</p><p><b>Hypotenuse:</b> die Seite gegenüber vom rechten Winkel.</p><p>Die Hypotenuse ist immer die <span class="mk">längste Seite</span>.</p>`,
-  arbeitsheft: "Schau in deinem Arbeitsheft nach Übungen zu rechtwinkligen Dreiecken.",
+  arbeitsheft: "Arbeitsheft S. 14: Übungen zu rechtwinkligen Dreiecken.",
   hilfe: [
     ["Hilfe 1: Rechter Winkel?", "Lege die Mittellinie des Geodreiecks an eine Seite. Der Scheitel liegt am Nullpunkt. Liegt die andere Seite auf der 90°-Linie, ist der Winkel rechtwinklig."],
     ["Hilfe 2: Wo ist die Hypotenuse?", "Finde zuerst den rechten Winkel. Schau dann auf die gegenüberliegende Seite. Sie berührt den rechten Winkel nicht. Das ist die Hypotenuse."],
@@ -130,7 +130,7 @@ window.S = {
   lsg: [
     { title: "🔍 Lösung", cards: [
       { c: "G", p: [["Nr. 1 b: ", { b: 1 }], "Die längste Seite (Hypotenuse) liegt immer gegenüber vom rechten Winkel."] },
-      { c: "L", p: [["Nr. 1 a, 3, 4 und 5: ", { b: 1 }], "Vergleiche mit deinem Nachbarn. Prüft gemeinsam mit dem Geodreieck. Deine Lehrkraft hat die Lösungen aus dem Buch."] },
+      { c: "L", p: [["Nr. 1 a: ", { b: 1 }], "Rechtwinklig sind die Dreiecke A, C und F."] },
       { c: "Y", p: [["Tresor: ", { b: 1 }], "Rechter Winkel bei S, Hypotenuse s. Im Dreieck XYZ ist z die Hypotenuse, x und y sind die Katheten."] }
     ]}
   ],

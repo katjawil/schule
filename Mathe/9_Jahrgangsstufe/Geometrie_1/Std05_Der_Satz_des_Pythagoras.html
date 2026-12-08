@@ -90,7 +90,7 @@ window.S = {
   trainer: { type: "flaechen", ziel: 5, info: ["Löse 5 Aufgaben richtig. Schreibe jede Aufgabe mit Rechnung ins Heft, zum Beispiel: ", ["c² = 25 + 36 = 61 cm²", { i: 1 }], ". Danach kommen die Buchaufgaben."] },
   wahlText: { b: "Buch S. 53 Nr. 1 und Nr. 2 a–c", m: "Buch S. 53 Nr. 1 und Nr. 2 a–d", e: "Buch S. 53 Nr. 2 und S. 54 Nr. 1" },
   buch: {
-    n1: { s: "S. 53", nr: "Nr. 1", text: "Bei welchem Dreieck A bis D müsste a² + b² = c² gelten? Vermute zuerst. Prüfe dann durch Auszählen der Kästchen.", lsg: ["a² + b² = c² gilt nur bei dem Dreieck mit dem rechten Winkel (kleines Quadrat mit Punkt).", "Dort sind die Kästchen der zwei kleinen Quadrate zusammen genauso viele wie im großen Quadrat."] },
+    n1: { s: "S. 53", nr: "Nr. 1", text: "Bei welchem Dreieck A bis D müsste a² + b² = c² gelten? Vermute zuerst. Prüfe dann durch Auszählen der Kästchen.", lsg: ["Dreieck D ist rechtwinklig. Also müsste dort gelten: a² + b² = c².", "Prüfe durch Auszählen: Die Kästchen der zwei kleinen Quadrate sind zusammen genauso viele wie im großen Quadrat."] },
     n2abc: { s: "S. 53", nr: "Nr. 2 a, b, c", text: "Berechne den Flächeninhalt des fehlenden Quadrats.", lsg: ["a) c² = 25 cm² + 36 cm² = 61 cm²", "b) a² = 117 cm² − 36 cm² = 81 cm²", "c) b² = 113 cm² − 49 cm² = 64 cm²"] },
     n2d: { s: "S. 53", nr: "Nr. 2 d", text: "Berechne den Flächeninhalt des fehlenden Quadrats.", lsg: ["d) a² = 157 cm² − 36 cm² = 121 cm²"] },
     n2efg: { s: "S. 53", nr: "Nr. 2 e, f, g", text: "Berechne die fehlenden Quadrate. Achte bei g) auf die Einheiten.", lsg: ["e) c² = 16 dm² + 2,25 dm² = 18,25 dm²", "f) b² = 1,57 m² − 1,21 m² = 0,36 m²", "g) 2,25 m² = 225 dm² → a² = 225 dm² − 169 dm² = 56 dm² = 0,56 m²"] },
@@ -128,7 +128,7 @@ window.S = {
     { f: "c² = 100 cm² und a² = 64 cm². Wie groß ist b²?", o: ["36 cm²", "164 cm²", "8 cm²"], ok: 0, r: "Richtig! 100 − 64 = 36.", tip: "Tipp: Eine Kathete fehlt. Rechne c² minus a²." }
   ],
   heftHTML: `<h3>Der Satz des Pythagoras</h3><p><b>Kathetenquadrate:</b> a² und b² · <b>Hypotenusenquadrat:</b> c²</p><p>Im rechtwinkligen Dreieck gilt:</p><p><span class="mk">a² + b² = c²</span></p><p>Fehlt ein Quadrat:</p><div class="eq"><span>c²</span><span>=</span><span>a² + b²</span><span>a²</span><span>=</span><span>c² − b²</span><span>b²</span><span>=</span><span>c² − a²</span></div><p><b>Beispiel:</b> c² = 117 cm², b² = 36 cm²</p><div class="eq"><span>a²</span><span>=</span><span>117 cm² − 36 cm²</span><span>a²</span><span>=</span><span>81 cm²</span></div>`,
-  arbeitsheft: "Schau in deinem Arbeitsheft nach Übungen zum Satz des Pythagoras mit Flächen.",
+  arbeitsheft: "Arbeitsheft S. 16: Übungen zum Satz des Pythagoras.",
   hilfe: [
     ["Hilfe 1: Welches Quadrat ist welches?", "Das größte Quadrat liegt an der längsten Seite. Das ist c², das Hypotenusenquadrat. Die zwei kleineren sind a² und b²."],
     ["Hilfe 2: Plus oder minus?", "Fehlt das große Quadrat c²? Dann plus: a² + b². Fehlt ein kleines Quadrat? Dann minus: c² − das andere kleine."],
@@ -141,7 +141,7 @@ window.S = {
       { table: { head: ["", "a)", "b)", "c)", "d)", "e)", "f)", "g)"], rows: [["fehlt", "c²", "a²", "b²", "a²", "c²", "b²", "a²"], ["Rechnung", "25 + 36", "117 − 36", "113 − 49", "157 − 36", "16 + 2,25", "1,57 − 1,21", "225 − 169"], ["Ergebnis", "61 cm²", "81 cm²", "64 cm²", "121 cm²", "18,25 dm²", "0,36 m²", "56 dm² = 0,56 m²"]] } }
     ]},
     { title: "🔍 Lösung: Nr. 1 und S. 54", cards: [
-      { c: "G", p: [["Nr. 1: ", { b: 1 }], "a² + b² = c² gilt nur bei dem Dreieck mit dem rechten Winkel. Vergleicht eure Kästchenzahlen."] },
+      { c: "G", p: [["Nr. 1: ", { b: 1 }], "Dreieck D ist rechtwinklig. Nur dort gilt a² + b² = c²."] },
       { c: "L", p: [["S. 54 Nr. 1: ", { b: 1 }], "Die Kästchen der zwei kleinen Quadrate passen zusammen genau in das große Quadrat. Also a² + b² = c²."] }
     ]}
   ],

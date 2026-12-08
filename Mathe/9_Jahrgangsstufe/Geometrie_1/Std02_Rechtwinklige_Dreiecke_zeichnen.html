@@ -71,11 +71,11 @@ window.S = {
   ],
   wahlText: { b: "Buch S. 51 Nr. 2 Schritt für Schritt", m: "Buch S. 51 Nr. 1, 2 und 3 a, b", e: "Buch S. 51 Nr. 2, 3, 4 und 5" },
   buch: {
-    n1: { s: "S. 51", nr: "Nr. 1", text: "Bringe Kevins Videobilder A bis E in die richtige Reihenfolge. Beschreibe jeden Schritt in einem Satz." },
+    n1: { s: "S. 51", nr: "Nr. 1", text: "Bringe Kevins Videobilder A bis E in die richtige Reihenfolge. Beschreibe jeden Schritt in einem Satz.", lsg: ["a) Reihenfolge: C – A – E – B – D", "b) C: Zeichne die Strecke AB.", "A: Trage an B den rechten Winkel an.", "E: Zeichne die Strecke BC.", "B: Verbinde die Punkte A und C.", "D: Das rechtwinklige Dreieck ist fertig."] },
     n2: { s: "S. 51", nr: "Nr. 2", text: "Zeichne das Dreieck aus dem Merkkasten (a = 3 cm, c = 4 cm, β = 90°). Zeichne es dann mit doppelt so langen Seiten. Miss jeweils b.", lsg: ["a = 3 cm, c = 4 cm, β = 90° → b = 5 cm", "a = 6 cm, c = 8 cm, β = 90° → b = 10 cm", "Weicht dein Messwert um 1 mm ab, ist er auch richtig."] },
     n3: { s: "S. 51", nr: "Nr. 3", text: "Die Planfigur ist gegeben (Einheit cm). Zeichne die rechtwinkligen Dreiecke. Miss zur Kontrolle die gestrichelte Seite.", lsg: ["Kontrolle (± 1 mm): a) ≈ 3,6 cm · b) ≈ 7,8 cm · c) ≈ 5,7 cm · d) ≈ 8,9 cm", "Achte darauf: Der rechte Winkel liegt zwischen den zwei gegebenen Seiten."] },
     n4: { s: "S. 51", nr: "Nr. 4", text: "Erstelle zuerst eine Planfigur. Zeichne dann das Dreieck und miss die dritte Seite.", lsg: ["a) β = 90° bei B: b ≈ 4,9 cm", "b) α = 90° bei A: a ≈ 6,4 cm", "c) β = 90° bei B: b ≈ 8,9 cm", "d) γ = 90° bei C: c ≈ 9,7 cm", "Messwerte: ± 1 mm ist richtig."] },
-    n5: { s: "S. 51", nr: "Nr. 5", text: "Zeichne die Punkte ins Koordinatensystem (Einheit cm) und ergänze zum rechtwinkligen Dreieck. Notiere die Koordinaten des dritten Punktes.", lsg: ["a) C(4|4) – oder unterhalb: C(4|−2)", "b) A(2|7) – oder A(2|−3)", "c) C ≈ (8|−1) – oder C ≈ (0|3)", "d) C(−0,5|5,5) – oder C(−6,5|−2,5)"] }
+    n5: { s: "S. 51", nr: "Nr. 5", text: "Zeichne die Punkte ins Koordinatensystem (Einheit cm) und ergänze zum rechtwinkligen Dreieck. Notiere die Koordinaten des dritten Punktes.", lsg: ["a) C(4|4)", "b) A(2|7)", "c) C(0|3)", "d) C(−0,5|5,5)", "(Auf der anderen Seite der Strecke gäbe es jeweils noch einen zweiten Punkt.)"] }
   },
   tracks: {
     b: [
@@ -109,7 +109,7 @@ window.S = {
     { f: "Wozu brauchst du eine Planfigur?", o: ["Sie ist die genaue Zeichnung.", "Sie zeigt, welche Werte gegeben sind und wo sie liegen.", "Man braucht sie nicht."], ok: 1, r: "Richtig! Die Planfigur ist eine Skizze mit allen gegebenen Werten.", tip: "Tipp: Eine Planfigur ist eine schnelle Skizze." }
   ],
   heftHTML: `<h3>Rechtwinklige Dreiecke zeichnen</h3><p><b>Gegeben:</b> a = 3 cm, c = 4 cm, β = 90°</p><p>1. Planfigur zeichnen, Gegebenes rot markieren</p><p>2. c = 4 cm zeichnen (A und B)</p><p>3. In B den rechten Winkel anlegen, a = 3 cm zeichnen → C</p><p>4. C mit A verbinden</p>${DR.replace("<svg", "<svg class=\"w\"")}`,
-  arbeitsheft: "Schau in deinem Arbeitsheft nach Übungen zum Zeichnen von rechtwinkligen Dreiecken.",
+  arbeitsheft: "Arbeitsheft S. 15: Übungen zum Zeichnen von rechtwinkligen Dreiecken.",
   hilfe: [
     ["Hilfe 1: Rechten Winkel anlegen", "Lege die Mittellinie des Geodreiecks auf c. Der Nullpunkt liegt genau auf B. Zeichne an der langen Kante nach oben."],
     ["Hilfe 2: Wo liegt der rechte Winkel?", "α liegt bei A, β bei B, γ bei C. Bei β = 90° ist der rechte Winkel bei B."],
@@ -121,7 +121,7 @@ window.S = {
     { title: "🔍 Lösung", cards: [
       { c: "G", p: [["Nr. 2: ", { b: 1 }], "a = 3 cm, c = 4 cm → b = 5 cm. Doppelt so groß: a = 6 cm, c = 8 cm → b = 10 cm."] },
       { c: "G", p: [["Nr. 4 (Messwerte, ± 1 mm): ", { b: 1 }], "a) b ≈ 4,9 cm · c) b ≈ 8,9 cm"] },
-      { c: "L", p: [["Nr. 1, 3 und 5: ", { b: 1 }], "Vergleiche deine Zeichnung mit deinem Nachbarn. Legt eure Hefte übereinander oder messt nach."] }
+      { c: "L", p: [["Nr. 1: ", { b: 1 }], "C – A – E – B – D · ", ["Nr. 5: ", { b: 1 }], "a) C(4|4) · b) A(2|7) · c) C(0|3) · d) C(−0,5|5,5)"] }
     ]}
   ],
   next: "Nächste Kammer: Der Trick der Seilspanner (Buch S. 52)"
