@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammer 3: Der Trick der Seilspanner</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 zum rechtwinkligen Dreieck mit 3, 4 und 5 Teilen. Schülerinnen und Schüler legen Streichholz-Dreiecke, schauen ein Anleitungsvideo, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Teil einer Escape-Lernwelt mit Pyramiden-Thema, dunklem Titelbild und hellen Pastellkarten.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="toprow">
+<a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
+<button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
+<div class="sec" id="sec"></div>
+<button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
+<button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
+</div><div class="steps" id="steps"></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+<script>
+window.S = {
+  id: "Std03",
+  kammer: "Kammer 3",
+  titel: "Der Trick der Seilspanner",
+  frage: "Wie baut man einen rechten Winkel nur mit einem Seil?",
+  pills: ["Kapitel 1 · Vorhof der Seilspanner", "Buch S. 52", "✏️ Heft"],
+  bild: "img/titel_std03.jpg",
+  story: [["🏺 Ihr steht in einer hohen Halle. ", { b: 1 }], "An der Wand hängt ein Seil mit 12 Knoten. Darunter steht eine Inschrift: ", ["„Nur wer mit diesem Seil einen rechten Winkel baut, findet den Weg weiter.“", { i: 1 }]],
+  material: "Heft, Geodreieck, Zirkel, Bleistift, 12 Streichhölzer, Vorlage Koordinatensystem",
+  kopf: {
+    text: "Notiere die Dreiecke, die gleichschenklig oder rechtwinklig sind.",
+    img: "img/kopf03.png", alt: "Großes Dreieck ABC mit Spitze C. Auf der Grundseite liegen die Punkte D, E und F. Von C gehen Linien zu D, E und F.",
+    cap: "Aufgabe: © C.C.Buchner Verlag, Bamberg",
+    lsg: [["Gleichschenklige Dreiecke: ", { b: 1 }], "AEC, EBC, ABC, DFC\n", ["Rechtwinklige Dreiecke: ", { b: 1 }], "AEC, EBC, ABC, DEC, EFC"]
+  },
+  einstieg: {
+    title: "Probier es aus! 🧩", time: "5 Min.", heft: "Nur ausprobieren und reden",
+    cards: [
+      { c: "P", p: ["Nimm ", ["12 Streichhölzer", { b: 1 }], ". 1 Streichholz = 1 Teil vom Seil."] },
+      { c: "L", p: ["Lege mit ", ["allen 12 Hölzern", { b: 1 }], " ein Dreieck. Lege dann ein anderes Dreieck."] },
+      { c: "Y", p: [["👉 Bei welchem Dreieck entsteht ein rechter Winkel?", { b: 1 }], "\nTausche dich mit einem Mitschüler aus."] }
+    ],
+    done: "Ihr habt mindestens 2 Dreiecke gelegt und darüber gesprochen."
+  },
+  ziele: [["🧩", "Du legst Dreiecke aus 12 gleich langen Teilen."], ["📐", "Du findest heraus, bei welchem Dreieck ein rechter Winkel entsteht."], ["✏️", "Du zeichnest rechtwinklige Dreiecke mit c = 5 cm und misst die Katheten."]],
+  wissen: [
+    { title: "Die Seilspanner 🏺", cards: [
+      { c: "B", p: ["Im alten Ägypten trat der Nil jedes Jahr über die Ufer. Danach mussten die Felder neu vermessen werden. Die Feldvermesser hießen ", ["Seilspanner", { b: 1 }], "."] },
+      { c: "L", p: ["Man erzählt sich: Sie hatten ein Seil mit ", ["12 gleichen Abständen", { b: 1 }], ". Damit haben sie rechte Winkel abgesteckt. Ob das wirklich so war, wissen Forscher nicht ganz sicher."] },
+      { c: "Y", p: [["Im Buch: ", { b: 1 }], "eine Schnur mit 12 Teilen. ", ["Wir nehmen: ", { b: 1 }], "12 Streichhölzer. 1 Streichholz = 1 Teil der Schnur."] }
+    ]},
+    { title: "🎬 Das Anleitungsvideo", cards: [
+      { video: "media/031_Anleitungsvideo.mp4" },
+      { c: "P", p: [["Schau das Video einmal ganz. ", { b: 1 }], "Kommt ", ["STOPP", { b: 1 }], ", halte das Video an. Lege das Dreieck nach und prüfe mit dem Geodreieck. Dann schau weiter."] }
+    ]}
+  ],
+  wahlText: { b: "Streichholz-Dreieck und 2 Dreiecke zeichnen", m: "Buch S. 52 Nr. 1 und 2", e: "Buch S. 52 Nr. 1, 2 und 3" },
+  tracks: {
+    b: [
+      { title: "Teil 1: Das Streichholz-Dreieck", time: "10 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Ein Dreieck mit 4, 4 und 4 Hölzern. Alle Seiten sind gleich lang. Es hat ", ["keinen", { b: 1 }], " rechten Winkel."] },
+        { c: "L", p: ["1  Lege das Dreieck aus dem Video: ", ["3 Hölzer, 4 Hölzer, 5 Hölzer", { b: 1 }], ".\n2  Prüfe die Ecke zwischen 3 und 4 Hölzern mit dem Geodreieck.\n3  Zeichne das Dreieck ins Heft. Schreibe an jede Seite die Zahl der Hölzer."] }
+      ], done: "Das Dreieck mit 3, 4 und 5 Hölzern ist im Heft. Der rechte Winkel ist markiert." },
+      { title: "Teil 2: Zeichnen mit dem Zirkel", time: "15 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel aus dem Video: ", { b: 1 }], "a = 3 cm. Zirkel auf 5 cm. Bogen bis zur senkrechten Achse. Punkte verbinden. Du misst b = 4 cm."] },
+        { c: "L", p: ["Nimm die ", ["Vorlage mit dem Koordinatensystem", { b: 1 }], ". Zeichne nur zwei Dreiecke: a = 3 cm und a = 4 cm. Miss jedes Mal b. Übertrage die Tabelle ins Heft."] },
+        { table: { head: ["a", "b", "c"], rows: [["3 cm", "…", "5 cm"], ["4 cm", "…", "5 cm"]] } }
+      ], done: "Zwei Dreiecke sind gezeichnet. Beide Werte für b stehen in der Tabelle." }
+    ],
+    m: [
+      { title: "Teil 1: Buch S. 52 Nr. 1", time: "10 Min.", cards: [
+        { c: "L", p: ["Lies Nr. 1 im Buch. Statt der Schnur nimmst du ", ["12 Streichhölzer", { b: 1 }], " (1 Holz = 1 Teil)."] },
+        { c: "B", p: ["Lege verschiedene Dreiecke. Prüfe mit dem Geodreieck: Wann entsteht ein rechter Winkel?\nZeichne das rechtwinklige Dreieck ins Heft. Schreibe die Zahl der Hölzer an jede Seite."] }
+      ], done: "Das rechtwinklige Streichholz-Dreieck ist im Heft." },
+      { title: "Teil 2: Buch S. 52 Nr. 2", time: "20 Min.", cards: [
+        { c: "L", p: ["Nimm die Vorlage mit dem Koordinatensystem. ", ["Übertrage die Tabelle ins Heft.", { b: 1 }], " Zeichne die Dreiecke und miss b auf 1 mm genau. Finde zwei eigene Beispiele."] },
+        { table: { head: ["a", "1 cm", "2 cm", "2,5 cm", "3,5 cm", "4 cm", "…", "…"], rows: [["b", "…", "…", "…", "…", "…", "…", "…"], ["c", "5 cm", "5 cm", "5 cm", "5 cm", "5 cm", "5 cm", "5 cm"]] } }
+      ], done: "Die Tabelle ist voll, auch mit 2 eigenen Beispielen." }
+    ],
+    e: [
+      { title: "Teil 1: Buch S. 52 Nr. 1 und 2", time: "15 Min.", cards: [
+        { c: "L", p: [["Nr. 1: ", { b: 1 }], "Lege mit 12 Streichhölzern verschiedene Dreiecke. Wann entsteht ein rechter Winkel? Zeichne es ins Heft."] },
+        { c: "B", p: [["Nr. 2: ", { b: 1 }], "Übertrage die Tabelle ins Heft. Zeichne die Dreiecke auf der Vorlage, miss b auf 1 mm genau. Finde zwei eigene Beispiele."] }
+      ], done: "Nr. 1 und die volle Tabelle von Nr. 2 stehen im Heft." },
+      { title: "Teil 2: Buch S. 52 Nr. 3", time: "10 Min.", cards: [
+        { c: "L", p: ["Welche Aussagen A, B, C, D kannst du aus deiner Tabelle ablesen? Schreibe zu jeder Aussage ", ["wahr", { b: 1 }], " oder ", ["falsch", { b: 1 }], " und eine kurze Begründung."] },
+        { c: "Y", p: [["⭐ Profi: ", { b: 1 }], "Prüfe Aussage C mit der Zeile a = 4 cm. Rechne a · a + b · b und vergleiche mit c · c."] }
+      ], done: "Zu A, B, C und D steht wahr oder falsch mit Begründung im Heft." }
+    ]
+  },
+  tresor: {
+    b: { frage: "Dein Dreieck mit dem rechten Winkel: <b>Wie viele Hölzer</b> hat jede Seite?", felder: [["Kurze Kathete", ["3"]], ["Lange Kathete", ["4"]], ["Hypotenuse (längste Seite)", ["5"]]], tipp: "Zähle die Hölzer an jeder Seite noch einmal. Schau dir im Video „Versuch 3“ an." },
+    m: { frage: "Schau in deine Tabelle von Nr. 2 und in dein Dreieck von Nr. 1.", felder: [["b, wenn a = 4 cm ist (in cm)", ["3"]], ["Hölzer an der Hypotenuse in Nr. 1", ["5"]]], tipp: "Miss noch einmal genau. Die Hypotenuse ist die längste Seite." },
+    e: { frage: "Welche Aussagen aus Nr. 3 sind <b>wahr</b>? Gib die Buchstaben ein, zum Beispiel AB.", felder: [["Wahre Aussagen", ["ACD", "ADC", "CAD", "CDA", "DAC", "DCA"], "text"]], tipp: "Prüfe jede Aussage mit zwei Zeilen deiner Tabelle. Genau eine Aussage ist falsch." }
+  },
+  siegel: ["🪢", "Knotenseil"],
+  quiz: [
+    { f: "Ein Dreieck hat Seiten mit 3, 4 und 5 Hölzern. Was stimmt?", o: ["Es hat einen rechten Winkel.", "Alle Winkel sind gleich groß.", "Es hat einen Winkel größer als 90°."], ok: 0, r: "Genau! Ein Dreieck mit 3, 4 und 5 Hölzern hat immer einen rechten Winkel.", tip: "Tipp: Denk an das Dreieck aus dem Video bei Versuch 3." },
+    { f: "Wie heißt die längste Seite im rechtwinkligen Dreieck?", o: ["Kathete", "Hypotenuse", "Höhe"], ok: 1, r: "Richtig! Die Hypotenuse liegt gegenüber vom rechten Winkel. Sie ist die längste Seite.", tip: "Tipp: Die Seiten am rechten Winkel heißen Katheten. Wie heißt die dritte Seite?" },
+    { f: "Die Hypotenuse c bleibt 5 cm lang. Die Kathete a wird länger. Was passiert mit b?", o: ["b wird auch länger.", "b bleibt gleich.", "b wird kürzer."], ok: 2, r: "Richtig! Wird a länger, wird b kürzer. Das siehst du in der Tabelle von Nr. 2.", tip: "Tipp: Vergleiche in deiner Tabelle a = 3 cm und a = 4 cm." }
+  ],
+  heft: "img/merk03.png",
+  heftAlt: "Merkhefteintrag Die Seilspanner: Ein Dreieck mit 3, 4 und 5 Hölzern hat immer einen rechten Winkel. a² = 3 · 3 = 9, b² = 4 · 4 = 16, c² = 5 · 5 = 25, 9 + 16 = 25. Das ist der Satz des Pythagoras: a² + b² = c².",
+  arbeitsheft: "Schau in deinem Arbeitsheft nach Übungen zu rechtwinkligen Dreiecken und zum Satz des Pythagoras.",
+  hilfe: [
+    ["Hilfekarte 1: Welches Streichholz-Dreieck passt?", "Ein Streichholz ist ein Teil der Schnur aus dem Buch. Ihr legt immer alle 12 Hölzer. Tipp: Eine Seite hat 3 Hölzer, eine Seite hat 4 Hölzer. Wie viele Hölzer bleiben für die dritte Seite?"],
+    ["Hilfekarte 2: Nr. 2 mit dem Zirkel", "Mache einen Punkt bei a auf der waagerechten Achse. Stelle den Zirkel auf 5 cm. Stich in den Punkt ein. Zeichne einen Bogen bis zur senkrechten Achse. Dort ist der Punkt für b. Verbinde die Punkte. Miss b mit dem Lineal."],
+    ["Hilfekarte 3: Nr. 3", "Schau in deine Tabelle von Nr. 2. Wird a größer: Was passiert mit b? Rechne bei einer Zeile a + b. Ist das 5 cm? Prüfe so jede Aussage A, B, C, D."]
+  ],
+  woerter: [["das Streichholz", "ein Holz = ein Teil der Schnur"], ["legen", "auf den Tisch hinlegen"], ["die Hypotenuse", "die längste Seite (5 Hölzer)"], ["die Kathete", "eine Seite am rechten Winkel"], ["der Zirkel", "damit zeichnest du einen Bogen"], ["die Achse", "eine Linie im Koordinatensystem"]],
+  saetze: ["Wir legen 12 Streichhölzer zu einem Dreieck mit 3, 4 und 5 Hölzern.", "Die Hypotenuse hat 5 Hölzer. Die Katheten haben 3 und 4 Hölzer.", "Ich stelle den Zirkel auf 5 cm. Ich messe b."],
+  lsg: [
+    { title: "🔍 Lösung: Nr. 1", cards: [
+      { c: "G", p: ["Ein rechter Winkel entsteht bei ", ["3, 4 und 5 Hölzern", { b: 1 }], ". Der rechte Winkel liegt zwischen den Seiten mit 3 und 4 Hölzern. Die Seite mit 5 Hölzern ist die Hypotenuse."] },
+      { c: "P", p: ["Andere Dreiecke, zum Beispiel 4, 4, 4 oder 2, 5, 5 Hölzer, haben keinen rechten Winkel."] }
+    ]},
+    { title: "🔍 Lösung: Nr. 2", cards: [
+      { table: { head: ["a", "1 cm", "2 cm", "2,5 cm", "3,5 cm", "4 cm", "eigenes: 3 cm"], rows: [["b", "≈ 4,9 cm", "≈ 4,6 cm", "≈ 4,3 cm", "≈ 3,6 cm", "3 cm", "4 cm"], ["c", "5 cm", "5 cm", "5 cm", "5 cm", "5 cm", "5 cm"]] } },
+      { c: "L", p: ["Das sind Messwerte. Weicht dein Wert um 1 mm ab, ist er auch richtig."] }
+    ]},
+    { title: "🔍 Lösung: Nr. 3 (Experten)", cards: [
+      { c: "G", p: [["A wahr: ", { b: 1 }], "Wird a größer, wird b kleiner."] },
+      { c: "R", p: [["B falsch: ", { b: 1 }], "Zum Beispiel ist 3 cm + 4 cm = 7 cm. Aber c ist nur 5 cm."] },
+      { c: "G", p: [["C wahr: ", { b: 1 }], "Zum Beispiel 4 · 4 + 3 · 3 = 16 + 9 = 25 und 5 · 5 = 25."] },
+      { c: "G", p: [["D wahr: ", { b: 1 }], "Wird b größer, wird a kleiner."] }
+    ]}
+  ],
+  next: "Nächste Kammer: Rechtwinklig, spitz- oder stumpfwinklig? (Buch S. 52 Nr. 4)"
+};
+</script>
+<script src="assets/engine.js"></script>
+</body>
+</html>
