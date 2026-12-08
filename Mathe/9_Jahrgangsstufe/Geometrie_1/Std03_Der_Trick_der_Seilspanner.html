@@ -63,37 +63,30 @@ window.S = {
     ]}
   ],
   wahlText: { b: "Streichholz-Dreieck und 2 Dreiecke zeichnen", m: "Buch S. 52 Nr. 1 und 2", e: "Buch S. 52 Nr. 1, 2 und 3" },
+  buch: {
+    n1: { s: "S. 52", nr: "Nr. 1", text: "Statt der Schnur nimmst du 12 Streichhölzer (1 Holz = 1 Teil). Lege verschiedene Dreiecke. Wann entsteht ein rechter Winkel? Zeichne das rechtwinklige Dreieck ins Heft.", lsg: ["Ein rechter Winkel entsteht bei 3 : 4 : 5 Hölzern.", "Der rechte Winkel liegt zwischen den Seiten mit 3 und 4 Hölzern.", "Andere Dreiecke, z. B. 4, 4, 4 oder 2, 5, 5 Hölzer, haben keinen rechten Winkel."] },
+    n2t: { s: "S. 52", nr: "Nr. 2 (Teil)", text: "Zeichne mit der Vorlage zwei Dreiecke mit c = 5 cm: a = 3 cm und a = 4 cm. Miss jeweils b.", lsg: ["a = 3 cm → b = 4 cm", "a = 4 cm → b = 3 cm"] },
+    n2: { s: "S. 52", nr: "Nr. 2", text: "Zeichne auf der Vorlage die Dreiecke mit c = 5 cm. Übertrage die Tabelle ins Heft und miss b. Finde zwei eigene Beispiele.", lsg: ["a = 1 cm → b ≈ 4,9 cm", "a = 2 cm → b ≈ 4,6 cm", "a = 2,5 cm → b ≈ 4,3 cm", "a = 3,5 cm → b ≈ 3,6 cm", "a = 4 cm → b = 3 cm", "eigenes Beispiel: a = 3 cm → b = 4 cm", "Das sind Messwerte. ± 1 mm ist richtig."] },
+    n3: { s: "S. 52", nr: "Nr. 3", text: "Welche Aussagen A, B, C, D kannst du aus deiner Tabelle ablesen? Schreibe wahr oder falsch mit Begründung.", lsg: ["A wahr: Wird a größer, wird b kleiner.", "B falsch: z. B. 3 cm + 4 cm = 7 cm, aber c = 5 cm.", "C wahr: z. B. 4 · 4 + 3 · 3 = 16 + 9 = 25 = 5 · 5", "D wahr: Wird b größer, wird a kleiner."] }
+  },
   tracks: {
     b: [
       { title: "Teil 1: Das Streichholz-Dreieck", time: "10 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Ein Dreieck mit 4, 4 und 4 Hölzern. Alle Seiten sind gleich lang. Es hat ", ["keinen", { b: 1 }], " rechten Winkel."] },
-        { c: "L", p: ["1  Lege das Dreieck aus dem Video: ", ["3 Hölzer, 4 Hölzer, 5 Hölzer", { b: 1 }], ".\n2  Prüfe die Ecke zwischen 3 und 4 Hölzern mit dem Geodreieck.\n3  Zeichne das Dreieck ins Heft. Schreibe an jede Seite die Zahl der Hölzer."] }
-      ], done: "Das Dreieck mit 3, 4 und 5 Hölzern ist im Heft. Der rechte Winkel ist markiert." },
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Ein Dreieck mit 4, 4 und 4 Hölzern hat keinen rechten Winkel. Probiere andere Dreiecke."] },
+        { bk: "n1" }
+      ], done: "Das rechtwinklige Streichholz-Dreieck ist im Heft." },
       { title: "Teil 2: Zeichnen mit dem Zirkel", time: "15 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel aus dem Video: ", { b: 1 }], "a = 3 cm. Zirkel auf 5 cm. Bogen bis zur senkrechten Achse. Punkte verbinden. Du misst b = 4 cm."] },
-        { c: "L", p: ["Nimm die ", ["Vorlage mit dem Koordinatensystem", { b: 1 }], ". Zeichne nur zwei Dreiecke: a = 3 cm und a = 4 cm. Miss jedes Mal b. Übertrage die Tabelle ins Heft."] },
-        { table: { head: ["a", "b", "c"], rows: [["3 cm", "…", "5 cm"], ["4 cm", "…", "5 cm"]] } }
-      ], done: "Zwei Dreiecke sind gezeichnet. Beide Werte für b stehen in der Tabelle." }
+        { c: "P", p: [["👀 Beispiel aus dem Video: ", { b: 1 }], "a = 3 cm. Zirkel auf 5 cm. Bogen bis zur senkrechten Achse. Punkte verbinden. b messen."] },
+        { bk: "n2t" }
+      ], done: "Zwei Dreiecke sind gezeichnet, b steht im Heft." }
     ],
     m: [
-      { title: "Teil 1: Buch S. 52 Nr. 1", time: "10 Min.", cards: [
-        { c: "L", p: ["Lies Nr. 1 im Buch. Statt der Schnur nimmst du ", ["12 Streichhölzer", { b: 1 }], " (1 Holz = 1 Teil)."] },
-        { c: "B", p: ["Lege verschiedene Dreiecke. Prüfe mit dem Geodreieck: Wann entsteht ein rechter Winkel?\nZeichne das rechtwinklige Dreieck ins Heft. Schreibe die Zahl der Hölzer an jede Seite."] }
-      ], done: "Das rechtwinklige Streichholz-Dreieck ist im Heft." },
-      { title: "Teil 2: Buch S. 52 Nr. 2", time: "20 Min.", cards: [
-        { c: "L", p: ["Nimm die Vorlage mit dem Koordinatensystem. ", ["Übertrage die Tabelle ins Heft.", { b: 1 }], " Zeichne die Dreiecke und miss b auf 1 mm genau. Finde zwei eigene Beispiele."] },
-        { table: { head: ["a", "1 cm", "2 cm", "2,5 cm", "3,5 cm", "4 cm", "…", "…"], rows: [["b", "…", "…", "…", "…", "…", "…", "…"], ["c", "5 cm", "5 cm", "5 cm", "5 cm", "5 cm", "5 cm", "5 cm"]] } }
-      ], done: "Die Tabelle ist voll, auch mit 2 eigenen Beispielen." }
+      { title: "Teil 1: Buch S. 52 Nr. 1", time: "10 Min.", cards: [{ bk: "n1" }], done: "Das rechtwinklige Streichholz-Dreieck ist im Heft." },
+      { title: "Teil 2: Buch S. 52 Nr. 2", time: "20 Min.", cards: [{ bk: "n2" }], done: "Die Tabelle ist voll, auch mit 2 eigenen Beispielen." }
     ],
     e: [
-      { title: "Teil 1: Buch S. 52 Nr. 1 und 2", time: "15 Min.", cards: [
-        { c: "L", p: [["Nr. 1: ", { b: 1 }], "Lege mit 12 Streichhölzern verschiedene Dreiecke. Wann entsteht ein rechter Winkel? Zeichne es ins Heft."] },
-        { c: "B", p: [["Nr. 2: ", { b: 1 }], "Übertrage die Tabelle ins Heft. Zeichne die Dreiecke auf der Vorlage, miss b auf 1 mm genau. Finde zwei eigene Beispiele."] }
-      ], done: "Nr. 1 und die volle Tabelle von Nr. 2 stehen im Heft." },
-      { title: "Teil 2: Buch S. 52 Nr. 3", time: "10 Min.", cards: [
-        { c: "L", p: ["Welche Aussagen A, B, C, D kannst du aus deiner Tabelle ablesen? Schreibe zu jeder Aussage ", ["wahr", { b: 1 }], " oder ", ["falsch", { b: 1 }], " und eine kurze Begründung."] },
-        { c: "Y", p: [["⭐ Profi: ", { b: 1 }], "Prüfe Aussage C mit der Zeile a = 4 cm. Rechne a · a + b · b und vergleiche mit c · c."] }
-      ], done: "Zu A, B, C und D steht wahr oder falsch mit Begründung im Heft." }
+      { title: "Teil 1: Buch S. 52 Nr. 1 und 2", time: "15 Min.", cards: [{ bk: "n1" }, { bk: "n2" }], done: "Nr. 1 und Nr. 2 stehen im Heft." },
+      { title: "Teil 2: Buch S. 52 Nr. 3", time: "10 Min.", cards: [{ bk: "n3" }, { c: "Y", p: [["⭐ Profi: ", { b: 1 }], "Prüfe Aussage C mit einer zweiten Zeile deiner Tabelle."] }], done: "Zu A, B, C und D steht wahr oder falsch mit Begründung im Heft." }
     ]
   },
   tresor: {

@@ -68,35 +68,28 @@ window.S = {
     ]}
   ],
   wahlText: { b: "Buch S. 52 Nr. 4, Zeilen c) und d)", m: "Buch S. 52 Nr. 4, alle Zeilen", e: "Buch S. 52 Nr. 4 und Nr. 5" },
+  buch: {
+    n4c: { s: "S. 52", nr: "Nr. 4, Zeile c)", text: "a = 4 cm, b = 3 cm, c = 5 cm. Berechne a², b², a² + b² und c². Vergleiche. Welche Dreiecksform?", lsg: ["a² = 4 · 4 = 16 cm²", "b² = 3 · 3 = 9 cm²", "a² + b² = 16 + 9 = 25 cm²", "c² = 5 · 5 = 25 cm²", "25 = 25 → rechtwinklig"] },
+    n4d: { s: "S. 52", nr: "Nr. 4, Zeile d)", text: "a = 6 cm, b = 8 cm, c = 10 cm. Rechne wie bei Zeile c).", lsg: ["a² = 36 cm² · b² = 64 cm²", "a² + b² = 100 cm²", "c² = 100 cm²", "100 = 100 → rechtwinklig"] },
+    n4: { s: "S. 52", nr: "Nr. 4", text: "Übertrage die Tabelle ins Heft und fülle alle Zeilen a) bis f) aus. Was fällt dir bei den rechtwinkligen Dreiecken auf?", lsg: ["a) 16 + 25 = 41 < 49 → stumpfwinklig", "b) 25 + 25 = 50 > 25 → gleichseitig (spitzwinklig)", "c) 16 + 9 = 25 = 25 → rechtwinklig", "d) 36 + 64 = 100 = 100 → rechtwinklig", "e) 16 + 49 = 65 > 49 → spitzwinklig", "f) 17,64 + 31,36 = 49 = 49 → rechtwinklig", "Ergebnis: Bei rechtwinkligen Dreiecken gilt a² + b² = c². (alle Werte in cm²)"] },
+    n4z: { s: "S. 52", nr: "Nr. 4 (zeichnen)", text: "Zeichne die Dreiecke aus den Zeilen c) und d) mit dem Zirkel. Prüfe den Winkel bei C mit dem Geodreieck.", lsg: ["Bei beiden Dreiecken ist der Winkel bei C genau 90°."] },
+    n5: { s: "S. 52", nr: "Nr. 5", text: "Welche Dreiecke sind nach der Erkenntnis von Nr. 4 rechtwinklig? Rechne nach und zeichne zwei zur Kontrolle.", lsg: ["a) 9 + 16 = 25 = 25 → rechtwinklig", "b) 16 + 25 = 41, aber 64 → nicht rechtwinklig", "c) 25 + 144 = 169 = 169 → rechtwinklig", "d) 4 + 16 = 20, aber 25 → nicht rechtwinklig", "e) 20,25 + 36 = 56,25 = 56,25 → rechtwinklig", "f) 12,96 + 23,04 = 36 = 36 → rechtwinklig"] }
+  },
   tracks: {
     b: [
       { title: "Teil 1: Zeile c) rechnen", time: "12 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel Zeile a): ", { b: 1 }], "a² = 4 · 4 = 16 · b² = 5 · 5 = 25 · a² + b² = 41 · c² = 7 · 7 = 49 · 41 < 49 → stumpfwinklig"] },
-        { c: "L", p: ["Übertrage die Tabelle aus dem Buch ins Heft. Rechne ", ["Zeile c)", { b: 1 }], " genauso. Du darfst den Taschenrechner benutzen."] }
+        { c: "P", p: [["👀 Beispiel Zeile a): ", { b: 1 }], "a² = 16 · b² = 25 · a² + b² = 41 · c² = 49 · 41 < 49 → stumpfwinklig"] },
+        { bk: "n4c" }
       ], done: "Zeile c) ist komplett ausgefüllt." },
-      { title: "Teil 2: Zeile d) rechnen und zeichnen", time: "15 Min.", cards: [
-        { c: "L", p: ["Rechne ", ["Zeile d)", { b: 1 }], " wie Zeile c)."] },
-        { c: "B", p: ["Zeichne das Dreieck aus Zeile c): Zeichne c = 5 cm (A und B). Zirkel auf a = 4 cm, in B einstechen, Bogen. Zirkel auf b = 3 cm, in A einstechen, Bogen. Wo sich die Bögen treffen, ist C."] }
-      ], done: "Zeile d) ist ausgefüllt und das Dreieck aus Zeile c) ist gezeichnet." }
+      { title: "Teil 2: Zeile d) rechnen", time: "12 Min.", cards: [{ bk: "n4d" }], done: "Zeile d) ist ausgefüllt." }
     ],
     m: [
-      { title: "Teil 1: Die Tabelle", time: "15 Min.", cards: [
-        { c: "L", p: [["Buch S. 52 Nr. 4: ", { b: 1 }], "Übertrage die Tabelle ins Heft. Fülle alle Zeilen a) bis f) aus."] },
-        { c: "P", p: [["Tipp: ", { b: 1 }], "Gleich (=): rechtwinklig. Kleiner (<): stumpfwinklig. Größer (>): spitzwinklig."] }
-      ], done: "Die Tabelle ist in allen Zeilen ausgefüllt." },
-      { title: "Teil 2: Zeichnen und erklären", time: "12 Min.", cards: [
-        { c: "L", p: ["Zeichne die Dreiecke aus den Zeilen c) und d). Prüfe den Winkel bei C mit dem Geodreieck."] },
-        { c: "B", p: ["Was fällt dir bei den rechtwinkligen Dreiecken auf? Schreibe einen Satz: ", ["Bei rechtwinkligen Dreiecken gilt …", { i: 1 }]] }
-      ], done: "Zwei Dreiecke und dein Satz stehen im Heft." }
+      { title: "Teil 1: Die Tabelle", time: "15 Min.", cards: [{ bk: "n4" }], done: "Die Tabelle ist in allen Zeilen ausgefüllt." },
+      { title: "Teil 2: Zeichnen", time: "12 Min.", cards: [{ bk: "n4z" }], done: "Zwei Dreiecke sind gezeichnet und geprüft." }
     ],
     e: [
-      { title: "Teil 1: Buch S. 52 Nr. 4", time: "15 Min.", cards: [
-        { c: "L", p: ["Fülle die Tabelle aus. Zeichne zwei Dreiecke zur Kontrolle. Schreibe dein Ergebnis als Regel auf."] }
-      ], done: "Tabelle, zwei Dreiecke und eine Regel stehen im Heft." },
-      { title: "Teil 2: Buch S. 52 Nr. 5", time: "10 Min.", cards: [
-        { c: "L", p: ["Welche Dreiecke sind rechtwinklig? Rechne a² + b² und c². Zeichne zwei Dreiecke zur Kontrolle."] },
-        { c: "Y", p: [["⭐ Profi: ", { b: 1 }], "Finde selbst ein Dreieck mit ganzen Zahlen, das rechtwinklig ist. Es darf nicht 3, 4, 5 sein."] }
-      ], done: "Zu allen Dreiecken a) bis f) steht rechtwinklig ja oder nein mit Rechnung im Heft." }
+      { title: "Teil 1: Buch S. 52 Nr. 4", time: "15 Min.", cards: [{ bk: "n4" }], done: "Die Tabelle und deine Regel stehen im Heft." },
+      { title: "Teil 2: Buch S. 52 Nr. 5", time: "10 Min.", cards: [{ bk: "n5" }, { c: "Y", p: [["⭐ Profi: ", { b: 1 }], "Finde selbst ein rechtwinkliges Dreieck mit ganzen Zahlen, das nicht 3, 4, 5 ist und kein Vielfaches davon."] }], done: "Zu a) bis f) steht die Rechnung im Heft." }
     ]
   },
   tresor: {

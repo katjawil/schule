@@ -79,35 +79,32 @@ window.S = {
     ]}
   ],
   wahlText: { b: "Buch S. 50 Nr. 1 a und Nr. 2 mit Beispiel", m: "Buch S. 50 Nr. 1, 2 und 3", e: "Buch S. 50 Nr. 1 bis 5" },
+  buch: {
+    n1a: { s: "S. 50", nr: "Nr. 1 a", text: "Welche der Dreiecke A bis F sind rechtwinklig? Prüfe jeden Winkel mit dem Geodreieck und begründe." },
+    n1b: { s: "S. 50", nr: "Nr. 1 b", text: "Beschreibe bei den rechtwinkligen Dreiecken: Wo liegt die längste Seite?", lsg: ["Die längste Seite liegt immer gegenüber vom rechten Winkel.", "Sie heißt Hypotenuse."] },
+    n2: { s: "S. 50", nr: "Nr. 2", text: "Zeichne zwei rechtwinklige Dreiecke aus Nr. 1 ab. Male die Hypotenuse rosa und die Katheten blau.", lsg: ["Hypotenuse (rosa): die Seite gegenüber vom rechten Winkel.", "Katheten (blau): die zwei Seiten, die den rechten Winkel bilden."] },
+    n3: { s: "S. 50", nr: "Nr. 3", text: "Welche Bilder enthalten rechtwinklige Dreiecke? Finde 2 weitere Beispiele in deiner Umgebung." },
+    n4: { s: "S. 50", nr: "Nr. 4", text: "Teile die Figuren (Quadrat, Rechteck, Trapez, Raute) in rechtwinklige Dreiecke auf." , lsg: ["Quadrat und Rechteck: eine Diagonale teilt sie in 2 rechtwinklige Dreiecke.", "Raute: die beiden Diagonalen stehen senkrecht aufeinander → 4 rechtwinklige Dreiecke.", "Trapez: von den oberen Ecken die Höhe nach unten zeichnen → rechtwinklige Dreiecke an den Seiten.", "Andere richtige Aufteilungen sind auch möglich."] },
+    n5: { s: "S. 50", nr: "Nr. 5 a", text: "Suche in den Flaggen alle rechtwinkligen Dreiecke. Bestimme jeweils Hypotenuse und Katheten." }
+  },
   tracks: {
     b: [
-      { title: "Teil 1: Rechte Winkel finden", time: "10 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Lege das Geodreieck mit der Mittellinie an eine Seite. Liegt die andere Seite genau auf der 90°-Linie? Dann ist es ein rechter Winkel."] },
-        { c: "L", p: [["Buch S. 50 Nr. 1 a: ", { b: 1 }], "Prüfe jedes Dreieck A bis F mit dem Geodreieck. Schreibe ins Heft: ", ["A: ja / nein", { i: 1 }], "."] }
+      { title: "Teil 1: Rechte Winkel finden", time: "12 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Lege die Mittellinie des Geodreiecks an eine Seite, den Nullpunkt in die Ecke. Liegt die andere Seite auf der 90°-Linie? Dann ist es ein rechter Winkel."] },
+        { bk: "n1a" }
       ], done: "Zu A bis F steht ja oder nein im Heft." },
-      { title: "Teil 2: Hypotenuse und Katheten", time: "15 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Suche den rechten Winkel. Die Seite gegenüber ist die Hypotenuse. Male sie rosa. Die zwei anderen Seiten male blau."] },
-        { c: "L", p: [["Buch S. 50 Nr. 2: ", { b: 1 }], "Zeichne 2 rechtwinklige Dreiecke aus Nr. 1 ab. Male die Hypotenuse rosa und die Katheten blau. Schreibe die Namen dazu."] }
-      ], done: "2 Dreiecke mit rosa Hypotenuse und blauen Katheten sind im Heft." }
+      { title: "Teil 2: Hypotenuse und Katheten", time: "12 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Suche den rechten Winkel. Die Seite gegenüber ist die Hypotenuse (rosa). Die zwei anderen sind die Katheten (blau)."] },
+        { bk: "n1b" }, { bk: "n2" }
+      ], done: "Dein Satz und 2 farbige Dreiecke sind im Heft." }
     ],
     m: [
-      { title: "Teil 1: Buch S. 50 Nr. 1", time: "10 Min.", cards: [
-        { c: "L", p: [["a) ", { b: 1 }], "Welche Dreiecke sind rechtwinklig? Prüfe mit dem Geodreieck und begründe."] },
-        { c: "B", p: [["b) ", { b: 1 }], "Wo liegt bei den rechtwinkligen Dreiecken die längste Seite? Schreibe einen Satz: ", ["Die längste Seite liegt …", { i: 1 }]] }
-      ], done: "Nr. 1 a und b stehen im Heft." },
-      { title: "Teil 2: Buch S. 50 Nr. 2 und 3", time: "15 Min.", cards: [
-        { c: "L", p: [["Nr. 2: ", { b: 1 }], "Zeige deinem Nachbarn bei den rechtwinkligen Dreiecken die Hypotenuse und die Katheten. Zeichne eins ab und beschrifte es."] },
-        { c: "B", p: [["Nr. 3: ", { b: 1 }], "Welche Bilder enthalten rechtwinklige Dreiecke? Finde 2 weitere Beispiele in deiner Umgebung."] }
-      ], done: "Ein beschriftetes Dreieck und Nr. 3 stehen im Heft." }
+      { title: "Teil 1: Buch S. 50 Nr. 1", time: "12 Min.", cards: [{ bk: "n1a" }, { bk: "n1b" }], done: "Nr. 1 a und b stehen im Heft." },
+      { title: "Teil 2: Buch S. 50 Nr. 2 und 3", time: "12 Min.", cards: [{ bk: "n2" }, { bk: "n3" }], done: "Nr. 2 und 3 stehen im Heft." }
     ],
     e: [
-      { title: "Teil 1: Buch S. 50 Nr. 1 bis 3", time: "12 Min.", cards: [
-        { c: "L", p: ["Bearbeite Nr. 1 a und b, Nr. 2 und Nr. 3 zügig. Begründe bei Nr. 1 mit dem Geodreieck."] }
-      ], done: "Nr. 1 bis 3 stehen im Heft." },
-      { title: "Teil 2: Buch S. 50 Nr. 4 und 5", time: "15 Min.", cards: [
-        { c: "L", p: [["Nr. 4: ", { b: 1 }], "Teile die Figuren in rechtwinklige Dreiecke auf. Zeichne sie ins Heft."] },
-        { c: "B", p: [["Nr. 5 a: ", { b: 1 }], "Suche in den Flaggen alle rechtwinkligen Dreiecke. Male bei einem die Hypotenuse rosa und die Katheten blau."] }
-      ], done: "Nr. 4 und Nr. 5 a stehen im Heft." }
+      { title: "Teil 1: Buch S. 50 Nr. 1 bis 3", time: "12 Min.", cards: [{ bk: "n1a" }, { bk: "n1b" }, { bk: "n3" }], done: "Nr. 1 und 3 stehen im Heft." },
+      { title: "Teil 2: Buch S. 50 Nr. 4 und 5", time: "15 Min.", cards: [{ bk: "n4" }, { bk: "n5" }], done: "Nr. 4 und 5 a stehen im Heft." }
     ]
   },
   tresor: {

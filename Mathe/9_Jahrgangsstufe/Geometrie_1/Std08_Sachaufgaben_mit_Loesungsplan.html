@@ -64,34 +64,28 @@ window.S = {
     ]}
   ],
   wahlText: { b: "Buch S. 55 Nr. 4 mit Lösungsplan", m: "Buch S. 55 Nr. 3, 4 und 5", e: "Buch S. 55 Nr. 5 bis 8" },
+  buch: {
+    n3: { s: "S. 55", nr: "Nr. 3", text: "Die Leiter ist 3 m lang und steht unten 1,5 m von der Garagenwand weg. Wie hoch reicht die Leiter?", lsg: ["Skizze: Leiter = Hypotenuse (3 m), Abstand = Kathete (1,5 m), Höhe h gesucht", "h² = 3² − 1,5² = 9 − 2,25 = 6,75", "h = √6,75 ≈ 2,60 m", "Die Leiter reicht etwa 2,60 m hoch."] },
+    n4: { s: "S. 55", nr: "Nr. 4", text: "Berechne die Länge der abgebrochenen Spitze des Baumes (Stamm 4,5 m, Abstand 6 m).", lsg: ["Die Spitze liegt schräg: Sie ist die Hypotenuse.", "x² = 4,5² + 6² = 20,25 + 36 = 56,25", "x = √56,25 = 7,5 m", "Die abgebrochene Spitze ist 7,5 m lang."] },
+    n5: { s: "S. 55", nr: "Nr. 5", text: "Ein Balken mit quadratischem Querschnitt (18 cm × 18 cm) wird aus einem Stamm gesägt. Ermittle den Durchmesser des Stammes.", lsg: ["Der Durchmesser ist die Diagonale des Quadrats.", "d² = 18² + 18² = 324 + 324 = 648", "d = √648 ≈ 25,46 cm", "Der Stamm hat einen Durchmesser von etwa 25,5 cm."] },
+    n6: { s: "S. 55", nr: "Nr. 6 a, b", text: "a) Wie hoch darf der Schrank (60 cm tief) höchstens sein? b) Passt die Holzplatte (2,50 m × 1,85 m) durch das Fenster (1,25 m × 1,35 m)?", lsg: ["a) Beim Aufstellen darf die Schrank-Diagonale höchstens 2,4 m sein.", "h² = 2,4² − 0,6² = 5,76 − 0,36 = 5,4 → h ≈ 2,32 m", "b) Fensterdiagonale² = 1,25² + 1,35² = 1,5625 + 1,8225 = 3,385 → ≈ 1,84 m", "Die Platte ist 1,85 m breit. Sie passt knapp nicht durch das Fenster."] },
+    n78: { s: "S. 55", nr: "Nr. 7 und 8", text: "7) Klappleiter 2 m lang, Standbreite 1,20 m: Wie hoch reicht sie? 8) Hypotenusenquadrat eines gleichschenklig-rechtwinkligen Dreiecks: 512 cm². Wie lang sind die Katheten?", lsg: ["7) halbe Standbreite: 0,6 m → h² = 2² − 0,6² = 4 − 0,36 = 3,64 → h ≈ 1,91 m", "8) a² + a² = 512 → a² = 256 → a = 16 cm. Beide Katheten sind 16 cm lang."] }
+  },
   tracks: {
     b: [
-      { title: "Teil 1: Der Baum (Nr. 4)", time: "12 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Schau dir das Musterbeispiel mit der Leiter noch einmal an (🗺️ → Wissen)."] },
-        { c: "L", p: [["Buch S. 55 Nr. 4: ", { b: 1 }], "Der Stamm steht 4,5 m senkrecht. Die Spitze liegt 6 m entfernt am Boden. Wie lang ist die abgebrochene Spitze?\n☐ Skizze ☐ Gegeben/gesucht ☐ Rechnen ☐ Antwortsatz"] },
-        { c: "Y", p: [["Tipp: ", { b: 1 }], "Die abgebrochene Spitze liegt schräg. Sie ist die Hypotenuse."] }
-      ], done: "Alle 4 Schritte sind im Heft abgehakt." },
-      { title: "Teil 2: Die Leiter (Nr. 3)", time: "12 Min.", cards: [
-        { c: "L", p: [["Buch S. 55 Nr. 3: ", { b: 1 }], "Schreibe das Musterbeispiel mit der Leiter ab: Skizze, Rechnung und Antwortsatz."] }
-      ], done: "Nr. 3 steht vollständig im Heft." }
+      { title: "Teil 1: Der Baum", time: "12 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Schau dir das Musterbeispiel mit der Leiter noch einmal an (🗺️ → Wissen). Hake ab: ☐ Skizze ☐ gegeben/gesucht ☐ Rechnen ☐ Antwortsatz"] },
+        { bk: "n4" }
+      ], done: "Alle 4 Schritte sind im Heft." },
+      { title: "Teil 2: Die Leiter", time: "12 Min.", cards: [{ bk: "n3" }], done: "Nr. 3 steht mit Antwortsatz im Heft." }
     ],
     m: [
-      { title: "Teil 1: Buch S. 55 Nr. 3 und 4", time: "12 Min.", cards: [
-        { c: "L", p: ["Löse beide Aufgaben mit dem Lösungsplan: Skizze, gegeben/gesucht, Rechnung, Antwortsatz. Runde auf zwei Stellen."] }
-      ], done: "Nr. 3 und 4 stehen mit Antwortsatz im Heft." },
-      { title: "Teil 2: Buch S. 55 Nr. 5", time: "12 Min.", cards: [
-        { c: "L", p: ["Der Balken ist 18 cm × 18 cm. Zeichne den Querschnitt: ein Quadrat im Kreis. Welche Strecke ist der Durchmesser?"] },
-        { c: "Y", p: [["Tipp: ", { b: 1 }], "Der Durchmesser ist die Diagonale des Quadrats."] }
-      ], done: "Nr. 5 steht mit Skizze und Antwortsatz im Heft." }
+      { title: "Teil 1: Buch S. 55 Nr. 3 und 4", time: "12 Min.", cards: [{ bk: "n3" }, { bk: "n4" }], done: "Nr. 3 und 4 stehen mit Antwortsatz im Heft." },
+      { title: "Teil 2: Buch S. 55 Nr. 5", time: "12 Min.", cards: [{ bk: "n5" }], done: "Nr. 5 steht mit Skizze und Antwortsatz im Heft." }
     ],
     e: [
-      { title: "Teil 1: Buch S. 55 Nr. 5 und 6", time: "15 Min.", cards: [
-        { c: "L", p: ["Löse Nr. 5 und Nr. 6 a, b mit Lösungsplan. Bei 6 b: Vergleiche die Diagonale des Fensters mit der Breite der Platte."] }
-      ], done: "Nr. 5 und 6 stehen mit Antwortsatz im Heft." },
-      { title: "Teil 2: Buch S. 55 Nr. 7 und 8", time: "12 Min.", cards: [
-        { c: "L", p: [["Nr. 7: ", { b: 1 }], "Die Standbreite verteilt sich auf beide Seiten der Klappleiter."] },
-        { c: "B", p: [["Nr. 8: ", { b: 1 }], "Gleichschenklig-rechtwinklig heißt: Beide Katheten sind gleich lang. Also a² + a² = 512 cm²."] }
-      ], done: "Nr. 7 und 8 stehen mit Antwortsatz im Heft." }
+      { title: "Teil 1: Buch S. 55 Nr. 5 und 6", time: "15 Min.", cards: [{ bk: "n5" }, { bk: "n6" }], done: "Nr. 5 und 6 stehen mit Antwortsatz im Heft." },
+      { title: "Teil 2: Buch S. 55 Nr. 7 und 8", time: "12 Min.", cards: [{ bk: "n78" }], done: "Nr. 7 und 8 stehen mit Antwortsatz im Heft." }
     ]
   },
   tresor: {

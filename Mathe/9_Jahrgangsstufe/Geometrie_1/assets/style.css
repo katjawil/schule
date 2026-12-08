@@ -136,3 +136,8 @@ details.sol summary{cursor:pointer;font-weight:700;min-height:32px}
 .kc.on{border-color:var(--ink);background:var(--Y);color:var(--cardink);font-weight:700}
 .kin{width:110px;min-height:46px;font:inherit;font-size:20px;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .ku{font-size:17px}.kf{font-size:15px;margin-top:4px;color:var(--mut)}
+.bk{background:var(--pane);border:2px solid var(--Bo);border-radius:16px;padding:14px 16px;margin:14px 0}
+.bkh{font-size:16px;color:var(--mut)}.bkh b{color:var(--ink);font-size:20px}.bkt{font-size:18px;margin:6px 0}.bkh2{font-size:15px;font-weight:700;color:var(--ink);background:var(--Y);color:var(--cardink);display:inline-block;border-radius:999px;padding:3px 12px}
+.bkl{margin-top:10px;border-top:2px dashed var(--line);padding-top:10px}.bklh{font-weight:800;margin-bottom:4px}
+.bkm{font-size:18px;font-variant-numeric:tabular-nums;padding:2px 0}
+.code{font-size:34px;font-weight:900;letter-spacing:.15em;background:#14143a;border:3px dashed var(--sand);border-radius:14px;padding:10px 18px;display:inline-block;color:var(--sand);margin:4px 0}

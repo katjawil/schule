@@ -70,34 +70,31 @@ window.S = {
     ]}
   ],
   wahlText: { b: "Buch S. 51 Nr. 2 Schritt für Schritt", m: "Buch S. 51 Nr. 1, 2 und 3 a, b", e: "Buch S. 51 Nr. 2, 3, 4 und 5" },
+  buch: {
+    n1: { s: "S. 51", nr: "Nr. 1", text: "Bringe Kevins Videobilder A bis E in die richtige Reihenfolge. Beschreibe jeden Schritt in einem Satz." },
+    n2: { s: "S. 51", nr: "Nr. 2", text: "Zeichne das Dreieck aus dem Merkkasten (a = 3 cm, c = 4 cm, β = 90°). Zeichne es dann mit doppelt so langen Seiten. Miss jeweils b.", lsg: ["a = 3 cm, c = 4 cm, β = 90° → b = 5 cm", "a = 6 cm, c = 8 cm, β = 90° → b = 10 cm", "Weicht dein Messwert um 1 mm ab, ist er auch richtig."] },
+    n3: { s: "S. 51", nr: "Nr. 3", text: "Die Planfigur ist gegeben (Einheit cm). Zeichne die rechtwinkligen Dreiecke. Miss zur Kontrolle die gestrichelte Seite.", lsg: ["Kontrolle (± 1 mm): a) ≈ 3,6 cm · b) ≈ 7,8 cm · c) ≈ 5,7 cm · d) ≈ 8,9 cm", "Achte darauf: Der rechte Winkel liegt zwischen den zwei gegebenen Seiten."] },
+    n4: { s: "S. 51", nr: "Nr. 4", text: "Erstelle zuerst eine Planfigur. Zeichne dann das Dreieck und miss die dritte Seite.", lsg: ["a) β = 90° bei B: b ≈ 4,9 cm", "b) α = 90° bei A: a ≈ 6,4 cm", "c) β = 90° bei B: b ≈ 8,9 cm", "d) γ = 90° bei C: c ≈ 9,7 cm", "Messwerte: ± 1 mm ist richtig."] },
+    n5: { s: "S. 51", nr: "Nr. 5", text: "Zeichne die Punkte ins Koordinatensystem (Einheit cm) und ergänze zum rechtwinkligen Dreieck. Notiere die Koordinaten des dritten Punktes.", lsg: ["a) C(4|4) – oder unterhalb: C(4|−2)", "b) A(2|7) – oder A(2|−3)", "c) C ≈ (8|−1) – oder C ≈ (0|3)", "d) C(−0,5|5,5) – oder C(−6,5|−2,5)"] }
+  },
   tracks: {
     b: [
       { title: "Teil 1: Zeichnen wie im Beispiel", time: "12 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Schau dir die 3 Schritte noch einmal an (🗺️ Plan → Wissen)."] },
-        { c: "L", p: [["Buch S. 51 Nr. 2: ", { b: 1 }], "Zeichne das Dreieck mit a = 3 cm, c = 4 cm, β = 90°. Hake jeden Schritt ab: ☐ 1 ☐ 2 ☐ 3.\nMiss danach b."] }
-      ], done: "Das Dreieck ist im Heft. b ist gemessen." },
-      { title: "Teil 2: Doppelt so groß", time: "12 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Doppelt so lang heißt: mal 2. Aus 3 cm werden 6 cm."] },
-        { c: "L", p: ["Zeichne das Dreieck noch einmal mit ", ["a = 6 cm und c = 8 cm", { b: 1 }], ", β = 90°. Miss b."] }
-      ], done: "Das große Dreieck ist im Heft. b ist gemessen." }
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Schau dir die 3 Schritte noch einmal an (🗺️ Plan → Wissen). Hake im Heft jeden Schritt ab: ☐ 1 ☐ 2 ☐ 3"] },
+        { bk: "n2" }
+      ], done: "Beide Dreiecke sind im Heft, b ist gemessen." },
+      { title: "Teil 2: Nach Planfigur zeichnen", time: "12 Min.", cards: [
+        { c: "P", p: [["👀 Tipp: ", { b: 1 }], "Fang mit einer gegebenen Seite an. Lege am Ende den rechten Winkel an."] },
+        { bk: "n3" }
+      ], done: "Mindestens a) und b) sind gezeichnet." }
     ],
     m: [
-      { title: "Teil 1: Buch S. 51 Nr. 1 und 2", time: "12 Min.", cards: [
-        { c: "L", p: [["Nr. 1: ", { b: 1 }], "Bringe Kevins Videobilder in die richtige Reihenfolge. Beschreibe jeden Schritt in einem Satz."] },
-        { c: "B", p: [["Nr. 2: ", { b: 1 }], "Zeichne das Dreieck aus dem Merkkasten. Zeichne es dann mit doppelt so langen Seiten. Miss jeweils b."] }
-      ], done: "Nr. 1 und zwei Dreiecke mit gemessenem b sind im Heft." },
-      { title: "Teil 2: Buch S. 51 Nr. 3 a, b", time: "15 Min.", cards: [
-        { c: "L", p: ["Die Planfigur ist gegeben (Einheit cm). Zeichne die rechtwinkligen Dreiecke a) und b)."] }
-      ], done: "Die Dreiecke a) und b) sind sauber gezeichnet." }
+      { title: "Teil 1: Buch S. 51 Nr. 1 und 2", time: "12 Min.", cards: [{ bk: "n1" }, { bk: "n2" }], done: "Nr. 1 und Nr. 2 sind im Heft." },
+      { title: "Teil 2: Buch S. 51 Nr. 3", time: "15 Min.", cards: [{ bk: "n3" }], done: "Nr. 3 a) bis d) sind gezeichnet." }
     ],
     e: [
-      { title: "Teil 1: Buch S. 51 Nr. 2 und 3", time: "12 Min.", cards: [
-        { c: "L", p: ["Zeichne Nr. 2 (beide Größen) und Nr. 3 a) bis d)."] }
-      ], done: "Nr. 2 und Nr. 3 sind im Heft." },
-      { title: "Teil 2: Buch S. 51 Nr. 4 und 5", time: "15 Min.", cards: [
-        { c: "L", p: [["Nr. 4: ", { b: 1 }], "Erstelle zuerst eine Planfigur. Zeichne dann. Achte darauf, wo der rechte Winkel liegt."] },
-        { c: "B", p: [["Nr. 5: ", { b: 1 }], "Zeichne ins Koordinatensystem (Einheit cm). Notiere die Koordinaten des dritten Punktes."] }
-      ], done: "Nr. 4 und mindestens zwei Teile von Nr. 5 sind im Heft." }
+      { title: "Teil 1: Buch S. 51 Nr. 3 und 4", time: "15 Min.", cards: [{ bk: "n3" }, { bk: "n4" }], done: "Nr. 3 und 4 sind gezeichnet." },
+      { title: "Teil 2: Buch S. 51 Nr. 5", time: "12 Min.", cards: [{ bk: "n5" }], done: "Nr. 5 ist gezeichnet, die Koordinaten stehen im Heft." }
     ]
   },
   tresor: {

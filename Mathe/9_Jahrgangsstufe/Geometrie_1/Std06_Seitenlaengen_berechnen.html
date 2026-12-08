@@ -69,32 +69,29 @@ window.S = {
   ],
   trainer: { type: "seiten", ziel: 5, info: ["Löse 5 Aufgaben richtig. Schreibe jede Aufgabe mit allen Zeilen ins Heft: Formel, einsetzen, quadrieren, Wurzel. Danach kommen die Buchaufgaben."] },
   wahlText: { b: "Buch S. 53 Nr. 3 a und c (Hypotenuse)", m: "Buch S. 53 Nr. 3 a–d", e: "Buch S. 53 Nr. 3 a–f" },
+  buch: {
+    a: { s: "S. 53", nr: "Nr. 3 a", text: "a = 9 cm, b = 12 cm. Berechne c.", lsg: ["c² = a² + b²", "c² = 9² + 12² = 81 + 144", "c² = 225", "c = √225 = 15 cm"] },
+    b: { s: "S. 53", nr: "Nr. 3 b", text: "b = 18 dm, c = 30 dm. Berechne a.", lsg: ["a² = c² − b²", "a² = 30² − 18² = 900 − 324", "a² = 576", "a = √576 = 24 dm"] },
+    c: { s: "S. 53", nr: "Nr. 3 c", text: "a = 12 cm, b = 16 cm. Berechne c.", lsg: ["c² = 12² + 16² = 144 + 256", "c² = 400", "c = √400 = 20 cm"] },
+    d: { s: "S. 53", nr: "Nr. 3 d", text: "b = 12 cm, c = 13 cm. Berechne a.", lsg: ["a² = 13² − 12² = 169 − 144", "a² = 25", "a = √25 = 5 cm"] },
+    e: { s: "S. 53", nr: "Nr. 3 e", text: "a = 12 m, c = 15 m. Berechne b.", lsg: ["b² = 15² − 12² = 225 − 144", "b² = 81", "b = √81 = 9 m"] },
+    f: { s: "S. 53", nr: "Nr. 3 f", text: "a = 24 cm, c = 26 cm. Berechne b. Mache eine Probe.", lsg: ["b² = 26² − 24² = 676 − 576", "b² = 100", "b = √100 = 10 cm", "Probe: 24² + 10² = 576 + 100 = 676 = 26² ✔"] }
+  },
   tracks: {
     b: [
       { title: "Teil 1: Hypotenuse mit Lückenplan", time: "12 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a = 6 cm, b = 8 cm → c² = 36 + 64 = 100 → c = √100 = 10 cm"] },
-        { c: "L", p: [["Buch S. 53 Nr. 3 a: ", { b: 1 }], "a = 9 cm, b = 12 cm. Schreibe den Plan ab und fülle die Lücken:\nc² = a² + b²\nc² = 9² + 12²\nc² = … + …\nc² = …\nc = √…\nc = … cm"] }
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "c² = 6² + 8² = 36 + 64 = 100 → c = √100 = 10 cm"] },
+        { bk: "a" }
       ], done: "Nr. 3 a ist mit allen Zeilen im Heft." },
-      { title: "Teil 2: Noch eine Hypotenuse", time: "12 Min.", cards: [
-        { c: "L", p: [["Buch S. 53 Nr. 3 c: ", { b: 1 }], "a = 12 cm, b = 16 cm. Rechne genauso wie bei a)."] }
-      ], done: "Nr. 3 c ist mit allen Zeilen im Heft." }
+      { title: "Teil 2: Noch eine Hypotenuse", time: "12 Min.", cards: [{ bk: "c" }], done: "Nr. 3 c ist mit allen Zeilen im Heft." }
     ],
     m: [
-      { title: "Teil 1: Hypotenuse berechnen", time: "12 Min.", cards: [
-        { c: "L", p: [["Buch S. 53 Nr. 3 a und c: ", { b: 1 }], "Erkläre zuerst in einem Satz, wie im Merkkasten c berechnet wird. Rechne dann a) und c) wie im Beispiel."] }
-      ], done: "Dein Satz und a), c) stehen im Heft." },
-      { title: "Teil 2: Kathete berechnen", time: "12 Min.", cards: [
-        { c: "L", p: [["Buch S. 53 Nr. 3 b und d: ", { b: 1 }], "Jetzt fehlt eine Kathete. Rechne mit minus. ", ["Achtung bei b):", { b: 1 }], " Hier fehlt a."] }
-      ], done: "b) und d) stehen mit Rechnung im Heft." }
+      { title: "Teil 1: Hypotenuse berechnen", time: "12 Min.", cards: [{ bk: "a" }, { bk: "c" }], done: "a) und c) stehen im Heft." },
+      { title: "Teil 2: Kathete berechnen", time: "12 Min.", cards: [{ bk: "b" }, { bk: "d" }], done: "b) und d) stehen im Heft." }
     ],
     e: [
-      { title: "Teil 1: Buch S. 53 Nr. 3 a–d", time: "12 Min.", cards: [
-        { c: "L", p: ["Erkläre, wie im Merkkasten die fehlende Seite berechnet wird. Rechne a) bis d)."] }
-      ], done: "Erklärung und a) bis d) stehen im Heft." },
-      { title: "Teil 2: Buch S. 53 Nr. 3 e, f", time: "10 Min.", cards: [
-        { c: "L", p: ["Rechne e) und f). Mache zu f) eine Probe: Setze alle drei Seiten in a² + b² = c² ein."] },
-        { c: "Y", p: [["⭐ Profi: ", { b: 1 }], "Die Hypotenuse ist 13 cm, eine Kathete 5 cm. Wie lang ist die andere Kathete?"] }
-      ], done: "e), f) und die Probe stehen im Heft." }
+      { title: "Teil 1: Buch S. 53 Nr. 3 a–d", time: "12 Min.", cards: [{ bk: "a" }, { bk: "b" }, { bk: "c" }, { bk: "d" }], done: "a) bis d) stehen im Heft." },
+      { title: "Teil 2: Buch S. 53 Nr. 3 e, f", time: "10 Min.", cards: [{ bk: "e" }, { bk: "f" }], done: "e), f) und die Probe stehen im Heft." }
     ]
   },
   tresor: {

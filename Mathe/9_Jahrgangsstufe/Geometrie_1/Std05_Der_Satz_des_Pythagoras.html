@@ -89,32 +89,31 @@ window.S = {
   ],
   trainer: { type: "flaechen", ziel: 5, info: ["Löse 5 Aufgaben richtig. Schreibe jede Aufgabe mit Rechnung ins Heft, zum Beispiel: ", ["c² = 25 + 36 = 61 cm²", { i: 1 }], ". Danach kommen die Buchaufgaben."] },
   wahlText: { b: "Buch S. 53 Nr. 1 und Nr. 2 a–c", m: "Buch S. 53 Nr. 1 und Nr. 2 a–d", e: "Buch S. 53 Nr. 2 und S. 54 Nr. 1" },
+  buch: {
+    n1: { s: "S. 53", nr: "Nr. 1", text: "Bei welchem Dreieck A bis D müsste a² + b² = c² gelten? Vermute zuerst. Prüfe dann durch Auszählen der Kästchen.", lsg: ["a² + b² = c² gilt nur bei dem Dreieck mit dem rechten Winkel (kleines Quadrat mit Punkt).", "Dort sind die Kästchen der zwei kleinen Quadrate zusammen genauso viele wie im großen Quadrat."] },
+    n2abc: { s: "S. 53", nr: "Nr. 2 a, b, c", text: "Berechne den Flächeninhalt des fehlenden Quadrats.", lsg: ["a) c² = 25 cm² + 36 cm² = 61 cm²", "b) a² = 117 cm² − 36 cm² = 81 cm²", "c) b² = 113 cm² − 49 cm² = 64 cm²"] },
+    n2d: { s: "S. 53", nr: "Nr. 2 d", text: "Berechne den Flächeninhalt des fehlenden Quadrats.", lsg: ["d) a² = 157 cm² − 36 cm² = 121 cm²"] },
+    n2efg: { s: "S. 53", nr: "Nr. 2 e, f, g", text: "Berechne die fehlenden Quadrate. Achte bei g) auf die Einheiten.", lsg: ["e) c² = 16 dm² + 2,25 dm² = 18,25 dm²", "f) b² = 1,57 m² − 1,21 m² = 0,36 m²", "g) 2,25 m² = 225 dm² → a² = 225 dm² − 169 dm² = 56 dm² = 0,56 m²"] },
+    s54: { s: "S. 54", nr: "Nr. 1", text: "Beweis über Auszählen von Kästchen: Erkläre in 3 Sätzen, warum das Bild den Satz des Pythagoras zeigt.", lsg: ["Das Kathetenquadrat an a hat 16 Kästchen, das an b hat 9 Kästchen.", "Zusammen sind das 25 Kästchen.", "Genau 25 Kästchen passen in das Hypotenusenquadrat. Also a² + b² = c²."] }
+  },
   tracks: {
     b: [
       { title: "Teil 1: Kästchen zählen", time: "10 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Im Bild im Wissen hat a² 16 Kästchen und b² 9 Kästchen. Zusammen: 16 + 9 = 25. Das große Quadrat hat auch 25."] },
-        { c: "L", p: [["Buch S. 53 Nr. 1: ", { b: 1 }], "Zähle bei jedem Bild A bis D die Kästchen der zwei kleinen Quadrate und des großen Quadrats. Schreibe auf: ", ["A: … + … = …?", { i: 1 }]] }
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Im Bild im Wissen: 16 + 9 = 25 Kästchen."] },
+        { bk: "n1" }
       ], done: "Zu A bis D stehen die Kästchenzahlen im Heft." },
       { title: "Teil 2: Das fehlende Quadrat", time: "15 Min.", cards: [
         { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a² = 9 cm², b² = 16 cm². c² fehlt → c² = 9 + 16 = 25 cm²."] },
-        { c: "L", p: [["Buch S. 53 Nr. 2 a, b, c: ", { b: 1 }], "Übertrage die Spalten ins Heft. Fehlt c²? Rechne plus. Fehlt a² oder b²? Rechne c² minus."] }
+        { bk: "n2abc" }
       ], done: "a), b) und c) sind gerechnet." }
     ],
     m: [
-      { title: "Teil 1: Buch S. 53 Nr. 1", time: "10 Min.", cards: [
-        { c: "L", p: ["Bei welchem Dreieck müsste a² + b² = c² gelten? Vermute zuerst. Prüfe dann durch Auszählen der Kästchen."] }
-      ], done: "Vermutung und Prüfung stehen im Heft." },
-      { title: "Teil 2: Buch S. 53 Nr. 2 a–d", time: "15 Min.", cards: [
-        { c: "L", p: ["Berechne den Flächeninhalt des dritten Quadrats. Schreibe jedes Mal die Rechnung auf, zum Beispiel: ", ["c² = 25 cm² + 36 cm² = …", { i: 1 }]] }
-      ], done: "a) bis d) sind mit Rechnung im Heft." }
+      { title: "Teil 1: Buch S. 53 Nr. 1", time: "10 Min.", cards: [{ bk: "n1" }], done: "Vermutung und Prüfung stehen im Heft." },
+      { title: "Teil 2: Buch S. 53 Nr. 2 a–d", time: "15 Min.", cards: [{ bk: "n2abc" }, { bk: "n2d" }], done: "a) bis d) sind mit Rechnung im Heft." }
     ],
     e: [
-      { title: "Teil 1: Buch S. 53 Nr. 2 a–g", time: "15 Min.", cards: [
-        { c: "L", p: ["Berechne alle fehlenden Quadrate. ", ["Achtung bei g):", { b: 1 }], " Die Einheiten sind verschieden. Rechne zuerst um (1 m² = 100 dm²)."] }
-      ], done: "a) bis g) sind mit Rechnung im Heft." },
-      { title: "Teil 2: Buch S. 54 Nr. 1", time: "10 Min.", cards: [
-        { c: "L", p: ["Beweis über Auszählen von Kästchen: Erkläre in 3 Sätzen, warum das Bild den Satz des Pythagoras zeigt."] }
-      ], done: "Deine Erklärung steht im Heft." }
+      { title: "Teil 1: Buch S. 53 Nr. 2", time: "15 Min.", cards: [{ bk: "n2abc" }, { bk: "n2d" }, { bk: "n2efg" }], done: "a) bis g) sind mit Rechnung im Heft." },
+      { title: "Teil 2: Buch S. 54 Nr. 1", time: "10 Min.", cards: [{ bk: "s54" }], done: "Deine Erklärung steht im Heft." }
     ]
   },
   tresor: {

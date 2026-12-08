@@ -38,7 +38,7 @@ a.ks:hover{outline:3px solid var(--ink);outline-offset:2px}
 <div class="box"><h3>So geht's</h3>
 <p>👉 Tippe auf die Kammer, die heute dran ist.</p>
 <p>✏️ Du rechnest und zeichnest alles in dein Heft.</p>
-<p>🔐 Am Ende jeder Kammer öffnest du einen Tresor und bekommst ein Siegel. Dann geht die nächste Kammer auf.</p>
+<p>🔐 Am Ende jeder Kammer öffnest du einen Tresor. Dort bekommst du den <b>Türcode</b> für die nächste Kammer. Schreibe ihn in dein Heft!</p>
 <p>🦁 Tapfere · 🧱 Basis · 🚀 Experten: Du wählst deinen Lernweg selbst.</p></div>
 <div class="box"><h3>Deine Siegel</h3><p style="font-size:15px;color:var(--mut)">Alle Siegel öffnen am Ende die Grabkammer.</p><div class="seals" id="seals"></div></div>
 </div>
@@ -46,7 +46,7 @@ a.ks:hover{outline:3px solid var(--ink);outline-offset:2px}
 <div id="list"></div>
 
 <div class="ki">ℹ️ Die Inhalte dieser Seite wurden mit KI erstellt und von zwei unabhängigen KI-Systemen gegengeprüft. Wenn dir trotzdem etwas komisch vorkommt, sprich mich an. Gemeinsam finden wir es heraus.</div>
-<details class="sol" style="margin-top:14px"><summary>🔑 Für die Lehrkraft</summary><p style="font-size:15px">Mit dem Lehrer-Schlüssel öffnest du auf diesem Gerät alle Kammern. Eine Kammer öffnet sich sonst erst, wenn der Tresor der vorherigen Kammer geöffnet ist.</p><div class="vrow"><label for="lk">Lehrer-Schlüssel</label><input id="lk" autocomplete="off"></div><button class="vbtn" id="lkok">Alle Kammern öffnen</button> <button class="vbtn" id="lkoff" style="background:var(--pane);color:var(--ink)">Sperre wieder einschalten</button></details>
+<details class="sol" style="margin-top:14px"><summary>🔑 Für die Lehrkraft</summary><p style="font-size:15px">Mit dem Lehrer-Schlüssel öffnest du alle Kammern. Speichert das Gerät nichts, gib den Schlüssel einfach an der Tür der Kammer ein.</p><div class="vrow"><label for="lk">Lehrer-Schlüssel</label><input id="lk" autocomplete="off"></div><button class="vbtn" id="lkok">Alle Kammern öffnen</button> <button class="vbtn" id="lkoff" style="background:var(--pane);color:var(--ink)">Sperre wieder einschalten</button></details>
 </main>
 <script>
 {
@@ -69,10 +69,10 @@ let nextUp = null;
 document.getElementById("list").innerHTML = K.map(([e, t, s, c, rows]) => `<h2 class="kap">${e} ${esc(t)} <small>${esc(s)}</small></h2>` + rows.map(([n, a, b, href]) => {
   const st = state(n), done = seals[id(n)], begun = st && st.at, open = href && isOpen(n);
   if (open && !done && nextUp === null) nextUp = n;
-  const tag = !href ? `<span class="ok" style="opacity:.7">kommt bald</span>` : done ? `<span class="ok">✔ geschafft</span>` : !open ? `<span class="ok">🔒</span>` : `<span class="ok">${begun ? "▶ weiter" : "Start ▶"}</span>`;
+  const tag = !href ? `<span class="ok" style="opacity:.7">kommt bald</span>` : done ? `<span class="ok">✔ geschafft</span>` : !open ? `<span class="ok">🔒 Türcode</span>` : `<span class="ok">${begun ? "▶ weiter" : "Start ▶"}</span>`;
   const inner = `<span class="no">${n}</span><span class="tx"><b>${esc(a)}</b><small>${esc(b)}${n <= 2 ? " · im Unterricht besprochen" : ""}</small></span>${tag}`;
   const sty = `--c:var(--${c});--o:var(--${c}o)`;
-  return open ? `<a class="ks${done ? " done" : ""}" href="${href}" style="${sty}">${inner}</a>` : `<div class="ks ${href ? "lock" : "soon"}" style="${sty}">${inner}</div>`;
+  return href ? `<a class="ks${done ? " done" : ""}" href="${href}" style="${sty}">${inner}</a>` : `<div class="ks soon" style="${sty}">${inner}</div>`;
 }).join("")).join("");
 const all = K.flatMap(k => k[4]).filter(r => r[4]);
 document.getElementById("seals").innerHTML = all.map(r => `<span class="sl${seals[id(r[0])] ? " on" : ""}" title="Kammer ${r[0]}">${r[4]}</span>`).join("") + Array.from({ length: 16 - all.length }, () => `<span class="sl">?</span>`).join("");

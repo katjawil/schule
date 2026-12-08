@@ -69,32 +69,31 @@ window.S = {
     ]}
   ],
   wahlText: { b: "Buch S. 55 Nr. 1 (entscheiden) und Nr. 2 a", m: "Buch S. 55 Nr. 1 und Nr. 2 a–c", e: "Buch S. 55 Nr. 1 und Nr. 2 d–g" },
+  buch: {
+    n1e: { s: "S. 55", nr: "Nr. 1 (entscheiden)", text: "Schau dir die Dreiecke A bis E an. Bei welchen kannst du die fehlende Seite mit dem Satz des Pythagoras berechnen? Schreibe: A: geht / geht nicht.", lsg: ["A, B, D und E: geht (es gibt einen rechten Winkel; bei E zwei rechtwinklige Dreiecke).", "C: geht nicht – kein rechter Winkel."] },
+    n1: { s: "S. 55", nr: "Nr. 1", text: "Welche fehlenden Seiten kannst du mit dem Satz des Pythagoras berechnen? Berechne, wo möglich. Runde auf zwei Stellen.", lsg: ["A: x² = 2² + 11² = 125 → x ≈ 11,18 m", "B: x² = 16² − 9,4² = 256 − 88,36 = 167,64 → x ≈ 12,95 cm", "C: geht nicht – kein rechter Winkel", "D: 4 dm = 40 cm → x² = 85² + 40² = 8 825 → x ≈ 93,94 cm", "E: halbe Grundseite² = 30² − 22² = 416 → ≈ 20,40 m, ganze Grundseite ≈ 40,79 m"] },
+    n2a: { s: "S. 55", nr: "Nr. 2 a", text: "a = 77 cm, b = 36 cm. Berechne die Diagonale e.", lsg: ["e² = 77² + 36² = 5 929 + 1 296", "e² = 7 225", "e = √7 225 = 85 cm"] },
+    n2bc: { s: "S. 55", nr: "Nr. 2 b, c", text: "Berechne die fehlende Seite a.", lsg: ["b) a² = 117² − 108² = 13 689 − 11 664 = 2 025 → a = 45 cm", "c) a² = 145² − 144² = 21 025 − 20 736 = 289 → a = 17 cm"] },
+    n2dg: { s: "S. 55", nr: "Nr. 2 d bis g", text: "Berechne die fehlenden Werte. Rechne bei f) und g) zuerst in cm um.", lsg: ["d) b² = 408² − 192² = 166 464 − 36 864 = 129 600 → b = 360 mm", "e) b² = 9,7² − 6,5² = 94,09 − 42,25 = 51,84 → b = 7,2 m", "f) 4,5 dm = 45 cm → e² = 45² + 28² = 2 025 + 784 = 2 809 → e = 53 cm", "g) 0,11 m = 11 cm → b² = 61² − 11² = 3 721 − 121 = 3 600 → b = 60 cm"] }
+  },
   tracks: {
     b: [
       { title: "Teil 1: Geht Pythagoras?", time: "10 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Hat das Dreieck einen rechten Winkel (kleines Quadrat mit Punkt)? Ja → Pythagoras geht. Nein → Pythagoras geht nicht."] },
-        { c: "L", p: [["Buch S. 55 Nr. 1: ", { b: 1 }], "Schau dir die Dreiecke A bis E an. Schreibe nur auf: ", ["A: geht / geht nicht", { i: 1 }], ". Du musst nicht rechnen."] }
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Rechter Winkel da (kleines Quadrat mit Punkt)? → geht. Kein rechter Winkel → geht nicht."] },
+        { bk: "n1e" }
       ], done: "Zu A bis E steht geht oder geht nicht im Heft." },
       { title: "Teil 2: Die Diagonale berechnen", time: "15 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a = 6 cm, b = 8 cm → e² = 36 + 64 = 100 → e = √100 = 10 cm"] },
-        { c: "L", p: [["Buch S. 55 Nr. 2 a: ", { b: 1 }], "a = 77 cm, b = 36 cm. Fülle den Plan aus:\ne² = a² + b²\ne² = 77² + 36²\ne² = … + …\ne² = …\ne = √…\ne = … cm"] }
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a = 6 cm, b = 8 cm → e² = 36 + 64 = 100 → e = 10 cm"] },
+        { bk: "n2a" }
       ], done: "Nr. 2 a ist mit allen Zeilen im Heft." }
     ],
     m: [
-      { title: "Teil 1: Buch S. 55 Nr. 1", time: "12 Min.", cards: [
-        { c: "L", p: ["Welche fehlenden Seiten kannst du mit dem Satz des Pythagoras berechnen, welche nicht? Begründe. Berechne zwei Seiten. Runde auf zwei Stellen nach dem Komma."] }
-      ], done: "Zu A bis E steht eine Begründung, zwei Seiten sind berechnet." },
-      { title: "Teil 2: Buch S. 55 Nr. 2 a–c", time: "12 Min.", cards: [
-        { c: "L", p: ["Berechne die fehlenden Werte des Rechtecks. ", ["Achtung bei b) und c):", { b: 1 }], " Hier fehlt eine Seite, nicht die Diagonale. Rechne mit minus."] }
-      ], done: "a) bis c) stehen mit Rechnung im Heft." }
+      { title: "Teil 1: Buch S. 55 Nr. 1", time: "12 Min.", cards: [{ bk: "n1" }], done: "Nr. 1 steht im Heft." },
+      { title: "Teil 2: Buch S. 55 Nr. 2 a–c", time: "12 Min.", cards: [{ bk: "n2a" }, { bk: "n2bc" }], done: "a) bis c) stehen mit Rechnung im Heft." }
     ],
     e: [
-      { title: "Teil 1: Buch S. 55 Nr. 1", time: "10 Min.", cards: [
-        { c: "L", p: ["Entscheide und begründe. Berechne alle möglichen Seiten. Runde auf zwei Stellen. Achte bei D auf die Einheiten."] }
-      ], done: "Nr. 1 ist vollständig im Heft." },
-      { title: "Teil 2: Buch S. 55 Nr. 2 d–g", time: "15 Min.", cards: [
-        { c: "L", p: ["Berechne d) bis g). ", ["Achtung bei f) und g):", { b: 1 }], " Rechne zuerst alles in cm um."] }
-      ], done: "d) bis g) stehen mit Rechnung im Heft." }
+      { title: "Teil 1: Buch S. 55 Nr. 1", time: "10 Min.", cards: [{ bk: "n1" }], done: "Nr. 1 steht vollständig im Heft." },
+      { title: "Teil 2: Buch S. 55 Nr. 2 d–g", time: "15 Min.", cards: [{ bk: "n2dg" }], done: "d) bis g) stehen mit Rechnung im Heft." }
     ]
   },
   tresor: {
