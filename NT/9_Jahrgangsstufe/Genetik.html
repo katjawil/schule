@@ -2539,6 +2539,30 @@ LESSONS.forEach(function(L){["A","B","C"].forEach(function(p){(L.quiz[p]||[]).fo
 function fx(s){RP.forEach(function(r){s=s.replace(r[0],r[1]);});return s;}
 function walk(o){if(typeof o==="string")return fx(o);if(Array.isArray(o)){for(var i=0;i<o.length;i++)o[i]=walk(o[i]);return o;}if(o&&typeof o==="object"){for(var k in o)o[k]=walk(o[k]);}return o;}
 LESSONS.forEach(function(L){["title","q","start","goals","know","mission","proof","help","book"].forEach(function(f){L[f]=walk(L[f]);});});})();
+/* GEN LAB: Satzbausteine für Lernweg B, DaZ-Ergänzungen A, dritte Hilfestufe, klarere Aufträge */
+(function(){if(LAB!==2)return;function F(k){for(var i=0;i<LESSONS.length;i++){if(String(LESSONS[i].key||LESSONS[i].oldn)===String(k))return LESSONS[i];}}
+var PB={vorwissen:["Ein Gen ist …","Körperzellen haben …, Keimzellen haben …","Eine Mutation wird nur vererbt, wenn …","Für die Züchtung braucht man …, weil …"],
+7:["Bei der Auslesezüchtung wählt der Züchter …","Das wiederholt man über …","Neue erbliche Merkmale entstehen durch …","Eine Pflanze, die nur wegen Dünger groß ist, …"],
+gentechnik:["Gentechnik bedeutet: …","Ein transgenes Lebewesen enthält …","Ein Gentransfer gelingt, weil …","Ein Risiko der Gentechnik ist …"],
+forschen:["Wenn man gleich viel Rot und Weiß mischt, dann …","Wenn man mehr Rot nimmt, dann …","Die Nachkommen einer roten und einer weißen Wunderblume blühen …, weil …"],
+8:["Ein Zuchtziel bei Pflanzen ist …","Ein Zuchtziel bei Tieren ist …","Qualzucht bedeutet: …","Leistung und Tierwohl können sich widersprechen, weil …"],
+6:["Der Genotyp ist …","Der Phänotyp ist …","Der Phänotyp entsteht aus …","… wird nicht vererbt, weil …"],
+9:["Insulin ist ein …, das …","Zuerst wird das Gen …, dann …","Man nutzt Bakterien, weil …","Der Unterschied zur Züchtung ist: …"],
+10:["Ein Argument für Genfood ist …","Ein Argument gegen Genfood ist …","Auf der Packung muss stehen: …","Ich bin für/gegen Genfood, weil … Allerdings …"],
+beratung:["Eine genetische Beratung hilft, …","Die Beratung ist freiwillig. Das bedeutet: …","Eine Grenze der Beratung ist …","Die Entscheidung trifft …"],
+11:["Bei der Fruchtwasseruntersuchung …","Bei der PID …","Ein Unterschied ist: …","Eine Grenze beider Verfahren ist …"],
+12:["Fakt ist: …","Betroffen ist der Wert …","Dafür spricht …, dagegen spricht …","Ich finde …, weil … Allerdings …"],
+projectlab:["Mein Thema ist …","Mein Produkt ist ein …, weil …","Die wichtigsten Fachbegriffe sind …","Meine Frage an die Besucher: …"],
+13:["Mein Thema heißt …","Ein Beispiel dafür ist …","Eine offene Frage ist …","Gut gefallen hat mir … Mein Tipp: …"]};
+for(var k in PB){var L=F(k);if(L&&!L.know.B.some(function(b){return b.t==="phrases";}))L.know.B.push({t:"phrases",h:"Satzbausteine für deine Mission",items:PB[k]});}
+var v=F("vorwissen");if(v&&!v.know.A.some(function(b){return b.t==="phrases";}))v.know.A.push({t:"phrases",items:["Ein Gen ist …","Eine Körperzelle hat …","Ein Kind bekommt Gene von …"]});
+var f=F("forschen");if(f)f.know.A.unshift({t:"vocab",items:[["Blüte","🌺"],["Farbe","🎨"],["mischen","🥣"],["Regel","📏"]]});
+var q=F(14);if(q){q.know.A.unshift({t:"vocab",items:[["Züchtung","🌾"],["Gentechnik","🧪"],["Mutation","🧬"],["Phänotyp","👀"]]});q.know.A.push({t:"phrases",items:["Züchtung bedeutet …","Gentechnik bedeutet …","Der Phänotyp ist …"]});}
+LESSONS.forEach(function(L){["A","B","C"].forEach(function(p){var h=L.help[p];if(h&&h.length<3)h.push(p==="A"?"Noch unklar? Lies im Science Book (Schritt 08) den Merksatz. Dann frag deinen Lernbegleiter.":"Noch unklar? Lies den Merkeintrag dieser Mission (Schritt 08 „Sichern“) und vergleiche mit deiner Antwort. Hilft das nicht, frag erst einen Mitschüler, dann deinen Lernbegleiter.");});});
+var w=F(7);if(w){w.mission.B.forEach(function(m){if(m.h==="Gemüse-Detektive"){m.s=["Wähle 3 Gemüse von dieser Seite: Brokkoli, Weißkohl, Kohlrabi, Rosenkohl oder Tomate.","Zeichne jedes Gemüse und daneben seine Wildform (Wildkohl bzw. wilde Tomate).","Schreibe zu jedem Gemüse: Welcher Teil wurde durch Züchtung größer? Nutze die Karten oben."].concat(m.s.filter(function(x){return /Denkauftrag/.test(x);}));m.d="Du hast 3 Zeichnungen mit je einem erklärenden Satz.";}});}
+var vw=F("vorwissen");if(vw)vw.mission.C.forEach(function(m){m.s=m.s.map(function(x){return x.replace("Erstelle eine Concept-Map mit mindestens 12 Begriffen aus ZELL LAB.","Zeichne eine Concept-Map (Begriffsnetz) mit mindestens 12 Begriffen aus ZELL LAB: Begriffe in Kästchen, dazwischen Pfeile mit Beschriftung, z. B. „ist Teil von“, „enthält“.");});});
+var gt=F("gentechnik");if(gt)gt.mission.C.forEach(function(m){m.s=m.s.map(function(x){return x.replace("Erstelle eine Tabelle für Lachs, Zierfisch und Mais: Nutzen, Risiko, offene Frage.","Zeichne eine Tabelle: Zeilen Lachs, Zierfisch, Mais – Spalten Nutzen, Risiko, offene Frage. Fülle alle 9 Felder mit Infos von dieser Seite.");});});
+})();
 
 /* SmartLexikon – Ergänzung schwieriger Begriffe (Felder: Wort, Plural, A, B, C, Beispiel, EN, TR, AR, UK) */
 (function(){var X={
