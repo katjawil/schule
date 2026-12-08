@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammer 14: Zusammengesetzte Figuren</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 aus der Escape-Lernwelt Mission Pyramide: Kammer 14: Zusammengesetzte Figuren. Schülerinnen und Schüler arbeiten Schritt für Schritt im Heft, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Dunkles Titelbild mit Pyramiden-Motiv, helle Pastellkarten.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="toprow">
+<a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
+<button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
+<div class="sec" id="sec"></div>
+<button class="ib" id="vorl" aria-label="Vorlesen">🔊</button>
+<button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
+<button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
+</div><div class="steps" id="steps"></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+<script>
+const U = 34;
+const GR = (w, h, inner, lab) => { let g = ""; for (let i = 0; i <= w; i++) g += `<line x1="${20 + i * U}" y1="20" x2="${20 + i * U}" y2="${20 + h * U}"/>`; for (let j = 0; j <= h; j++) g += `<line x1="20" y1="${20 + j * U}" x2="${20 + w * U}" y2="${20 + j * U}"/>`; return `<svg style="max-width:340px;display:block;margin:0 auto" viewBox="0 0 ${40 + w * U} ${40 + h * U}" font-family="system-ui,sans-serif" role="img" aria-label="${lab}"><g stroke="#d9d3c7" stroke-width="1">${g}</g>${inner}</svg>`; };
+const Q = (x, y) => `${20 + x * U},${20 + y * U}`;
+const T = (x, y, t, c) => `<text x="${20 + x * U}" y="${20 + y * U}" font-size="15" font-weight="700" text-anchor="middle" fill="${c || "#272640"}">${t}</text>`;
+/* L-Figur: Rechteck 6 x 4, oben rechts fehlt 2 x 2 */
+const LZ = GR(8, 6, `<polygon points="${Q(1, 1)} ${Q(5, 1)} ${Q(5, 3)} ${Q(7, 3)} ${Q(7, 5)} ${Q(1, 5)}" fill="rgba(213,237,217,.8)" stroke="#272640" stroke-width="2.5"/><line x1="${20 + 5 * U}" y1="${20 + 3 * U}" x2="${20 + 1 * U}" y2="${20 + 3 * U}" stroke="#c4566c" stroke-width="2.5" stroke-dasharray="7 5"/>${T(3, 2.2, "A₁")}${T(4, 4.2, "A₂")}`, "L-förmige Figur auf Karopapier, durch eine gestrichelte Linie in zwei Rechtecke zerlegt.");
+const LE = GR(8, 6, `<polygon points="${Q(5, 1)} ${Q(7, 1)} ${Q(7, 3)} ${Q(5, 3)}" fill="rgba(255,224,138,.6)" stroke="#c4566c" stroke-width="2.5" stroke-dasharray="7 5"/><polygon points="${Q(1, 1)} ${Q(5, 1)} ${Q(5, 3)} ${Q(7, 3)} ${Q(7, 5)} ${Q(1, 5)}" fill="rgba(213,237,217,.8)" stroke="#272640" stroke-width="2.5"/>${T(6, 2.2, "A₂", "#c4566c")}${T(3, 3.2, "Figur")}`, "Dieselbe L-Figur, oben rechts zu einem großen Rechteck ergänzt. Das ergänzte Quadrat ist gelb.");
+const HAUS = GR(6, 6, `<polygon points="${Q(1, 5)} ${Q(5, 5)} ${Q(5, 2)} ${Q(3, 0)} ${Q(1, 2)}" fill="rgba(213,237,217,.8)" stroke="#272640" stroke-width="2.5"/><line x1="${20 + U}" y1="${20 + 2 * U}" x2="${20 + 5 * U}" y2="${20 + 2 * U}" stroke="#c4566c" stroke-width="2.5" stroke-dasharray="7 5"/><line x1="${20 + 3 * U}" y1="${20}" x2="${20 + 3 * U}" y2="${20 + 2 * U}" stroke="#3f73ab" stroke-width="2" stroke-dasharray="4 4"/>${T(3, 3.8, "Rechteck")}${T(3.5, 1.5, "h", "#3f73ab")}`, "Hausförmige Figur auf Karopapier: unten ein Rechteck 4 mal 3 Kästchen, oben ein Dreieck mit Grundseite 4 und Höhe 2 Kästchen.");
+window.S = {
+  id: "Std14",
+  datei: "Std14_Zusammengesetzte_Figuren.html",
+  vorher: "Std13",
+  kammer: "Kammer 14",
+  titel: "Zusammengesetzte Figuren",
+  frage: "Wie berechnest du die Fläche einer Figur, die kein Rechteck und kein Dreieck ist?",
+  pills: ["Kapitel 5 · Werkstatt der Baumeister", "Buch S. 62", "✏️ Heft", "🧮 TR"],
+  bild: "img/titel_kap5.jpg",
+  story: [["🧩 Die Werkstatt der Baumeister. ", { b: 1 }], "Der Boden ist aus Platten mit seltsamen Formen. Keine Platte ist ein einfaches Rechteck. Wer die Flächen berechnet, findet den Weg weiter."],
+  material: "Heft (Karos), Lineal, Buntstifte, Taschenrechner",
+  kopf: {
+    text: "Berechne die fehlenden Größen im Dreieck. Tipp: A = g · h : 2",
+    img: "img/kopf14.png", alt: "Tabelle mit 9 Aufgaben zur Dreiecksfläche: Gesucht sind A, h oder g.",
+    items: [
+      { nr: "1", f: "g = 8 cm, h = 4 cm: A = ?", a: ["16"], u: "cm²" }, { nr: "2", f: "g = 10 cm, h = 20 cm: A = ?", a: ["100"], u: "cm²" }, { nr: "3", f: "g = 2,5 cm, h = 8 cm: A = ?", a: ["10"], u: "cm²" },
+      { nr: "4", f: "A = 12 cm², g = 4 cm: h = ?", a: ["6"], u: "cm", w: "12 · 2 = 24 und 24 : 4 = 6" }, { nr: "5", f: "A = 8 cm², g = 8 cm: h = ?", a: ["2"], u: "cm" }, { nr: "6", f: "A = 20 cm², g = 8 cm: h = ?", a: ["5"], u: "cm" },
+      { nr: "7", f: "A = 24 cm², h = 4 cm: g = ?", a: ["12"], u: "cm" }, { nr: "8", f: "A = 30 cm², h = 6 cm: g = ?", a: ["10"], u: "cm" }, { nr: "9", f: "A = 40 cm², h = 10 cm: g = ?", a: ["8"], u: "cm" }
+    ]
+  },
+  einstieg: {
+    title: "Probier es aus! ✂️", time: "5 Min.", heft: "Zeichne ins Heft",
+    cards: [
+      { svg: LZ.replace(/<line x1="[^"]*" y1="[^"]*" x2="[^"]*" y2="[^"]*" stroke="#c4566c"[^>]*>/, "").replace(/<text[^>]*>A₁<\/text>|<text[^>]*>A₂<\/text>/g, ""), cap: "1 Kästchen = 1 cm" },
+      { c: "P", p: ["Zeichne die Figur ins Heft."] },
+      { c: "Y", p: [["👉 Wie groß ist die Fläche? Findest du zwei verschiedene Wege?", { b: 1 }], "\nTausche dich mit einem Mitschüler aus."] }
+    ],
+    done: "Die Figur ist gezeichnet und du hast eine Idee."
+  },
+  ziele: [["✂️", "Du zerlegst eine Figur in Rechtecke und Dreiecke."], ["🧩", "Du ergänzt eine Figur zu einem Rechteck."], ["🧮", "Du berechnest die Fläche zusammengesetzter Figuren."]],
+  wissen: [
+    { title: "Zwei Wege: Zerlegen oder Ergänzen", cards: [
+      { c: "G", p: [["Weg 1: Zerlegen ✂️ ", { b: 1 }], "Teile die Figur in Rechtecke und Dreiecke. ", ["Addiere", { b: 1 }], " die Teilflächen."] },
+      { svg: LZ, cap: "A = A₁ + A₂ = 4 cm · 2 cm + 6 cm · 2 cm = 8 cm² + 12 cm² = 20 cm²" },
+      { c: "L", p: [["Weg 2: Ergänzen 🧩 ", { b: 1 }], "Ergänze die Figur zu einem großen Rechteck. ", ["Subtrahiere", { b: 1 }], " die ergänzte Fläche."] },
+      { svg: LE, cap: "A = 6 cm · 4 cm − 2 cm · 2 cm = 24 cm² − 4 cm² = 20 cm²" },
+      { c: "Y", p: [["Beide Wege führen zum selben Ergebnis. ", { b: 1 }], "Nimm den Weg mit weniger Rechnungen."] }
+    ]},
+    { title: "👣 Beispiel Schritt für Schritt", cards: [
+      { svg: HAUS, cap: "1 Kästchen = 1 cm" },
+      { steps: [["Zerlegen: Rechteck + Dreieck", "Die gestrichelte Linie teilt das Haus in zwei bekannte Figuren."], ["A Rechteck = 4 cm · 3 cm = 12 cm²", "Länge mal Breite."], ["A Dreieck = 4 cm · 2 cm : 2 = 4 cm²", "Grundseite g = 4 cm, Höhe h = 2 cm. Dreieck: g · h : 2"], ["A = 12 cm² + 4 cm² = 16 cm²", "Die Teilflächen werden addiert."]] },
+      { c: "Y", p: [["✍️ Jetzt du: ", { b: 1 }], "Eine Figur besteht aus einem Rechteck mit 5 cm und 2 cm und einem Dreieck mit g = 5 cm und h = 2 cm."] },
+      { fill: [["A Rechteck = 5 cm · 2 cm = ", "10", " cm²"], ["A Dreieck = 5 cm · 2 cm : 2 = ", "5", " cm²"], ["A = ", "15", " cm²"]] },
+      { link: "https://studyflix.de/mathematik/flaechenberechnung-3523", t: "Flächenberechnung – Flächen von Figuren berechnen", src: "Studyflix (Video und Text)" }
+    ]}
+  ],
+  wahlText: { b: "Buch S. 62 Nr. 3 b und c", m: "Buch S. 62 Nr. 1 und Nr. 2 a, b", e: "Buch S. 62 Nr. 2 c und Nr. 3" },
+  buch: {
+    n1: { art: "begruende", s: "S. 62", nr: "Nr. 1", text: "a) Beschreibe, wie Linda und wie Hannah die Fläche berechnen. b) Welchen Weg findest du besser? Begründe.", lsg: ["a) Linda zerlegt die Figur in kleinere Figuren und addiert deren Flächen.", "Hannah ergänzt die Figur zu einem Rechteck und zieht die Flächen der ergänzten Figuren ab.", "b) Hier gibt es verschiedene richtige Antworten. Wichtig ist deine Begründung, z. B.: weniger Teilflächen = weniger Rechnungen."] },
+    n2ab: { s: "S. 62", nr: "Nr. 2 a, b", text: "Berechne die Fläche der Figuren a) und b). Rechne auf beide Arten: zerlegen wie Linda und ergänzen wie Hannah.", lsg: ["a) Linda: A = 2 cm · 2,5 cm + 2,5 cm · 1,5 cm : 2 + 2,5 cm · 3,5 cm + 1,5 cm · 2 cm", "A = 5 cm² + 1,875 cm² + 8,75 cm² + 3 cm² = 18,625 cm²", "a) Hannah: A = 6,5 cm · 3,5 cm − 2,5 cm · 1,5 cm : 2 − 1,5 cm · 1,5 cm = 22,75 cm² − 1,875 cm² − 2,25 cm² = 18,625 cm²", "b) Linda: A = 4,5 cm · 1,5 cm + 1 cm · 2 cm : 2 + 1 cm · 2 cm + 0,5 cm · 1,5 cm : 2", "A = 6,75 cm² + 1 cm² + 2 cm² + 0,375 cm² = 10,125 cm²", "b) Hannah: A = 5 cm · 3,5 cm − 1 cm · 2 cm − 1 cm · 2 cm : 2 − 2 cm · 2 cm − 0,5 cm · 1,5 cm : 2 = 10,125 cm²"] },
+    n2c: { s: "S. 62", nr: "Nr. 2 c", text: "Berechne die Fläche der Figur c). Rechne auf beide Arten.", lsg: ["Linda: A = 1,5 cm · 5,5 cm + 1,5 cm · 3,5 cm : 2 + 2 cm · 0,5 cm : 2 + 1 cm · 2 cm : 2", "A = 8,25 cm² + 2,625 cm² + 0,5 cm² + 1 cm² = 12,375 cm²", "Hannah: A = 5,5 cm · 3,5 cm − (fünf ergänzte Dreiecke) = 12,375 cm²"] },
+    n3a: { s: "S. 62", nr: "Nr. 3 a", text: "Welcher Weg ist bei Figur a) besser? Begründe und berechne die Fläche.", lsg: ["Zerlegen (Linda) ist besser: nur drei Flächen addieren. Beim Ergänzen müsste man vier Flächen abziehen.", "A = 1 cm · 3,5 cm : 2 + 3,5 cm · 3,5 cm + 1 cm · 1,5 cm : 2", "A = 1,75 cm² + 12,25 cm² + 0,75 cm² = 14,75 cm²"] },
+    n3b: { s: "S. 62", nr: "Nr. 3 b", text: "Welcher Weg ist bei Figur b) besser? Begründe und berechne die Fläche.", lsg: ["Ergänzen (Hannah) ist besser: Man zieht 6-mal dasselbe Dreieck vom Rechteck ab.", "A Rechteck = 4 cm · 3,5 cm = 14 cm²", "A Dreieck = 1 cm · 1 cm : 2 = 0,5 cm²", "A = 14 cm² − 6 · 0,5 cm² = 14 cm² − 3 cm² = 11 cm²"] },
+    n3c: { s: "S. 62", nr: "Nr. 3 c", text: "Welcher Weg ist bei Figur c) besser? Begründe und berechne die Fläche.", lsg: ["Ergänzen (Hannah) ist besser: großes Dreieck minus kleines Dreieck.", "A großes Dreieck = 5 cm · 3,5 cm : 2 = 8,75 cm²", "A kleines Dreieck = 1 cm · 1,5 cm : 2 = 0,75 cm²", "A = 8,75 cm² − 0,75 cm² = 8 cm²"] }
+  },
+  tracks: {
+    b: [
+      { title: "Teil 1: Figur b ergänzen", time: "12 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Rechteck 6 cm · 4 cm = 24 cm². Es fehlen 4 Dreiecke mit je 1 cm². 24 cm² − 4 · 1 cm² = 20 cm²."] },
+        { bk: "n3b" }
+      ], done: "Die Fläche von Figur b steht mit Rechnung im Heft." },
+      { title: "Teil 2: Figur c ergänzen", time: "12 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Großes Dreieck 6 cm · 4 cm : 2 = 12 cm². Kleines Dreieck 2 cm · 2 cm : 2 = 2 cm². 12 cm² − 2 cm² = 10 cm²."] },
+        { bk: "n3c" }
+      ], done: "Die Fläche von Figur c steht mit Rechnung im Heft." }
+    ],
+    m: [
+      { title: "Teil 1: Buch S. 62 Nr. 1", time: "8 Min.", cards: [{ bk: "n1" }], done: "Du hast beide Wege beschrieben." },
+      { title: "Teil 2: Buch S. 62 Nr. 2 a, b", time: "20 Min.", cards: [{ bk: "n2ab" }], done: "a und b sind auf mindestens eine Art gerechnet." }
+    ],
+    e: [
+      { title: "Teil 1: Buch S. 62 Nr. 2 c", time: "12 Min.", cards: [{ bk: "n2c" }], done: "Figur c ist auf beide Arten gerechnet." },
+      { title: "Teil 2: Buch S. 62 Nr. 3", time: "15 Min.", cards: [{ bk: "n3a" }, { bk: "n3b" }, { bk: "n3c" }], done: "Alle drei Figuren sind berechnet und begründet." }
+    ]
+  },
+  trainer: { type: "flaechen", ziel: 5, info: ["Übe Flächen von Rechtecken und Dreiecken. Schreibe jede Rechnung mit Einheit ins Heft."] },
+  tresor: {
+    b: { frage: "Buch S. 62 Nr. 3: Gib die Flächen ein.", felder: [["Figur b): A in cm²", ["11"]], ["Figur c): A in cm²", ["8"]]], tipp: "Rechteck (oder großes Dreieck) minus die ergänzten Flächen." },
+    m: { frage: "Buch S. 62 Nr. 2: Gib die Flächen ein.", felder: [["Figur a): A in cm²", ["18,625"], "decimal"], ["Figur b): A in cm²", ["10,125"], "decimal"]], tipp: "Beide Wege müssen dasselbe Ergebnis haben." },
+    e: { frage: "Buch S. 62: Gib die Flächen ein.", felder: [["Nr. 2 c): A in cm²", ["12,375"], "decimal"], ["Nr. 3 a): A in cm²", ["14,75"], "decimal"]], tipp: "Kontrolliere mit dem zweiten Weg." }
+  },
+  siegel: ["🧩", "Puzzle"],
+  quiz: [
+    { f: "Beim Zerlegen werden die Teilflächen …", o: ["addiert", "subtrahiert", "multipliziert"], ok: 0, r: "Richtig! Alle Teile zusammen ergeben die Figur.", tip: "Tipp: Teile zusammenzählen." },
+    { f: "Beim Ergänzen wird die ergänzte Fläche …", o: ["vom Rechteck abgezogen", "zum Rechteck addiert", "verdoppelt"], ok: 0, r: "Genau! Sie gehört nicht zur Figur.", tip: "Tipp: Das Rechteck ist zu groß." },
+    { f: "Ein Dreieck hat g = 6 cm und h = 4 cm. Wie groß ist A?", o: ["12 cm²", "24 cm²", "10 cm²"], ok: 0, r: "Richtig! 6 cm · 4 cm : 2 = 12 cm².", tip: "Tipp: Vergiss nicht : 2" }
+  ],
+  heftHTML: `<h3>Zusammengesetzte Figuren</h3><p><b>Zerlegen:</b> Figur in Rechtecke und Dreiecke teilen, Teilflächen addieren.</p>${LZ.replace("<svg", "<svg class=\"w\"")}<p>A = 4 cm · 2 cm + 6 cm · 2 cm = 20 cm²</p><p><b>Ergänzen:</b> Figur zu einem Rechteck ergänzen, ergänzte Fläche abziehen.</p><p>A = 6 cm · 4 cm − 2 cm · 2 cm = 20 cm²</p><p>Rechteck: A = a · b · Dreieck: A = g · h : 2</p>`,
+  arbeitsheft: "Arbeitsheft: Übungen zu zusammengesetzten Figuren (frag deine Lehrkraft nach der Seite).",
+  hilfe: [
+    ["Hilfe 1: Wo zerlege ich?", "Zeichne Linien entlang der Karos. Es sollen nur Rechtecke und rechtwinklige Dreiecke entstehen."],
+    ["Hilfe 2: Dreieck auf Karos", "Zähle die beiden geraden Seiten ab. Fläche = Seite · Seite : 2."],
+    ["Hilfe 3: Kontrolle", "Rechne mit dem anderen Weg. Kommt dasselbe heraus, ist es richtig."]
+  ],
+  woerter: [["zerlegen", "in Teile teilen"], ["ergänzen", "etwas dazu tun, bis es ganz ist"], ["die Teilfläche", "ein Stück der Figur"], ["addieren", "plus rechnen"], ["subtrahieren", "minus rechnen"], ["die Grundseite g", "Seite unten im Dreieck"]],
+  saetze: ["Ich zerlege die Figur in …", "Ich ergänze die Figur zu einem Rechteck.", "Die Fläche ist … cm²."],
+  lsg: [
+    { title: "🔍 Lösung", cards: [
+      { c: "G", p: [["Nr. 2: ", { b: 1 }], "a) 18,625 cm² · b) 10,125 cm² · c) 12,375 cm²"] },
+      { c: "G", p: [["Nr. 3: ", { b: 1 }], "a) 14,75 cm² (zerlegen) · b) 11 cm² (ergänzen) · c) 8 cm² (ergänzen)"] }
+    ]}
+  ],
+  next: "Nächste Kammer: Flächen und Kosten im Alltag (Buch S. 63)"
+};
+</script>
+<script src="assets/lab.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>

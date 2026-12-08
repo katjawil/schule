@@ -141,3 +141,8 @@ details.sol summary{cursor:pointer;font-weight:700;min-height:32px}
 .bkl{margin-top:10px;border-top:2px dashed var(--line);padding-top:10px}.bklh{font-weight:800;margin-bottom:4px}
 .bkm{font-size:18px;font-variant-numeric:tabular-nums;padding:2px 0}
 .code{font-size:34px;font-weight:900;letter-spacing:.15em;background:#14143a;border:3px dashed var(--sand);border-radius:14px;padding:10px 18px;display:inline-block;color:var(--sand);margin:4px 0}
+.pflicht{border-radius:12px;padding:8px 14px;margin:0 0 10px;font-size:16px;color:var(--cardink)}
+.pflicht.muss{background:var(--G);border:2px solid var(--Go)}.pflicht.weiter{background:var(--B);border:2px solid var(--Bo)}
+.uhrb{position:fixed;left:50%;transform:translateX(-50%);top:96px;z-index:25;background:var(--Y);color:var(--cardink);border:3px solid var(--Yo);border-radius:16px;padding:10px 16px;box-shadow:0 8px 30px rgba(0,0,0,.25);width:min(640px,94vw);font-size:17px}
+.labsvg .kreis{fill:none;stroke:rgba(255,255,255,.5);stroke-width:.05}.labsvg .ray{stroke:rgba(255,255,255,.45);stroke-width:.04}
+.labsvg .bd{fill:rgba(255,224,138,.8);stroke:#fff;stroke-width:.06}.labsvg .arc{fill:none;stroke:#f08a80;stroke-width:.08}

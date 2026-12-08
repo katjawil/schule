@@ -21,7 +21,7 @@ const card = k => k.table ? table(k.table)
   : `<div class="card stud" style="${cv(k.c || "L")}">${R(k.p)}</div>`;
 const cards = a => a.map(card).join("");
 function buchHTML(b) {
-  return `<div class="bk"><div class="bkh">📘 Buch ${esc(b.s)} · <b>${esc(b.nr)}</b></div><div class="bkt">${R(b.text)}</div><div class="bkh2">✏️ Rechne im Heft. Schreibe den Rechenweg auf.</div><button class="wbtn" data-bk>✅ Fertig gerechnet – Musterlösung zeigen</button><div class="bkl" hidden>${b.lsg ? `<div class="bklh">Musterlösung</div>${b.lsg.map(l => `<div class="bkm">${R(l)}</div>`).join("")}<p class="foot">🔍 Vergleiche mit deinem Heft. Verbessere Fehler mit einer anderen Farbe.</p>` : `<p>Zu dieser Aufgabe gibt es hier keine Musterlösung. Vergleiche mit deinem Nachbarn oder lass deine Lehrkraft kontrollieren.</p>`}</div></div>`;
+  return `<div class="bk"><div class="bkh">📘 Buch ${esc(b.s)} · <b>${esc(b.nr)}</b></div><div class="bkt">${R(b.text)}</div><div class="bkh2">${({ zeichne: "✏️ Zeichne ins Heft.", begruende: "✏️ Schreibe deine Antwort ins Heft.", lege: "✋ Lege zuerst. Zeichne dann ins Heft.", zaehle: "✏️ Zähle und schreibe ins Heft." })[b.art] || "✏️ Rechne im Heft. Schreibe den Rechenweg auf."}</div><button class="wbtn" data-bk>✅ Fertig – Musterlösung zeigen</button><div class="bkl" hidden>${b.lsg ? `<div class="bklh">Musterlösung</div>${b.lsg.map(l => `<div class="bkm">${R(l)}</div>`).join("")}<p class="foot">🔍 Vergleiche mit deinem Heft. Verbessere Fehler mit einer anderen Farbe.</p>` : `<p>Zu dieser Aufgabe gibt es hier keine Musterlösung. Vergleiche mit deinem Nachbarn oder lass deine Lehrkraft kontrollieren.</p>`}</div></div>`;
 }
 
 let st = { at: null, lvl: null, q: {}, self: null, tr: false };
@@ -35,7 +35,7 @@ function seq() {
   a.push({ id: "ziele", k: "ziele", s: 0 });
   (S.wissen || []).forEach((w, n) => a.push({ id: "w" + n, k: "wissen", d: w, s: 1 }));
   a.push({ id: "wahl", k: "wahl", s: 2 });
-  if (st.lvl) S.tracks[st.lvl].forEach((t, n) => a.push({ id: "t" + st.lvl + n, k: "task", d: t, lv: st.lvl, s: 2 }));
+  if (st.lvl) S.tracks[st.lvl].forEach((t, n) => a.push({ id: "t" + st.lvl + n, k: "task", d: t, lv: st.lvl, tn: n, s: 2 }));
   if (st.lvl && S.trainer) a.push({ id: "trn", k: "trainer", s: 2 });
   if (st.lvl) a.push({ id: "tresor", k: "tresor", s: 3 });
   (S.quiz || []).forEach((q, n) => a.push({ id: "q" + n, k: "quiz", d: q, n, s: 4 }));
@@ -55,11 +55,11 @@ const V = {
   kopf: () => { const K = S.kopf, it = K.items;
     if (!it) return `<h2>🧠 Kopfgeometrie</h2><div class="chips"><span class="chip heft">✏️ Schreibe nur die Antwort ins Heft</span><span class="chip">⏱️ 5 Min.</span></div>${card({ c: "Y", p: [[K.text, { b: 1 }]] })}${K.img ? card({ img: K.img, alt: K.alt, cap: K.cap }) : ""}<details class="sol"><summary>🔍 Lösung zeigen (erst nach dem Lösen!)</summary>${R(K.lsg)}</details>`;
     return `<h2>🧠 Kopfgeometrie</h2><div class="chips"><span class="chip">🧠 Löse im Kopf</span><span class="chip">⏱️ 5 Min.</span></div>${card({ c: "Y", p: [[K.text, { b: 1 }]] })}${K.img ? card({ img: K.img, alt: K.alt, cap: K.cap }) : ""}<div class="kg">${it.map((q, n) => `<div class="kq" data-k="${n}"><div class="kt"><b>${esc(q.nr || "Nr. " + (n + 1))}</b> ${esc(q.f)}</div><div class="ka">${q.o ? q.o.map((o, m) => `<button class="kc" data-kc="${m}">${esc(o)}</button>`).join("") : `<input class="kin" inputmode="${q.t || "decimal"}" autocomplete="off" aria-label="Antwort ${n + 1}">${q.u ? `<span class="ku">${esc(q.u)}</span>` : ""}`}</div><div class="kf"></div></div>`).join("")}</div><button class="vbtn" id="kok">✔ Prüfen</button><div id="kres"></div>`; },
-  task: (t, x) => `<h2>${x.lv ? LV[x.lv][0] + " " : ""}${esc(t.title)}</h2><div class="chips"><span class="chip heft">✏️ ${esc(t.heft || "Arbeite im Heft")}</span>${t.time ? `<button class="chip tm" data-timer="${parseInt(t.time) || 0}">⏱️ ${esc(t.time)} · Start</button>` : ""}${x.lv ? `<button class="chip" data-go="wahl">Lernweg wechseln</button>` : ""}</div>${cards(t.cards)}<div class="done">✅ <span><b>Fertig, wenn:</b> ${esc(t.done || "")}</span></div>`,
+  task: (t, x) => `<h2>${x.lv ? LV[x.lv][0] + " " : ""}${esc(t.title)}</h2>${x.lv ? (x.tn === 0 ? `<div class="pflicht muss">🔑 <b>Muss</b> · Das schaffst du in jedem Fall. Danach darfst du den Tresor öffnen.</div>` : `<div class="pflicht weiter">➕ <b>Weiter</b> · Mach weiter, wenn du mit dem Muss fertig bist.</div>`) : ""}<div class="chips"><span class="chip heft">✏️ ${esc(t.heft || "Arbeite im Heft")}</span>${t.time ? `<button class="chip tm" data-timer="${parseInt(t.time) || 0}">⏱️ ${esc(t.time)} · Start</button>` : ""}${x.lv ? `<button class="chip" data-go="wahl">Lernweg wechseln</button>` : ""}</div>${cards(t.cards)}<div class="done">✅ <span><b>Fertig, wenn:</b> ${esc(t.done || "")}</span></div>`,
   ziele: () => `<h2>Am Ende kannst du … 🎯</h2>${S.ziele.map(([e, t], n) => `<div class="card goal" style="${cv(["G", "B", "Y"][n % 3])}"><span class="e">${e}</span><span>${esc(t)}</span></div>`).join("")}`,
   wissen: w => `<h2>${esc(w.title)}</h2>${cards(w.cards)}`,
   trainer: () => `<h2>🎯 Extra-Training</h2><div class="chips"><span class="chip heft">✏️ Rechenweg ins Heft</span><button class="chip" data-go="wahl">Lernweg wechseln</button></div>${card({ c: "L", p: S.trainer.info })}${PYR.trainerHTML(S.trainer, st.lvl, st)}<div class="done">⭐ <span><b>Für alle, die fertig sind:</b> Übe, solange du Zeit hast. Du kannst auch gleich zum Tresor weitergehen.</span></div>`,
-  wahl: () => `<h2>✏️ Wähle deinen Lernweg</h2><p style="margin:0 0 4px">Alle lernen dasselbe. Die Wege sind verschieden schwer. <b>Lies und tippe auf den Weg, der zu dir passt.</b></p><div class="lvl">${["b", "m", "e"].map(l => `<button data-lvl="${l}" class="${st.lvl === l ? "on" : ""}" style="${cv(LV[l][2])}"><span class="e">${LV[l][0]}</span><b>${LV[l][1]}</b><span style="display:block;margin:6px 0">„${esc(WHO[l])}“</span><span style="display:block;font-size:15px;opacity:.8">Heute: ${esc(S.wahlText[l])}</span></button>`).join("")}</div>${card({ c: "Y", p: [["💡 Du darfst jederzeit wechseln. ", { b: 1 }], "Zu schwer? Nimm einen leichteren Weg. Zu leicht? Nimm einen schwereren."] })}`,
+  wahl: () => `<h2>✏️ Wähle deinen Lernweg</h2><p style="margin:0 0 4px">Alle lernen dasselbe. Die Wege sind verschieden schwer. <b>Lies und tippe auf den Weg, der zu dir passt.</b></p><div class="lvl">${["b", "m", "e"].map(l => `<button data-lvl="${l}" class="${st.lvl === l ? "on" : ""}" style="${cv(LV[l][2])}"><span class="e">${LV[l][0]}</span><b>${LV[l][1]}</b><span style="display:block;margin:6px 0">„${esc(WHO[l])}“</span><span style="display:block;font-size:15px;opacity:.8">Heute: ${esc(S.wahlText[l])}</span></button>`).join("")}</div>${card({ c: "Y", p: [["💡 Du darfst jederzeit wechseln. ", { b: 1 }], "Zu schwer? Nimm einen leichteren Weg. Zu leicht? Nimm einen schwereren.\n", ["🔑 Muss", { b: 1 }], " schafft jeder. ", ["➕ Weiter", { b: 1 }], " und ", ["⭐ Extra", { b: 1 }], " machst du, wenn du noch Zeit hast. Nach 35 Minuten schreiben alle den Merkhefteintrag."] })}`,
   tresor: () => { const t = S.tresor[st.lvl];
     if (st.tr) return `<h2>🔓 Kammer geöffnet!</h2><div class="vault" style="text-align:center"><div class="seal">${S.siegel[0]}</div><p class="q"><b>Du hast das Siegel „${esc(S.siegel[1])}“ gefunden.</b></p>${(() => { const nx = "Std" + String(+S.id.slice(3) + 1).padStart(2, "0"); const c = (window.PYR_TUER || {})[nx]; return c ? `<p class="q">🗝️ Türcode für die nächste Kammer:</p><div class="code">${esc(c)}</div><p class="q"><b>✏️ Schreibe den Code jetzt in dein Heft!</b></p>` : ""; })()}</div>${card({ c: "G", p: ["Weiter geht es mit dem ", ["Quiz", { b: 1 }], ". Tippe auf Weiter."] })}`;
     return `<h2>🔐 Der Tresor der Kammer</h2><div class="vault"><p class="q">${t.frage}</p>${t.felder.map((f, n) => `<div class="vrow"><label for="v${n}">${esc(f[0])}</label><input id="v${n}" inputmode="${f[2] || "numeric"}" autocomplete="off" maxlength="6"></div>`).join("")}<button class="vbtn" id="vok">🔑 Tresor öffnen</button><div id="vfb"></div></div><p class="foot">Den Code findest du in deinen Ergebnissen im Heft.</p>`; },
@@ -83,7 +83,7 @@ function draw() {
   const lock = (x.k === "wahl" && !st.lvl) || (x.k === "quiz" && !(st.q[x.n] && st.q[x.n].t.includes(x.d.ok))) || (x.k === "tresor" && !st.tr);
   nx.disabled = lock || i === A.length - 1;
   nx.textContent = x.k === "wahl" && !st.lvl ? "Wähle einen Weg" : x.k === "quiz" && lock ? "Erst antworten" : x.k === "tresor" && lock ? "Erst Tresor öffnen" : x.k === "ende" ? "Lösungen ▶" : "Weiter ▶";
-  document.getElementById("cnt").textContent = (i + 1) + " / " + A.length;
+  document.getElementById("cnt").innerHTML = (i + 1) + " / " + A.length + ' · <span id="uhr"></span>'; uhr();
   window.scrollTo(0, 0);
 }
 
@@ -104,13 +104,25 @@ function checkKopf() {
     box.querySelector(".kf").textContent = ok ? "✅ richtig" : "❌ Richtig ist: " + (q.o ? [].concat(q.ok).map(m => q.o[m]).join(", ") : q.a[0] + (q.u ? " " + q.u : "")) + (q.w ? " · " + q.w : ""); });
   document.getElementById("kres").innerHTML = `<div class="fb ${r === it.length ? "ok" : "no"}">${r} von ${it.length} richtig. ${r === it.length ? "Super! 🎉" : "Schau dir die roten Aufgaben noch einmal an."}</div>`;
 }
+/* ---------- Stundenuhr: nach 35 Minuten Hinweis auf den Merkhefteintrag ---------- */
+const UHR_MIN = 35;
+let t0 = Date.now(); try { const k = "pyr-t0-" + S.id, v = +sessionStorage.getItem(k); if (v && Date.now() - v < 50 * 60000) t0 = v; else sessionStorage.setItem(k, String(t0)); } catch (e) {}
+let uhrAus = false;
+function uhr() {
+  const m = Math.floor((Date.now() - t0) / 60000), c = document.getElementById("uhr"); if (c) c.textContent = "⏱️ " + m + " Min.";
+  const x = A[i], spaet = m >= UHR_MIN && !uhrAus && x && !["heft", "ende", "lsg"].includes(x.k);
+  let b = document.getElementById("uhrb");
+  if (spaet && !b) { b = document.createElement("div"); b.id = "uhrb"; b.className = "uhrb"; b.innerHTML = `⏰ <b>${UHR_MIN} Minuten sind um.</b> Schreibe jetzt den Merkhefteintrag ab. <button class="wbtn" id="uhrgo">📒 Zum Merkhefteintrag</button><button class="wbtn alt" id="uhrx">Später</button>`; document.body.appendChild(b); document.getElementById("uhrgo").onclick = () => { uhrAus = true; b.remove(); go("heft"); }; document.getElementById("uhrx").onclick = () => { uhrAus = true; b.remove(); }; }
+  if (!spaet && b) b.remove();
+}
+setInterval(uhr, 20000);
 let timer = null;
 const modal = document.getElementById("modal"), mp = document.getElementById("mpane");
 const show = (title, html) => { mp.innerHTML = `<div class="dhead"><h2 style="margin:0">${title}</h2><button class="ib" id="mclose">✕ Schließen</button></div>${html}`; modal.hidden = false; };
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if (b.id === "vok") return openVault();
-  if (b.hasAttribute("data-bk")) { const l = b.nextElementSibling; l.hidden = !l.hidden; b.textContent = l.hidden ? "✅ Fertig gerechnet – Musterlösung zeigen" : "🙈 Musterlösung verbergen"; return; }
+  if (b.hasAttribute("data-bk")) { const l = b.nextElementSibling; l.hidden = !l.hidden; b.textContent = l.hidden ? "✅ Fertig – Musterlösung zeigen" : "🙈 Musterlösung verbergen"; return; }
   if (d.kc !== undefined) { const box = b.closest(".kq"), q = S.kopf.items[+box.dataset.k]; if (!q.multi) box.querySelectorAll(".kc").forEach(x => x.classList.remove("on")); b.classList.toggle("on"); return; }
   if (b.id === "kok") return checkKopf();
   if (d.go) return go(d.go);

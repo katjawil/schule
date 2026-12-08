@@ -63,7 +63,7 @@ window.S = {
     ]},
     { title: "Winkelarten zum Nachschauen", cards: [
       { img: "img/lernkarte04.png", alt: "Lernkarte: spitzer Winkel kleiner als 90°, rechter Winkel genau 90°, stumpfer Winkel größer als 90°; spitzwinkliges, rechtwinkliges und stumpfwinkliges Dreieck; Winkel messen in 3 Schritten." },
-      { c: "Y", p: [["Wichtig: ", { b: 1 }], "c ist immer die ", ["längste Seite", { b: 1 }], ". Der größte Winkel liegt gegenüber von c."] },
+      { c: "Y", p: [["Wichtig: ", { b: 1 }], "Für den Vergleich nennen wir die ", ["längste Seite c", { b: 1 }], ". Der größte Winkel liegt ihr gegenüber."] },
       { link: "https://youtu.be/ThlIIimCuPQ", yt: 1, t: "Satz des Pythagoras – Ist das Dreieck rechtwinklig?", src: "Lehrerschmidt (YouTube) · zusätzlich, wenn du willst" }
     ]}
   ],
@@ -72,7 +72,7 @@ window.S = {
     n4c: { s: "S. 52", nr: "Nr. 4, Zeile c)", text: "a = 4 cm, b = 3 cm, c = 5 cm. Berechne a², b², a² + b² und c². Vergleiche. Welche Dreiecksform?", lsg: ["a² = 4 · 4 = 16 cm²", "b² = 3 · 3 = 9 cm²", "a² + b² = 16 + 9 = 25 cm²", "c² = 5 · 5 = 25 cm²", "25 = 25 → rechtwinklig"] },
     n4d: { s: "S. 52", nr: "Nr. 4, Zeile d)", text: "a = 6 cm, b = 8 cm, c = 10 cm. Rechne wie bei Zeile c).", lsg: ["a² = 36 cm² · b² = 64 cm²", "a² + b² = 100 cm²", "c² = 100 cm²", "100 = 100 → rechtwinklig"] },
     n4: { s: "S. 52", nr: "Nr. 4", text: "Übertrage die Tabelle ins Heft und fülle alle Zeilen a) bis f) aus. Was fällt dir bei den rechtwinkligen Dreiecken auf?", lsg: ["a) 16 + 25 = 41 < 49 → stumpfwinklig", "b) 25 + 25 = 50 > 25 → gleichseitig (spitzwinklig)", "c) 16 + 9 = 25 = 25 → rechtwinklig", "d) 36 + 64 = 100 = 100 → rechtwinklig", "e) 16 + 49 = 65 > 49 → spitzwinklig", "f) 17,64 + 31,36 = 49 = 49 → rechtwinklig", "Ergebnis: Bei rechtwinkligen Dreiecken gilt a² + b² = c². (alle Werte in cm²)"] },
-    n4z: { s: "S. 52", nr: "Nr. 4 (zeichnen)", text: "Zeichne die Dreiecke aus den Zeilen c) und d) mit dem Zirkel. Prüfe den Winkel bei C mit dem Geodreieck.", lsg: ["Bei beiden Dreiecken ist der Winkel bei C genau 90°."] },
+    n4z: { art: "zeichne", s: "S. 52", nr: "Nr. 4 (zeichnen)", text: "Zeichne die Dreiecke aus den Zeilen c) und d) mit dem Zirkel. Prüfe den Winkel bei C mit dem Geodreieck.", lsg: ["Bei beiden Dreiecken ist der Winkel bei C genau 90°."] },
     n5: { s: "S. 52", nr: "Nr. 5", text: "Welche Dreiecke sind nach der Erkenntnis von Nr. 4 rechtwinklig? Rechne nach und zeichne zwei zur Kontrolle.", lsg: ["a) 9 + 16 = 25 = 25 → rechtwinklig", "b) 16 + 25 = 41, aber 64 → nicht rechtwinklig", "c) 25 + 144 = 169 = 169 → rechtwinklig", "d) 4 + 16 = 20, aber 25 → nicht rechtwinklig", "e) 20,25 + 36 = 56,25 = 56,25 → rechtwinklig", "f) 12,96 + 23,04 = 36 = 36 → rechtwinklig"] }
   },
   tracks: {
@@ -81,7 +81,7 @@ window.S = {
         { c: "P", p: [["👀 Beispiel Zeile a): ", { b: 1 }], "a² = 16 · b² = 25 · a² + b² = 41 · c² = 49 · 41 < 49 → stumpfwinklig"] },
         { bk: "n4c" }
       ], done: "Zeile c) ist komplett ausgefüllt." },
-      { title: "Teil 2: Zeile d) rechnen", time: "12 Min.", cards: [{ bk: "n4d" }], done: "Zeile d) ist ausgefüllt." }
+      { title: "Teil 2: Zeile d) rechnen", time: "12 Min.", cards: [{ c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a = 5 cm, b = 12 cm, c = 13 cm: a² + b² = 25 cm² + 144 cm² = 169 cm². c² = 169 cm². Gleich → rechtwinklig."] }, { bk: "n4d" }], done: "Zeile d) ist ausgefüllt." }
     ],
     m: [
       { title: "Teil 1: Die Tabelle", time: "15 Min.", cards: [{ bk: "n4" }], done: "Die Tabelle ist in allen Zeilen ausgefüllt." },
@@ -103,14 +103,14 @@ window.S = {
     { f: "Bei welchen Dreiecken gilt a² + b² = c²?", o: ["bei allen Dreiecken", "nur bei rechtwinkligen Dreiecken", "nur bei gleichseitigen Dreiecken"], ok: 1, r: "Genau! a² + b² = c² gilt nur bei rechtwinkligen Dreiecken.", tip: "Tipp: Schau dir die Zeilen c), d) und f) an." },
     { f: "Ein Dreieck hat die Seiten 5 cm, 5 cm und 5 cm. Was stimmt?", o: ["a² + b² = 50 und c² = 25. Es ist spitzwinklig.", "a² + b² = 25. Es ist rechtwinklig.", "a² + b² = 15. Es ist stumpfwinklig."], ok: 0, r: "Richtig! 50 ist größer als 25. Das gleichseitige Dreieck ist spitzwinklig.", tip: "Tipp: Rechne 5 · 5 + 5 · 5 und vergleiche mit 5 · 5." }
   ],
-  heftHTML: `<h3>Welche Dreiecksform?</h3><p>c ist die längste Seite. Vergleiche a² + b² mit c²:</p><p>a² + b² <b>=</b> c² → <span class="mk">rechtwinklig</span></p><p>a² + b² <b>&lt;</b> c² → stumpfwinklig</p><p>a² + b² <b>&gt;</b> c² → spitzwinklig</p><p><b>Beispiel:</b> a = 6 cm, b = 8 cm, c = 10 cm</p><div class="eq"><span>a² + b²</span><span>=</span><span>36 + 64 = 100</span><span>c²</span><span>=</span><span>10 · 10 = 100</span></div><p>100 = 100 → rechtwinklig</p>`,
+  heftHTML: `<h3>Welche Dreiecksform?</h3><p>Nenne die längste Seite c. Vergleiche a² + b² mit c²:</p><p>a² + b² <b>=</b> c² → <span class="mk">rechtwinklig</span></p><p>a² + b² <b>&lt;</b> c² → stumpfwinklig</p><p>a² + b² <b>&gt;</b> c² → spitzwinklig</p><p><b>Beispiel:</b> a = 6 cm, b = 8 cm, c = 10 cm</p><div class="eq"><span>a² + b²</span><span>=</span><span>36 cm² + 64 cm² = 100 cm²</span><span>c²</span><span>=</span><span>10 cm · 10 cm = 100 cm²</span></div><p>100 cm² = 100 cm² → rechtwinklig</p>`,
   arbeitsheft: "Schau in deinem Arbeitsheft nach Übungen zum Satz des Pythagoras: Ist das Dreieck rechtwinklig?",
   hilfe: [
     ["Hilfekarte 1: Die Tabelle (S. 52 Nr. 4)", "Rechne a · a, b · b und c · c. Rechne dann a² + b². Vergleiche a² + b² mit c²: kleiner (<), gleich (=) oder größer (>)? Gleich heißt: rechtwinklig. Kleiner: stumpfwinklig. Größer: spitzwinklig."],
     ["Hilfekarte 2: Dreieck aus 3 Seiten zeichnen", "Zeichne zuerst c. Das sind die Punkte A und B. Zirkel auf a: in B einstechen, Bogen zeichnen. Zirkel auf b: in A einstechen, Bogen zeichnen. Wo sich die Bögen treffen, ist C. Verbinde C mit A und B."],
     ["Hilfekarte 3: Den Winkel bei C messen", "Der größte Winkel liegt immer gegenüber der längsten Seite c. Das ist der Winkel bei C. Lege den Nullpunkt des Geodreiecks auf C und die lange Kante auf eine Seite. Lies den Winkel an der anderen Seite ab. Kleiner als 90°, genau 90° oder größer als 90°? Schau auf die Lernkarte zu den Winkelarten."]
   ],
-  woerter: [["rechtwinklig", "ein Winkel ist genau 90°"], ["stumpfwinklig", "ein Winkel ist größer als 90°"], ["spitzwinklig", "alle Winkel sind kleiner als 90°"], ["das Quadrat", "4 gleich lange Seiten"], ["die Fläche", "so viele Kästchen passen hinein"], ["vergleichen", "kleiner (<), gleich (=), größer (>)"]],
+  woerter: [["rechtwinklig", "ein Winkel ist genau 90°"], ["stumpfwinklig", "ein Winkel ist größer als 90°"], ["spitzwinklig", "alle Winkel sind kleiner als 90°"], ["das Quadrat", "4 gleich lange Seiten und 4 rechte Winkel"], ["die Fläche", "so viele Kästchen passen hinein (z. B. Kästchen mit 1 cm²)"], ["vergleichen", "kleiner (<), gleich (=), größer (>)"]],
   saetze: ["a² + b² ist gleich c². Das Dreieck ist rechtwinklig.", "a² + b² ist kleiner als c². Das Dreieck ist stumpfwinklig.", "a² + b² ist größer als c². Das Dreieck ist spitzwinklig."],
   lsg: [
     { title: "🔍 Lösung: Nr. 4", cards: [

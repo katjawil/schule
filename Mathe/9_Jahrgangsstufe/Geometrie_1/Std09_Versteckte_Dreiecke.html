@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammer 9: Versteckte Dreiecke</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 aus der Escape-Lernwelt Mission Pyramide: Kammer 9: Versteckte Dreiecke. Schülerinnen und Schüler arbeiten Schritt für Schritt im Heft, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Dunkles Titelbild mit Pyramiden-Motiv, helle Pastellkarten.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="toprow">
+<a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
+<button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
+<div class="sec" id="sec"></div>
+<button class="ib" id="vorl" aria-label="Vorlesen">🔊</button>
+<button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
+<button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
+</div><div class="steps" id="steps"></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+<script>
+const GRID = (w, h, u, inner) => { let g = ""; for (let i = 0; i <= w; i++) g += `<line x1="${20 + i * u}" y1="20" x2="${20 + i * u}" y2="${20 + h * u}"/>`; for (let j = 0; j <= h; j++) g += `<line x1="20" y1="${20 + j * u}" x2="${20 + w * u}" y2="${20 + j * u}"/>`; return `<svg viewBox="0 0 ${40 + w * u} ${40 + h * u}" font-family="system-ui,sans-serif"><g stroke="#d9e3ee" stroke-width="1">${g}</g>${inner}</svg>`; };
+const P = (x, y) => [20 + x * 36, 20 + (5 - y) * 36];
+const PLAN = GRID(6, 5, 36, `<polygon points="${P(1, 1)} ${P(5, 1)} ${P(5, 4)}" fill="rgba(255,224,138,.45)" stroke="none"/><line x1="${P(1, 1)[0]}" y1="${P(1, 1)[1]}" x2="${P(5, 1)[0]}" y2="${P(5, 1)[1]}" stroke="#3f73ab" stroke-width="4" stroke-dasharray="8 5"/><line x1="${P(5, 1)[0]}" y1="${P(5, 1)[1]}" x2="${P(5, 4)[0]}" y2="${P(5, 4)[1]}" stroke="#3f73ab" stroke-width="4" stroke-dasharray="8 5"/><line x1="${P(1, 1)[0]}" y1="${P(1, 1)[1]}" x2="${P(5, 4)[0]}" y2="${P(5, 4)[1]}" stroke="#c4566c" stroke-width="5"/><polygon points="${P(5, 1)[0]},${P(5, 1)[1]} ${P(5, 1)[0] - 14},${P(5, 1)[1]} ${P(5, 1)[0] - 14},${P(5, 1)[1] - 14} ${P(5, 1)[0]},${P(5, 1)[1] - 14}" fill="#ffe08a" stroke="#272640"/><text x="${P(3, 1)[0] - 30}" y="${P(3, 1)[1] + 24}" font-size="16" font-weight="700" fill="#3f73ab">4 Kästchen</text><text x="${P(5, 2.5)[0] + 8}" y="${P(5, 2.5)[1] + 5}" font-size="16" font-weight="700" fill="#3f73ab">3</text><text x="${P(2.6, 2.9)[0] - 10}" y="${P(2.6, 2.9)[1]}" font-size="17" font-weight="700" fill="#c4566c">s</text>`);
+window.S = {
+  id: "Std09",
+  datei: "Std09_Versteckte_Dreiecke.html",
+  vorher: "Std08",
+  kammer: "Kammer 9",
+  titel: "Versteckte Dreiecke",
+  frage: "Wie berechnest du eine schräge Strecke, die du nicht messen kannst?",
+  pills: ["Kapitel 3 · Gänge der Pyramide", "Buch S. 56", "✏️ Heft"],
+  bild: "img/titel_kap3.jpg",
+  story: [["🔺 Die Gänge der Pyramide. ", { b: 1 }], "Die Wände sind mit Karomustern bemalt. Schräge Linien zeigen den Weg. Wie lang sind sie? Messen dürft ihr nicht, aber rechnen."],
+  material: "Heft (Karos), Lineal, Bleistift, Buntstifte, Taschenrechner",
+  kopf: {
+    text: "Schau dir die Planfigur an. Beantworte die Fragen zur Konstruktion.",
+    img: "img/kopf09.png", alt: "Planfigur eines Dreiecks mit c = 5, α = 40° und β = 60° und drei Zeichenschritte.",
+    items: [
+      { nr: "1", f: "c = ?", a: ["5"], u: "cm" }, { nr: "2", f: "α = ?", a: ["40"], u: "°" }, { nr: "3", f: "β = ?", a: ["60"], u: "°" },
+      { nr: "4", f: "Was zeichnest du zuerst?", o: ["die Seite c", "den Winkel β", "die Seite a"], ok: 0 },
+      { nr: "5", f: "Was machst du danach?", o: ["in A den Winkel α und in B den Winkel β antragen", "einen Kreis um A zeichnen", "c verdoppeln"], ok: 0 },
+      { nr: "6", f: "Wo liegt C?", o: ["wo sich die beiden Schenkel schneiden", "in der Mitte von c", "über B"], ok: 0 }
+    ]
+  },
+  einstieg: {
+    title: "Probier es aus! 📏", time: "5 Min.", heft: "Zeichne ins Heft",
+    cards: [
+      { c: "P", p: ["Zeichne auf Karopapier eine schräge Strecke: ", ["4 Kästchen nach rechts und 3 Kästchen nach oben", { b: 1 }], ". Miss sie."] },
+      { c: "Y", p: [["👉 Wie könnte man die Länge ohne Messen herausfinden?", { b: 1 }], "\nTausche dich mit einem Mitschüler aus."] }
+    ],
+    done: "Die Strecke ist gezeichnet und ihr habt eine Idee besprochen."
+  },
+  ziele: [["🔍", "Du findest versteckte rechtwinklige Dreiecke in Figuren."], ["📐", "Du zeichnest ein Plandreieck zu einer schrägen Strecke."], ["🧮", "Du berechnest schräge Strecken mit dem Satz des Pythagoras."]],
+  wissen: [
+    { title: "Die schräge Strecke im Gitter", cards: [
+      { svg: PLAN, cap: "1 Kästchen = 1 cm" },
+      { c: "B", p: ["Eine schräge Strecke ist die ", ["Hypotenuse", { b: 1 }], " eines versteckten rechtwinkligen Dreiecks."] },
+      { c: "L", p: ["Die ", ["Katheten", { b: 1 }], " liegen auf den Gitterlinien. Du kannst sie ", ["abzählen", { b: 1 }], ". Dieses Hilfsdreieck heißt ", ["Plandreieck", { b: 1 }], "."] }
+    ]},
+    { title: "👣 Beispiel Schritt für Schritt", cards: [
+      { steps: [["Plandreieck einzeichnen: 4 Kästchen nach rechts, 3 nach oben.", "Die beiden Katheten liegen auf den Gitterlinien. Du zählst sie ab: 4 cm und 3 cm."], ["s² = (4 cm)² + (3 cm)²", "Die schräge Strecke s ist die Hypotenuse. Darum addierst du die Quadrate."], ["s² = 16 cm² + 9 cm² = 25 cm²", "Quadrieren und zusammenzählen."], ["s = √(25 cm²) = 5 cm", "Wurzel ziehen. Probe: Miss die Strecke mit dem Lineal."]] }
+    ]},
+    { title: "✍️ Jetzt du", cards: [
+      { c: "P", p: ["Eine schräge Strecke geht ", ["6 Kästchen nach rechts und 8 Kästchen nach oben", { b: 1 }], " (1 Kästchen = 1 cm)."] },
+      { fill: [["s² = 36 cm² + ", "64", " cm²"], ["s² = ", "100", " cm²"], ["s = √(100 cm²) = ", "10", " cm"]] },
+      { link: "https://youtu.be/2SmXe2BkCgU", yt: 1, t: "Satz des Pythagoras – Hypotenuse berechnen", src: "Lehrerschmidt (YouTube) · zum Wiederholen" }
+    ]}
+  ],
+  trainer: { type: "seiten", ziel: 5, info: ["Übe das Berechnen von Seiten. Schreibe jede Aufgabe mit allen Zeilen ins Heft."] },
+  wahlText: { b: "Buch S. 56 Nr. 1 a und eine Gitterstrecke", m: "Buch S. 56 Nr. 1 a, b und Nr. 2 a", e: "Buch S. 56 Nr. 1 b und Nr. 2 b, c" },
+  buch: {
+    n1a: { s: "S. 56", nr: "Nr. 1 a", text: "Erläutere, wie Blendona die Seite a in Abbildung A berechnet. Vervollständige ihre Rechnung. Wähle als Einheit cm und runde auf eine Kommastelle.", lsg: ["Blendona nutzt das rechtwinklige Dreieck rechts unten. Die Katheten sind 8 und 3 Kästchen lang.", "a² = (8 cm)² + (3 cm)²", "a² = 64 cm² + 9 cm² = 73 cm²", "a = √(73 cm²) ≈ 8,5 cm"] },
+    git: { s: "Heft", nr: "Gitterstrecke", text: "Zeichne in dein Heft eine schräge Strecke: 6 Kästchen nach rechts und 8 Kästchen nach oben (1 Kästchen = 1 cm). Zeichne das Plandreieck ein und berechne die Länge.", lsg: ["Katheten: 6 cm und 8 cm", "s² = (6 cm)² + (8 cm)² = 36 cm² + 64 cm² = 100 cm²", "s = √(100 cm²) = 10 cm"] },
+    n1bA: { s: "S. 56", nr: "Nr. 1 b (nur Abbildung A)", text: "Berechne die Seiten b und c in Abbildung A ebenso. Runde auf eine Kommastelle.", lsg: ["b: Katheten 8 und 4 Kästchen → b² = 64 cm² + 16 cm² = 80 cm² → b ≈ 8,9 cm", "c: Katheten 5 und 4 Kästchen → c² = 25 cm² + 16 cm² = 41 cm² → c ≈ 6,4 cm"] },
+    n1b: { s: "S. 56", nr: "Nr. 1 b", text: "Berechne alle anderen Seitenlängen in den Abbildungen A, B und C. Wähle als Einheit cm und runde auf eine Kommastelle.", lsg: ["A: a ≈ 8,5 cm · b ≈ 8,9 cm · c ≈ 6,4 cm", "B: a ≈ 7,6 cm · b = 5 cm · c ≈ 8,1 cm", "C: a ≈ 7,1 cm · b ≈ 5,8 cm · c ≈ 6,4 cm · d ≈ 6,1 cm · e ≈ 2 cm"] },
+    n2a: { s: "S. 56", nr: "Nr. 2 a", text: "Berechne die Längen der roten Strecken a und b (Maße in cm). Runde auf eine Kommastelle.", lsg: ["Die Höhe (6 cm) teilt die Grundseite (8 cm) in zwei gleiche Teile: je 4 cm.", "a² = (6 cm)² + (4 cm)² = 36 cm² + 16 cm² = 52 cm²", "a = √(52 cm²) ≈ 7,2 cm", "b ist genauso lang: a = b ≈ 7,2 cm"] },
+    n2bc: { s: "S. 56", nr: "Nr. 2 b, c", text: "Berechne die Längen der roten Strecken (Maße in cm). Runde auf eine Kommastelle.", lsg: ["b) a² = (26 cm)² + (14 cm)² = 676 cm² + 196 cm² = 872 cm² → a ≈ 29,5 cm", "b² = (50 cm)² + (14 cm)² = 2 500 cm² + 196 cm² = 2 696 cm² → b ≈ 51,9 cm", "c² = (40 cm)² + (24 cm)² = 1 600 cm² + 576 cm² = 2 176 cm² → c ≈ 46,6 cm", "c) b² = (23 cm)² + (12 cm)² = 529 cm² + 144 cm² = 673 cm² → c = b ≈ 25,9 cm", "e = 32 cm − 23 cm = 9 cm", "a² = (9 cm)² + (12 cm)² = 81 cm² + 144 cm² = 225 cm² → d = a = 15 cm"] }
+  },
+  tracks: {
+    b: [
+      { title: "Teil 1: Blendonas Rechnung", time: "12 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "4 Kästchen nach rechts, 3 nach oben → s² = 16 cm² + 9 cm² = 25 cm² → s = 5 cm"] },
+        { bk: "n1a" }
+      ], done: "Blendonas Rechnung steht vollständig im Heft." },
+      { title: "Teil 2: Eine Strecke im Gitter", time: "12 Min.", cards: [{ bk: "git" }], done: "Die Strecke, das Plandreieck und die Rechnung stehen im Heft." }
+    ],
+    m: [
+      { title: "Teil 1: Buch S. 56 Nr. 1", time: "15 Min.", cards: [{ bk: "n1a" }, { bk: "n1bA" }], done: "a, b und c von Abbildung A stehen im Heft." },
+      { title: "Teil 2: Buch S. 56 Nr. 2 a", time: "10 Min.", cards: [{ bk: "n2a" }], done: "Nr. 2 a steht mit Rechnung im Heft." }
+    ],
+    e: [
+      { title: "Teil 1: Buch S. 56 Nr. 1 b", time: "15 Min.", cards: [{ bk: "n1b" }], done: "Alle Seiten von A, B und C stehen im Heft." },
+      { title: "Teil 2: Buch S. 56 Nr. 2 b, c", time: "15 Min.", cards: [{ bk: "n2bc" }], done: "Nr. 2 b und c stehen mit Rechnung im Heft." }
+    ]
+  },
+  tresor: {
+    b: { frage: "Blendonas Dreieck in Abbildung A (Nr. 1 a): <b>Wie lang sind die Katheten?</b>", felder: [["lange Kathete (Kästchen)", ["8"]], ["kurze Kathete (Kästchen)", ["3"]]], tipp: "Zähle die Kästchen an den beiden Seiten am rechten Winkel." },
+    m: { frage: "Abbildung A (Nr. 1 b), auf eine Kommastelle gerundet:", felder: [["b in cm", ["8,9"], "decimal"], ["c in cm", ["6,4"], "decimal"]], tipp: "Zähle für jede Seite die Katheten ab. b: 8 und 4 Kästchen." },
+    e: { frage: "Nr. 2 b, auf eine Kommastelle gerundet:", felder: [["a in cm", ["29,5"], "decimal"], ["c in cm", ["46,6"], "decimal"]], tipp: "a: Katheten 26 cm und 14 cm. c: Katheten 40 cm und 24 cm." }
+  },
+  siegel: ["🔦", "Fackel"],
+  quiz: [
+    { f: "Eine schräge Strecke geht 6 Kästchen nach rechts und 8 nach oben (1 Kästchen = 1 cm). Wie lang ist sie?", o: ["14 cm", "10 cm", "48 cm"], ok: 1, r: "Richtig! s² = 36 cm² + 64 cm² = 100 cm², s = 10 cm.", tip: "Tipp: Nicht 6 + 8 rechnen. Quadriere zuerst." },
+    { f: "Wo liegen die Katheten des versteckten Dreiecks?", o: ["auf den Gitterlinien", "schräg im Gitter", "außerhalb der Figur"], ok: 0, r: "Genau! Darum kannst du sie abzählen.", tip: "Tipp: Welche Seiten kannst du mit Kästchen abzählen?" },
+    { f: "Die Höhe teilt die 8 cm lange Grundseite eines gleichschenkligen Dreiecks. Wie lang ist eine Hälfte?", o: ["4 cm", "8 cm", "16 cm"], ok: 0, r: "Richtig! 8 cm : 2 = 4 cm.", tip: "Tipp: Die Höhe teilt die Grundseite genau in der Mitte." }
+  ],
+  heftHTML: `<h3>Versteckte rechtwinklige Dreiecke</h3><p>Eine schräge Strecke ist die Hypotenuse eines <span class="mk">Plandreiecks</span>.</p><p>Die Katheten liegen auf den Gitterlinien. Ich zähle sie ab.</p>${PLAN}<div class="eq"><span>s²</span><span>=</span><span>(4 cm)² + (3 cm)²</span><span>s²</span><span>=</span><span>16 cm² + 9 cm² = 25 cm²</span><span>s</span><span>=</span><span>√(25 cm²) = 5 cm</span></div>`,
+  arbeitsheft: "Arbeitsheft S. 17: Übungen zum Satz des Pythagoras in Figuren.",
+  hilfe: [
+    ["Hilfe 1: Das Plandreieck", "Gehe von einem Ende der schrägen Strecke waagerecht und dann senkrecht zum anderen Ende. So entsteht ein rechtwinkliges Dreieck."],
+    ["Hilfe 2: Kästchen zählen", "Zähle die Kästchen an der waagerechten und an der senkrechten Seite. Das sind die Katheten. 1 Kästchen = 1 cm."],
+    ["Hilfe 3: Nr. 2", "Zeichne die Höhe ein. Sie teilt die Figur in rechtwinklige Dreiecke. Schreibe an jede Seite, was du weißt."]
+  ],
+  woerter: [["die Strecke", "eine gerade Linie von Punkt zu Punkt"], ["schräg", "nicht waagerecht und nicht senkrecht"], ["das Gitter", "die Kästchen im Heft"], ["das Plandreieck", "ein Hilfsdreieck mit rechtem Winkel"], ["abzählen", "Kästchen zählen"], ["die Höhe", "eine Linie, die senkrecht auf der Grundseite steht"]],
+  saetze: ["Die schräge Strecke ist die Hypotenuse.", "Die Katheten sind … und … Kästchen lang.", "Die Strecke ist … cm lang."],
+  lsg: [
+    { title: "🔍 Lösung: Nr. 1 und Nr. 2", cards: [
+      { c: "G", p: [["Nr. 1 a: ", { b: 1 }], "a² = 64 cm² + 9 cm² = 73 cm² → a ≈ 8,5 cm"] },
+      { c: "G", p: [["Nr. 1 b: ", { b: 1 }], "A: b ≈ 8,9 cm, c ≈ 6,4 cm · B: a ≈ 7,6 cm, b = 5 cm, c ≈ 8,1 cm · C: a ≈ 7,1 cm, b ≈ 5,8 cm, c ≈ 6,4 cm, d ≈ 6,1 cm, e ≈ 2 cm"] },
+      { c: "L", p: [["Nr. 2: ", { b: 1 }], "a) a = b ≈ 7,2 cm · b) a ≈ 29,5 cm, b ≈ 51,9 cm, c ≈ 46,6 cm · c) b = c ≈ 25,9 cm, e = 9 cm, a = d = 15 cm"] }
+    ]}
+  ],
+  next: "Nächste Kammer: Pythagoras im Alltag (Buch S. 56–57)"
+};
+</script>
+<script src="assets/lab.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>

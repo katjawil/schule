@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammer 12: Vielecke zeichnen</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 aus der Escape-Lernwelt Mission Pyramide: Kammer 12: Vielecke zeichnen. Schülerinnen und Schüler arbeiten Schritt für Schritt im Heft, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Dunkles Titelbild mit Pyramiden-Motiv, helle Pastellkarten.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="toprow">
+<a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
+<button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
+<div class="sec" id="sec"></div>
+<button class="ib" id="vorl" aria-label="Vorlesen">🔊</button>
+<button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
+<button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
+</div><div class="steps" id="steps"></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+<script>
+const PTS = (n, cx, cy, R) => Array.from({ length: n }, (_, k) => { const t = (90 - 180 / n + k * 360 / n) * Math.PI / 180; return [+(cx + R * Math.cos(t)).toFixed(1), +(cy + R * Math.sin(t)).toFixed(1)]; });
+const PANEL = (i, inner, txt) => `<g transform="translate(${i * 220},0)"><rect x="4" y="4" width="212" height="232" rx="14" fill="#fff" stroke="#e4ded3"/><circle cx="26" cy="26" r="14" fill="#d5edd9" stroke="#8fc49b"/><text x="21" y="32" font-size="16" font-weight="700" fill="#272640">${i + 1}</text>${inner}<text x="110" y="226" text-anchor="middle" font-size="13" fill="#272640">${txt}</text></g>`;
+const ZS = (n, label) => { const R = 70, cx = 110, cy = 115, p = PTS(n, cx, cy, R), al = 360 / n;
+  const tri = `<polygon points="${cx},${cy} ${p[0].join(",")} ${p[1].join(",")}" fill="rgba(255,224,138,.6)" stroke="#e05a5a" stroke-width="2.5"/>`;
+  const circ = (c) => `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+  const m = `<circle cx="${cx}" cy="${cy}" r="2.5" fill="#272640"/><text x="${cx - 5}" y="${cy - 8}" font-size="13">M</text>`;
+  const poly = `<polygon points="${p.map(q => q.join(",")).join(" ")}" fill="none" stroke="#e05a5a" stroke-width="2.5"/>`;
+  return `<svg viewBox="0 0 660 240" font-family="system-ui,sans-serif" role="img" aria-label="Drei Zeichenschritte für ein regelmäßiges ${label}: Umkreis zeichnen, Mittelpunktswinkel antragen, Seite abtragen und Ecken verbinden.">${PANEL(0, circ("#e05a5a") + m, "Umkreis mit r zeichnen")}${PANEL(1, circ("#272640") + m + tri + `<text x="${cx - 12}" y="${cy + 40}" font-size="13" fill="#c4566c">${al}°</text>`, `Winkel ${al}° antragen`)}${PANEL(2, circ("#272640") + m + tri + poly, "Seite abtragen, verbinden")}</svg>`; };
+window.S = {
+  id: "Std12",
+  datei: "Std12_Vielecke_zeichnen.html",
+  vorher: "Std11",
+  kammer: "Kammer 12",
+  titel: "Vielecke zeichnen",
+  frage: "Wie zeichnest du ein Sechseck ganz genau, nur mit Zirkel und Geodreieck?",
+  pills: ["Kapitel 4 · Sonnentempel der Vielecke", "Buch S. 59", "✏️ Heft"],
+  bild: "img/titel_kap4.jpg",
+  story: [["⬡ Die Werkstatt im Tempel. ", { b: 1 }], "Hier haben die Baumeister die Muster für den Boden gezeichnet. Ihre Zeichnungen sind verblasst. Zeichnet sie neu, ganz genau."],
+  material: "Heft, Zirkel, Geodreieck, spitzer Bleistift",
+  kopf: {
+    text: "Ein regelmäßiges Fünfeck mit a = 5 cm soll gezeichnet werden. Löse im Kopf.",
+    items: [
+      { nr: "1", f: "Wie groß ist der Mittelpunktswinkel?", a: ["72"], u: "°", w: "360° : 5 = 72°" },
+      { nr: "2", f: "Wie groß ist ein Basiswinkel?", a: ["54"], u: "°", w: "(180° − 72°) : 2 = 54°" },
+      { nr: "3", f: "Die Seitenlänge a ist gegeben. Was zeichnest du zuerst?", o: ["das Bestimmungsdreieck", "den Umkreis mit r = 5 cm", "ein Sechseck"], ok: 0 },
+      { nr: "4", f: "Was zeichnest du danach?", o: ["den Umkreis um M durch die Ecken des Dreiecks", "einen rechten Winkel", "die Diagonale"], ok: 0 }
+    ]
+  },
+  einstieg: {
+    title: "Probier es aus! 🧭", time: "5 Min.", heft: "Zeichne ins Heft",
+    cards: [
+      { c: "P", p: ["Zeichne einen Kreis mit ", ["r = 4 cm", { b: 1 }], ". Lass den Zirkel so eingestellt."] },
+      { c: "L", p: ["Stich auf der Kreislinie ein und trage den Radius immer weiter auf dem Kreis ab."] },
+      { c: "Y", p: [["👉 Wie oft passt der Radius auf den Kreis? Was entsteht, wenn du die Punkte verbindest?", { b: 1 }], "\nTausche dich mit einem Mitschüler aus."] }
+    ],
+    done: "Du hast den Radius abgetragen und darüber gesprochen."
+  },
+  ziele: [["🧭", "Du zeichnest ein regelmäßiges Vieleck, wenn der Radius gegeben ist."], ["📐", "Du trägst den Mittelpunktswinkel richtig an."], ["✏️", "Du zeichnest sauber und genau."]],
+  wissen: [
+    { title: "Zeichnen mit gegebenem Radius", cards: [
+      { svg: ZS(6, "Sechseck") },
+      { c: "G", p: [["Gegeben: ", { b: 1 }], "regelmäßiges Sechseck, r = 3 cm · Mittelpunktswinkel 360° : 6 = 60°"] },
+      { c: "B", p: ["1  Zeichne den ", ["Umkreis", { b: 1 }], " mit dem Radius r um M.\n2  Trage den ", ["Mittelpunktswinkel", { b: 1 }], " in M an. Wo die Schenkel den Kreis treffen, liegen zwei Ecken. Die Strecke dazwischen ist die Seitenlänge.\n3  Nimm die ", ["Seitenlänge in den Zirkel", { b: 1 }], " und trage sie auf dem Kreis ab. Verbinde die Ecken."] },
+      { c: "Y", p: [["Beim Sechseck gilt: ", { b: 1 }], "Die Seitenlänge ist genauso lang wie der Radius. Du brauchst keinen Winkel."] }
+    ]},
+    { title: "Zeichnen mit gegebener Seitenlänge (Experten)", cards: [
+      { c: "L", p: [["Gegeben: ", { b: 1 }], "regelmäßiges Fünfeck, a = 3 cm · α = 72° · β = (180° − 72°) : 2 = 54°"] },
+      { c: "B", p: ["1  Zeichne das ", ["Bestimmungsdreieck", { b: 1 }], ": Seite a = 3 cm, an beiden Enden 54° antragen. Wo sich die Schenkel schneiden, liegt M.\n2  Zeichne den ", ["Umkreis", { b: 1 }], " um M durch die Ecken.\n3  Trage die Seitenlänge mit dem Zirkel ab und verbinde die Ecken."] },
+      { c: "Y", p: [["Tipp: ", { b: 1 }], "Trage die Ecken immer in derselben Richtung ab, zum Beispiel gegen den Uhrzeigersinn."] }
+    ]}
+  ],
+  wahlText: { b: "Buch S. 59 Nr. 6 b und Sechsecke aus Nr. 7", m: "Buch S. 59 Nr. 6 und 7 (Fünf-, Sechs-, Achteck)", e: "Buch S. 59 Nr. 7 bis 10" },
+  buch: {
+    n6b: { art: "zeichne", s: "S. 59", nr: "Nr. 6 b", text: "Zeichne wie im Merkkasten ein regelmäßiges Sechseck mit r = 4 cm.", lsg: ["Umkreis mit r = 4 cm zeichnen.", "Den Radius 4 cm mit dem Zirkel 6-mal auf dem Kreis abtragen.", "Die Punkte verbinden. Jede Seite ist 4 cm lang. Miss zur Kontrolle."] },
+    n6: { art: "zeichne", s: "S. 59", nr: "Nr. 6 a, b", text: "a) Beschreibe, wie im Merkkasten ein regelmäßiges Vieleck gezeichnet wird. b) Zeichne zuerst wie im Merkkasten, dann mit r = 4 cm.", lsg: ["a) Zuerst wird ein Kreis mit dem gegebenen Radius gezeichnet. Dann wird der Mittelpunktswinkel α = 60° eingetragen und das Bestimmungsdreieck gezeichnet. Die Seitenlänge wird mit dem Zirkel abgetragen, dann werden die Eckpunkte verbunden.", "b) Sechseck mit r = 4 cm: Jede Seite ist 4 cm lang."] },
+    n7s: { art: "zeichne", s: "S. 59", nr: "Nr. 7 (Sechseck)", text: "Zeichne die regelmäßigen Sechsecke mit r = 5 cm und r = 6 cm.", lsg: ["Mittelpunktswinkel: 360° : 6 = 60°", "Kontrolle: Beim Sechseck ist jede Seite so lang wie der Radius: 5 cm bzw. 6 cm."] },
+    n7: { art: "zeichne", s: "S. 59", nr: "Nr. 7 (Fünf-, Sechs-, Achteck)", text: "Zeichne ebenso die regelmäßigen Fünfecke (r = 3 cm, r = 4 cm), Sechsecke (r = 5 cm, r = 6 cm) und Achtecke (r = 5,5 cm, r = 6 cm).", lsg: ["Mittelpunktswinkel: Fünfeck 72° · Sechseck 60° · Achteck 45°", "Kontrolle, Seitenlänge messen (± 1 mm): Fünfeck r = 3 cm → a ≈ 3,5 cm · r = 4 cm → a ≈ 4,7 cm", "Sechseck: a = r (5 cm bzw. 6 cm)", "Achteck r = 5,5 cm → a ≈ 4,2 cm · r = 6 cm → a ≈ 4,6 cm"] },
+    n7x: { art: "zeichne", s: "S. 59", nr: "Nr. 7 (Zehn-, Zwölfeck)", text: "Zeichne die regelmäßigen Zehnecke (r = 5 cm, r = 4,5 cm) und Zwölfecke (r = 4,5 cm, r = 6 cm).", lsg: ["Mittelpunktswinkel: Zehneck 36° · Zwölfeck 30°", "Kontrolle (± 1 mm): Zehneck r = 5 cm → a ≈ 3,1 cm · r = 4,5 cm → a ≈ 2,8 cm", "Zwölfeck r = 4,5 cm → a ≈ 2,3 cm · r = 6 cm → a ≈ 3,1 cm"] },
+    n8: { art: "zeichne", s: "S. 59", nr: "Nr. 8 a, b", text: "a) Beschreibe, wie im zweiten Merkkasten ein regelmäßiges Vieleck gezeichnet wird. b) Zeichne zuerst wie im Merkkasten, dann mit a = 4 cm.", lsg: ["a) Zuerst wird das Bestimmungsdreieck konstruiert (Seite a, an beiden Enden der Basiswinkel). Dann wird der Umkreis gezeichnet. Die Seitenlänge wird mit dem Zirkel auf dem Umkreis abgetragen und die Ecken werden verbunden.", "b) Fünfeck mit a = 4 cm: Basiswinkel 54°. Kontrolle: Der Umkreisradius ist etwa 3,4 cm."] },
+    n9: { art: "zeichne", s: "S. 59", nr: "Nr. 9", text: "Zeichne ebenso die regelmäßigen Vielecke aus der Tabelle (Seitenlänge gegeben).", lsg: ["Basiswinkel: Viereck 45° · Fünfeck 54° · Sechseck 60° · Achteck 67,5° · Zwölfeck 75°", "Kontrolle Umkreisradius (± 1 mm): Viereck a = 4 cm → r ≈ 2,8 cm · Fünfeck a = 3,5 cm → r ≈ 3,0 cm · Sechseck a = 4,5 cm → r = 4,5 cm · Achteck a = 3,5 cm → r ≈ 4,6 cm · Zwölfeck a = 2 cm → r ≈ 3,9 cm"] },
+    n10: { art: "zeichne", s: "S. 59", nr: "Nr. 10", text: "Trage die Punkte A(−2|2) und C(1|3) ein. a) Zeichne das Sechseck mit dem Bestimmungsdreieck AMC. b) Warum muss man keinen Winkel berechnen? c) Ergänze das Dreieck AMC zur Raute AMCD.", lsg: ["a) Kreis und Mittelpunkt M zeichnen, dann mit der Seitenlänge AC das Sechseck ergänzen.", "b) Das Bestimmungsdreieck eines regelmäßigen Sechsecks ist immer gleichseitig. Darum wird der Radius als Seitenlänge abgetragen, ein Winkel ist nicht nötig.", "c) Vergleiche deine Zeichnung mit deinem Nachbarn."] }
+  },
+  tracks: {
+    b: [
+      { title: "Teil 1: Das Sechseck mit dem Zirkel", time: "12 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Kreis mit r = 3 cm. Radius 6-mal auf dem Kreis abtragen. Punkte verbinden."] },
+        { bk: "n6b" }
+      ], done: "Das Sechseck mit r = 4 cm ist sauber gezeichnet." },
+      { title: "Teil 2: Zwei weitere Sechsecke", time: "12 Min.", cards: [{ bk: "n7s" }], done: "Die Sechsecke mit r = 5 cm und r = 6 cm sind gezeichnet." }
+    ],
+    m: [
+      { title: "Teil 1: Buch S. 59 Nr. 6", time: "12 Min.", cards: [{ bk: "n6" }], done: "Deine Beschreibung und das Sechseck stehen im Heft." },
+      { title: "Teil 2: Buch S. 59 Nr. 7", time: "15 Min.", cards: [{ bk: "n7" }], done: "Mindestens ein Fünfeck, ein Sechseck und ein Achteck sind gezeichnet." }
+    ],
+    e: [
+      { title: "Teil 1: Buch S. 59 Nr. 7", time: "12 Min.", cards: [{ bk: "n7" }, { bk: "n7x" }], done: "Mindestens ein Achteck und ein Zehneck sind gezeichnet." },
+      { title: "Teil 2: Buch S. 59 Nr. 8 bis 10", time: "15 Min.", cards: [{ bk: "n8" }, { bk: "n9" }, { bk: "n10" }], done: "Nr. 8 und zwei Vielecke aus Nr. 9 sind gezeichnet." }
+    ]
+  },
+  trainer: { type: "winkel", ziel: 5, info: ["Wiederhole die Winkel, die du zum Zeichnen brauchst. Schreibe jede Rechnung ins Heft."] },
+  tresor: {
+    b: { frage: "Dein Sechseck mit r = 4 cm: <b>Miss eine Seite.</b>", felder: [["Seitenlänge in cm", ["4"]]], tipp: "Beim Sechseck ist die Seite genauso lang wie der Radius." },
+    m: { frage: "Buch S. 59 Nr. 7: Welche Mittelpunktswinkel hast du angetragen?", felder: [["Fünfeck: α in °", ["72"]], ["Achteck: α in °", ["45"]]], tipp: "α = 360° : n" },
+    e: { frage: "Gib die Winkel ein.", felder: [["Nr. 8: Basiswinkel beim Fünfeck in °", ["54"]], ["Nr. 7: Mittelpunktswinkel beim Zwölfeck in °", ["30"]]], tipp: "β = (180° − α) : 2" }
+  },
+  siegel: ["🧭", "Zirkel"],
+  quiz: [
+    { f: "Beim regelmäßigen Sechseck ist die Seitenlänge …", o: ["genauso lang wie der Radius", "doppelt so lang wie der Radius", "halb so lang wie der Radius"], ok: 0, r: "Richtig! Die Bestimmungsdreiecke sind gleichseitig.", tip: "Tipp: Denk an den Einstieg: Wie oft passte der Radius auf den Kreis?" },
+    { f: "Der Radius ist gegeben. Was zeichnest du zuerst?", o: ["den Umkreis", "das Bestimmungsdreieck", "die Diagonale"], ok: 0, r: "Genau! Zuerst den Kreis mit dem Radius.", tip: "Tipp: Schau dir Schritt 1 im Wissen an." },
+    { f: "Welchen Mittelpunktswinkel trägst du beim regelmäßigen Achteck an?", o: ["45°", "60°", "80°"], ok: 0, r: "Richtig! 360° : 8 = 45°.", tip: "Tipp: α = 360° : n" }
+  ],
+  heftHTML: `<h3>Regelmäßige Vielecke zeichnen (Radius gegeben)</h3><p><b>Beispiel:</b> Sechseck, r = 3 cm, α = 360° : 6 = 60°</p><p>1. Umkreis mit r zeichnen</p><p>2. Mittelpunktswinkel α in M antragen → Seitenlänge</p><p>3. Seitenlänge mit dem Zirkel abtragen, Ecken verbinden</p>${ZS(6, "Sechseck").replace("<svg", "<svg class=\"w\"")}`,
+  arbeitsheft: "Arbeitsheft S. 18: Übungen zum Zeichnen regelmäßiger Vielecke.",
+  hilfe: [
+    ["Hilfe 1: Winkel antragen", "Lege den Nullpunkt des Geodreiecks auf M und die 0°-Linie auf einen Radius. Markiere den Winkel. Zeichne den zweiten Radius bis zum Kreis."],
+    ["Hilfe 2: Seitenlänge abtragen", "Stich mit dem Zirkel in eine Ecke ein. Stelle ihn auf die Seitenlänge. Mache einen Bogen auf dem Kreis. Dort ist die nächste Ecke."],
+    ["Hilfe 3: Es passt nicht genau?", "Kleine Fehler werden größer. Zeichne mit spitzem Bleistift und stelle den Zirkel genau ein. Trage immer in dieselbe Richtung ab."]
+  ],
+  woerter: [["der Zirkel", "damit zeichnest du Kreise und trägst Längen ab"], ["der Radius", "Strecke vom Mittelpunkt zum Kreis"], ["antragen", "einen Winkel mit dem Geodreieck zeichnen"], ["abtragen", "eine Länge mit dem Zirkel übertragen"], ["die Ecke", "dort treffen sich zwei Seiten"], ["verbinden", "eine Linie von Punkt zu Punkt ziehen"]],
+  saetze: ["Ich zeichne einen Kreis mit r = … cm.", "Ich trage den Winkel …° an.", "Ich trage die Seitenlänge mit dem Zirkel ab."],
+  lsg: [
+    { title: "🔍 Lösung", cards: [
+      { c: "G", p: [["Nr. 6: ", { b: 1 }], "Kreis zeichnen, Winkel 60° antragen, Seitenlänge abtragen, Ecken verbinden. Beim Sechseck mit r = 4 cm ist jede Seite 4 cm lang."] },
+      { c: "G", p: [["Nr. 7: ", { b: 1 }], "Fünfeck 72°, Sechseck 60°, Achteck 45°, Zehneck 36°, Zwölfeck 30°"] },
+      { c: "L", p: [["Nr. 8 bis 10: ", { b: 1 }], "Basiswinkel: Viereck 45°, Fünfeck 54°, Sechseck 60°, Achteck 67,5°, Zwölfeck 75° · Nr. 10: Beim Sechseck ist das Bestimmungsdreieck gleichseitig, darum braucht man keinen Winkel."] }
+    ]}
+  ],
+  next: "Nächste Kammer: Fläche und Umfang von Vielecken (Buch S. 60–61)"
+};
+</script>
+<script src="assets/lab.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>

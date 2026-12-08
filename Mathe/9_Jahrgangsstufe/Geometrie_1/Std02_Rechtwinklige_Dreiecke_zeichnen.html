@@ -71,11 +71,11 @@ window.S = {
   ],
   wahlText: { b: "Buch S. 51 Nr. 2 Schritt für Schritt", m: "Buch S. 51 Nr. 1, 2 und 3 a, b", e: "Buch S. 51 Nr. 2, 3, 4 und 5" },
   buch: {
-    n1: { s: "S. 51", nr: "Nr. 1", text: "Bringe Kevins Videobilder A bis E in die richtige Reihenfolge. Beschreibe jeden Schritt in einem Satz.", lsg: ["a) Reihenfolge: C – A – E – B – D", "b) C: Zeichne die Strecke AB.", "A: Trage an B den rechten Winkel an.", "E: Zeichne die Strecke BC.", "B: Verbinde die Punkte A und C.", "D: Das rechtwinklige Dreieck ist fertig."] },
-    n2: { s: "S. 51", nr: "Nr. 2", text: "Zeichne das Dreieck aus dem Merkkasten (a = 3 cm, c = 4 cm, β = 90°). Zeichne es dann mit doppelt so langen Seiten. Miss jeweils b.", lsg: ["a = 3 cm, c = 4 cm, β = 90° → b = 5 cm", "a = 6 cm, c = 8 cm, β = 90° → b = 10 cm", "Weicht dein Messwert um 1 mm ab, ist er auch richtig."] },
-    n3: { s: "S. 51", nr: "Nr. 3", text: "Die Planfigur ist gegeben (Einheit cm). Zeichne die rechtwinkligen Dreiecke. Miss zur Kontrolle die gestrichelte Seite.", lsg: ["Kontrolle (± 1 mm): a) ≈ 3,6 cm · b) ≈ 7,8 cm · c) ≈ 5,7 cm · d) ≈ 8,9 cm", "Achte darauf: Der rechte Winkel liegt zwischen den zwei gegebenen Seiten."] },
-    n4: { s: "S. 51", nr: "Nr. 4", text: "Erstelle zuerst eine Planfigur. Zeichne dann das Dreieck und miss die dritte Seite.", lsg: ["a) β = 90° bei B: b ≈ 4,9 cm", "b) α = 90° bei A: a ≈ 6,4 cm", "c) β = 90° bei B: b ≈ 8,9 cm", "d) γ = 90° bei C: c ≈ 9,7 cm", "Messwerte: ± 1 mm ist richtig."] },
-    n5: { s: "S. 51", nr: "Nr. 5", text: "Zeichne die Punkte ins Koordinatensystem (Einheit cm) und ergänze zum rechtwinkligen Dreieck. Notiere die Koordinaten des dritten Punktes.", lsg: ["a) C(4|4)", "b) A(2|7)", "c) C(0|3)", "d) C(−0,5|5,5)", "(Auf der anderen Seite der Strecke gäbe es jeweils noch einen zweiten Punkt.)"] }
+    n1: { art: "begruende", s: "S. 51", nr: "Nr. 1", text: "Bringe Kevins Videobilder A bis E in die richtige Reihenfolge. Beschreibe jeden Schritt in einem Satz.", lsg: ["a) Reihenfolge: C – A – E – B – D", "b) C: Zeichne die Strecke AB.", "A: Trage an B den rechten Winkel an.", "E: Zeichne die Strecke BC.", "B: Verbinde die Punkte A und C.", "D: Das rechtwinklige Dreieck ist fertig."] },
+    n2: { art: "zeichne", s: "S. 51", nr: "Nr. 2", text: "Zeichne das Dreieck aus dem Merkkasten (a = 3 cm, c = 4 cm, β = 90°). Zeichne es dann mit doppelt so langen Seiten. Miss jeweils b.", lsg: ["a = 3 cm, c = 4 cm, β = 90° → b = 5 cm", "a = 6 cm, c = 8 cm, β = 90° → b = 10 cm", "Weicht dein Messwert um 1 mm ab, ist er auch richtig."] },
+    n3: { art: "zeichne", s: "S. 51", nr: "Nr. 3", text: "Die Planfigur ist gegeben (Einheit cm). Zeichne die rechtwinkligen Dreiecke. Miss zur Kontrolle die gestrichelte Seite.", lsg: ["Kontrolle (± 1 mm): a) ≈ 3,6 cm · b) ≈ 7,8 cm · c) ≈ 5,7 cm · d) ≈ 8,9 cm", "Achte darauf: Der rechte Winkel liegt zwischen den zwei gegebenen Seiten."] },
+    n4: { art: "zeichne", s: "S. 51", nr: "Nr. 4", text: "Erstelle zuerst eine Planfigur. Zeichne dann das Dreieck und miss die dritte Seite.", lsg: ["a) β = 90° bei B: b ≈ 4,9 cm", "b) α = 90° bei A: a ≈ 6,4 cm", "c) β = 90° bei B: b ≈ 8,9 cm", "d) γ = 90° bei C: c ≈ 9,7 cm", "Messwerte: ± 1 mm ist richtig."] },
+    n5: { art: "zeichne", s: "S. 51", nr: "Nr. 5", text: "Zeichne die Punkte ins Koordinatensystem (Einheit cm) und ergänze zum rechtwinkligen Dreieck. Notiere die Koordinaten des dritten Punktes.", lsg: ["a) C(4|4)", "b) A(2|7)", "c) C(0|3)", "d) C(−0,5|5,5)", "(Auf der anderen Seite der Strecke gäbe es jeweils noch einen zweiten Punkt.)"] }
   },
   tracks: {
     b: [
@@ -100,7 +100,7 @@ window.S = {
   tresor: {
     b: { frage: "Dein Dreieck aus Teil 1: a = 3 cm, c = 4 cm, β = 90°. <b>Wie lang ist b?</b>", felder: [["b in cm", ["5"]]], tipp: "Miss noch einmal genau vom Nullpunkt aus. Ist dein rechter Winkel wirklich 90°?" },
     m: { frage: "Dein großes Dreieck aus Nr. 2: a = 6 cm, c = 8 cm, β = 90°. <b>Wie lang ist b?</b>", felder: [["b in cm", ["10"]]], tipp: "Miss noch einmal genau. Ist der Winkel bei B wirklich 90°?" },
-    e: { frage: "Buch S. 51 Nr. 4 c: a = 7 cm, c = 5,5 cm, β = 90°. <b>Wie lang ist b?</b> (auf 1 mm genau)", felder: [["b in cm", ["8,8", "8,9", "9,0", "9"], "decimal"]], tipp: "Prüfe deine Planfigur: Der rechte Winkel liegt bei B, zwischen a und c." }
+    e: { frage: "Buch S. 51 Nr. 4 c: a = 7 cm, c = 5,5 cm, β = 90°. <b>Wie lang ist b?</b> Miss auf 1 mm genau.", felder: [["b in cm", ["8,8", "8,9", "9,0", "9"], "decimal"]], tipp: "Prüfe deine Planfigur: Der rechte Winkel liegt bei B, zwischen a und c." }
   },
   siegel: ["📐", "Winkelmaß"],
   quiz: [
@@ -111,7 +111,7 @@ window.S = {
   heftHTML: `<h3>Rechtwinklige Dreiecke zeichnen</h3><p><b>Gegeben:</b> a = 3 cm, c = 4 cm, β = 90°</p><p>1. Planfigur zeichnen, Gegebenes rot markieren</p><p>2. c = 4 cm zeichnen (A und B)</p><p>3. In B den rechten Winkel anlegen, a = 3 cm zeichnen → C</p><p>4. C mit A verbinden</p>${DR.replace("<svg", "<svg class=\"w\"")}`,
   arbeitsheft: "Arbeitsheft S. 15: Übungen zum Zeichnen von rechtwinkligen Dreiecken.",
   hilfe: [
-    ["Hilfe 1: Rechten Winkel anlegen", "Lege die Mittellinie des Geodreiecks auf c. Der Nullpunkt liegt genau auf B. Zeichne an der langen Kante nach oben."],
+    ["Hilfe 1: Rechten Winkel anlegen", "Lege die Mittellinie des Geodreiecks genau auf c. Der Nullpunkt liegt auf B. Zeichne an der langen Kante entlang nach oben. Dieser Strich steht senkrecht auf c."],
     ["Hilfe 2: Wo liegt der rechte Winkel?", "α liegt bei A, β bei B, γ bei C. Bei β = 90° ist der rechte Winkel bei B."],
     ["Hilfe 3: Genau messen", "Lege den Nullpunkt genau auf den Anfangspunkt. Lies in mm ab: 4,9 cm = 4 cm und 9 mm."]
   ],

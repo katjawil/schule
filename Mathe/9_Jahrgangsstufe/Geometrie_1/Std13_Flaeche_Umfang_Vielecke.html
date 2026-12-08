@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammer 13: Fläche und Umfang von Vielecken</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 aus der Escape-Lernwelt Mission Pyramide: Kammer 13: Fläche und Umfang von Vielecken. Schülerinnen und Schüler arbeiten Schritt für Schritt im Heft, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Dunkles Titelbild mit Pyramiden-Motiv, helle Pastellkarten.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="toprow">
+<a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
+<button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
+<div class="sec" id="sec"></div>
+<button class="ib" id="vorl" aria-label="Vorlesen">🔊</button>
+<button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
+<button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
+</div><div class="steps" id="steps"></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+<script>
+const HEX = (() => { const cx = 150, cy = 120, R = 95, p = Array.from({ length: 6 }, (_, k) => { const t = (60 + k * 60) * Math.PI / 180; return [+(cx + R * Math.cos(t)).toFixed(1), +(cy + R * Math.sin(t)).toFixed(1)]; });
+  const tris = p.map((q, i) => `<polygon points="${cx},${cy} ${q.join(",")} ${p[(i + 1) % 6].join(",")}" fill="${i === 0 ? "rgba(255,224,138,.75)" : "rgba(213,237,217,.55)"}" stroke="#272640" stroke-width="1.5"/>`).join("");
+  const mx = (p[0][0] + p[1][0]) / 2, my = (p[0][1] + p[1][1]) / 2;
+  return `<svg style="max-width:340px;display:block;margin:0 auto" viewBox="0 0 300 250" font-family="system-ui,sans-serif" role="img" aria-label="Regelmäßiges Sechseck, in 6 gleiche Bestimmungsdreiecke zerlegt. Im unteren Dreieck sind die Grundseite a und die Höhe h eingezeichnet.">${tris}<line x1="${cx}" y1="${cy}" x2="${mx}" y2="${my}" stroke="#c4566c" stroke-width="2.5" stroke-dasharray="6 4"/><text x="${cx + 6}" y="${(cy + my) / 2 + 4}" font-size="16" fill="#c4566c" font-weight="700">h</text><text x="${mx - 5}" y="${my + 20}" font-size="16" fill="#272640" font-weight="700">a</text><circle cx="${cx}" cy="${cy}" r="3" fill="#272640"/><text x="${cx - 18}" y="${cy - 6}" font-size="13">M</text></svg>`; })();
+window.S = {
+  id: "Std13",
+  datei: "Std13_Flaeche_Umfang_Vielecke.html",
+  vorher: "Std12",
+  kammer: "Kammer 13",
+  titel: "Fläche und Umfang von Vielecken",
+  frage: "Wie viel Boden bedeckt eine sechseckige Fliese?",
+  pills: ["Kapitel 4 · Sonnentempel der Vielecke", "Buch S. 60–61", "✏️ Heft", "🧮 TR"],
+  bild: "img/titel_kap4.jpg",
+  story: [["☀️ Der Boden des Sonnentempels. ", { b: 1 }], "Er ist mit Sechsecken und Fünfecken gefliest. Viele Fliesen fehlen. Die Baumeister müssen wissen: Wie viel Fläche fehlt?"],
+  material: "Heft, Bleistift, Lineal, Taschenrechner",
+  kopf: {
+    text: "Ergänze die fehlenden Angaben für regelmäßige Vielecke. Rechne im Kopf.",
+    img: "img/kopf13.png", alt: "Tabelle: regelmäßige Vielecke mit Anzahl der Ecken n, Mittelpunktswinkel α und Basiswinkel β. Einige Felder sind leer.",
+    items: [
+      { nr: "1", f: "α = 90°: n = ?", a: ["4"] }, { nr: "1", f: "α = 90°: β = ?", a: ["45"], u: "°" },
+      { nr: "2", f: "α = 40°: n = ?", a: ["9"] }, { nr: "2", f: "α = 40°: β = ?", a: ["70"], u: "°" },
+      { nr: "3", f: "β = 30°: α = ?", a: ["120"], u: "°", w: "α = 180° − 30° − 30° = 120°" }, { nr: "3", f: "β = 30°: n = ?", a: ["3"] },
+      { nr: "4", f: "β = 45°: α = ?", a: ["90"], u: "°" }, { nr: "4", f: "β = 45°: n = ?", a: ["4"] },
+      { nr: "5", f: "n = 10: α = ?", a: ["36"], u: "°" }, { nr: "5", f: "n = 10: β = ?", a: ["72"], u: "°" },
+      { nr: "6", f: "n = 12: α = ?", a: ["30"], u: "°" }, { nr: "6", f: "n = 12: β = ?", a: ["75"], u: "°" }
+    ]
+  },
+  einstieg: {
+    title: "Überlege! 🐝", time: "5 Min.", heft: "Notiere im Heft",
+    cards: [
+      { svg: HEX },
+      { c: "P", p: ["Bienenwaben, Fliesen, Fußbälle: Überall gibt es Sechsecke."] },
+      { c: "Y", p: [["👉 Das Sechseck besteht aus 6 gleichen Dreiecken. Wie könntest du seine Fläche berechnen?", { b: 1 }], "\nSchreibe deine Idee auf. Tausche dich mit einem Mitschüler aus."] }
+    ],
+    done: "Deine Idee steht im Heft."
+  },
+  ziele: [["🔺", "Du berechnest die Fläche eines regelmäßigen Vielecks mit den Bestimmungsdreiecken."], ["📏", "Du berechnest den Umfang."], ["🏠", "Du löst Aufgaben aus dem Alltag, zum Beispiel mit Fliesen."]],
+  wissen: [
+    { title: "🔬 Entdecke: Das Vieleck in Dreiecken", cards: [
+      { c: "P", p: ["Stelle die Anzahl der Ecken ein. Schau: Das Vieleck besteht aus n gleichen Bestimmungsdreiecken."] },
+      { lab: "vieleck", flaeche: true }
+    ]},
+    { title: "Die Formeln", cards: [
+      { svg: HEX },
+      { c: "G", p: [["Fläche eines Bestimmungsdreiecks: ", { b: 1 }], "A = a · h : 2"] },
+      { c: "B", p: [["Fläche des Vielecks: ", { b: 1 }], "A = a · h : 2 · n\n", ["Umfang: ", { b: 1 }], "u = a · n"] },
+      { c: "L", p: ["a = Seitenlänge · h = Höhe des Bestimmungsdreiecks · n = Anzahl der Ecken"] }
+    ]},
+    { title: "👣 Beispiel Schritt für Schritt", cards: [
+      { c: "P", p: [["Regelmäßiges Fünfeck: ", { b: 1 }], "a = 6 cm, h = 4,1 cm, n = 5"] },
+      { steps: [["A = 6 cm · 4,1 cm : 2", "Zuerst die Fläche von einem Bestimmungsdreieck."], ["A = 12,3 cm²", "6 · 4,1 = 24,6 und 24,6 : 2 = 12,3"], ["A = 12,3 cm² · 5 = 61,5 cm²", "Das Fünfeck hat 5 gleiche Dreiecke."], ["u = 6 cm · 5 = 30 cm", "Der Umfang: 5 gleich lange Seiten."]] },
+      { c: "Y", p: [["✍️ Jetzt du: ", { b: 1 }], "Regelmäßiges Achteck mit a = 5 cm und h = 6 cm."] },
+      { fill: [["A = 5 cm · 6 cm : 2 · 8 = ", "120", " cm²"], ["u = 5 cm · 8 = ", "40", " cm"]] },
+      { link: "https://youtu.be/UZSU-leMOKc", yt: 1, t: "Flächeninhalt Dreieck berechnen", src: "Lehrerschmidt (YouTube) · Wiederholung: Dreiecksfläche" }
+    ]}
+  ],
+  wahlText: { b: "Buch S. 60 Nr. 1 und Nr. 2 b", m: "Buch S. 60 Nr. 2 und 3, S. 61 Nr. 4", e: "Buch S. 61 Nr. 5 bis 9" },
+  buch: {
+    n1: { s: "S. 60", nr: "Nr. 1 a, c", text: "a) Berechne die Fläche des Sechsecks auf vier verschiedene Arten (A bis D). c) Berechne den Umfang.", lsg: ["Ⓐ A Dreieck = 3 cm · 2,6 cm : 2 = 3,9 cm² → A Sechseck = 3,9 cm² · 6 = 23,4 cm²", "Ⓑ A Rechteck = 3 cm · 5,2 cm = 15,6 cm²; A 2 Dreiecke = 5,2 cm · 1,5 cm = 7,8 cm² → A = 23,4 cm²", "Ⓒ A Raute = 3 cm · 2,6 cm = 7,8 cm² → A = 7,8 cm² · 3 = 23,4 cm²", "Ⓓ A Trapez = (6 cm + 3 cm) : 2 · 2,6 cm = 11,7 cm² → A = 11,7 cm² · 2 = 23,4 cm²", "b) Die Aufteilung Ⓐ ist besonders praktisch: Du rechnest nur gleiche Dreiecke.", "c) u = 3 cm · 6 = 18 cm"] },
+    n2b: { s: "S. 60", nr: "Nr. 2 b", text: "Berechne Fläche und Umfang des regelmäßigen Sechsecks mit a = 4 cm und h = 3,5 cm.", lsg: ["A = 4 cm · 3,5 cm : 2 · 6", "A = 7 cm² · 6 = 42 cm²", "u = 4 cm · 6 = 24 cm"] },
+    n2: { s: "S. 60", nr: "Nr. 2", text: "a) Erkläre, wie man Fläche und Umfang eines regelmäßigen Vielecks berechnet. b) Berechne das Sechseck mit a = 4 cm, h = 3,5 cm. c) Was passiert, wenn man die Seitenlänge verdoppelt oder halbiert?", lsg: ["a) Fläche: Anzahl der Bestimmungsdreiecke mal Fläche eines Bestimmungsdreiecks. Umfang: Anzahl der Seiten mal Seitenlänge.", "b) A = 4 cm · 3,5 cm : 2 · 6 = 42 cm² · u = 4 cm · 6 = 24 cm", "c) Umfang: a doppelt → u doppelt; a halb → u halb.", "Fläche: Beim regelmäßigen Vieleck wird mit a auch h doppelt so groß. Darum wird die Fläche 4-mal so groß (2 · 2 = 4). Bei a halb wird die Fläche ein Viertel so groß.", "Probe: a = 8 cm, h = 7 cm → A = 8 cm · 7 cm : 2 · 6 = 168 cm² = 4 · 42 cm²"] },
+    n3: { s: "S. 60", nr: "Nr. 3", text: "Berechne Flächeninhalt und Umfang der regelmäßigen Vielecke in der Tabelle.", lsg: ["a) Fünfeck: A = 6,5 cm · 2,5 cm : 2 · 5 = 40,625 cm² ≈ 40,63 cm² · u = 32,5 cm", "b) Fünfeck: A = 1,7 m · 1,3 m : 2 · 5 = 5,525 m² ≈ 5,53 m² · u = 8,5 m", "c) Sechseck: A = 8,1 cm · 7 cm : 2 · 6 = 170,1 cm² · u = 48,6 cm", "d) Sechseck: A = 5,8 m · 5 m : 2 · 6 = 87 m² · u = 34,8 m", "e) Zehneck: A = 2,2 dm · 3,4 dm : 2 · 10 = 37,4 dm² · u = 22 dm", "f) Zehneck: A = 14,2 cm · 21,9 cm : 2 · 10 = 1 554,9 cm² · u = 142 cm"] },
+    n4: { art: "zeichne", s: "S. 61", nr: "Nr. 4", text: "Zeichne die Vielecke ab. Miss Seitenlänge und Höhe. Berechne Fläche und Umfang.", lsg: ["Deine Messwerte können leicht abweichen. Werte aus dem Lösungsheft:", "a) Fünfeck a = 5 cm, h = 3,4 cm: A = 5 cm · 3,4 cm : 2 · 5 = 42,5 cm² · u = 25 cm", "b) Sechseck a = 4,5 cm, h = 3,9 cm: A = 52,65 cm² · u = 27 cm", "c) Siebeneck a = 3,5 cm, h = 3,6 cm: A = 44,1 cm² · u = 24,5 cm", "d) Neuneck a = 3 cm, h = 4,1 cm: A = 55,35 cm² · u = 27 cm"] },
+    n5: { art: "begruende", s: "S. 61", nr: "Nr. 5", text: "Ein regelmäßiges Sechseck hat A = 70,2 cm² und h = 4,5 cm. a) Vergleiche die Rechenwege von Anna und Tim. b) Wie rechnest du, wenn h gesucht ist?", lsg: ["a) Anna: A Dreieck = 70,2 cm² : 6 = 11,7 cm²; 11,7 cm² = a · 4,5 cm : 2 | · 2 → 23,4 cm² = a · 4,5 cm | : 4,5 cm → a = 5,2 cm", "Tim stellt die ganze Formel nach a um: 70,2 cm² = a · 4,5 cm : 2 · 6 → a = 5,2 cm", "b) Die Rechnung bleibt gleich, nur wird h statt a gesucht. Mit a = 5,2 cm erhält man h = 4,5 cm."] },
+    n6: { s: "S. 61", nr: "Nr. 6", text: "Berechne die fehlenden Größen der regelmäßigen Vielecke in der Tabelle.", lsg: ["a) Fünfeck: u = 40 dm · A = 8 dm · 5,5 dm : 2 · 5 = 110 dm²", "b) Fünfeck: a = 5,95 m : 5 = 1,19 m · A = 1,19 m · 0,82 m : 2 · 5 ≈ 2,44 m²", "c) Sechseck: u = 54 cm · A = 9 cm · 7,8 cm : 2 · 6 = 210,6 cm²", "d) Sechseck: a = 145,2 m : 6 = 24,2 m · A = 24,2 m · 21 m : 2 · 6 = 1 524,6 m²", "e) Siebeneck: u = 35 dm · A = 5 dm · 3,5 dm : 2 · 7 = 61,25 dm²", "f) Siebeneck: h = 103,74 m² · 2 : (5,2 m · 7) = 5,7 m · u = 36,4 m"] },
+    n7: { s: "S. 61", nr: "Nr. 7", text: "Sechseckige Teppichfliesen: a = 30 cm, h = 26 cm. Ein Raum ist 15 m lang und 20 m breit. Wie viele Fliesen werden mit 15 % Verschnitt gebraucht?", lsg: ["A Fliese = 30 cm · 26 cm : 2 · 6 = 2 340 cm² = 0,234 m²", "A Raum = 15 m · 20 m = 300 m²", "300 m² : 0,234 m² ≈ 1 282,05 → ohne Verschnitt 1 283 Fliesen", "Mit 15 % Verschnitt: 1 283 · 1,15 = 1 475,45 → 1 476 Fliesen", "Auch richtig: 300 m² · 1,15 = 345 m²; 345 m² : 0,234 m² ≈ 1 474,4 → 1 475 Fliesen"] },
+    n8: { s: "S. 61", nr: "Nr. 8", text: "Lies die Aufgabe im Buch. Berechne zuerst die Höhe h des Bestimmungsdreiecks mit dem Satz des Pythagoras. Dann die Fläche aller Fünfecke.", lsg: ["Höhe des Bestimmungsdreiecks: h² = (1 m)² − (0,59 m)² = 0,6519 m² → h ≈ 0,81 m", "A Fünfeck = 1,18 m · 0,81 m : 2 · 5 ≈ 2,39 m²", "8 Fünfecke: 8 · 2,39 m² = 19,12 m²", "Es werden 20 m² Fliesen gebraucht."] },
+    n9: { s: "S. 61", nr: "Nr. 9", text: "Ein regelmäßiges Achteck hat A = 255,55 m² und h = 8,8 m. a) Berechne die Seitenlänge. b) Berechne das Volumen bei 25 m Höhe.", lsg: ["a) 255,55 m² = a · 8,8 m : 2 · 8 | : 8", "31,94 m² = a · 8,8 m : 2 | · 2", "63,89 m² = a · 8,8 m | : 8,8 m", "a ≈ 7,26 m", "b) V = 255,55 m² · 25 m = 6 388,75 m³"] }
+  },
+  tracks: {
+    b: [
+      { title: "Teil 1: Ein Sechseck, vier Wege", time: "15 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Ein Dreieck hat g = 4 cm und h = 3 cm. A = 4 cm · 3 cm : 2 = 6 cm². Sechs solche Dreiecke: 6 cm² · 6 = 36 cm²."] },
+        { bk: "n1" }
+      ], done: "Weg Ⓐ und der Umfang stehen im Heft." },
+      { title: "Teil 2: Das Sechseck berechnen", time: "10 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a = 2 cm, h = 2 cm: A = 2 cm · 2 cm : 2 · 6 = 12 cm². u = 2 cm · 6 = 12 cm."] },
+        { bk: "n2b" }
+      ], done: "Fläche und Umfang stehen mit Einheit im Heft." }
+    ],
+    m: [
+      { title: "Teil 1: Buch S. 60 Nr. 2", time: "12 Min.", cards: [{ bk: "n2" }], done: "a, b und c sind im Heft." },
+      { title: "Teil 2: Buch S. 60 Nr. 3", time: "15 Min.", cards: [{ bk: "n3" }], done: "Mindestens a, c und e sind gerechnet." },
+      { title: "Teil 3: Buch S. 61 Nr. 4", time: "10 Min.", cards: [{ bk: "n4" }], done: "Ein Vieleck ist gemessen und berechnet." }
+    ],
+    e: [
+      { title: "Teil 1: Buch S. 61 Nr. 5 und 6", time: "15 Min.", cards: [{ bk: "n5" }, { bk: "n6" }], done: "Nr. 5 und mindestens vier Spalten von Nr. 6 sind gerechnet." },
+      { title: "Teil 2: Buch S. 61 Nr. 7 bis 9", time: "15 Min.", cards: [{ bk: "n7" }, { bk: "n8" }, { bk: "n9" }], done: "Nr. 7 und eine weitere Aufgabe sind gerechnet." }
+    ]
+  },
+  trainer: { type: "vieleck", ziel: 5, info: ["Übe Fläche und Umfang. Schreibe jede Rechnung mit Einheit ins Heft."] },
+  tresor: {
+    b: { frage: "Buch S. 60 Nr. 2 b: Gib deine Ergebnisse ein.", felder: [["Fläche A in cm²", ["42"]], ["Umfang u in cm", ["24"]]], tipp: "A = a · h : 2 · 6 und u = a · 6" },
+    m: { frage: "Buch S. 60 Nr. 3: Gib die Flächen ein.", felder: [["a) Fünfeck: A in cm² (2 Stellen nach dem Komma)", ["40,63", "40,625"], "decimal"], ["c) Sechseck: A in cm²", ["170,1"], "decimal"]], tipp: "A = a · h : 2 · n" },
+    e: { frage: "Buch S. 61: Gib deine Ergebnisse ein.", felder: [["Nr. 6 b): A in m² (2 Stellen nach dem Komma)", ["2,44"], "decimal"], ["Nr. 7: Anzahl der Fliesen", ["1476", "1475"]]], tipp: "Nr. 7: erst die Fläche einer Fliese in m², dann den Verschnitt." }
+  },
+  siegel: ["🐝", "Wabe"],
+  quiz: [
+    { f: "Wie berechnest du die Fläche eines regelmäßigen Vielecks?", o: ["a · h : 2 · n", "a · n", "a · a"], ok: 0, r: "Richtig! Ein Bestimmungsdreieck mal die Anzahl der Dreiecke.", tip: "Tipp: Erst ein Dreieck, dann alle." },
+    { f: "Ein regelmäßiges Sechseck hat a = 5 cm. Wie groß ist der Umfang?", o: ["30 cm", "25 cm", "11 cm"], ok: 0, r: "Genau! 5 cm · 6 = 30 cm.", tip: "Tipp: u = a · n" },
+    { f: "Welche Einheit hat eine Fläche?", o: ["cm²", "cm", "°"], ok: 0, r: "Richtig! Flächen haben Quadrat-Einheiten.", tip: "Tipp: cm · cm = ?" }
+  ],
+  heftHTML: `<h3>Fläche und Umfang regelmäßiger Vielecke</h3>${HEX.replace("<svg", "<svg class=\"w\"")}<p><b>Fläche:</b> A = a · h : 2 · n</p><p><b>Umfang:</b> u = a · n</p><p>a = Seitenlänge, h = Höhe des Bestimmungsdreiecks, n = Anzahl der Ecken</p><p><b>Beispiel:</b> Fünfeck, a = 6 cm, h = 4,1 cm<br>A = 6 cm · 4,1 cm : 2 · 5 = 61,5 cm²<br>u = 6 cm · 5 = 30 cm</p>`,
+  arbeitsheft: "Arbeitsheft: Übungen zu Fläche und Umfang regelmäßiger Vielecke (frag deine Lehrkraft nach der Seite).",
+  hilfe: [
+    ["Hilfe 1: Welche Zahl ist was?", "a ist die Seite außen. h geht vom Mittelpunkt senkrecht zur Seite. n ist die Anzahl der Ecken."],
+    ["Hilfe 2: Reihenfolge", "1. a · h rechnen. 2. Durch 2 teilen. 3. Mal n rechnen. 4. Einheit cm² dazuschreiben."],
+    ["Hilfe 3: m² und cm²", "1 m² = 10 000 cm². Teile cm² durch 10 000, dann hast du m²."]
+  ],
+  woerter: [["die Fläche", "so viel Platz bedeckt die Figur (cm²)"], ["der Umfang", "die Länge des Randes (cm)"], ["die Höhe h", "senkrechte Strecke vom Mittelpunkt zur Seite"], ["die Fliese", "Platte für den Boden"], ["der Verschnitt", "Teile, die man abschneidet und wegwirft"], ["die Anzahl", "wie viele"]],
+  saetze: ["Ein Bestimmungsdreieck hat die Fläche … cm².", "Das Vieleck hat … Dreiecke.", "Die Fläche ist … cm², der Umfang ist … cm."],
+  lsg: [
+    { title: "🔍 Lösung", cards: [
+      { c: "G", p: [["Nr. 1: ", { b: 1 }], "A = 23,4 cm² (alle vier Wege) · u = 18 cm\n", ["Nr. 2 b: ", { b: 1 }], "A = 42 cm² · u = 24 cm"] },
+      { c: "G", p: [["Nr. 3: ", { b: 1 }], "a) 40,63 cm² · b) 5,53 m² · c) 170,1 cm² · d) 87 m² · e) 37,4 dm² · f) 1 554,9 cm²"] },
+      { c: "L", p: [["Nr. 6 bis 9: ", { b: 1 }], "Nr. 6 b) 2,44 m² · Nr. 7: 1 476 Fliesen · Nr. 8: 20 m² · Nr. 9: a ≈ 7,26 m, V = 6 388,75 m³"] }
+    ]}
+  ],
+  next: "Nächste Kammer: Zusammengesetzte Figuren (Buch S. 62)"
+};
+</script>
+<script src="assets/lab.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>

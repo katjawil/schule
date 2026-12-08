@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammer 11: Regelmäßige Vielecke und ihre Winkel</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 aus der Escape-Lernwelt Mission Pyramide: Kammer 11: Regelmäßige Vielecke und ihre Winkel. Schülerinnen und Schüler arbeiten Schritt für Schritt im Heft, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Dunkles Titelbild mit Pyramiden-Motiv, helle Pastellkarten.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="toprow">
+<a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
+<button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
+<div class="sec" id="sec"></div>
+<button class="ib" id="vorl" aria-label="Vorlesen">🔊</button>
+<button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
+<button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
+</div><div class="steps" id="steps"></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+<script>
+window.S = {
+  id: "Std11",
+  datei: "Std11_Regelmaessige_Vielecke.html",
+  vorher: "Std10",
+  kammer: "Kammer 11",
+  titel: "Regelmäßige Vielecke und ihre Winkel",
+  frage: "Was haben Bienenwaben, Stoppschilder und Fußbälle gemeinsam?",
+  pills: ["Kapitel 4 · Sonnentempel der Vielecke", "Buch S. 58", "✏️ Heft"],
+  bild: "img/titel_kap4.jpg",
+  story: [["⬡ Der Sonnentempel. ", { b: 1 }], "Der Boden ist mit Mustern aus Vielecken belegt. Manche sind ganz gleichmäßig, andere nicht. Nur auf den regelmäßigen Platten öffnet sich der Weg."],
+  material: "Heft, Zirkel, Geodreieck, Bleistift, ein Blatt Papier",
+  kopf: {
+    text: "Berechne den fehlenden Winkel. Alle drei Winkel zusammen sind 180°.",
+    img: "img/kopf02.png", alt: "Tabelle mit 10 Dreiecken. Zwei Winkel sind gegeben, der dritte fehlt.",
+    items: [
+      { nr: "1", f: "α = 30°, β = 60°. γ = ?", a: ["90"], u: "°" }, { nr: "2", f: "α = 40°, γ = 70°. β = ?", a: ["70"], u: "°" },
+      { nr: "3", f: "β = 50°, γ = 80°. α = ?", a: ["50"], u: "°" }, { nr: "4", f: "α = 25°, β = 60°. γ = ?", a: ["95"], u: "°" },
+      { nr: "5", f: "α = 105°, β = 35°. γ = ?", a: ["40"], u: "°" }, { nr: "6", f: "β = 35°, γ = 70°. α = ?", a: ["75"], u: "°" }
+    ]
+  },
+  einstieg: {
+    title: "Probier es aus! ✂️", time: "5 Min.", heft: "Falte und rede",
+    cards: [
+      { c: "P", p: ["Zeichne mit dem Zirkel einen Kreis auf ein Blatt und schneide ihn aus. ", ["Falte ihn zweimal", { b: 1 }], " zur Hälfte. Falte ihn auf."] },
+      { c: "L", p: ["Markiere die 4 Punkte, an denen die Faltlinien den Rand treffen. Verbinde sie."] },
+      { c: "Y", p: [["👉 Welche Figur entsteht? Wie groß sind die Winkel in der Mitte?", { b: 1 }], "\nTausche dich mit einem Mitschüler aus."] }
+    ],
+    done: "Ihr habt die Figur gefaltet und darüber gesprochen."
+  },
+  ziele: [["⬡", "Du erkennst regelmäßige Vielecke."], ["📐", "Du berechnest den Mittelpunktswinkel."], ["🔺", "Du berechnest den Basiswinkel im Bestimmungsdreieck."]],
+  wissen: [
+    { title: "🔬 Entdecke selbst", cards: [
+      { lab: "vieleck" },
+      { c: "L", p: [["1 ", { b: 1 }], "Stelle n = 4, n = 6 und n = 8 ein. Wie verändert sich der Mittelpunktswinkel?\n", ["2 ", { b: 1 }], "Bei welchem n sind alle Winkel im gelben Dreieck gleich groß?"] },
+      { c: "Y", p: [["✏️ Schreibe ins Heft: ", { b: 1 }], ["Je mehr Ecken, desto … ist der Mittelpunktswinkel.", { i: 1 }]] }
+    ]},
+    { title: "Regelmäßige Vielecke", cards: [
+      { c: "B", p: ["Bei einem ", ["regelmäßigen Vieleck", { b: 1 }], " sind alle Seiten gleich lang und alle Winkel an den Ecken gleich groß. Alle Ecken liegen auf einem Kreis, dem ", ["Umkreis", { b: 1 }], "."] },
+      { c: "L", p: ["Du kannst es in gleich große ", ["gleichschenklige Dreiecke", { b: 1 }], " zerlegen. Sie heißen ", ["Bestimmungsdreiecke", { b: 1 }], "."] },
+      { c: "G", p: [["Mittelpunktswinkel: ", { b: 1 }], "α = 360° : n (n = Anzahl der Ecken)\n", ["Basiswinkel: ", { b: 1 }], "β = (180° − α) : 2"] }
+    ]},
+    { title: "👣 Beispiel Schritt für Schritt", cards: [
+      { c: "L", p: [["Regelmäßiges Fünfeck: ", { b: 1 }], "n = 5"] },
+      { steps: [["α = 360° : 5 = 72°", "Der volle Kreis (360°) wird in 5 gleich große Winkel geteilt."], ["180° − 72° = 108°", "Im Dreieck sind alle Winkel zusammen 180°. Für die beiden Basiswinkel bleiben 108°."], ["β = 108° : 2 = 54°", "Die beiden Basiswinkel sind gleich groß, weil das Dreieck gleichschenklig ist."], ["Probe: 72° + 54° + 54° = 180° ✔", ""]] }
+    ]},
+    { title: "✍️ Jetzt du", cards: [
+      { c: "P", p: [["Regelmäßiges Zehneck: ", { b: 1 }], "n = 10"] },
+      { fill: [["α = 360° : 10 = ", "36", "°"], ["β = (180° − 36°) : 2 = ", "72", "°"]] },
+      { link: "https://studyflix.de/mathematik/vieleck-5558", t: "Vieleck – regelmäßige und unregelmäßige Vielecke", src: "Studyflix (Video und Text)" },
+      { link: "https://studyflix.de/mathematik/fuenfeck-7749", t: "Fünfeck – Winkel im regelmäßigen Fünfeck", src: "Studyflix (Video und Text)" }
+    ]}
+  ],
+  trainer: { type: "winkel", ziel: 5, info: ["Übe die Winkel in regelmäßigen Vielecken. Schreibe jede Rechnung ins Heft."] },
+  wahlText: { b: "Buch S. 58 Nr. 1 und Nr. 2 b (A bis C)", m: "Buch S. 58 Nr. 1 bis 3 und Nr. 4 a–e", e: "Buch S. 58 Nr. 2 bis 5" },
+  buch: {
+    n1: { art: "begruende", s: "S. 58", nr: "Nr. 1 a, b", text: "a) Nenne Gemeinsamkeiten und Unterschiede der untereinander liegenden Vielecke. b) Welche Eigenschaften haben die regelmäßigen Vielecke? Benenne sie.", lsg: ["a) Gemeinsam: Die untereinander liegenden Figuren haben gleich viele Ecken (Viereck, Fünfeck, …).", "Unterschied: Die unteren Vielecke sind regelmäßig. Sie haben gleich lange Seiten und gleich große Winkel.", "b) Gleich lange Seiten, gleich große Winkel, achsensymmetrisch und drehsymmetrisch, in gleich große (gleichschenklige bzw. gleichseitige) Dreiecke zerlegbar, sie haben einen Mittelpunkt und einen Umkreis.", "Unten: Viereck (Quadrat), Fünfeck, Sechseck, Achteck"] },
+    n2t: { s: "S. 58", nr: "Nr. 2 b (Vielecke A, B, C)", text: "Berechne wie Hajrush den Mittelpunktswinkel α und den Basiswinkel β für das Viereck, das Fünfeck und das Sechseck.", lsg: ["A (Viereck): α = 360° : 4 = 90° · β = (180° − 90°) : 2 = 45°", "B (Fünfeck): α = 360° : 5 = 72° · β = (180° − 72°) : 2 = 54°", "C (Sechseck): α = 360° : 6 = 60° · β = (180° − 60°) : 2 = 60°"] },
+    n2: { s: "S. 58", nr: "Nr. 2 a, b", text: "a) Erkläre und vervollständige Hajrushs Lösungsweg. b) Berechne ebenso α und β der regelmäßigen Vielecke von Aufgabe 1.", lsg: ["a) Hajrush berechnet zuerst den Mittelpunktswinkel: α = 360° : 5 = 72°. Die Basiswinkel sind gleich groß. Darum zieht er α von 180° ab und teilt durch 2: β = (180° − 72°) : 2 = 54°.", "b) A: α = 90°, β = 45° · B: α = 72°, β = 54° · C: α = 60°, β = 60° · D: α = 360° : 8 = 45°, β = (180° − 45°) : 2 = 67,5°"] },
+    n3: { art: "begruende", s: "S. 58", nr: "Nr. 3 a, b", text: "a) Welche Dreiecke können Bestimmungsdreiecke von regelmäßigen Vielecken sein? b) Benenne die regelmäßigen Vielecke.", lsg: ["a) Es muss 360° : Mittelpunktswinkel eine ganze Zahl ergeben.", "A (36°): 360 : 36 = 10 ✔ · B (60°): 6 ✔ · C (30°): 12 ✔ · D (50°): 7,2 ✘ · E (72°): 5 ✔ · F (120°): 3 ✔", "Also: A, B, C, E und F.", "b) A Zehneck · B Sechseck · C Zwölfeck · E Fünfeck · F Dreieck"] },
+    n4ae: { s: "S. 58", nr: "Nr. 4 a–e", text: "Übertrage die Tabelle ins Heft und ergänze die fehlenden Angaben für die Spalten a) bis e).", lsg: ["a) α = 120° → n = 360° : 120° = 3 · β = (180° − 120°) : 2 = 30°", "b) n = 4 → α = 90° · β = 45°", "c) n = 8 → α = 45° · β = 67,5°", "d) α = 40° → n = 9 · β = 70°", "e) β = 72° → α = 180° − 2 · 72° = 36° · n = 10"] },
+    n4fi: { s: "S. 58", nr: "Nr. 4 f–i", text: "Ergänze die fehlenden Angaben für die Spalten f) bis i).", lsg: ["f) n = 12 → α = 30° · β = 75°", "g) α = 24° → n = 15 · β = 78°", "h) β = 80° → α = 180° − 160° = 20° · n = 18", "i) n = 24 → α = 15° · β = 82,5°"] },
+    n5: { art: "zeichne", s: "S. 58", nr: "Nr. 5 a, b", text: "a) Zeichne einen Kreis mit r = 5 cm und trage den Radius auf der Kreislinie ab. Benenne die entstandene Figur. b) Verbinde die Eckpunkte mit dem Mittelpunkt. Welche besondere Form haben die Bestimmungsdreiecke?", lsg: ["a) Es entsteht ein regelmäßiges Sechseck.", "b) Die Bestimmungsdreiecke sind gleichseitig: Alle Seiten sind 5 cm lang, alle Winkel sind 60°."] }
+  },
+  tracks: {
+    b: [
+      { title: "Teil 1: Regelmäßig oder nicht?", time: "10 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Ein Quadrat ist regelmäßig: 4 gleich lange Seiten, 4 gleich große Winkel. Ein Rechteck ist nicht regelmäßig: Die Seiten sind verschieden lang."] },
+        { bk: "n1" }
+      ], done: "Deine Antworten zu a) und b) stehen im Heft." },
+      { title: "Teil 2: Winkel berechnen", time: "15 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel Fünfeck: ", { b: 1 }], "α = 360° : 5 = 72° · β = (180° − 72°) : 2 = 54°"] },
+        { bk: "n2t" }
+      ], done: "α und β von A, B und C stehen im Heft." }
+    ],
+    m: [
+      { title: "Teil 1: Buch S. 58 Nr. 1 und 2", time: "15 Min.", cards: [{ bk: "n1" }, { bk: "n2" }], done: "Nr. 1 und Nr. 2 stehen im Heft." },
+      { title: "Teil 2: Buch S. 58 Nr. 3 und 4 a–e", time: "15 Min.", cards: [{ bk: "n3" }, { bk: "n4ae" }], done: "Nr. 3 und die Tabelle a) bis e) stehen im Heft." }
+    ],
+    e: [
+      { title: "Teil 1: Buch S. 58 Nr. 2 und 3", time: "12 Min.", cards: [{ bk: "n2" }, { bk: "n3" }], done: "Nr. 2 und 3 stehen im Heft." },
+      { title: "Teil 2: Buch S. 58 Nr. 4 und 5", time: "15 Min.", cards: [{ bk: "n4ae" }, { bk: "n4fi" }, { bk: "n5" }], done: "Die ganze Tabelle und Nr. 5 stehen im Heft." }
+    ]
+  },
+  tresor: {
+    b: { frage: "Nr. 2 b, Vieleck A (Viereck): Gib die Winkel ein.", felder: [["Mittelpunktswinkel α in °", ["90"]], ["Basiswinkel β in °", ["45"]]], tipp: "α = 360° : 4. Dann β = (180° − α) : 2." },
+    m: { frage: "Nr. 4: Wie viele Ecken haben die Vielecke?", felder: [["Spalte a): Anzahl der Ecken", ["3"]], ["Spalte d): Anzahl der Ecken", ["9"]]], tipp: "n = 360° : α" },
+    e: { frage: "Nr. 4: Gib die Basiswinkel ein.", felder: [["Spalte g): β in °", ["78"], "decimal"], ["Spalte i): β in °", ["82,5"], "decimal"]], tipp: "Zuerst α berechnen, dann β = (180° − α) : 2." }
+  },
+  siegel: ["☀️", "Sonnenscheibe"],
+  quiz: [
+    { f: "Wie groß ist der Mittelpunktswinkel beim regelmäßigen Sechseck?", o: ["60°", "36°", "120°"], ok: 0, r: "Richtig! 360° : 6 = 60°.", tip: "Tipp: α = 360° : n" },
+    { f: "Welche Form haben die Bestimmungsdreiecke eines regelmäßigen Vielecks?", o: ["gleichschenklig", "immer rechtwinklig", "ganz unterschiedlich"], ok: 0, r: "Genau! Zwei Seiten sind der Radius des Umkreises, darum sind sie gleich lang.", tip: "Tipp: Zwei Seiten gehen vom Mittelpunkt zu den Ecken." },
+    { f: "Der Mittelpunktswinkel ist 40°. Wie viele Ecken hat das Vieleck?", o: ["4", "9", "40"], ok: 1, r: "Richtig! 360° : 40° = 9.", tip: "Tipp: Wie oft passt 40° in 360°?" }
+  ],
+  heftHTML: `<h3>Regelmäßige Vielecke</h3><p>Alle Seiten sind gleich lang, alle Winkel gleich groß. Die Ecken liegen auf dem Umkreis.</p><p>Das Vieleck besteht aus gleichschenkligen <b>Bestimmungsdreiecken</b>.</p><div class="eq"><span>Mittelpunktswinkel α</span><span>=</span><span>360° : n</span><span>Basiswinkel β</span><span>=</span><span>(180° − α) : 2</span></div><p><b>Beispiel Fünfeck:</b> α = 360° : 5 = 72° · β = (180° − 72°) : 2 = 54°</p>`,
+  arbeitsheft: "Arbeitsheft S. 18: Übungen zu regelmäßigen Vielecken.",
+  hilfe: [
+    ["Hilfe 1: Regelmäßig?", "Prüfe zwei Dinge: Sind alle Seiten gleich lang? Sind alle Winkel gleich groß? Nur wenn beides stimmt, ist das Vieleck regelmäßig."],
+    ["Hilfe 2: Mittelpunktswinkel", "Ein ganzer Kreis hat 360°. Teile durch die Anzahl der Ecken: α = 360° : n."],
+    ["Hilfe 3: Basiswinkel", "Im Dreieck sind alle Winkel zusammen 180°. Ziehe α ab. Teile den Rest durch 2, weil es zwei gleich große Basiswinkel gibt."]
+  ],
+  woerter: [["regelmäßig", "alle Seiten gleich lang, alle Winkel gleich groß"], ["das Vieleck", "eine Figur mit vielen Ecken"], ["der Umkreis", "der Kreis durch alle Ecken"], ["der Mittelpunktswinkel", "der Winkel in der Mitte des Vielecks"], ["der Basiswinkel", "ein Winkel unten im Bestimmungsdreieck"], ["gleichschenklig", "zwei Seiten sind gleich lang"]],
+  saetze: ["Das Vieleck hat … Ecken.", "Der Mittelpunktswinkel ist 360° : … = …°.", "Der Basiswinkel ist (180° − …°) : 2 = …°."],
+  lsg: [
+    { title: "🔍 Lösung: Nr. 2 und 3", cards: [
+      { c: "G", p: [["Nr. 2 b: ", { b: 1 }], "A: 90° und 45° · B: 72° und 54° · C: 60° und 60° · D: 45° und 67,5°"] },
+      { c: "G", p: [["Nr. 3: ", { b: 1 }], "Bestimmungsdreiecke: A (Zehneck), B (Sechseck), C (Zwölfeck), E (Fünfeck), F (Dreieck). D nicht, weil 360 : 50 = 7,2."] }
+    ]},
+    { title: "🔍 Lösung: Nr. 4", cards: [
+      { table: { head: ["", "a)", "b)", "c)", "d)", "e)", "f)", "g)", "h)", "i)"], rows: [["Ecken", "3", "4", "8", "9", "10", "12", "15", "18", "24"], ["α", "120°", "90°", "45°", "40°", "36°", "30°", "24°", "20°", "15°"], ["β", "30°", "45°", "67,5°", "70°", "72°", "75°", "78°", "80°", "82,5°"]] } }
+    ]}
+  ],
+  next: "Nächste Kammer: Vielecke zeichnen (Buch S. 59)"
+};
+</script>
+<script src="assets/lab.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>

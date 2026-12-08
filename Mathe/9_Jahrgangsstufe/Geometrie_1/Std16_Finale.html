@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammer 16: Das Finale</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 aus der Escape-Lernwelt Mission Pyramide: Kammer 16: Das Finale. Schülerinnen und Schüler arbeiten Schritt für Schritt im Heft, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Dunkles Titelbild mit Pyramiden-Motiv, helle Pastellkarten.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="toprow">
+<a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
+<button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
+<div class="sec" id="sec"></div>
+<button class="ib" id="vorl" aria-label="Vorlesen">🔊</button>
+<button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
+<button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
+</div><div class="steps" id="steps"></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+<script>
+const ST = (n, t) => ({ c: ["P", "G", "B", "L"][n - 1], p: [[`🗝️ Station ${n}: ${t}`, { b: 1 }]] });
+const BSP = (t) => ({ c: "Y", p: [["👀 Beispiel: ", { b: 1 }], t] });
+const TRE = { frage: "<b>Das Endtor:</b> Gebt die Ergebnisse der vier Stationen ein.", felder: [["Station 1: Seite c in cm", ["15"]], ["Station 2: fehlende Länge x in cm", ["80"]], ["Station 3: Anzahl der Ecken", ["10"]], ["Station 4: Fläche des Dreiecks in cm²", ["9"]]], tipp: "Jede Station hat eine eigene Musterlösung. Vergleicht dort." };
+window.S = {
+  id: "Std16",
+  datei: "Std16_Finale.html",
+  vorher: "Std15",
+  kammer: "Kammer 16",
+  titel: "Das Finale",
+  frage: "Schafft ihr es gemeinsam durch das Endtor der Pyramide?",
+  pills: ["Kapitel 6 · Die Grabkammer", "Buch S. 64–68", "👥 Team", "✏️ Heft", "🧮 TR"],
+  bild: "img/titel_kap6.jpg",
+  story: [["🗝️ Das Endtor. ", { b: 1 }], "Ihr habt alle Kammern geschafft. Vor euch liegt das letzte Tor. Es hat vier Schlösser. Jedes Schloss öffnet sich nur mit der richtigen Zahl. Arbeitet als Team!"],
+  material: "Heft, Lineal, Geodreieck, Taschenrechner, ein Partner",
+  einstieg: {
+    title: "Rückblick 🧭", time: "5 Min.", heft: "Notiere im Heft",
+    cards: [
+      { c: "P", p: ["Schau in dein Heft. Blättere durch alle Kammern."] },
+      { c: "Y", p: [["👉 Was kannst du schon gut? Was ist noch schwer?", { b: 1 }], "\nSchreibe je eine Sache auf. Erzähle sie deinem Partner."] }
+    ],
+    done: "Du hast eine Stärke und eine Baustelle notiert."
+  },
+  ziele: [["📐", "Du wendest den Satz des Pythagoras an."], ["⬡", "Du berechnest Winkel, Fläche und Umfang regelmäßiger Vielecke."], ["🧩", "Du berechnest zusammengesetzte Flächen."], ["👥", "Ihr arbeitet als Team und kontrolliert euch gegenseitig."]],
+  wissen: [
+    { title: "So läuft das Finale", cards: [
+      { c: "G", p: ["1  Arbeitet zu zweit. Jeder rechnet ", ["in sein eigenes Heft", { b: 1 }], "."] },
+      { c: "B", p: ["2  Vergleicht eure Ergebnisse. Sind sie gleich? Dann schaut in die Musterlösung."] },
+      { c: "L", p: ["3  Jede Station gibt euch eine Zahl. Mit allen vier Zahlen öffnet ihr das ", ["Endtor", { b: 1 }], "."] },
+      { c: "Y", p: [["Tipp: ", { b: 1 }], "Nutzt den Spickzettel auf der nächsten Seite. Er zeigt alle Formeln."] }
+    ]},
+    { title: "📜 Spickzettel: Alle Formeln", cards: [
+      { c: "G", p: [["Satz des Pythagoras: ", { b: 1 }], "a² + b² = c² (c ist die Hypotenuse, gegenüber vom rechten Winkel)\nHypotenuse: c = √(a² + b²) · Kathete: a = √(c² − b²)"] },
+      { c: "B", p: [["Regelmäßige Vielecke: ", { b: 1 }], "Mittelpunktswinkel α = 360° : n · Basiswinkel β = (180° − α) : 2 · Ecken n = 360° : α"] },
+      { c: "L", p: [["Fläche und Umfang: ", { b: 1 }], "A = a · h : 2 · n · u = a · n"] },
+      { c: "P", p: [["Flächen: ", { b: 1 }], "Rechteck A = a · b · Dreieck A = g · h : 2 · Zusammengesetzt: zerlegen (addieren) oder ergänzen (abziehen)"] }
+    ]}
+  ],
+  wahlText: { b: "Vier Stationen mit Beispiel", m: "Vier Stationen", e: "Vier Stationen und Expertenaufgaben" },
+  buch: {
+    s1: { s: "S. 64", nr: "Nr. 4 a", text: "Berechne die fehlenden Seiten der rechtwinkligen Dreiecke in der Tabelle.", lsg: ["Ⓐ c² = (9 cm)² + (12 cm)² = 81 cm² + 144 cm² = 225 cm² → c = 15 cm", "Ⓑ b² = (5 cm)² − (3 cm)² = 25 cm² − 9 cm² = 16 cm² → b = 4 cm", "Ⓒ a² = (30 dm)² − (18 dm)² = 900 dm² − 324 dm² = 576 dm² → a = 24 dm"] },
+    s2: { s: "S. 65", nr: "Nr. 6 b", text: "Berechne die fehlende Länge x.", lsg: ["Die Hypotenuse ist 100 cm lang, eine Kathete 60 cm.", "x² = (100 cm)² − (60 cm)²", "x² = 10 000 cm² − 3 600 cm² = 6 400 cm²", "x = √6 400 cm² = 80 cm"] },
+    s3: { s: "S. 68", nr: "Nr. 2", text: "Ergänze die Tabelle für die regelmäßigen Vielecke: Anzahl der Ecken, Mittelpunktswinkel, Basiswinkel.", lsg: ["a) 4 Ecken · α = 90° · β = 45°", "b) 5 Ecken · α = 72° · β = 54°", "c) 10 Ecken · α = 36° · β = 72°", "d) 12 Ecken · α = 30° · β = 75°", "Rechenweg c): β = 72° → α = 180° − 72° − 72° = 36° → n = 360° : 36° = 10"] },
+    s4: { s: "S. 68", nr: "Nr. 4", text: "Berechne den Umfang und den Flächeninhalt des Dreiecks im Rechteck.", lsg: ["Seiten mit Pythagoras:", "c² = (3 cm)² + (2 cm)² = 13 cm² → c ≈ 3,6 cm", "b² = (4 cm)² + (3 cm)² = 25 cm² → b = 5 cm", "a² = (6 cm)² + (2 cm)² = 40 cm² → a ≈ 6,3 cm", "Umfang: u ≈ 3,6 cm + 5 cm + 6,3 cm = 14,9 cm", "Fläche (ergänzen): A = 6 cm · 4 cm − 6 cm² − 6 cm² − 3 cm²", "A = 24 cm² − 15 cm² = 9 cm²"] },
+    x5: { s: "S. 64", nr: "Nr. 5", text: "Berechne die gesuchten Längen in den Figuren.", lsg: ["a) e² = (8 cm)² + (5 cm)² = 64 cm² + 25 cm² = 89 cm² → e ≈ 9,4 cm", "b) Höhe: h² = (14,6 cm)² − (11 cm)² = 213,16 cm² − 121 cm² = 92,16 cm² → h = 9,6 cm", "x² = (10,4 cm)² − (9,6 cm)² = 108,16 cm² − 92,16 cm² = 16 cm² → x = 4 cm"] },
+    x3: { art: "zeichne", s: "S. 68", nr: "Nr. 3", text: "Zeichne das regelmäßige Sechseck. Berechne Umfang und Flächeninhalt.", lsg: ["r = a = 3 cm · gemessene Höhe h ≈ 2,6 cm", "u = 3 cm · 6 = 18 cm", "A = 3 cm · 2,6 cm : 2 · 6 = 23,4 cm²"] },
+    x5b: { s: "S. 68", nr: "Nr. 5", text: "Berechne die fehlenden Seiten der rechtwinkligen Dreiecke. Runde auf zwei Stellen nach dem Komma.", lsg: ["a) Hypotenuse = √((11 cm)² + (7,5 cm)²) = √177,25 cm² ≈ 13,31 cm", "b) Kathete a = √((17 m)² − (9,5 m)²) = √198,75 m² ≈ 14,10 m", "c) Kathete b = √((25,6 dm)² − (16 dm)²) = √399,36 dm² ≈ 19,98 dm", "d) Achtung, Einheiten: 74 mm = 7,4 cm. Kathete b = √((7,4 cm)² − (4,9 cm)²) = √30,75 cm² ≈ 5,55 cm"] },
+    x6: { s: "S. 68", nr: "Nr. 6", text: "Berechne Umfang und Flächeninhalt der regelmäßigen Vielecke.", lsg: ["a) Fünfeck: u = 3 cm · 5 = 15 cm · A = 3 cm · 2,5 cm : 2 · 5 = 18,75 cm²", "b) h² = (11 m)² − (5,5 m)² = 90,75 m² → h ≈ 9,5 m · u = 11 m · 6 = 66 m · A = 11 m · 9,5 m : 2 · 6 = 313,5 m²", "(Mit h ≈ 9,53 m ohne Runden: A ≈ 314,4 m². Beides ist richtig.)", "c) Achteck: x² = (4,9 cm)² − (4,5 cm)² = 3,76 cm² → x ≈ 1,94 cm → a ≈ 3,88 cm", "u ≈ 3,88 cm · 8 ≈ 31,0 cm · A ≈ 3,88 cm · 4,5 cm : 2 · 8 ≈ 69,8 cm²", "(Wenn du x auf 1,9 cm rundest: a = 3,8 cm, u = 30,4 cm, A = 68,4 cm². Auch das ist richtig, nur ungenauer.)"] }
+  },
+  tracks: {
+    b: [
+      { title: "Die vier Stationen", time: "35 Min.", cards: [
+        ST(1, "Die lange Seite"), BSP("a = 6 cm, b = 8 cm: c² = 36 cm² + 64 cm² = 100 cm² → c = 10 cm"), { bk: "s1" },
+        ST(2, "Die fehlende Kathete"), BSP("Hypotenuse 13 cm, Kathete 5 cm: x² = 169 cm² − 25 cm² = 144 cm² → x = 12 cm"), { bk: "s2" },
+        ST(3, "Die Vielecke"), BSP("n = 6: α = 360° : 6 = 60° · β = (180° − 60°) : 2 = 60°"), { bk: "s3" },
+        ST(4, "Das Dreieck im Rechteck"), BSP("Rechteck 4 cm · 3 cm = 12 cm². Drei Dreiecke abziehen: 12 cm² − 2 cm² − 3 cm² − 1 cm² = 6 cm²"), { bk: "s4" }
+      ], done: "Alle vier Stationen sind im Heft gerechnet und verglichen." }
+    ],
+    m: [
+      { title: "Die vier Stationen", time: "30 Min.", cards: [ST(1, "Die lange Seite"), { bk: "s1" }, ST(2, "Die fehlende Kathete"), { bk: "s2" }, ST(3, "Die Vielecke"), { bk: "s3" }, ST(4, "Das Dreieck im Rechteck"), { bk: "s4" }], done: "Alle vier Stationen sind im Heft gerechnet und verglichen." },
+      { title: "Zusatz: Buch S. 64 Nr. 5 und S. 68 Nr. 3", time: "10 Min.", cards: [{ bk: "x5" }, { bk: "x3" }], done: "Eine Zusatzaufgabe ist gerechnet." }
+    ],
+    e: [
+      { title: "Die vier Stationen", time: "25 Min.", cards: [ST(1, "Die lange Seite"), { bk: "s1" }, ST(2, "Die fehlende Kathete"), { bk: "s2" }, ST(3, "Die Vielecke"), { bk: "s3" }, ST(4, "Das Dreieck im Rechteck"), { bk: "s4" }], done: "Alle vier Stationen sind im Heft gerechnet und verglichen." },
+      { title: "Expertenaufgaben: Buch S. 68 Nr. 5 und 6", time: "15 Min.", cards: [{ bk: "x5b" }, { bk: "x6" }], done: "Nr. 5 und Nr. 6 a, b sind gerechnet." }
+    ]
+  },
+  tresor: { b: TRE, m: TRE, e: TRE },
+  siegel: ["🗝️", "Schlüssel des Pharao"],
+  quiz: [
+    { f: "Welche Seite ist im rechtwinkligen Dreieck die Hypotenuse?", o: ["die längste Seite, gegenüber vom rechten Winkel", "die kürzeste Seite", "jede Seite am rechten Winkel"], ok: 0, r: "Richtig!", tip: "Tipp: Sie liegt gegenüber vom rechten Winkel." },
+    { f: "Ein regelmäßiges Vieleck hat α = 45°. Wie viele Ecken hat es?", o: ["8", "6", "45"], ok: 0, r: "Genau! 360° : 45° = 8.", tip: "Tipp: n = 360° : α" },
+    { f: "Eine Figur wird zu einem Rechteck ergänzt. Was machst du mit den ergänzten Flächen?", o: ["abziehen", "addieren", "verdoppeln"], ok: 0, r: "Richtig! Sie gehören nicht zur Figur.", tip: "Tipp: Das Rechteck ist größer als die Figur." }
+  ],
+  heftHTML: `<h3>Mein Rückblick: Geometrie 1</h3><p>Male hinter jeden Satz ein Gesicht: 😀 kann ich sicher · 🙂 kann ich meistens · 😕 übe ich noch</p><table class="heftl"><tr><td>Ich erkenne Hypotenuse und Katheten.</td><td></td></tr><tr><td>Ich berechne die Hypotenuse mit a² + b² = c².</td><td></td></tr><tr><td>Ich berechne eine Kathete.</td><td></td></tr><tr><td>Ich prüfe, ob ein Dreieck rechtwinklig ist.</td><td></td></tr><tr><td>Ich finde versteckte rechtwinklige Dreiecke.</td><td></td></tr><tr><td>Ich berechne α und β in regelmäßigen Vielecken.</td><td></td></tr><tr><td>Ich zeichne regelmäßige Vielecke.</td><td></td></tr><tr><td>Ich berechne Fläche und Umfang regelmäßiger Vielecke.</td><td></td></tr><tr><td>Ich berechne zusammengesetzte Flächen und Kosten.</td><td></td></tr></table><p>Bei 😕: Geh zurück in die passende Kammer und wiederhole das Beispiel.</p>`,
+  arbeitsheft: "Arbeitsheft S. 19: Abschlussrunde.",
+  hilfe: [
+    ["Hilfe 1: Welche Formel?", "Rechtwinkliges Dreieck → Pythagoras. Vieleck-Winkel → 360° : n. Fläche → zerlegen oder ergänzen. Schau auf den Spickzettel."],
+    ["Hilfe 2: Hypotenuse oder Kathete?", "Ist die längste Seite gesucht? Dann plus: c² = a² + b². Ist eine kurze Seite gesucht? Dann minus: a² = c² − b²."],
+    ["Hilfe 3: Station 4", "Die drei weißen Dreiecke sind rechtwinklig. Zähle ihre Seiten ab. Fläche = Seite · Seite : 2."]
+  ],
+  woerter: [["das Finale", "das Ende, der letzte Teil"], ["die Station", "ein Platz mit einer Aufgabe"], ["das Team", "eine Gruppe, die zusammen arbeitet"], ["vergleichen", "schauen, ob es gleich ist"], ["der Spickzettel", "Zettel mit allen Formeln"], ["der Rückblick", "zurückschauen: Was habe ich gelernt?"]],
+  saetze: ["Wir haben … herausgefunden.", "Ich habe … gerechnet, und du?", "Ich kann schon gut …", "Ich übe noch …"],
+  lsg: [
+    { title: "🔍 Lösung", cards: [
+      { c: "P", p: [["Station 1: ", { b: 1 }], "c = 15 cm\n", ["Station 2: ", { b: 1 }], "x = 80 cm"] },
+      { c: "G", p: [["Station 3: ", { b: 1 }], "c) 10 Ecken\n", ["Station 4: ", { b: 1 }], "A = 9 cm², u ≈ 14,9 cm"] },
+      { c: "L", p: [["Expertenaufgaben: ", { b: 1 }], "S. 68 Nr. 5: 13,31 cm · 14,10 m · 19,98 dm · 5,55 cm · Nr. 6: a) 15 cm, 18,75 cm² · b) 66 m, ≈ 313,5 m² · c) ≈ 31,0 cm, ≈ 69,8 cm²"] }
+    ]}
+  ],
+  next: "🏆 Mission Pyramide geschafft! Du hast alle 16 Kammern geöffnet."
+};
+</script>
+<script src="assets/lab.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>

@@ -70,11 +70,11 @@ window.S = {
   ],
   wahlText: { b: "Buch S. 55 Nr. 1 (entscheiden) und Nr. 2 a", m: "Buch S. 55 Nr. 1 und Nr. 2 a–c", e: "Buch S. 55 Nr. 1 und Nr. 2 d–g" },
   buch: {
-    n1e: { s: "S. 55", nr: "Nr. 1 (entscheiden)", text: "Schau dir die Dreiecke A bis E an. Bei welchen kannst du die fehlende Seite mit dem Satz des Pythagoras berechnen? Schreibe: A: geht / geht nicht.", lsg: ["A, B, D und E: geht (es gibt einen rechten Winkel; bei E zwei rechtwinklige Dreiecke).", "C: geht nicht – kein rechter Winkel."] },
-    n1: { s: "S. 55", nr: "Nr. 1", text: "Welche fehlenden Seiten kannst du mit dem Satz des Pythagoras berechnen? Berechne, wo möglich. Runde auf zwei Stellen.", lsg: ["A: x² = 2² + 11² = 125 → x ≈ 11,18 m", "B: x² = 16² − 9,4² = 256 − 88,36 = 167,64 → x ≈ 12,95 cm", "C: geht nicht – kein rechter Winkel", "D: 4 dm = 40 cm → x² = 85² + 40² = 8 825 → x ≈ 93,94 cm", "E: halbe Grundseite² = 30² − 22² = 416 → ≈ 20,40 m, ganze Grundseite ≈ 40,79 m"] },
-    n2a: { s: "S. 55", nr: "Nr. 2 a", text: "a = 77 cm, b = 36 cm. Berechne die Diagonale e.", lsg: ["e² = 77² + 36² = 5 929 + 1 296", "e² = 7 225", "e = √7 225 = 85 cm"] },
-    n2bc: { s: "S. 55", nr: "Nr. 2 b, c", text: "Berechne die fehlende Seite a.", lsg: ["b) a² = 117² − 108² = 13 689 − 11 664 = 2 025 → a = 45 cm", "c) a² = 145² − 144² = 21 025 − 20 736 = 289 → a = 17 cm"] },
-    n2dg: { s: "S. 55", nr: "Nr. 2 d bis g", text: "Berechne die fehlenden Werte. Rechne bei f) und g) zuerst in cm um.", lsg: ["d) b² = 408² − 192² = 166 464 − 36 864 = 129 600 → b = 360 mm", "e) b² = 9,7² − 6,5² = 94,09 − 42,25 = 51,84 → b = 7,2 m", "f) 4,5 dm = 45 cm → e² = 45² + 28² = 2 025 + 784 = 2 809 → e = 53 cm", "g) 0,11 m = 11 cm → b² = 61² − 11² = 3 721 − 121 = 3 600 → b = 60 cm"] }
+    n1e: { art: "begruende", s: "S. 55", nr: "Nr. 1 (entscheiden)", text: "Schau dir die Dreiecke A bis E an. Bei welchen kannst du die fehlende Seite mit dem Satz des Pythagoras berechnen? Schreibe: A: geht / geht nicht.", lsg: ["A, B, D und E: geht (es gibt einen rechten Winkel; bei E zwei rechtwinklige Dreiecke).", "C: geht nicht – kein rechter Winkel."] },
+    n1: { s: "S. 55", nr: "Nr. 1", text: "Welche fehlenden Seiten kannst du mit dem Satz des Pythagoras berechnen? Berechne, wo möglich. Runde auf zwei Stellen.", lsg: ["A: c² = (2 m)² + (11 m)² = 4 m² + 121 m² = 125 m² → c ≈ 11,18 m", "B: b² = (16 cm)² − (9,4 cm)² = 256 cm² − 88,36 cm² = 167,64 cm² → b ≈ 12,95 cm", "C: geht nicht – kein rechter Winkel", "D: 4 dm = 40 cm → c² = (40 cm)² + (85 cm)² = 1 600 cm² + 7 225 cm² = 8 825 cm² → c ≈ 93,94 cm", "E: a² = (30 m)² − (22 m)² = 900 m² − 484 m² = 416 m² → a = √(416 m²) ≈ 20,396 m", "fehlende Seite: 2 · 20,396 m ≈ 40,79 m"] },
+    n2a: { s: "S. 55", nr: "Nr. 2 a", text: "a = 77 cm, b = 36 cm. Berechne die Diagonale e.", lsg: ["e² = (77 cm)² + (36 cm)²", "e² = 5 929 cm² + 1 296 cm²", "e² = 7 225 cm²", "e = √(7 225 cm²) = 85 cm"] },
+    n2bc: { s: "S. 55", nr: "Nr. 2 b, c", text: "Berechne die fehlende Seite a.", lsg: ["b) a² = (117 cm)² − (108 cm)² = 13 689 cm² − 11 664 cm² = 2 025 cm² → a = 45 cm", "c) a² = (145 cm)² − (144 cm)² = 21 025 cm² − 20 736 cm² = 289 cm² → a = 17 cm"] },
+    n2dg: { s: "S. 55", nr: "Nr. 2 d bis g", text: "Berechne die fehlenden Werte. Rechne bei f) und g) zuerst in cm um.", lsg: ["d) b² = (408 mm)² − (192 mm)² = 166 464 mm² − 36 864 mm² = 129 600 mm² → b = 360 mm", "e) b² = (9,7 m)² − (6,5 m)² = 94,09 m² − 42,25 m² = 51,84 m² → b = 7,2 m", "f) 4,5 dm = 45 cm → e² = (45 cm)² + (28 cm)² = 2 025 cm² + 784 cm² = 2 809 cm² → e = 53 cm", "g) 0,11 m = 11 cm → b² = (61 cm)² − (11 cm)² = 3 721 cm² − 121 cm² = 3 600 cm² → b = 60 cm"] }
   },
   tracks: {
     b: [
@@ -83,7 +83,7 @@ window.S = {
         { bk: "n1e" }
       ], done: "Zu A bis E steht geht oder geht nicht im Heft." },
       { title: "Teil 2: Die Diagonale berechnen", time: "15 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a = 6 cm, b = 8 cm → e² = 36 + 64 = 100 → e = 10 cm"] },
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a = 6 cm, b = 8 cm → e² = 36 cm² + 64 cm² = 100 cm² → e = 10 cm"] },
         { bk: "n2a" }
       ], done: "Nr. 2 a ist mit allen Zeilen im Heft." }
     ],
@@ -97,17 +97,17 @@ window.S = {
     ]
   },
   tresor: {
-    b: { frage: "Gib deine Ergebnisse ein.", felder: [["Nr. 1: Welches Dreieck geht nicht? (Buchstabe)", ["C"], "text"], ["Nr. 2 a: e in cm", ["85"]]], tipp: "Suche das Dreieck ohne rechten Winkel. Bei Nr. 2 a: e² = 5 929 + 1 296." },
+    b: { frage: "Gib deine Ergebnisse ein.", felder: [["Nr. 1: Welches Dreieck geht nicht? (Buchstabe)", ["C"], "text"], ["Nr. 2 a: e in cm", ["85"]]], tipp: "Suche das Dreieck ohne rechten Winkel. Bei Nr. 2 a: e² = 5 929 cm² + 1 296 cm²." },
     m: { frage: "Buch S. 55 Nr. 2: Gib deine Ergebnisse ein.", felder: [["b) Seite a in cm", ["45"]], ["c) Seite a in cm", ["17"]]], tipp: "Seite gesucht: e² minus b², dann Wurzel." },
     e: { frage: "Buch S. 55 Nr. 2: Gib deine Ergebnisse ein.", felder: [["f) e in cm", ["53"]], ["g) b in cm", ["60"]]], tipp: "f): 4,5 dm = 45 cm. g): 0,11 m = 11 cm." }
   },
   siegel: ["🚪", "Steintür"],
   quiz: [
-    { f: "Ein Rechteck ist 6 cm lang und 8 cm breit. Wie lang ist die Diagonale?", o: ["14 cm", "10 cm", "48 cm"], ok: 1, r: "Richtig! e² = 36 + 64 = 100, e = 10 cm.", tip: "Tipp: e² = a² + b², dann die Wurzel." },
+    { f: "Ein Rechteck ist 6 cm lang und 8 cm breit. Wie lang ist die Diagonale?", o: ["14 cm", "10 cm", "48 cm"], ok: 1, r: "Richtig! e² = 36 cm² + 64 cm² = 100 cm², e = 10 cm.", tip: "Tipp: e² = a² + b², dann die Wurzel." },
     { f: "Wann darfst du den Satz des Pythagoras benutzen?", o: ["bei jedem Dreieck", "nur bei einem rechten Winkel", "nur bei gleichseitigen Dreiecken"], ok: 1, r: "Genau! Ohne rechten Winkel geht es nicht.", tip: "Tipp: Denk an Dreieck C aus Nr. 1." },
-    { f: "a = 4,5 dm, b = 28 cm. Was machst du zuerst?", o: ["sofort rechnen", "in die gleiche Einheit umrechnen", "die Zahlen zusammenzählen"], ok: 1, r: "Richtig! Zuerst umrechnen: 4,5 dm = 45 cm.", tip: "Tipp: dm und cm passen nicht zusammen." }
+    { f: "a = 4,5 dm, b = 28 cm. Was machst du zuerst?", o: ["sofort rechnen", "in die gleiche Einheit umrechnen", "die Zahlen zusammenzählen"], ok: 1, r: "Richtig! Zuerst umrechnen: 4,5 dm = 45 cm.", tip: "Tipp: Rechne beide Längen zuerst in dieselbe Einheit um." }
   ],
-  heftHTML: `<h3>Die Diagonale im Rechteck</h3>${REC}<p>Die Diagonale e teilt das Rechteck in zwei rechtwinklige Dreiecke.</p><p><span class="mk">e² = a² + b²</span></p><p><b>Beispiel:</b> a = 6 cm, b = 8 cm</p><div class="eq"><span>e²</span><span>=</span><span>6² + 8²</span><span>e²</span><span>=</span><span>36 + 64 = 100</span><span>e</span><span>=</span><span>√100 = 10 cm</span></div><p>Vorher: alle Längen in die gleiche Einheit umrechnen!</p>`,
+  heftHTML: `<h3>Die Diagonale im Rechteck</h3>${REC}<p>Die Diagonale e teilt das Rechteck in zwei rechtwinklige Dreiecke.</p><p><span class="mk">e² = a² + b²</span></p><p><b>Beispiel:</b> a = 6 cm, b = 8 cm</p><div class="eq"><span>e²</span><span>=</span><span>(6 cm)² + (8 cm)²</span><span>e²</span><span>=</span><span>36 cm² + 64 cm² = 100 cm²</span><span>e</span><span>=</span><span>√(100 cm²) = 10 cm</span></div><p>Vorher: alle Längen in die gleiche Einheit umrechnen!</p>`,
   arbeitsheft: "Schau in deinem Arbeitsheft nach Übungen zur Diagonale im Rechteck.",
   hilfe: [
     ["Hilfe 1: Rechter Winkel?", "Suche das kleine Quadrat mit Punkt. Ohne rechten Winkel darfst du den Satz des Pythagoras nicht benutzen."],
@@ -118,7 +118,7 @@ window.S = {
   saetze: ["Die Diagonale teilt das Rechteck in zwei rechtwinklige Dreiecke.", "Die Diagonale ist die Hypotenuse.", "Ich rechne zuerst in Zentimeter um."],
   lsg: [
     { title: "🔍 Lösung: Nr. 1", cards: [
-      { c: "G", p: ["A: 11,18 m (Hypotenuse) · B: 12,95 cm (Kathete) · D: 93,94 cm (4 dm = 40 cm) · E: 40,79 m (Grundseite, zwei rechtwinklige Dreiecke)"] },
+      { c: "G", p: ["A: 11,18 m (Hypotenuse) · B: 12,95 cm (Kathete) · D: 93,94 cm (4 dm = 40 cm) · E: halbe Grundseite ≈ 20,396 m, ganze Grundseite ≈ 40,79 m"] },
       { c: "R", p: [["C geht nicht: ", { b: 1 }], "Das Dreieck hat keinen rechten Winkel."] }
     ]},
     { title: "🔍 Lösung: Nr. 2", cards: [

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammer 10: Pythagoras im Alltag</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 aus der Escape-Lernwelt Mission Pyramide: Kammer 10: Pythagoras im Alltag. Schülerinnen und Schüler arbeiten Schritt für Schritt im Heft, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Dunkles Titelbild mit Pyramiden-Motiv, helle Pastellkarten.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="toprow">
+<a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
+<button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
+<div class="sec" id="sec"></div>
+<button class="ib" id="vorl" aria-label="Vorlesen">🔊</button>
+<button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
+<button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
+</div><div class="steps" id="steps"></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+<script>
+const WURF = `<svg viewBox="0 0 420 200" font-family="system-ui,sans-serif" role="img" aria-label="Weitwurf: Abwurf an der Abwurflinie, Messlinie nach rechts, der Ball landet 9 m neben der Messlinie bei 40 m.">
+<line x1="40" y1="20" x2="40" y2="180" stroke="#8fc49b" stroke-width="4"/><text x="8" y="196" font-size="13" fill="#4f7a59">Abwurflinie</text>
+<line x1="40" y1="70" x2="400" y2="70" stroke="#272640" stroke-width="2" stroke-dasharray="6 4"/><text x="300" y="60" font-size="13">Messlinie</text>
+<line x1="40" y1="70" x2="360" y2="70" stroke="#3f73ab" stroke-width="5"/><line x1="360" y1="70" x2="360" y2="142" stroke="#3f73ab" stroke-width="5"/>
+<line x1="40" y1="70" x2="360" y2="142" stroke="#c4566c" stroke-width="5"/><polygon points="360,70 346,70 346,84 360,84" fill="#ffe08a" stroke="#272640"/>
+<circle cx="360" cy="142" r="9" fill="#fff" stroke="#272640" stroke-width="2"/>
+<g font-size="15" font-weight="700"><text x="170" y="62" fill="#3f73ab">gemessen: 40 m</text><text x="368" y="112" fill="#3f73ab">9 m</text><text x="150" y="130" fill="#c4566c">echter Wurf: ?</text></g></svg>`;
+const QUADER = `<svg viewBox="0 0 360 240" font-family="system-ui,sans-serif" role="img" aria-label="Quader mit Länge a, Breite b, Höhe c, Flächendiagonale e auf der Grundfläche und Raumdiagonale d.">
+<g fill="none" stroke="#6f9fd3" stroke-width="3"><polygon points="40,200 240,200 240,90 40,90"/><polygon points="110,150 310,150 310,40 110,40" stroke-dasharray="6 4"/><line x1="40" y1="200" x2="110" y2="150" stroke-dasharray="6 4"/><line x1="240" y1="200" x2="310" y2="150"/><line x1="240" y1="90" x2="310" y2="40"/><line x1="40" y1="90" x2="110" y2="40"/></g>
+<line x1="40" y1="200" x2="310" y2="150" stroke="#e0be55" stroke-width="4"/><line x1="40" y1="200" x2="310" y2="40" stroke="#c4566c" stroke-width="4"/><line x1="310" y1="150" x2="310" y2="40" stroke="#272640" stroke-width="3"/>
+<g font-size="15" font-weight="700"><text x="130" y="222" fill="#3f73ab">a</text><text x="280" y="190" fill="#3f73ab">b</text><text x="318" y="100" fill="#272640">c</text><text x="190" y="186" fill="#b08a1e">e</text><text x="170" y="112" fill="#c4566c">d</text></g></svg>`;
+window.S = {
+  id: "Std10",
+  datei: "Std10_Pythagoras_im_Alltag.html",
+  vorher: "Std09",
+  kammer: "Kammer 10",
+  titel: "Pythagoras im Alltag",
+  frage: "Wo begegnet dir der Satz des Pythagoras beim Sport und am Haus?",
+  pills: ["Kapitel 3 · Gänge der Pyramide", "Buch S. 56–57", "✏️ Heft"],
+  bild: "img/titel_kap3.jpg",
+  story: [["🔺 Der lange Gang. ", { b: 1 }], "Am Ende des Ganges liegt ein Sportplatz der alten Baumeister. Dort, am Dach eines Hauses und in einer Kiste stecken versteckte rechtwinklige Dreiecke."],
+  material: "Heft, Bleistift, Lineal, Taschenrechner",
+  kopf: {
+    text: "Bestimme die Länge der Quadratseiten. Gib nur die Zahl ein.",
+    img: "img/kopf05.png", alt: "Acht Quadrate mit Flächeninhalten: 16 cm², 9 m², 25 cm², 1 600 m², 900 m², 400 m², 36 m², 49 m².",
+    items: [
+      { nr: "a)", f: "16 cm²", a: ["4"], u: "cm" }, { nr: "b)", f: "9 m²", a: ["3"], u: "m" }, { nr: "c)", f: "25 cm²", a: ["5"], u: "cm" }, { nr: "d)", f: "1 600 m²", a: ["40"], u: "m" },
+      { nr: "e)", f: "900 m²", a: ["30"], u: "m" }, { nr: "f)", f: "400 m²", a: ["20"], u: "m" }, { nr: "g)", f: "36 m²", a: ["6"], u: "m" }, { nr: "h)", f: "49 m²", a: ["7"], u: "m" }
+    ]
+  },
+  einstieg: {
+    title: "Probier es aus! 🏃", time: "5 Min.", heft: "Nur überlegen und reden",
+    cards: [
+      { c: "P", p: ["Beim Weitwurf in der Leichtathletik wird ", ["senkrecht zur Messlinie", { b: 1 }], " gemessen. Ein Ball landet ein Stück neben der Messlinie."] },
+      { c: "Y", p: [["👉 Ist der echte Wurf länger oder kürzer als die gemessene Weite? Warum?", { b: 1 }], "\nTausche dich mit einem Mitschüler aus."] }
+    ],
+    done: "Ihr habt eine Vermutung besprochen."
+  },
+  ziele: [["🔍", "Du findest in Sachsituationen das rechtwinklige Dreieck."], ["✏️", "Du zeichnest eine Skizze und markierst den rechten Winkel."], ["🧮", "Du berechnest die gesuchte Länge und schreibst einen Antwortsatz."]],
+  wissen: [
+    { title: "👣 Musterbeispiel: der Weitwurf", cards: [
+      { svg: WURF, cap: "Skizze, nicht maßstäblich" },
+      { steps: [["Rechtwinkliges Dreieck finden", "Gemessene Weite und seitlicher Abstand stehen senkrecht aufeinander. Der echte Wurf ist die Hypotenuse."], ["x² = (40 m)² + (9 m)²", "Hypotenuse gesucht: Quadrate addieren."], ["x² = 1 600 m² + 81 m² = 1 681 m²", ""], ["x = √(1 681 m²) = 41 m", "Antwort: Der Ball flog 41 m weit, gemessen wurden nur 40 m."]] }
+    ]},
+    { title: "Die Raumdiagonale (für Experten)", cards: [
+      { svg: QUADER },
+      { c: "L", p: ["Im Quader rechnest du zweimal mit Pythagoras:\n", ["1. ", { b: 1 }], "Flächendiagonale der Grundfläche: e² = a² + b²\n", ["2. ", { b: 1 }], "Raumdiagonale: d² = e² + c²"] },
+      { link: "https://youtu.be/JMIXADRfLEE", yt: 1, t: "Satz des Pythagoras – Raumdiagonale im Quader berechnen", src: "Lehrerschmidt (YouTube)" }
+    ]}
+  ],
+  trainer: { type: "seiten", ziel: 5, info: ["Übe das Berechnen von Seiten. Schreibe jede Aufgabe mit allen Zeilen ins Heft."] },
+  wahlText: { b: "Buch S. 56 Nr. 3 a und Nr. 4", m: "Buch S. 56 Nr. 3 und Nr. 4", e: "Buch S. 56 Nr. 5 und S. 57 Nr. 7 bis 9" },
+  buch: {
+    n3a: { s: "S. 56", nr: "Nr. 3 a", text: "Jochens Ball trifft 10 m seitlich der Messlinie auf. Wie viele Meter werden gemessen, und wie viele hat er tatsächlich geworfen? Runde auf eine Kommastelle.", lsg: ["gemessen: 45 m (senkrecht zur Messlinie)", "x² = (45 m)² + (10 m)² = 2 025 m² + 100 m² = 2 125 m²", "x = √(2 125 m²) ≈ 46,1 m", "Jochen hat etwa 46,1 m weit geworfen."] },
+    n3: { s: "S. 56", nr: "Nr. 3 a, b", text: "a) Wie viele Meter werden bei Jochen gemessen, wie viele hat er tatsächlich geworfen? b) Maria sprang 4,60 m, gewertet wurden 4,58 m. Wie weit ist sie von der Ideallinie abgekommen? Runde auf zwei Kommastellen.", lsg: ["a) gemessen 45 m · x² = 2 025 m² + 100 m² = 2 125 m² → x ≈ 46,1 m", "b) a² = (4,60 m)² − (4,58 m)² = 21,16 m² − 20,9764 m² = 0,1836 m²", "a = √(0,1836 m²) ≈ 0,43 m", "Maria ist etwa 0,43 m von der Ideallinie abgekommen."] },
+    n4: { s: "S. 56", nr: "Nr. 4", text: "Ein Haus ist 8 m breit und hat eine Giebelhöhe von 3,50 m. Die Dachbalken sollen 20 cm überstehen. Wie lang müssen die Balken sein?", lsg: ["Halbe Hausbreite: 8 m : 2 = 4 m", "x² = (3,5 m)² + (4 m)² = 12,25 m² + 16 m² = 28,25 m²", "x = √(28,25 m²) ≈ 5,315 m", "Balken: 5,315 m + 0,2 m ≈ 5,52 m", "Die Dachbalken müssen etwa 5,52 m lang sein."] },
+    n5: { s: "S. 56", nr: "Nr. 5", text: "Berechne jeweils den Flächeninhalt der Gesamtfigur. Runde auf zwei Kommastellen.", lsg: ["a) h des oberen Dreiecks ≈ 2,73 cm → A (Raute) ≈ 6,83 cm²", "b) h des Parallelogramms ≈ 6,67 cm → A ≈ 173,42 cm²", "c) Kathete des rechtwinkligen Dreiecks ≈ 1,25 cm · Grundseite des Trapezes = 5,5 cm → A ≈ 16,15 cm²"] },
+    n7: { s: "S. 57", nr: "Nr. 7", text: "a) Welche Diagonalen im Quader sind gleich lang? b) Berechne die Diagonalenlängen. Runde auf eine Kommastelle.", lsg: ["a) Flächendiagonalen: BG = CF = DE = AH · AF = BE = CH = DG · FH = EG = AC = BD · Raumdiagonalen: AG = BH = CE = DF", "b) BG² = (14 cm)² + (15 cm)² = 196 cm² + 225 cm² = 421 cm² → BG ≈ 20,5 cm", "AF² = (8 cm)² + (15 cm)² = 64 cm² + 225 cm² = 289 cm² → AF = 17 cm", "AC² = (14 cm)² + (8 cm)² = 196 cm² + 64 cm² = 260 cm² → AC ≈ 16,1 cm", "DE = BG ≈ 20,5 cm"] },
+    n89: { s: "S. 57", nr: "Nr. 8 und 9", text: "Berechne wie Sina die Länge der Raumdiagonalen. Runde auf eine Kommastelle.", lsg: ["8) e² = (15 cm)² + (8 cm)² = 289 cm² → e = 17 cm · d² = (17 cm)² + (6 cm)² = 325 cm² → d ≈ 18,0 cm", "9 A) e² = (10 cm)² + (6 cm)² = 136 cm² → e ≈ 11,7 cm · d² = 136 cm² + (6 cm)² = 172 cm² → d ≈ 13,1 cm", "9 B) e² = (6 cm)² + (6 cm)² = 72 cm² → e ≈ 8,5 cm · d² = 72 cm² + (10 cm)² = 172 cm² → d ≈ 13,1 cm"] }
+  },
+  tracks: {
+    b: [
+      { title: "Teil 1: Der Weitwurf", time: "12 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Schau dir das Musterbeispiel mit 40 m und 9 m noch einmal an (🗺️ → Wissen)."] },
+        { bk: "n3a" }
+      ], done: "Nr. 3 a steht mit Skizze und Antwortsatz im Heft." },
+      { title: "Teil 2: Das Hausdach", time: "12 Min.", cards: [{ c: "Y", p: [["Tipp: ", { b: 1 }], "Zeichne das Haus. Die Höhe teilt die Hausbreite in zwei Hälften."] }, { bk: "n4" }], done: "Nr. 4 steht mit Skizze und Antwortsatz im Heft." }
+    ],
+    m: [
+      { title: "Teil 1: Buch S. 56 Nr. 3", time: "12 Min.", cards: [{ bk: "n3" }], done: "Nr. 3 a und b stehen mit Antwortsatz im Heft." },
+      { title: "Teil 2: Buch S. 56 Nr. 4", time: "12 Min.", cards: [{ bk: "n4" }], done: "Nr. 4 steht mit Skizze und Antwortsatz im Heft." }
+    ],
+    e: [
+      { title: "Teil 1: Buch S. 56 Nr. 5", time: "12 Min.", cards: [{ bk: "n5" }], done: "Nr. 5 a bis c stehen im Heft." },
+      { title: "Teil 2: Buch S. 57 Nr. 7 bis 9", time: "15 Min.", cards: [{ bk: "n7" }, { bk: "n89" }], done: "Nr. 7 und mindestens Nr. 8 stehen im Heft." }
+    ]
+  },
+  tresor: {
+    b: { frage: "Buch S. 56 Nr. 3 a: <b>Wie viele Meter werden bei Jochen gemessen?</b>", felder: [["gemessene Weite in m", ["45"]]], tipp: "Gemessen wird senkrecht zur Messlinie. Lies die Zahl an der Messlinie ab." },
+    m: { frage: "Gib deine Ergebnisse ein (gerundet wie im Buch).", felder: [["Nr. 3 a: echter Wurf in m", ["46,1"], "decimal"], ["Nr. 4: Balkenlänge in m", ["5,52", "5,5", "5,515"], "decimal"]], tipp: "Nr. 4: Vergiss den Überstand von 20 cm = 0,2 m nicht." },
+    e: { frage: "Buch S. 57: Gib deine Ergebnisse ein.", felder: [["Nr. 7 b: AF in cm", ["17"]], ["Nr. 8: BH in cm", ["18", "18,0"], "decimal"]], tipp: "Nr. 8: Erst e = BD berechnen, dann d² = e² + c²." }
+  },
+  siegel: ["🏹", "Speer"],
+  quiz: [
+    { f: "Beim Weitwurf landet der Ball neben der Messlinie. Der echte Wurf ist …", o: ["länger als die gemessene Weite", "kürzer als die gemessene Weite", "genauso lang"], ok: 0, r: "Richtig! Der echte Wurf ist die Hypotenuse, und die ist die längste Seite.", tip: "Tipp: Welche Seite ist im rechtwinkligen Dreieck die längste?" },
+    { f: "Halbe Hausbreite 4 m, Giebelhöhe 3 m. Wie lang ist der Dachbalken ohne Überstand?", o: ["5 m", "7 m", "12 m"], ok: 0, r: "Genau! x² = 16 m² + 9 m² = 25 m², x = 5 m.", tip: "Tipp: Quadriere 4 und 3 und addiere." },
+    { f: "Was ist eine Raumdiagonale?", o: ["eine Strecke quer durch den Körper von Ecke zu gegenüberliegender Ecke", "die Diagonale einer Seitenfläche", "eine Kante des Quaders"], ok: 0, r: "Richtig! Sie geht mitten durch den Quader.", tip: "Tipp: „Raum“ heißt: durch das Innere des Körpers." }
+  ],
+  heftHTML: `<h3>Pythagoras im Alltag</h3><p>1. <b>Skizze</b> zeichnen und den rechten Winkel markieren</p><p>2. Die <b>schräge Strecke</b> ist die Hypotenuse.</p><p>3. Rechnen und <b>Antwortsatz</b> schreiben</p><p><b>Beispiel Weitwurf:</b> gemessen 40 m, seitlich 9 m</p><div class="eq"><span>x²</span><span>=</span><span>(40 m)² + (9 m)²</span><span>x²</span><span>=</span><span>1 600 m² + 81 m² = 1 681 m²</span><span>x</span><span>=</span><span>√(1 681 m²) = 41 m</span></div><p>Der Ball flog 41 m weit.</p>`,
+  arbeitsheft: "Arbeitsheft S. 17: Übungen zum Satz des Pythagoras im Alltag.",
+  hilfe: [
+    ["Hilfe 1: Die Skizze", "Zeichne die Situation von oben (Sportplatz) oder von vorne (Haus). Markiere den rechten Winkel. Schreibe alle Längen dazu."],
+    ["Hilfe 2: Nr. 4", "Die Höhe des Giebels steht in der Mitte des Hauses. Darum ist eine Kathete 8 m : 2 = 4 m. Am Ende den Überstand addieren."],
+    ["Hilfe 3: Raumdiagonale", "Rechne zuerst die Diagonale der Grundfläche e. Dann bilden e, die Höhe c und die Raumdiagonale d ein rechtwinkliges Dreieck."]
+  ],
+  woerter: [["die Messlinie", "auf dieser Linie wird gemessen"], ["seitlich", "neben, an der Seite"], ["der Giebel", "das dreieckige Stück der Hauswand unter dem Dach"], ["der Dachbalken", "ein langes Holz unter dem Dach"], ["überstehen", "über den Rand hinausragen"], ["die Raumdiagonale", "Strecke quer durch einen Körper"]],
+  saetze: ["Der echte Wurf ist die Hypotenuse.", "Die halbe Hausbreite ist … m.", "Der Balken muss … m lang sein."],
+  lsg: [
+    { title: "🔍 Lösung: Nr. 3 und 4", cards: [
+      { c: "G", p: [["Nr. 3: ", { b: 1 }], "a) gemessen 45 m, tatsächlich ≈ 46,1 m · b) ≈ 0,43 m"] },
+      { c: "G", p: [["Nr. 4: ", { b: 1 }], "x ≈ 5,315 m, mit Überstand ≈ 5,52 m"] }
+    ]},
+    { title: "🔍 Lösung: Experten", cards: [
+      { c: "L", p: [["Nr. 5: ", { b: 1 }], "a) ≈ 6,83 cm² · b) ≈ 173,42 cm² · c) ≈ 16,15 cm²"] },
+      { c: "L", p: [["S. 57: ", { b: 1 }], "Nr. 7 b) BG ≈ 20,5 cm, AF = 17 cm, AC ≈ 16,1 cm, DE ≈ 20,5 cm · Nr. 8: BD = 17 cm, BH ≈ 18,0 cm · Nr. 9: A) 11,7 cm und 13,1 cm, B) 8,5 cm und 13,1 cm"] }
+    ]}
+  ],
+  next: "Nächste Kammer: Regelmäßige Vielecke und ihre Winkel (Buch S. 58)"
+};
+</script>
+<script src="assets/lab.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>

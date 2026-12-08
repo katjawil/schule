@@ -37,7 +37,7 @@ const GEN = {
         return "";
       },
       hints: [miss === "c" ? "Gesucht ist das große Quadrat c² an der Hypotenuse." : `Gesucht ist ein kleines Quadrat (${ask}).`, miss === "c" ? "c² = a² + b²" : `${ask} = c² − ${miss === "a" ? "b²" : "a²"}`, miss === "c" ? `c² = ${fmt(a2)} + ${fmt(b2)}` : `${ask} = ${fmt(c2)} − ${fmt(miss === "a" ? b2 : a2)}`],
-      lsg: miss === "c" ? `c² = ${fmt(a2)} + ${fmt(b2)} = ${fmt(c2)} ${u}` : `${ask} = ${fmt(c2)} − ${fmt(miss === "a" ? b2 : a2)} = ${fmt(val)} ${u}`
+      lsg: miss === "c" ? `c² = ${fmt(a2)} ${u} + ${fmt(b2)} ${u} = ${fmt(c2)} ${u}` : `${ask} = ${fmt(c2)} ${u} − ${fmt(miss === "a" ? b2 : a2)} ${u} = ${fmt(val)} ${u}`
     };
   },
   /* Kammer 6: fehlende Seitenlänge */
@@ -59,21 +59,85 @@ const GEN = {
         if (miss !== "c" && Math.abs(x - (c - o)) < .02) return "Nicht einfach c − " + (miss === "a" ? "b" : "a") + ". Erst quadrieren, dann abziehen, dann die Wurzel.";
         return "";
       },
-      hints: [miss === "c" ? "Gesucht ist die Hypotenuse c. Hypotenuse gesucht → plus." : `Gesucht ist eine Kathete (${miss}). Kathete gesucht → minus.`, miss === "c" ? "c² = a² + b², dann c = √(…)" : `${miss}² = c² − ${miss === "a" ? "b" : "a"}², dann ${miss} = √(…)`, miss === "c" ? `c² = ${fmt(a)}² + ${fmt(b)}² = ${fmt(a * a)} + ${fmt(b * b)}` : `${miss}² = ${fmt(c)}² − ${fmt(o)}² = ${fmt(c * c)} − ${fmt(o * o)}`],
-      lsg: miss === "c" ? `c² = ${fmt(a * a)} + ${fmt(b * b)} = ${fmt(c * c)} → c = √${fmt(c * c)} ≈ ${fmt(c)} cm` : `${miss}² = ${fmt(c * c)} − ${fmt(o * o)} = ${fmt(val * val)} → ${miss} = √${fmt(val * val)} ≈ ${fmt(val)} cm`
+      hints: [miss === "c" ? "Gesucht ist die Hypotenuse c. Hypotenuse gesucht → Quadrate addieren." : `Gesucht ist eine Kathete (${miss}). Kathete gesucht → Quadrate subtrahieren.`, miss === "c" ? "c² = a² + b², dann c = √(…)" : `${miss}² = c² − ${miss === "a" ? "b" : "a"}², dann ${miss} = √(…)`, miss === "c" ? `c² = (${fmt(a)} cm)² + (${fmt(b)} cm)² = ${fmt(a * a)} cm² + ${fmt(b * b)} cm²` : `${miss}² = (${fmt(c)} cm)² − (${fmt(o)} cm)² = ${fmt(c * c)} cm² − ${fmt(o * o)} cm²`],
+      lsg: miss === "c" ? `c² = ${fmt(a * a)} cm² + ${fmt(b * b)} cm² = ${fmt(c * c)} cm² → c = √(${fmt(c * c)} cm²) ${Number.isInteger(c) ? "=" : "≈"} ${fmt(c)} cm` : `${miss}² = ${fmt(c * c)} cm² − ${fmt(o * o)} cm² = ${fmt(val * val)} cm² → ${miss} = √(${fmt(val * val)} cm²) ${Number.isInteger(val) ? "=" : "≈"} ${fmt(val)} cm`
     };
   }
+};
+
+GEN.winkel = function (lv, k) {
+  const NB = [3, 4, 5, 6, 9, 10, 12], NM = [3, 4, 5, 6, 9, 10, 12, 15, 18, 20], NE = [5, 8, 9, 10, 12, 15, 16, 18, 24];
+  const n = pick(lv === "b" ? NB : lv === "m" ? NM : NE), al = 360 / n, be = (180 - al) / 2;
+  const typ = lv === "b" ? (k % 2 ? "be" : "al") : pick(lv === "m" ? ["al", "be", "n"] : ["be", "n", "nb"]);
+  const T = { al: [`Regelmäßiges ${n}-Eck. <b>Berechne den Mittelpunktswinkel α.</b>`, al, "°"], be: [`Regelmäßiges ${n}-Eck. <b>Berechne den Basiswinkel β.</b>`, be, "°"], n: [`Der Mittelpunktswinkel ist α = ${fmt(al)}°. <b>Wie viele Ecken hat das Vieleck?</b>`, n, "Ecken"], nb: [`Der Basiswinkel ist β = ${fmt(be)}°. <b>Wie viele Ecken hat das Vieleck?</b>`, n, "Ecken"] }[typ];
+  return {
+    text: T[0], unit: T[2], ans: T[1], tol: 0.001, svg: "",
+    diag(x) {
+      if (Math.abs(x - T[1]) < 1e-6) return "";
+      if (typ === "be" && Math.abs(x - (180 - al)) < .01) return "Du hast vergessen, durch 2 zu teilen. Es gibt zwei gleich große Basiswinkel.";
+      if (typ === "be" && Math.abs(x - al) < .01) return "Das ist der Mittelpunktswinkel. Gesucht ist der Basiswinkel β.";
+      if (typ === "al" && Math.abs(x - 180 / n) < .01) return "Ein voller Kreis hat 360°, nicht 180°.";
+      return "";
+    },
+    hints: typ === "al" ? ["Der Mittelpunktswinkel teilt den vollen Kreis (360°) in gleich große Teile.", "α = 360° : n", `α = 360° : ${n}`] : typ === "be" ? ["Rechne zuerst den Mittelpunktswinkel α aus.", "β = (180° − α) : 2", `α = 360° : ${n} = ${fmt(al)}° → β = (180° − ${fmt(al)}°) : 2`] : typ === "n" ? ["Wie oft passt α in 360°?", "n = 360° : α", `n = 360° : ${fmt(al)}°`] : ["Rechne zuerst α aus: α = 180° − 2 · β", `α = 180° − 2 · ${fmt(be)}° = ${fmt(al)}°`, `n = 360° : ${fmt(al)}°`],
+    lsg: typ === "al" ? `α = 360° : ${n} = ${fmt(al)}°` : typ === "be" ? `α = 360° : ${n} = ${fmt(al)}° → β = (180° − ${fmt(al)}°) : 2 = ${fmt(be)}°` : typ === "n" ? `n = 360° : ${fmt(al)}° = ${n}` : `α = 180° − 2 · ${fmt(be)}° = ${fmt(al)}° → n = 360° : ${fmt(al)}° = ${n}`
+  };
+};
+GEN.vieleck = function (lv, k) {
+  const typ = lv === "b" ? (k % 2 ? "A" : "U") : lv === "m" ? pick(["A", "U"]) : pick(["A", "h", "a"]);
+  /* h passt immer zum regelmäßigen n-Eck: h = a : (2 · tan(180° : n)), auf 1 Stelle gerundet. Tapfere: Fläche nur beim Quadrat (n = 4, h = a : 2). */
+  const n = lv === "b" && typ === "A" ? 4 : pick([5, 6, 8, 10]);
+  const a = lv === "b" ? pick([2, 4, 6, 8, 10]) : rnd(15, 90) / 10;
+  const h = n === 4 ? a / 2 : Math.round(a / (2 * Math.tan(Math.PI / n)) * 10) / 10;
+  const A = a * h / 2 * n, U = a * n;
+  const G = n === 4 ? "Quadrat (regelmäßiges 4-Eck)" : `Regelmäßiges ${n}-Eck`;
+  const T = { U: [`${G} mit a = ${fmt(a)} cm. <b>Berechne den Umfang u.</b>`, U, "cm"], A: [`${G} mit a = ${fmt(a)} cm und h = ${fmt(h)} cm. <b>Berechne den Flächeninhalt A.</b>${lv === "b" ? "" : " Runde auf zwei Stellen."}`, A, "cm²"], h: [`${G} mit a = ${fmt(a)} cm und A = ${fmt(A)} cm². <b>Berechne die Höhe h des Bestimmungsdreiecks.</b>`, h, "cm"], a: [`${G} mit u = ${fmt(U)} cm. <b>Berechne die Seitenlänge a.</b>`, a, "cm"] }[typ];
+  return {
+    text: T[0], unit: T[2], ans: T[1], tol: lv === "b" ? 0.001 : 0.006, svg: "",
+    diag(x) {
+      if (Math.abs(x - T[1]) < 1e-6) return "";
+      if (typ === "A" && Math.abs(x - a * h * n) < .02) return "Du hast vergessen, durch 2 zu teilen. Ein Bestimmungsdreieck ist a · h : 2.";
+      if (typ === "A" && Math.abs(x - a * h / 2) < .02) return "Das ist erst ein Bestimmungsdreieck. Nimm es noch mal n.";
+      if (typ === "A" && Math.abs(x - U) < .02) return "Das ist der Umfang. Gesucht ist der Flächeninhalt.";
+      if (typ === "U" && Math.abs(x - a * 4) < .02 && n !== 4) return `Das ${n}-Eck hat ${n} Seiten, nicht 4.`;
+      return "";
+    },
+    hints: typ === "U" ? ["Der Umfang ist der Weg einmal außen herum.", "u = a · n", `u = ${fmt(a)} cm · ${n}`] : typ === "A" ? ["Das Vieleck besteht aus n gleichen Bestimmungsdreiecken.", "A = a · h : 2 · n", `A = ${fmt(a)} cm · ${fmt(h)} cm : 2 · ${n}`] : typ === "h" ? ["Setze in A = a · h : 2 · n ein und rechne rückwärts.", `${fmt(A)} = ${fmt(a)} · h : 2 · ${n}`, `h = ${fmt(A)} · 2 : (${fmt(a)} · ${n})`] : ["u = a · n, also a = u : n", `a = ${fmt(U)} cm : ${n}`, ""].filter(Boolean),
+    lsg: typ === "U" ? `u = ${fmt(a)} cm · ${n} = ${fmt(U)} cm` : typ === "A" ? `A = ${fmt(a)} cm · ${fmt(h)} cm : 2 · ${n} = ${fmt(A)} cm²` : typ === "h" ? `h = ${fmt(A)} cm² · 2 : (${fmt(a)} cm · ${n}) = ${fmt(h)} cm` : `a = ${fmt(U)} cm : ${n} = ${fmt(a)} cm`
+  };
 };
 
 /* ---------- Bausteine als HTML ---------- */
 const blocks = {
   steps: k => `<div class="wex">${k.steps.map((s, n) => `<div class="wst"${n ? " hidden" : ""}><div class="wm">${s[0]}</div>${s[1] ? `<div class="why">💡 ${s[1]}</div>` : ""}</div>`).join("")}<button class="wbtn" data-wnext>▶ Nächster Schritt</button></div>`,
   fill: k => `<div class="fill">${k.fill.map((r, n) => `<div class="frow"><span>${r[0]}</span><input data-fa="${esc(r[1])}" inputmode="decimal" autocomplete="off" aria-label="Lücke ${n + 1}"><span>${r[2] || ""}</span></div>`).join("")}<button class="wbtn" data-fcheck>✔ Prüfen</button><div class="ffb"></div></div>`,
-  lab: k => `<div class="labor" data-lab="${k.lab}"><svg class="labsvg" viewBox="-6 -6 22 22"></svg><div class="labctl"><div class="labval"></div><label class="labang">Winkel bei C: <b class="gv">90°</b><input type="range" min="60" max="120" step="5" value="90" class="g"></label><p class="labtip">👆 Ziehe die runden Punkte. Verändere dann den Winkel.</p></div></div>`
+  lab: k => k.lab === "vieleck" ? `<div class="labor" data-lab="vieleck" data-fl="${k.flaeche ? 1 : 0}"><svg class="labsvg" viewBox="-6 -6 12 12"></svg><div class="labctl"><div class="labval"></div><label class="labang">Anzahl der Ecken n: <b class="gv">6</b><input type="range" min="3" max="12" step="1" value="6" class="g"></label><p class="labtip">👆 Verändere die Anzahl der Ecken. Schau auf das markierte Bestimmungsdreieck.</p></div></div>`
+    : `<div class="labor" data-lab="${k.lab}"><svg class="labsvg" viewBox="-6 -6 22 22"></svg><div class="labctl"><div class="labval"></div><label class="labang">Winkel bei C: <b class="gv">90°</b><input type="range" min="60" max="120" step="5" value="90" class="g"></label><p class="labtip">👆 Ziehe die runden Punkte. Verändere dann den Winkel.</p></div></div>`
 };
 
 /* ---------- Entdecker-Labor: Quadrate am Dreieck ---------- */
+function initVieleck(el) {
+  const svg = el.querySelector("svg"), out = el.querySelector(".labval"), gs = el.querySelector(".g"), gv = el.querySelector(".gv"), fl = el.dataset.fl === "1";
+  const r = 4;
+  function draw() {
+    const n = +gs.value, al = 360 / n, be = (180 - al) / 2;
+    const pts = []; for (let k = 0; k < n; k++) { const t = (90 - al / 2 + k * al) * Math.PI / 180; pts.push([r * Math.cos(t), r * Math.sin(t)]); }
+    const a = 2 * r * Math.sin(al / 2 * Math.PI / 180), h = r * Math.cos(al / 2 * Math.PI / 180);
+    const rays = pts.map(p => `<line x1="0" y1="0" x2="${p[0]}" y2="${p[1]}" class="ray"/>`).join("");
+    const arcR = 1.1, a0 = (90 - al / 2) * Math.PI / 180, a1 = (90 + al / 2) * Math.PI / 180;
+    const arc = `<path class="arc" d="M ${arcR * Math.cos(a0)} ${arcR * Math.sin(a0)} A ${arcR} ${arcR} 0 0 1 ${arcR * Math.cos(a1)} ${arcR * Math.sin(a1)}"/>`;
+    svg.innerHTML = `<circle cx="0" cy="0" r="${r}" class="kreis"/><polygon class="qc" style="fill:rgba(244,166,181,.18)" points="${pts.map(p => p.join(",")).join(" ")}"/>` + rays +
+      `<polygon class="bd" points="0,0 ${pts[0].join(",")} ${pts[1].join(",")}"/>` + arc + `<circle cx="0" cy="0" r=".12" fill="#fff"/>`;
+    let html = `<div class="lv">n = ${n} Ecken</div><div class="lv"><span class="ka">Mittelpunktswinkel α = 360° : ${n} = ${fmt(al)}°</span></div><div class="lv"><span class="kc">Basiswinkel β = (180° − ${fmt(al)}°) : 2 = ${fmt(be)}°</span></div>`;
+    if (fl) html += `<div class="lres">Bei r = 4 cm: a ≈ ${fmt(a)} cm · h ≈ ${fmt(h)} cm<br>A = a · h : 2 · n ≈ ${fmt(a * h / 2 * n)} cm²</div>`;
+    else html += `<div class="lres ${n === 6 ? "ok" : ""}">${n === 6 ? "✔ Bei n = 6 sind alle Winkel 60°: gleichseitige Dreiecke!" : "Das gelbe Dreieck ist ein Bestimmungsdreieck."}</div>`;
+    out.innerHTML = html;
+  }
+  gs.addEventListener("input", () => { gv.textContent = gs.value; draw(); });
+  draw();
+}
 function initLab(el) {
+  if (el.dataset.lab === "vieleck") return initVieleck(el);
   const svg = el.querySelector("svg"), out = el.querySelector(".labval"), gs = el.querySelector(".g"), gv = el.querySelector(".gv");
   let a = 4, b = 3, g = 90, drag = null;
   const P = () => { const r = g * Math.PI / 180; return { C: [0, 0], B: [a, 0], A: [b * Math.cos(r), b * Math.sin(r)] }; };

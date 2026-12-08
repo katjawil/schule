@@ -54,22 +54,22 @@ window.S = {
     { title: "Der Lösungsplan in 4 Schritten", cards: [
       { c: "G", p: [["1  Skizze: ", { b: 1 }], "Zeichne die Situation. Markiere den rechten Winkel."] },
       { c: "B", p: [["2  Gegeben und gesucht: ", { b: 1 }], "Schreibe die Längen dazu. Wo ist die Hypotenuse? Ist sie gesucht oder gegeben?"] },
-      { c: "Y", p: [["3  Rechnen: ", { b: 1 }], "Hypotenuse gesucht → plus. Kathete gesucht → minus. Dann Wurzel."] },
+      { c: "Y", p: [["3  Rechnen: ", { b: 1 }], "Hypotenuse gesucht → Quadrate addieren. Kathete gesucht → Quadrate subtrahieren. Dann Wurzel."] },
       { c: "P", p: [["4  Antwortsatz: ", { b: 1 }], "Schreibe einen ganzen Satz mit Einheit."] }
     ]},
     { title: "👀 Musterbeispiel: Die Leiter", cards: [
       { c: "L", p: ["Leiter 3 m (Hypotenuse, sie ist schräg). Abstand zur Wand 1,5 m (Kathete). Gesucht: die Höhe h (Kathete)."] },
-      { c: "G", p: ["h² = 3² − 1,5²\nh² = 9 − 2,25\nh² = 6,75\nh = √6,75\n", ["h ≈ 2,60 m", { b: 1 }]] },
-      { c: "P", p: [["Antwort: ", { b: 1 }], "Die Leiter reicht etwa 2,60 m hoch. Das Fenster in 2,5 m Höhe erreicht sie."] }
+      { c: "G", p: ["h² = (3 m)² − (1,5 m)²\nh² = 9 m² − 2,25 m²\nh² = 6,75 m²\nh = √(6,75 m²)\n", ["h ≈ 2,6 m", { b: 1 }]] },
+      { c: "P", p: [["Antwort: ", { b: 1 }], "Die Leiter reicht etwa 2,6 m hoch. Das Fenster in 2,5 m Höhe erreicht sie."] }
     ]}
   ],
   wahlText: { b: "Buch S. 55 Nr. 4 mit Lösungsplan", m: "Buch S. 55 Nr. 3, 4 und 5", e: "Buch S. 55 Nr. 5 bis 8" },
   buch: {
-    n3: { s: "S. 55", nr: "Nr. 3", text: "Die Leiter ist 3 m lang und steht unten 1,5 m von der Garagenwand weg. Wie hoch reicht die Leiter?", lsg: ["Skizze: Leiter = Hypotenuse (3 m), Abstand = Kathete (1,5 m), Höhe h gesucht", "h² = 3² − 1,5² = 9 − 2,25 = 6,75", "h = √6,75 ≈ 2,60 m", "Die Leiter reicht etwa 2,60 m hoch."] },
-    n4: { s: "S. 55", nr: "Nr. 4", text: "Berechne die Länge der abgebrochenen Spitze des Baumes (Stamm 4,5 m, Abstand 6 m).", lsg: ["Die Spitze liegt schräg: Sie ist die Hypotenuse.", "x² = 4,5² + 6² = 20,25 + 36 = 56,25", "x = √56,25 = 7,5 m", "Die abgebrochene Spitze ist 7,5 m lang."] },
-    n5: { s: "S. 55", nr: "Nr. 5", text: "Ein Balken mit quadratischem Querschnitt (18 cm × 18 cm) wird aus einem Stamm gesägt. Ermittle den Durchmesser des Stammes.", lsg: ["Der Durchmesser ist die Diagonale des Quadrats.", "d² = 18² + 18² = 324 + 324 = 648", "d = √648 ≈ 25,46 cm", "Der Stamm hat einen Durchmesser von etwa 25,5 cm."] },
-    n6: { s: "S. 55", nr: "Nr. 6 a, b", text: "a) Wie hoch darf der Schrank (60 cm tief) höchstens sein? b) Passt die Holzplatte (2,50 m × 1,85 m) durch das Fenster (1,25 m × 1,35 m)?", lsg: ["a) Beim Aufstellen darf die Schrank-Diagonale höchstens 2,4 m sein.", "h² = 2,4² − 0,6² = 5,76 − 0,36 = 5,4 → h ≈ 2,32 m", "b) Fensterdiagonale² = 1,25² + 1,35² = 1,5625 + 1,8225 = 3,385 → ≈ 1,84 m", "Die Platte ist 1,85 m breit. Sie passt knapp nicht durch das Fenster."] },
-    n78: { s: "S. 55", nr: "Nr. 7 und 8", text: "7) Klappleiter 2 m lang, Standbreite 1,20 m: Wie hoch reicht sie? 8) Hypotenusenquadrat eines gleichschenklig-rechtwinkligen Dreiecks: 512 cm². Wie lang sind die Katheten?", lsg: ["7) halbe Standbreite: 0,6 m → h² = 2² − 0,6² = 4 − 0,36 = 3,64 → h ≈ 1,91 m", "8) a² + a² = 512 → a² = 256 → a = 16 cm. Beide Katheten sind 16 cm lang."] }
+    n3: { s: "S. 55", nr: "Nr. 3", text: "Die Leiter ist 3 m lang und steht unten 1,5 m von der Garagenwand weg. Wie hoch reicht die Leiter? Runde auf eine Stelle nach dem Komma.", lsg: ["Skizze: Leiter = Hypotenuse (3 m), Abstand = Kathete (1,5 m), Höhe h gesucht", "h² = (3 m)² − (1,5 m)²", "h² = 9 m² − 2,25 m² = 6,75 m²", "h = √(6,75 m²) ≈ 2,6 m", "Die Leiter reicht etwa 2,6 m hoch."] },
+    n4: { s: "S. 55", nr: "Nr. 4", text: "Berechne die Länge der abgebrochenen Spitze des Baumes (Stamm 4,5 m, Abstand 6 m).", lsg: ["Die Spitze liegt schräg: Sie ist die Hypotenuse.", "x² = (4,5 m)² + (6 m)²", "x² = 20,25 m² + 36 m² = 56,25 m²", "x = √(56,25 m²) = 7,5 m", "Die abgebrochene Spitze ist 7,5 m lang."] },
+    n5: { s: "S. 55", nr: "Nr. 5", text: "Ein Balken mit quadratischem Querschnitt (18 cm × 18 cm) wird aus einem Stamm gesägt. Die Ecken des Balkens liegen genau am Rand des Stammes. Ermittle den Durchmesser des Stammes. Runde auf eine Stelle nach dem Komma.", lsg: ["Der Durchmesser ist die Diagonale des Quadrats.", "d² = (18 cm)² + (18 cm)²", "d² = 324 cm² + 324 cm² = 648 cm²", "d = √(648 cm²) ≈ 25,5 cm", "Der Stamm hat einen Durchmesser von etwa 25,5 cm."] },
+    n6: { s: "S. 55", nr: "Nr. 6 a, b", text: "a) Wie hoch darf der Schrank (60 cm tief) höchstens sein? b) Passt die Holzplatte (2,50 m × 1,85 m) durch das Fenster (1,25 m × 1,35 m)?", lsg: ["a) Beim Aufstellen darf die Schrank-Diagonale höchstens 2,4 m sein.", "h² = (2,4 m)² − (0,6 m)² = 5,76 m² − 0,36 m² = 5,4 m² → h ≈ 2,32 m", "Der Schrank darf höchstens etwa 2,32 m hoch sein.", "b) Fensterdiagonale² = (1,25 m)² + (1,35 m)² = 1,5625 m² + 1,8225 m² = 3,385 m² → ≈ 1,84 m", "Die Platte ist 1,85 m breit. Sie passt knapp nicht durch das Fenster."] },
+    n78: { s: "S. 55", nr: "Nr. 7 und 8", text: "7) Klappleiter 2 m lang, Standbreite 1,20 m: Wie hoch reicht sie? 8) Hypotenusenquadrat eines gleichschenklig-rechtwinkligen Dreiecks: 512 cm². Wie lang sind die Katheten?", lsg: ["7) halbe Standbreite: 0,6 m → h² = (2 m)² − (0,6 m)² = 4 m² − 0,36 m² = 3,64 m² → h ≈ 1,9 m", "8) a² + a² = 512 cm² → a² = 256 cm² → a = 16 cm. Beide Katheten sind 16 cm lang."] }
   },
   tracks: {
     b: [
@@ -89,8 +89,8 @@ window.S = {
     ]
   },
   tresor: {
-    b: { frage: "Buch S. 55 Nr. 4: Wie lang ist die abgebrochene Spitze?", felder: [["Länge in m", ["7,5", "7,50"], "decimal"]], tipp: "Spitze² = 4,5² + 6². Ziehe dann die Wurzel." },
-    m: { frage: "Gib deine Ergebnisse ein (auf zwei Stellen gerundet).", felder: [["Nr. 3: Höhe in m", ["2,6", "2,60"], "decimal"], ["Nr. 5: Durchmesser in cm", ["25,46", "25,5"], "decimal"]], tipp: "Nr. 3: Die Leiter ist die Hypotenuse. Nr. 5: d² = 18² + 18²." },
+    b: { frage: "Buch S. 55 Nr. 4: Wie lang ist die abgebrochene Spitze?", felder: [["Länge in m", ["7,5", "7,50"], "decimal"]], tipp: "Spitze² = (4,5 m)² + (6 m)². Ziehe dann die Wurzel." },
+    m: { frage: "Gib deine Ergebnisse ein (auf eine Stelle nach dem Komma gerundet).", felder: [["Nr. 3: Höhe in m", ["2,6"], "decimal"], ["Nr. 5: Durchmesser in cm", ["25,5"], "decimal"]], tipp: "Nr. 3: Die Leiter ist die Hypotenuse. Nr. 5: d² = (18 cm)² + (18 cm)²." },
     e: { frage: "Gib deine Ergebnisse ein.", felder: [["Nr. 6 a: Schrankhöhe in m", ["2,32"], "decimal"], ["Nr. 8: Kathete in cm", ["16"]]], tipp: "6 a: Die Schrank-Diagonale darf höchstens 2,4 m sein. Nr. 8: 2 · a² = 512." }
   },
   siegel: ["🪜", "Leiter"],
@@ -99,7 +99,7 @@ window.S = {
     { f: "Was gehört an das Ende jeder Sachaufgabe?", o: ["eine neue Skizze", "ein Antwortsatz mit Einheit", "nur die Zahl"], ok: 1, r: "Genau! Ein ganzer Antwortsatz mit Einheit.", tip: "Tipp: Schau dir Schritt 4 im Lösungsplan an." },
     { f: "Die Hypotenuse ist gegeben, eine Kathete ist gesucht. Wie rechnest du?", o: ["plus", "minus", "mal"], ok: 1, r: "Richtig! Hypotenuse² minus Kathete², dann Wurzel.", tip: "Tipp: Die gesuchte Kathete ist kürzer als die Hypotenuse." }
   ],
-  heftHTML: `<h3>Sachaufgaben mit Lösungsplan</h3><p>1. <b>Skizze</b> zeichnen, rechten Winkel markieren</p><p>2. <b>Gegeben/gesucht</b> notieren: Wo ist die Hypotenuse?</p><p>3. <b>Rechnen:</b> Hypotenuse gesucht → plus, Kathete gesucht → minus, dann Wurzel</p><p>4. <b>Antwortsatz</b> mit Einheit</p><p><b>Beispiel Leiter:</b> 3 m lang, unten 1,5 m Abstand</p><div class="eq"><span>h²</span><span>=</span><span>3² − 1,5²</span><span>h²</span><span>=</span><span>9 − 2,25 = 6,75</span><span>h</span><span>=</span><span>√6,75 ≈ 2,60 m</span></div><p>Die Leiter reicht etwa 2,60 m hoch.</p>`,
+  heftHTML: `<h3>Sachaufgaben mit Lösungsplan</h3><p>1. <b>Skizze</b> zeichnen, rechten Winkel markieren</p><p>2. <b>Gegeben/gesucht</b> notieren: Wo ist die Hypotenuse?</p><p>3. <b>Rechnen:</b> Hypotenuse gesucht → Quadrate addieren, Kathete gesucht → Quadrate subtrahieren, dann Wurzel</p><p>4. <b>Antwortsatz</b> mit Einheit</p><p><b>Beispiel Leiter:</b> 3 m lang, unten 1,5 m Abstand</p><div class="eq"><span>h²</span><span>=</span><span>(3 m)² − (1,5 m)²</span><span>h²</span><span>=</span><span>9 m² − 2,25 m² = 6,75 m²</span><span>h</span><span>=</span><span>√(6,75 m²) ≈ 2,6 m</span></div><p>Die Leiter reicht etwa 2,6 m hoch.</p>`,
   arbeitsheft: "Schau in deinem Arbeitsheft nach Sachaufgaben zum Satz des Pythagoras.",
   hilfe: [
     ["Hilfe 1: Die Skizze", "Zeichne Wand oder Boden als gerade Linien. Wo sie sich treffen, ist der rechte Winkel. Die schräge Strecke ist die Hypotenuse."],
@@ -110,18 +110,18 @@ window.S = {
   saetze: ["Die Leiter ist die Hypotenuse.", "Gesucht ist die Höhe. Ich rechne minus.", "Die Leiter reicht … m hoch."],
   lsg: [
     { title: "🔍 Lösung: Nr. 3 bis 5", cards: [
-      { c: "G", p: [["Nr. 3: ", { b: 1 }], "h² = 9 − 2,25 = 6,75 → h ≈ 2,60 m. Die Leiter reicht etwa 2,60 m hoch."] },
-      { c: "G", p: [["Nr. 4: ", { b: 1 }], "x² = 4,5² + 6² = 20,25 + 36 = 56,25 → x = 7,5 m. Die Spitze ist 7,5 m lang."] },
-      { c: "G", p: [["Nr. 5: ", { b: 1 }], "d² = 18² + 18² = 648 → d ≈ 25,46 cm. Der Stamm braucht etwa 25,5 cm Durchmesser."] }
+      { c: "G", p: [["Nr. 3: ", { b: 1 }], "h² = 9 m² − 2,25 m² = 6,75 m² → h ≈ 2,6 m. Die Leiter reicht etwa 2,6 m hoch."] },
+      { c: "G", p: [["Nr. 4: ", { b: 1 }], "x² = 20,25 m² + 36 m² = 56,25 m² → x = 7,5 m. Die Spitze ist 7,5 m lang."] },
+      { c: "G", p: [["Nr. 5: ", { b: 1 }], "d² = 324 cm² + 324 cm² = 648 cm² → d ≈ 25,5 cm. Der Stamm braucht etwa 25,5 cm Durchmesser."] }
     ]},
     { title: "🔍 Lösung: Nr. 6 bis 8 (Experten)", cards: [
-      { c: "L", p: [["Nr. 6 a: ", { b: 1 }], "h² = 2,4² − 0,6² = 5,76 − 0,36 = 5,4 → h ≈ 2,32 m. Der Schrank darf höchstens etwa 2,32 m hoch sein."] },
-      { c: "L", p: [["Nr. 6 b: ", { b: 1 }], "Fensterdiagonale² = 1,25² + 1,35² = 3,385 → ≈ 1,84 m. Die Platte ist 1,85 m breit. Sie passt knapp nicht hindurch."] },
-      { c: "L", p: [["Nr. 7: ", { b: 1 }], "Halbe Standbreite 0,6 m: h² = 2² − 0,6² = 3,64 → h ≈ 1,91 m."] },
-      { c: "L", p: [["Nr. 8: ", { b: 1 }], "a² + a² = 512 → a² = 256 → a = 16 cm. Beide Katheten sind 16 cm lang."] }
+      { c: "L", p: [["Nr. 6 a: ", { b: 1 }], "h² = 5,76 m² − 0,36 m² = 5,4 m² → h ≈ 2,32 m. Der Schrank darf höchstens etwa 2,32 m hoch sein."] },
+      { c: "L", p: [["Nr. 6 b: ", { b: 1 }], "Fensterdiagonale² = 1,5625 m² + 1,8225 m² = 3,385 m² → ≈ 1,84 m. Die Platte ist 1,85 m breit. Sie passt knapp nicht hindurch."] },
+      { c: "L", p: [["Nr. 7: ", { b: 1 }], "Halbe Standbreite 0,6 m: h² = 4 m² − 0,36 m² = 3,64 m² → h ≈ 1,9 m."] },
+      { c: "L", p: [["Nr. 8: ", { b: 1 }], "a² + a² = 512 cm² → a² = 256 cm² → a = 16 cm. Beide Katheten sind 16 cm lang."] }
     ]}
   ],
-  next: "Nächste Kammer: Versteckte Dreiecke (Buch S. 56) – kommt bald"
+  next: "Nächste Kammer: Versteckte Dreiecke (Buch S. 56)"
 };
 </script>
 <script src="assets/lab.js"></script>
