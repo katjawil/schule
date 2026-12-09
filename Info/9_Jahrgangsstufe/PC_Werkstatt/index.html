@@ -104,7 +104,7 @@ main{padding-block:26px 60px}
       <div class="steps steps5">
         <div class="stp"><span class="num">1</span><b>🧭 Starten</b><p>Name eintragen. Lernweg und <b>deine Gruppe</b> wählen.</p><span class="muted">⏱️ 5 Minuten</span></div>
         <div class="stp"><span class="num">2</span><b>🎓 Experte werden</b><p>Deine Gruppe macht <b>nur ihre Mission (1–4)</b>: Lernen, Üben, Check. Ziel: Mission abgeschlossen ✅.</p><span class="muted">⏱️ 1 Stunde</span></div>
-        <div class="stp"><span class="num">3</span><b>💡 Etwas Cooles bauen</b><p>Eine Show, ein Spiel, ein Video, eine LearningApp … zu eurer Mission.</p><span class="muted">⏱️ 2 Stunden</span></div>
+        <div class="stp"><span class="num">3</span><b>💡 Etwas Cooles bauen</b><p>Eine Show, ein Spiel, ein Video, eine LearningApp … zu eurer Mission.</p><button class="next" data-open="4:fmt" style="background:var(--acc);margin:4px 0 6px;font-size:15px">💡 Ideenpool</button><span class="muted">⏱️ 2 Stunden</span></div>
         <div class="stp"><span class="num">4</span><b>🖼️ Gallery Walk</b><p>Generalprobe in unserer Klasse. Du besuchst alle Stationen und lernst <b>alle 4 Missionen</b> kennen. Danach: <b>PC-Doktor</b> für alle.</p><span class="muted">⏱️ 1–2 Stunden</span></div>
         <div class="stp"><span class="num">5</span><b>🎉 Auftritt</b><p>Deine Gruppe präsentiert ihre Station der 5. Klasse.</p><span class="muted">⏱️ Termin</span></div>
       </div>
@@ -127,13 +127,17 @@ main{padding-block:26px 60px}
 .mis .ic{font-size:34px}
 .mis b{font-family:"Segoe UI Rounded","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;font-size:20px}
 .mis .st{margin-top:auto;font-size:18px;letter-spacing:2px}
+.steph{display:flex;align-items:center;gap:10px;font-size:21px;margin:22px 0 10px}.steph .num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-size:17px;flex:none}
+.projban{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:linear-gradient(135deg,var(--daz),var(--exp));border:3px solid var(--acc);border-radius:20px;padding:18px}
+.projban b{font-size:22px}.projban p{margin:.3em 0 0}.pbtns{display:flex;flex-wrap:wrap;gap:8px}.pbtns .next{margin:0}
+@media(max-width:760px){.projban{grid-template-columns:1fr}}
 .mis.mine{border:3px solid var(--acc)}.mis .tag{font-size:14px;font-weight:800;color:var(--acc)}
 .mis.proj{background:linear-gradient(135deg,var(--daz),var(--exp));border-color:transparent}
 .diplomBtn{background:var(--acc);color:#fff;font-weight:800;padding:12px 18px;border-radius:14px;min-height:46px}
 </style>
   <section id="vMap" class="hide">
-    <div class="sec-t"><h2>3. Deine Missionen</h2><button class="diplomBtn hide" id="dipBtn">🎓 Mein Experten-Ausweis</button></div>
-    <div class="missions" id="missions"></div>
+    <div class="sec-t"><h2>3. Dein Weg – Schritt für Schritt</h2><button class="diplomBtn hide" id="dipBtn">🎓 Mein Experten-Ausweis</button></div>
+    <div id="missions"></div>
     <p class="muted" id="dipHint" style="margin-top:12px">🎓 Deinen Experten-Ausweis bekommst du, wenn du in <b>deiner</b> Mission 🎮 Üben geschafft und im ✅ Check mindestens 60 % richtig hast. Danach kommt das Projekt. Die anderen Missionen lernst du beim Gallery Walk kennen – du kannst sie auch selbst ausprobieren.</p>
   </section>
 
@@ -498,12 +502,16 @@ function renderGroups(){
 }
 function renderMap(){
  $("#vMap").classList.toggle("hide",!S.path);
- $("#missions").innerHTML=M.map((m,i)=>{const st=S.stars[m.id]||0,mine=S.group===i+1;
+ const tile=i=>{const m=M[i],st=S.stars[m.id]||0,mine=S.group===i+1;
   const status=isDone(m)?"✅ abgeschlossen":S.qok[m.id]?"🔄 Check bestanden – Üben fehlt":(st>=1||S.tried[m.id])?"🔄 bearbeitet – noch nicht geschafft":S.seen[m.id]?"▶️ begonnen":"⬜ noch offen";
-  const lab=m.proj?"🎤 Schritt 3: nach dem Ausweis":m.merk?"🖼️ Schritt 4: Generalprobe":"⭐".repeat(st)+"☆".repeat(3-st)+`<br><span style="font-size:14px;letter-spacing:0;font-weight:800">${status}</span>`;
-  const isDoc=m.id==="doc";
-  const tag=isDoc?`<span class="muted" style="font-size:14px">👥 für alle – nach dem Gallery Walk</span>`:mine?`<span class="tag">⭐ Deine Experten-Mission</span>`:(!m.proj&&!m.merk&&S.group?`<span class="muted" style="font-size:14px">📚 lernst du beim Gallery Walk</span>`:"");
-  return `<button class="mis ${m.proj?"proj":""} ${mine?"mine":""}" data-mis="${i}"><span class="ic">${m.ic}</span>${tag}<b>${esc(m.t)}</b><span class="muted">⏱️ ${m.time}</span><span class="st" style="${m.proj||m.merk?"letter-spacing:0;font-size:15px;font-weight:800":""}">${lab}</span></button>`}).join("");
+  const lab=m.merk?"":"⭐".repeat(st)+"☆".repeat(3-st)+`<br><span style="font-size:14px;letter-spacing:0;font-weight:800">${status}</span>`;
+  const tag=m.id==="doc"?`<span class="muted" style="font-size:14px">👥 für alle – nach dem Gallery Walk</span>`:mine?`<span class="tag">⭐ Deine Experten-Mission</span>`:(!m.merk&&S.group?`<span class="muted" style="font-size:14px">📚 lernst du beim Gallery Walk</span>`:"");
+  return `<button class="mis ${mine?"mine":""}" data-mis="${i}"><span class="ic">${m.ic}</span>${tag}<b>${esc(m.t)}</b><span class="muted">⏱️ ${m.time}</span><span class="st">${lab}</span></button>`};
+ $("#missions").innerHTML=`<h3 class="steph"><span class="num">2</span>🎓 Experte werden – deine Gruppe macht nur ihre Mission</h3><div class="missions">${[0,1,2,3].map(tile).join("")}</div>
+ <h3 class="steph"><span class="num">3</span>💡 Etwas Cooles für die 5. Klasse bauen</h3>
+ <div class="projban"><div><b>🎤 Projekt: Wir erklären es den 5. Klassen!</b><p>Ideenpool mit 17 Ideen (Theater, Quiz-Show, Rallye, Video, LearningApp …), Rollen, Plan und Checkliste.</p></div><div class="pbtns"><button class="next" data-open="4:learn">📋 Auftrag & Ablauf</button><button class="next" data-open="4:fmt" style="background:var(--acc)">💡 Ideenpool öffnen</button><button class="next" data-open="4:plan">🗂️ Unser Plan</button></div></div>
+ <h3 class="steph"><span class="num">4</span>🖼️ Generalprobe in unserer Klasse</h3><div class="missions">${tile(5)}</div>
+ <h3 class="steph"><span class="num">5</span>🩺 Gemeinsamer Abschluss und Auftritt</h3><div class="missions">${tile(6)}<div class="mis" style="cursor:default"><span class="ic">🎉</span><b>Auftritt bei der 5. Klasse</b><span class="muted">Jede Gruppe zeigt ihre Station. Max. 7 Minuten pro Gruppe.</span></div></div>`;
  $("#starTotal").textContent="⭐ "+totalStars();
  const ok=S.group&&isDone(M[S.group-1]);
  $("#dipBtn").classList.toggle("hide",!ok);$("#dipHint").classList.toggle("hide",!!ok);
@@ -847,6 +855,7 @@ document.addEventListener("click",e=>{
  if(t.dataset.say!==undefined){e.stopPropagation();speak(t.dataset.say);return}
  if(t.dataset.path){S.path=t.dataset.path;save();renderPaths();renderMap();$("#vMap").scrollIntoView({behavior:"smooth"});return}
  if(t.dataset.grp){S.group=+t.dataset.grp;save();renderGroups();renderMap();return}
+ if(t.dataset.open){const [i,k]=t.dataset.open.split(":");if(!S.path){S.path="bas";save();renderPaths()}openMission(+i);tab=k;renderMission();return}
  if(t.dataset.mis){openMission(+t.dataset.mis);return}
  if(t.dataset.tab){tab=t.dataset.tab;renderMission();return}
  if(t.dataset.go){tab=t.dataset.go;renderMission();return}
