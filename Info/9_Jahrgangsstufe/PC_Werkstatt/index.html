@@ -34,6 +34,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .who{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .who input{font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid #7cc4a3;background:#0f4a36;color:#fff;min-height:46px;width:min(260px,100%)}
 .who input::placeholder{color:#9fd1ba}
+#voiceSel{font:inherit;font-size:14px;max-width:180px;border-radius:8px;border:0;padding:4px;background:#0f4a36;color:#fff}
+#stopTalk{position:fixed;right:16px;bottom:16px;z-index:60;background:#c0392b;color:#fff;font-weight:800;font-size:18px;border-radius:999px;padding:12px 20px;min-height:48px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .hero{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.3))}
 .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;font-weight:700;font-size:15px}
 @media(max-width:700px){.top .wrap{grid-template-columns:1fr}.hero{max-height:230px}}
@@ -49,6 +51,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
         <label for="name" class="hide">Dein Name</label>
         <input id="name" placeholder="Dein Vorname" autocomplete="off">
         <span id="starTotal" class="chip">⭐ 0</span>
+        <label id="voiceWrap" class="chip hide">🔊 Stimme: <select id="voiceSel" aria-label="Vorlese-Stimme"></select></label>
       </div>
     </div>
     <svg class="hero" id="heroBoard" viewBox="0 0 400 290" role="img" aria-label="Gezeichnete Hauptplatine mit Prozessor, Arbeitsspeicher und Leiterbahnen"></svg>
@@ -248,6 +251,7 @@ main{padding-block:26px 60px}
 </main>
 
 <div id="glbox" class="hide" role="dialog" aria-live="polite"></div>
+<button id="stopTalk" class="hide" aria-label="Vorlesen stoppen">⏹️ Stopp</button>
 <script>
 {
 /* ---------- Daten ---------- */
@@ -450,7 +454,17 @@ function mkQs(list){return list.map(q=>({q:q[0],a:q[1][0],o:shuffle(q[1]),why:q[
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const L=()=>S.path||"bas";
 const lvlIdx=()=>({daz:2,bas:3,exp:4})[L()];
-function speak(t){try{const u=new SpeechSynthesisUtterance(t.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,"").replace(/→/g,", dann "));u.lang="de-DE";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const VPREF=[/natural/i,/neural/i,/online/i,/premium/i,/enhanced|erweitert/i,/google/i,/siri/i,/anna|petra|helena|hedda|katja|amala|seraphina|marlene|vicki/i];
+let VOICES=[];function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));VOICES.sort((a,b)=>score(b)-score(a));renderVoiceSel()}catch(e){}}
+function score(v){let p=0;VPREF.forEach((r,i)=>{if(r.test(v.name))p+=VPREF.length-i});if(v.lang==="de-DE")p+=1;return p}
+function pickVoice(){return VOICES.find(v=>v.name===S.voice)||VOICES[0]||null}
+function speak(t){try{if(speechSynthesis.speaking){speechSynthesis.cancel();$("#stopTalk").classList.add("hide");if(window._lastSay===t){window._lastSay="";return}}
+ const u=new SpeechSynthesisUtterance(t.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,"").replace(/→/g,", dann ").replace(/\bz\. ?B\./g,"zum Beispiel"));
+ const v=pickVoice();if(v)u.voice=v;u.lang=v?v.lang:"de-DE";u.rate=.92;u.pitch=1;
+ u.onend=u.onerror=()=>$("#stopTalk").classList.add("hide");window._lastSay=t;
+ $("#stopTalk").classList.remove("hide");speechSynthesis.speak(u)}catch(e){}}
+function stopTalk(){try{speechSynthesis.cancel()}catch(e){}$("#stopTalk").classList.add("hide");window._lastSay=""}
+function renderVoiceSel(){const w=$("#voiceWrap");if(!w)return;if(VOICES.length<2){w.classList.add("hide");return}w.classList.remove("hide");$("#voiceSel").innerHTML=VOICES.map(v=>`<option ${pickVoice()===v?"selected":""}>${esc(v.name)}</option>`).join("")}
 const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Vorlesen">🔊</button>`;
 
 /* ---------- Platine (SVG) ---------- */
@@ -499,8 +513,8 @@ function setStar(id,n){S.stars[id]=Math.max(S.stars[id]||0,n);save();$("#starTot
 
 /* ---------- Mission ---------- */
 let cur=null,tab="learn";
-function openMission(i){cur=M[i];S.seen[M[i].id]=true;save();tab=M[i].merk?"walk":"learn";$("#vHow").classList.add("hide");$("#vStart").classList.add("hide");$("#vMap").classList.add("hide");$("#vMission").classList.remove("hide");renderMission();window.scrollTo({top:0,behavior:"smooth"})}
-function closeMission(){$("#vMission").classList.add("hide");$("#vHow").classList.remove("hide");$("#vStart").classList.remove("hide");renderMap();cur=null}
+function openMission(i){stopTalk();cur=M[i];S.seen[M[i].id]=true;save();tab=M[i].merk?"walk":"learn";$("#vHow").classList.add("hide");$("#vStart").classList.add("hide");$("#vMap").classList.add("hide");$("#vMission").classList.remove("hide");renderMission();window.scrollTo({top:0,behavior:"smooth"})}
+function closeMission(){stopTalk();$("#vMission").classList.add("hide");$("#vHow").classList.remove("hide");$("#vStart").classList.remove("hide");renderMap();cur=null}
 function renderMission(){
  const m=cur,l=L();
  $("#mTitle").textContent=m.ic+" "+m.t;
@@ -838,6 +852,9 @@ document.addEventListener("click",e=>{
  if(t.dataset.go){tab=t.dataset.go;renderMission();return}
 });
 $("#backBtn").onclick=closeMission;
+$("#stopTalk").onclick=stopTalk;
+try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+document.addEventListener("change",e=>{if(e.target.id==="voiceSel"){S.voice=e.target.value;save()}});
 $("#noStore").classList.toggle("hide",canStore);
 let resetArm=false;$("#resetBtn").onclick=()=>{if(!resetArm){resetArm=true;$("#resetBtn").textContent="⚠️ Wirklich alles löschen? Dann tippe noch einmal.";setTimeout(()=>{resetArm=false;$("#resetBtn").textContent="🔄 Neu starten (Lernstand auf diesem Gerät löschen)"},5000);return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
 $("#dipBtn").onclick=diploma;
