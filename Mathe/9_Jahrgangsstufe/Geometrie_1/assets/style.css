@@ -148,3 +148,5 @@ details.sol summary{cursor:pointer;font-weight:700;min-height:32px}
 .labsvg .bd{fill:rgba(255,224,138,.8);stroke:#fff;stroke-width:.06}.labsvg .arc{fill:none;stroke:#f08a80;stroke-width:.08}
 @media (max-width:420px){.heftl .eq{font-size:14px;column-gap:4px}.heftl .eq span{overflow-wrap:anywhere}}
 .sold{background:#f3f7f1;border:2px dashed #9cc7a4;border-radius:14px;padding:10px 14px;margin:10px 0}.sold summary{cursor:pointer;font-weight:700}.sold p{margin:6px 0}
+button.st{font:inherit;font-size:12px;cursor:default}button.st.jump{cursor:pointer}button.st.jump:hover{border-color:var(--Yo);color:var(--ink);text-decoration:underline}button.st:disabled{opacity:.75}
+@media(max-width:560px){button.st{height:14px;font-size:0}}

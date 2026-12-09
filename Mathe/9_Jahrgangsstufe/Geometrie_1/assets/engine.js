@@ -48,6 +48,11 @@ function seq() {
 }
 let A = seq(), i = Math.max(0, A.findIndex(x => x.id === st.at));
 const app = document.getElementById("app");
+/* Oben auf einen Abschnitt tippen: zurück immer, vorwärts nur bis zum weitesten erreichten Abschnitt (Lehrkraft: überall hin) */
+let TEACH = false; try { TEACH = localStorage.getItem("pyr-key") === "1"; } catch (e) {}
+const canJump = n => TEACH || n <= (st.far || 0);
+const jumpTo = n => { A = seq(); let j = A.findIndex(y => y.s === n); if (n === 2 && st.lvl) { const t = A.findIndex(y => y.k === "task" && y.lv); if (t >= 0) j = t; } if (j >= 0) { i = j; draw(); window.scrollTo(0, 0); } };
+document.getElementById("steps").addEventListener("click", e => { const b = e.target.closest("button.st.jump"); if (b) jumpTo(+b.dataset.s); });
 const go = id => { A = seq(); const j = A.findIndex(x => x.id === id); if (j >= 0) { i = j; draw(); } };
 /* ---------- Antwortprüfung: Zahlen, Text, Buchstabenmengen, Türcodes getrennt ---------- */
 const toNum = v => { const t = String(v == null ? "" : v).trim().replace(/\s+/g, "").replace(/[\u2212\u2013]/g, "-");
@@ -91,7 +96,8 @@ const V = {
 function draw() {
   const x = A[i]; st.at = x.id; save();
   document.getElementById("sec").textContent = S.kammer + " · " + S.titel;
-  document.getElementById("steps").innerHTML = STP.map((t, n) => `<span class="st${n === x.s ? " on" : n < x.s ? " dn" : ""}">${t}</span>`).join("");
+  st.far = Math.max(st.far || 0, x.s); save();
+  document.getElementById("steps").innerHTML = STP.map((t, n) => { const ok = n !== x.s && canJump(n); return `<button type="button" class="st${n === x.s ? " on" : n < x.s ? " dn" : ""}${ok ? " jump" : ""}" data-s="${n}"${ok ? ` title="Springe zu: ${t}"` : " disabled"}>${t}</button>`; }).join("");
   app.innerHTML = V[x.k](x.d, x);
   app.querySelectorAll(".labor").forEach(PYR.initLab);
   const tr = app.querySelector(".trn"); if (tr) PYR.initTrainer(tr, st, save, S.trainer);
@@ -173,7 +179,7 @@ if (locked()) {
   app.innerHTML = `<h2>🚪 Die Tür ist verschlossen</h2>${card({ c: "Y", p: ["Gib den ", ["Türcode", { b: 1 }], " ein. Du hast ihn im Tresor der vorherigen Kammer bekommen und in dein Heft geschrieben."] })}<div class="vault"><div class="vrow"><label for="lk">Türcode</label><input id="lk" autocomplete="off" inputmode="text"></div><button class="vbtn" id="lkok">🗝️ Tür öffnen</button><div id="lkfb"></div></div><a class="big" href="index.html">🏠 Zum Pyramiden-Plan</a>`;
   const unlock = () => { document.querySelector(".nav").hidden = false; document.getElementById("steps").hidden = false; draw(); }; /* sofort öffnen, ohne Neuladen: klappt auch ohne Browserspeicher */
   const tryOpen = () => { const v = norm(document.getElementById("lk").value);
-    if (v !== "" && v === norm(LKEY)) { try { localStorage.setItem("pyr-key", "1"); } catch (e) {} try { sessionStorage.setItem("pyr-open-" + S.id, "1"); } catch (e) {} return unlock(); }
+    if (v !== "" && v === norm(LKEY)) { TEACH = true; try { localStorage.setItem("pyr-key", "1"); } catch (e) {} try { sessionStorage.setItem("pyr-open-" + S.id, "1"); } catch (e) {} return unlock(); }
     if (v !== "" && v === norm(TUER[S.id])) { try { const s = JSON.parse(localStorage.getItem("pyr-siegel") || "{}"); s["tuer-" + S.id] = true; localStorage.setItem("pyr-siegel", JSON.stringify(s)); } catch (e) {} try { sessionStorage.setItem("pyr-open-" + S.id, "1"); } catch (e) {} return unlock(); }
     document.getElementById("lkfb").innerHTML = `<div class="fb no">🤔 Der Code stimmt nicht. Schau in deinem Heft nach.</div>`; };
   document.getElementById("lkok").onclick = tryOpen;
