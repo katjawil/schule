@@ -162,7 +162,7 @@ const TUER = { Std02: "NIL", Std03: "SAND", Std04: "SONNE", Std05: "PALME", Std0
 window.PYR_TUER = TUER;
 function locked() {
   if (!TUER[S.id]) return false;
-  try { if (localStorage.getItem("pyr-key") === "1") return false; const s = JSON.parse(localStorage.getItem("pyr-siegel") || "{}"); if (s[S.vorher] || s["tuer-" + S.id]) return false; } catch (e) {}
+  try { if (localStorage.getItem("pyr-key") === "1") return false; const s = JSON.parse(localStorage.getItem("pyr-siegel") || "{}"); if (s["tuer-" + S.id]) return false; /* nur nach aktiver Code-Eingabe, nicht automatisch nach dem Siegel */ } catch (e) {}
   try { if (sessionStorage.getItem("pyr-open-" + S.id)) return false; } catch (e) {}
   return true;
 }

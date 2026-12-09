@@ -64,7 +64,7 @@ const id = n => "Std" + String(n).padStart(2, "0");
 const state = n => { try { return JSON.parse(localStorage.getItem("pyr-" + id(n)) || "null"); } catch (e) { return null; } };
 const OFFEN = [1]; // Start ist immer offen, alle weiteren Kammern über Türcodes
 let key = false; try { key = localStorage.getItem("pyr-key") === "1"; } catch (e) {}
-const isOpen = n => key || OFFEN.includes(n) || !!seals[id(n - 1)];
+const isOpen = n => key || OFFEN.includes(n) || !!seals["tuer-" + id(n)];
 let nextUp = null;
 const render = () => { nextUp = null;
 document.getElementById("list").innerHTML = K.map(([e, t, s, c, rows]) => `<h2 class="kap">${e} ${esc(t)} <small>${esc(s)}</small></h2>` + rows.map(([n, a, b, href]) => {
