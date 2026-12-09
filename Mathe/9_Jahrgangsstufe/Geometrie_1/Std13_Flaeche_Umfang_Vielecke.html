@@ -66,7 +66,7 @@ window.S = {
       { svg: HEX },
       { c: "G", p: [["Fläche eines Bestimmungsdreiecks: ", { b: 1 }], "A = a · h : 2"] },
       { c: "B", p: [["Fläche des Vielecks: ", { b: 1 }], "A = a · h : 2 · n\n", ["Umfang: ", { b: 1 }], "u = a · n"] },
-      { c: "L", p: ["a = Seitenlänge · h = Höhe des Bestimmungsdreiecks · n = Anzahl der Ecken"] }
+      { c: "L", p: ["a = Seitenlänge · h = Höhe des Bestimmungsdreiecks: der senkrechte Abstand vom Mittelpunkt M zur Seite a · n = Anzahl der Ecken"] }
     ]},
     { title: "👣 Beispiel Schritt für Schritt", cards: [
       { c: "P", p: [["Regelmäßiges Fünfeck: ", { b: 1 }], "a = 6 cm, h ≈ 4,1 cm (gerundet), n = 5"] },
@@ -81,22 +81,22 @@ window.S = {
     n1: { s: "S. 60", nr: "Nr. 1 a, c", text: "a) Berechne die Fläche des Sechsecks auf vier verschiedene Arten (A bis D). c) Berechne den Umfang.", lsg: ["Ⓐ A Dreieck = 3 cm · 2,6 cm : 2 = 3,9 cm² → A Sechseck = 3,9 cm² · 6 = 23,4 cm² (mit den Maßen aus dem Buch; h = 2,6 cm ist dort gerundet)", "Ⓑ A Rechteck = 3 cm · 5,2 cm = 15,6 cm²; A 2 Dreiecke = 5,2 cm · 1,5 cm = 7,8 cm² → A = 23,4 cm²", "Ⓒ A Raute = 3 cm · 2,6 cm = 7,8 cm² → A = 7,8 cm² · 3 = 23,4 cm²", "Ⓓ A Trapez = (6 cm + 3 cm) : 2 · 2,6 cm = 11,7 cm² → A = 11,7 cm² · 2 = 23,4 cm²", "b) Die Aufteilung Ⓐ ist besonders praktisch: Du rechnest nur gleiche Dreiecke.", "c) u = 3 cm · 6 = 18 cm"] },
     n2b: { s: "S. 60", nr: "Nr. 2 b", text: "Berechne Fläche und Umfang des regelmäßigen Sechsecks mit a = 4 cm und h = 3,5 cm.", lsg: ["A = 4 cm · 3,5 cm : 2 · 6", "A = 7 cm² · 6 = 42 cm²", "u = 4 cm · 6 = 24 cm"] },
     n2: { s: "S. 60", nr: "Nr. 2", text: "a) Erkläre, wie man Fläche und Umfang eines regelmäßigen Vielecks berechnet. b) Berechne das Sechseck mit a = 4 cm, h = 3,5 cm. c) Was passiert, wenn man die Seitenlänge verdoppelt oder halbiert?", lsg: ["a) Fläche: Anzahl der Bestimmungsdreiecke mal Fläche eines Bestimmungsdreiecks. Umfang: Anzahl der Seiten mal Seitenlänge.", "b) A = 4 cm · 3,5 cm : 2 · 6 = 42 cm² · u = 4 cm · 6 = 24 cm", "c) Umfang: a doppelt → u doppelt; a halb → u halb.", "Fläche: Beim regelmäßigen Vieleck wird mit a auch h doppelt so groß. Darum wird die Fläche 4-mal so groß (2 · 2 = 4). Bei a halb wird die Fläche ein Viertel so groß.", "Probe: a = 8 cm, h = 7 cm → A = 8 cm · 7 cm : 2 · 6 = 168 cm² = 4 · 42 cm²"] },
-    n3: { s: "S. 60", nr: "Nr. 3", text: "Berechne Flächeninhalt und Umfang der regelmäßigen Vielecke in der Tabelle.", lsg: ["a) Fünfeck: A = 6,5 cm · 2,5 cm : 2 · 5 = 40,625 cm² ≈ 40,63 cm² · u = 32,5 cm", "b) Fünfeck: A = 1,7 m · 1,3 m : 2 · 5 = 5,525 m² ≈ 5,53 m² · u = 8,5 m", "c) Sechseck: A = 8,1 cm · 7 cm : 2 · 6 = 170,1 cm² · u = 48,6 cm", "d) Sechseck: A = 5,8 m · 5 m : 2 · 6 = 87 m² · u = 34,8 m", "e) Zehneck: A = 2,2 dm · 3,4 dm : 2 · 10 = 37,4 dm² · u = 22 dm", "f) Zehneck: A = 14,2 cm · 21,9 cm : 2 · 10 = 1 554,9 cm² · u = 142 cm"] },
+    n3: { s: "S. 60", nr: "Nr. 3", text: "Berechne Flächeninhalt und Umfang der regelmäßigen Vielecke in der Tabelle.", lsg: ["Hinweis: Einige Maße in der Tabelle passen nicht genau zu einem regelmäßigen Vieleck (z. B. a), b)). Rechne trotzdem mit den Werten aus dem Buch.", "a) Fünfeck: A = 6,5 cm · 2,5 cm : 2 · 5 = 40,625 cm² ≈ 40,63 cm² · u = 32,5 cm", "b) Fünfeck: A = 1,7 m · 1,3 m : 2 · 5 = 5,525 m² ≈ 5,53 m² · u = 8,5 m", "c) Sechseck: A = 8,1 cm · 7 cm : 2 · 6 = 170,1 cm² · u = 48,6 cm", "d) Sechseck: A = 5,8 m · 5 m : 2 · 6 = 87 m² · u = 34,8 m", "e) Zehneck: A = 2,2 dm · 3,4 dm : 2 · 10 = 37,4 dm² · u = 22 dm", "f) Zehneck: A = 14,2 cm · 21,9 cm : 2 · 10 = 1 554,9 cm² · u = 142 cm"] },
     n4: { art: "zeichne", s: "S. 61", nr: "Nr. 4", text: "Zeichne die Vielecke ab. Miss Seitenlänge und Höhe. Berechne Fläche und Umfang.", lsg: ["Deine Messwerte können leicht abweichen. Werte aus dem Lösungsheft:", "a) Fünfeck a = 5 cm, h ≈ 3,4 cm: A ≈ 5 cm · 3,4 cm : 2 · 5 = 42,5 cm² · u = 25 cm", "b) Sechseck a = 4,5 cm, h ≈ 3,9 cm: A ≈ 52,65 cm² · u = 27 cm", "c) Siebeneck a = 3,5 cm, h ≈ 3,6 cm: A ≈ 44,1 cm² · u = 24,5 cm", "d) Neuneck a = 3 cm, h ≈ 4,1 cm: A ≈ 55,35 cm² · u = 27 cm"] },
     n5: { art: "begruende", s: "S. 61", nr: "Nr. 5", text: "Ein regelmäßiges Sechseck hat A = 70,2 cm² und h = 4,5 cm. a) Vergleiche die Rechenwege von Anna und Tim. b) Wie rechnest du, wenn h gesucht ist?", lsg: ["a) Anna: A Dreieck = 70,2 cm² : 6 = 11,7 cm²; 11,7 cm² = a · 4,5 cm : 2 | · 2 → 23,4 cm² = a · 4,5 cm | : 4,5 cm → a = 5,2 cm", "Tim stellt die ganze Formel nach a um: 70,2 cm² = a · 4,5 cm : 2 · 6 → a = 5,2 cm", "b) Die Rechnung bleibt gleich, nur wird h statt a gesucht. Mit a = 5,2 cm erhält man h = 4,5 cm."] },
-    n6: { s: "S. 61", nr: "Nr. 6", text: "Berechne die fehlenden Größen der regelmäßigen Vielecke in der Tabelle.", lsg: ["a) Fünfeck: u = 40 dm · A = 8 dm · 5,5 dm : 2 · 5 = 110 dm²", "b) Fünfeck: a = 5,95 m : 5 = 1,19 m · A = 1,19 m · 0,82 m : 2 · 5 ≈ 2,44 m²", "c) Sechseck: u = 54 cm · A = 9 cm · 7,8 cm : 2 · 6 = 210,6 cm²", "d) Sechseck: a = 145,2 m : 6 = 24,2 m · A = 24,2 m · 21 m : 2 · 6 = 1 524,6 m²", "e) Siebeneck: u = 35 dm · A = 5 dm · 3,5 dm : 2 · 7 = 61,25 dm²", "f) Siebeneck: h = 103,74 m² · 2 : (5,2 m · 7) = 5,7 m · u = 36,4 m"] },
-    n7: { s: "S. 61", nr: "Nr. 7", text: "Sechseckige Teppichfliesen: a = 30 cm, h = 26 cm. Ein Raum ist 15 m lang und 20 m breit. Wie viele Fliesen werden mit 15 % Verschnitt gebraucht?", lsg: ["A Fliese = 30 cm · 26 cm : 2 · 6 = 2 340 cm² = 0,234 m²", "A Raum = 15 m · 20 m = 300 m²", "300 m² : 0,234 m² ≈ 1 282,05 → ohne Verschnitt 1 283 Fliesen", "Mit 15 % Verschnitt: 1 283 · 1,15 = 1 475,45 → 1 476 Fliesen", "Auch richtig: 300 m² · 1,15 = 345 m²; 345 m² : 0,234 m² ≈ 1 474,4 → 1 475 Fliesen"] },
-    n8: { s: "S. 61", nr: "Nr. 8", text: "Lies die Aufgabe im Buch. Berechne zuerst die Höhe h des Bestimmungsdreiecks mit dem Satz des Pythagoras. Dann die Fläche aller Fünfecke.", lsg: ["Höhe des Bestimmungsdreiecks: h² = (1 m)² − (0,59 m)² = 0,6519 m² → h ≈ 0,81 m", "A Fünfeck = 1,18 m · 0,81 m : 2 · 5 ≈ 2,39 m²", "8 Fünfecke: 8 · 2,39 m² = 19,12 m²", "Es werden 20 m² Fliesen gebraucht."] },
-    n9: { s: "S. 61", nr: "Nr. 9", text: "Ein regelmäßiges Achteck hat A = 255,55 m² und h = 8,8 m. a) Berechne die Seitenlänge. b) Berechne das Volumen bei 25 m Höhe.", lsg: ["a) 255,55 m² = a · 8,8 m : 2 · 8 | : 8", "31,94 m² = a · 8,8 m : 2 | · 2", "63,89 m² = a · 8,8 m | : 8,8 m", "a ≈ 7,26 m", "b) V = 255,55 m² · 25 m = 6 388,75 m³"] }
+    n6: { s: "S. 61", nr: "Nr. 6", text: "Berechne die fehlenden Größen der regelmäßigen Vielecke in der Tabelle.", lsg: ["Hinweis: Die Maße in e) und f) passen nicht genau zu einem regelmäßigen Siebeneck. Rechne mit den Werten aus dem Buch.", "a) Fünfeck: u = 40 dm · A = 8 dm · 5,5 dm : 2 · 5 = 110 dm²", "b) Fünfeck: a = 5,95 m : 5 = 1,19 m · A = 1,19 m · 0,82 m : 2 · 5 ≈ 2,44 m²", "c) Sechseck: u = 54 cm · A = 9 cm · 7,8 cm : 2 · 6 = 210,6 cm²", "d) Sechseck: a = 145,2 m : 6 = 24,2 m · A = 24,2 m · 21 m : 2 · 6 = 1 524,6 m²", "e) Siebeneck: u = 35 dm · A = 5 dm · 3,5 dm : 2 · 7 = 61,25 dm²", "f) Siebeneck: h = 103,74 m² · 2 : (5,2 m · 7) = 5,7 m · u = 36,4 m"] },
+    n7: { s: "S. 61", nr: "Nr. 7", text: "Sechseckige Teppichfliesen: a = 30 cm, h = 26 cm. Ein Raum ist 15 m lang und 20 m breit. Wie viele Fliesen werden mit 15 % Verschnitt gebraucht?", lsg: ["A Fliese = 30 cm · 26 cm : 2 · 6 = 2 340 cm² = 0,234 m²", "A Raum = 15 m · 20 m = 300 m²", "Fläche mit 15 % Verschnitt: 300 m² · 1,15 = 345 m²", "345 m² : 0,234 m² ≈ 1 474,36 → aufrunden: 1 475 Fliesen", "Das Lösungsheft rundet schon vorher auf (1 283 Fliesen ohne Verschnitt) und kommt so auf 1 283 · 1,15 ≈ 1 475,45 → 1 476 Fliesen. Besser: erst am Ende runden."] },
+    n8: { s: "S. 61", nr: "Nr. 8", text: "Lies die Aufgabe im Buch. Berechne zuerst die Höhe h des Bestimmungsdreiecks mit dem Satz des Pythagoras. Dann die Fläche aller Fünfecke.", lsg: ["Höhe des Bestimmungsdreiecks: h² = (1 m)² − (0,59 m)² = 0,6519 m² → h ≈ 0,8074 m (noch nicht runden)", "A Fünfeck = 1,18 m · 0,8074 m : 2 · 5 ≈ 2,382 m²", "8 Fünfecke: 8 · 2,382 m² ≈ 19,05 m²", "Auf volle Quadratmeter aufgerundet: Es werden 20 m² Fliesen gebraucht."] },
+    n9: { s: "S. 61", nr: "Nr. 9", text: "Ein regelmäßiges Achteck hat A = 255,55 m² und h = 8,8 m. a) Berechne die Seitenlänge. b) Berechne das Volumen bei 25 m Höhe.", lsg: ["a) 255,55 m² = a · 8,8 m : 2 · 8 | : 8", "31,94 m² = a · 8,8 m : 2 | · 2", "63,89 m² = a · 8,8 m | : 8,8 m", "a ≈ 7,26 m", "Kürzer: a = 255,55 m² : (8,8 m : 2 · 8) = 255,55 m² : 35,2 m ≈ 7,26 m", "b) V = 255,55 m² · 25 m = 6 388,75 m³"] }
   },
   tracks: {
     b: [
       { title: "Teil 1: Ein Sechseck, vier Wege", time: "15 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Ein Dreieck hat g = 4 cm und h = 3 cm. A = 4 cm · 3 cm : 2 = 6 cm². Sechs solche Dreiecke: 6 cm² · 6 = 36 cm²."] },
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Ein Dreieck hat g = 4 cm und h = 3 cm. A = 4 cm · 3 cm : 2 = 6 cm². Zwei gleiche Dreiecke: 6 cm² · 2 = 12 cm²."] },
         { bk: "n1" }
       ], done: "Weg Ⓐ und der Umfang stehen im Heft." },
       { title: "Teil 2: Das Sechseck berechnen", time: "10 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a = 2 cm, h = 2 cm: A = 2 cm · 2 cm : 2 · 6 = 12 cm². u = 2 cm · 6 = 12 cm."] },
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Quadrat mit a = 2 cm. Der Abstand von M zur Seite ist h = 1 cm. A = 2 cm · 1 cm : 2 · 4 = 4 cm². Probe: 2 cm · 2 cm = 4 cm² ✔. u = 2 cm · 4 = 8 cm."] },
         { bk: "n2b" }
       ], done: "Fläche und Umfang stehen mit Einheit im Heft." }
     ],
@@ -114,13 +114,13 @@ window.S = {
   tresor: {
     b: { frage: "Buch S. 60 Nr. 2 b: Gib deine Ergebnisse ein.", felder: [["Fläche A in cm²", ["42"]], ["Umfang u in cm", ["24"]]], tipp: "A = a · h : 2 · 6 und u = a · 6" },
     m: { frage: "Buch S. 60 Nr. 3: Gib die Flächen ein.", felder: [["a) Fünfeck: A in cm² (2 Stellen nach dem Komma)", ["40,63", "40,625"], "decimal"], ["c) Sechseck: A in cm²", ["170,1"], "decimal"]], tipp: "A = a · h : 2 · n" },
-    e: { frage: "Buch S. 61: Gib deine Ergebnisse ein.", felder: [["Nr. 6 b): A in m² (2 Stellen nach dem Komma)", ["2,44"], "decimal"], ["Nr. 7: Anzahl der Fliesen", ["1476", "1475"]]], tipp: "Nr. 7: erst die Fläche einer Fliese in m², dann den Verschnitt." }
+    e: { frage: "Buch S. 61: Gib deine Ergebnisse ein.", felder: [["Nr. 6 b): A in m² (2 Stellen nach dem Komma)", ["2,44"], "decimal"], ["Nr. 7: Anzahl der Fliesen", ["1475", "1476"]]], tipp: "Nr. 7: erst die Fläche einer Fliese in m², dann den Verschnitt." }
   },
   siegel: ["🐝", "Wabe"],
   quiz: [
     { f: "Wie berechnest du die Fläche eines regelmäßigen Vielecks?", o: ["a · h : 2 · n", "a · n", "a · a"], ok: 0, r: "Richtig! Ein Bestimmungsdreieck mal die Anzahl der Dreiecke.", tip: "Tipp: Erst ein Dreieck, dann alle." },
     { f: "Ein regelmäßiges Sechseck hat a = 5 cm. Wie groß ist der Umfang?", o: ["30 cm", "25 cm", "11 cm"], ok: 0, r: "Genau! 5 cm · 6 = 30 cm.", tip: "Tipp: u = a · n" },
-    { f: "Welche Einheit hat eine Fläche?", o: ["cm²", "cm", "°"], ok: 0, r: "Richtig! Flächen haben Quadrat-Einheiten.", tip: "Tipp: cm · cm = ?" }
+    { f: "Ein Sechseck hat die Fläche A = 42 … Welche Einheit gehört dazu?", o: ["cm²", "cm", "°"], ok: 0, r: "Richtig! Flächen haben Quadrat-Einheiten.", tip: "Tipp: cm · cm = ?" }
   ],
   heftHTML: `<h3>Fläche und Umfang regelmäßiger Vielecke</h3>${HEX.replace("<svg", "<svg class=\"w\"")}<p><b>Fläche:</b> A = a · h : 2 · n</p><p><b>Umfang:</b> u = a · n</p><p>a = Seitenlänge, h = Höhe des Bestimmungsdreiecks, n = Anzahl der Ecken</p><p><b>Beispiel:</b> Fünfeck, a = 6 cm, h ≈ 4,1 cm<br>A ≈ 6 cm · 4,1 cm : 2 · 5 = 61,5 cm²<br>u = 6 cm · 5 = 30 cm</p>`,
   arbeitsheft: "Arbeitsheft: Übungen zu Fläche und Umfang regelmäßiger Vielecke (frag deine Lehrkraft nach der Seite).",
@@ -135,7 +135,7 @@ window.S = {
     { title: "🔍 Lösung", cards: [
       { c: "G", p: [["Nr. 1: ", { b: 1 }], "A = 23,4 cm² (alle vier Wege) · u = 18 cm\n", ["Nr. 2 b: ", { b: 1 }], "A = 42 cm² · u = 24 cm"] },
       { c: "G", p: [["Nr. 3: ", { b: 1 }], "a) 40,63 cm² · b) 5,53 m² · c) 170,1 cm² · d) 87 m² · e) 37,4 dm² · f) 1 554,9 cm²"] },
-      { c: "L", p: [["Nr. 6 bis 9: ", { b: 1 }], "Nr. 6 b) 2,44 m² · Nr. 7: 1 476 Fliesen · Nr. 8: 20 m² · Nr. 9: a ≈ 7,26 m, V = 6 388,75 m³"] }
+      { c: "L", p: [["Nr. 6 bis 9: ", { b: 1 }], "Nr. 6 b) 2,44 m² · Nr. 7: 1 475 Fliesen (Lösungsheft: 1 476) · Nr. 8: ≈ 19,05 m², also 20 m² · Nr. 9: a ≈ 7,26 m, V = 6 388,75 m³"] }
     ]}
   ],
   next: "Nächste Kammer: Zusammengesetzte Figuren (Buch S. 62)"

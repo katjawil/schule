@@ -59,7 +59,7 @@ window.S = {
       { c: "G", p: [["1. Fläche berechnen ", { b: 1 }], "(zerlegen oder ergänzen)"] },
       { c: "B", p: [["2. Kosten = Fläche · Preis pro m²", { b: 1 }]] },
       { c: "L", p: [["3. Antwortsatz schreiben", { b: 1 }]] },
-      { c: "Y", p: [["Achtung: ", { b: 1 }], "Alle Längen in derselben Einheit! Der Preis gilt meistens pro m², also rechne in m."] }
+      { c: "Y", p: [["Achtung: ", { b: 1 }], "Alle Längen in derselben Einheit! Steht der Preis in €/m², muss die Fläche in m² sein. Rechne cm² oder dm² vorher in m² um."] }
     ]},
     { title: "👣 Beispiel Schritt für Schritt", cards: [
       { svg: WAND },
@@ -72,7 +72,7 @@ window.S = {
   buch: {
     n4: { s: "S. 63", nr: "Nr. 4", text: "Lies die Aufgabe im Buch. Berechne zuerst die Fläche (Rechteck + Dreieck), dann die Kosten.", lsg: ["A = A Rechteck + A Dreieck", "A = 3,3 m · 3,4 m + 3,4 m · 0,9 m : 2", "A = 11,22 m² + 1,53 m² = 12,75 m²", "Kosten: 12,75 m² · 600 €/m² = 7 650 €", "Antwort: Es kostet 7 650 €."] },
     n5: { s: "S. 63", nr: "Nr. 5", text: "Berechne die Flächen der beiden Grundstücke. Zerlege sie in Dreiecke.", lsg: ["a) A = 12 m · 64 m : 2 + 22 m · 72 m : 2 + 14 m · 72 m : 2", "A = 384 m² + 792 m² + 504 m² = 1 680 m²", "b) A = 12 m · 28 m : 2 + 22 m · 55 m : 2 + 18 m · 55 m : 2 + 13 m · 52 m : 2", "A = 168 m² + 605 m² + 495 m² + 338 m² = 1 606 m²"] },
-    n6: { s: "S. 63", nr: "Nr. 6", text: "Lies die Aufgabe im Buch. Berechne zuerst die Höhe des Bestimmungsdreiecks mit dem Satz des Pythagoras.", lsg: ["h² = (1,5 m)² − (0,75 m)² = 1,6875 m² → h ≈ 1,3 m", "A = 5 · 1,5 m · 1,3 m : 2 + 2,2 m · 1,3 m", "A = 4,875 m² + 2,86 m² ≈ 7,74 m²"] },
+    n6: { s: "S. 63", nr: "Nr. 6", text: "Lies die Aufgabe im Buch. Berechne zuerst die Höhe des Bestimmungsdreiecks mit dem Satz des Pythagoras.", lsg: ["h² = (1,5 m)² − (0,75 m)² = 1,6875 m² → h ≈ 1,2990 m (noch nicht runden)", "A = 5 · 1,5 m · 1,2990 m : 2 + 2,2 m · 1,2990 m", "A ≈ 4,871 m² + 2,858 m² ≈ 7,73 m²", "(Das Lösungsheft rundet h zu früh auf 1,3 m und erhält 7,74 m².)"] },
     n7: { s: "S. 63", nr: "Nr. 7", text: "Lies die Aufgabe im Buch. Berechne die Fläche einer Giebelwand, dann beider Wände und dann die Kosten.", lsg: ["Eine Giebelwand: A = 8 m · 3 m : 2 + 4 m · 8 m + 1 m · 5 m : 2 + 3 m · 5 m", "A = 12 m² + 32 m² + 2,5 m² + 15 m² = 61,5 m²", "Zwei Giebelwände: 2 · 61,5 m² = 123 m²", "Kosten: 123 m² · 44,50 €/m² = 5 473,50 €"] },
     n8: { s: "S. 63", nr: "Nr. 8", text: "Lies die Aufgabe im Buch. Berechne beide Grundstücke und den Unterschied. Wie viel muss die Gemeinde zahlen?", lsg: ["Grundstück der Gemeinde: A = 30 m · 5 m : 2 + 30 m · 10 m : 2 = 75 m² + 150 m² = 225 m²", "Grundstück von Herrn Färber (zwei Trapeze): A = (20 m + 25 m) : 2 · 9 m + (10 m + 25 m) : 2 · 10 m", "A = 202,5 m² + 175 m² = 377,5 m²", "Unterschied: 377,5 m² − 225 m² = 152,5 m²", "152,5 m² · 176 €/m² = 26 840 €", "Antwort: Die Gemeinde muss Herrn Färber 26 840 € zahlen."] }
   },
@@ -116,7 +116,7 @@ window.S = {
   lsg: [
     { title: "🔍 Lösung", cards: [
       { c: "G", p: [["Nr. 4: ", { b: 1 }], "A = 12,75 m² · Kosten 7 650 €\n", ["Nr. 5: ", { b: 1 }], "a) 1 680 m² · b) 1 606 m²"] },
-      { c: "L", p: [["Nr. 6 bis 8: ", { b: 1 }], "Nr. 6: ≈ 7,74 m² · Nr. 7: 123 m², 5 473,50 € · Nr. 8: 26 840 €"] }
+      { c: "L", p: [["Nr. 6 bis 8: ", { b: 1 }], "Nr. 6: ≈ 7,73 m² · Nr. 7: 123 m², 5 473,50 € · Nr. 8: 26 840 €"] }
     ]}
   ],
   next: "Nächste Kammer: Das Finale (Buch S. 64–68)"

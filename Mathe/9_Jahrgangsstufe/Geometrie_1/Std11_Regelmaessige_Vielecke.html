@@ -54,7 +54,8 @@ window.S = {
     { title: "🔬 Entdecke selbst", cards: [
       { lab: "vieleck" },
       { c: "L", p: [["1 ", { b: 1 }], "Stelle n = 4, n = 6 und n = 8 ein. Wie verändert sich der Mittelpunktswinkel?\n", ["2 ", { b: 1 }], "Bei welchem n sind alle Winkel im gelben Dreieck gleich groß?"] },
-      { c: "Y", p: [["✏️ Schreibe ins Heft: ", { b: 1 }], ["Je mehr Ecken, desto … ist der Mittelpunktswinkel.", { i: 1 }]] }
+      { c: "Y", p: [["✏️ Schreibe ins Heft: ", { b: 1 }], ["Je mehr Ecken, desto … ist der Mittelpunktswinkel.", { i: 1 }]] },
+      { sol: ["1  n = 4: α = 90° · n = 6: α = 60° · n = 8: α = 45°. Je mehr Ecken, desto kleiner ist der Mittelpunktswinkel.", "2  Bei n = 6 sind alle Winkel im Dreieck 60° groß. Das Bestimmungsdreieck ist dann gleichseitig."] }
     ]},
     { title: "Regelmäßige Vielecke", cards: [
       { c: "B", p: ["Bei einem ", ["regelmäßigen Vieleck", { b: 1 }], " sind alle Seiten gleich lang und alle Winkel an den Ecken gleich groß. Alle Ecken liegen auf einem Kreis, dem ", ["Umkreis", { b: 1 }], "."] },
@@ -78,7 +79,7 @@ window.S = {
     n1: { art: "begruende", s: "S. 58", nr: "Nr. 1 a, b", text: "a) Nenne Gemeinsamkeiten und Unterschiede der untereinander liegenden Vielecke. b) Welche Eigenschaften haben die regelmäßigen Vielecke? Benenne sie.", lsg: ["a) Gemeinsam: Die untereinander liegenden Figuren haben gleich viele Ecken (Viereck, Fünfeck, …).", "Unterschied: Die unteren Vielecke sind regelmäßig. Sie haben gleich lange Seiten und gleich große Winkel.", "b) Gleich lange Seiten, gleich große Winkel, achsensymmetrisch und drehsymmetrisch, in gleich große (gleichschenklige bzw. gleichseitige) Dreiecke zerlegbar, sie haben einen Mittelpunkt und einen Umkreis.", "Unten: Viereck (Quadrat), Fünfeck, Sechseck, Achteck"] },
     n2t: { s: "S. 58", nr: "Nr. 2 b (Vielecke A, B, C)", text: "Berechne wie Hajrush den Mittelpunktswinkel α und den Basiswinkel β für das Viereck, das Fünfeck und das Sechseck.", lsg: ["A (Viereck): α = 360° : 4 = 90° · β = (180° − 90°) : 2 = 45°", "B (Fünfeck): α = 360° : 5 = 72° · β = (180° − 72°) : 2 = 54°", "C (Sechseck): α = 360° : 6 = 60° · β = (180° − 60°) : 2 = 60°"] },
     n2: { s: "S. 58", nr: "Nr. 2 a, b", text: "a) Erkläre und vervollständige Hajrushs Lösungsweg. b) Berechne ebenso α und β der regelmäßigen Vielecke von Aufgabe 1.", lsg: ["a) Hajrush berechnet zuerst den Mittelpunktswinkel: α = 360° : 5 = 72°. Die Basiswinkel sind gleich groß. Darum zieht er α von 180° ab und teilt durch 2: β = (180° − 72°) : 2 = 54°.", "b) A: α = 90°, β = 45° · B: α = 72°, β = 54° · C: α = 60°, β = 60° · D: α = 360° : 8 = 45°, β = (180° − 45°) : 2 = 67,5°"] },
-    n3: { art: "begruende", s: "S. 58", nr: "Nr. 3 a, b", text: "a) Welche Dreiecke können Bestimmungsdreiecke von regelmäßigen Vielecken sein? b) Benenne die regelmäßigen Vielecke.", lsg: ["a) Es muss 360° : Mittelpunktswinkel eine ganze Zahl ergeben.", "A (36°): 360 : 36 = 10 ✔ · B (60°): 6 ✔ · C (30°): 12 ✔ · D (50°): 7,2 ✘ · E (72°): 5 ✔ · F (120°): 3 ✔", "Also: A, B, C, E und F.", "b) A Zehneck · B Sechseck · C Zwölfeck · E Fünfeck · F Dreieck"] },
+    n3: { art: "begruende", s: "S. 58", nr: "Nr. 3 a, b", text: "a) Welche Dreiecke können Bestimmungsdreiecke von regelmäßigen Vielecken sein? b) Benenne die regelmäßigen Vielecke.", lsg: ["a) Das Dreieck muss gleichschenklig sein (beide Basiswinkel gleich), und 360° : Mittelpunktswinkel muss eine ganze Zahl von mindestens 3 ergeben.", "A (36°): 360 : 36 = 10 ✔ · B (60°): 6 ✔ · C (30°): 12 ✔ · D (50°): 7,2 ✘ · E (72°): 5 ✔ · F (120°): 3 ✔", "Also: A, B, C, E und F.", "b) A Zehneck · B Sechseck · C Zwölfeck · E Fünfeck · F Dreieck"] },
     n4ae: { s: "S. 58", nr: "Nr. 4 a–e", text: "Übertrage die Tabelle ins Heft und ergänze die fehlenden Angaben für die Spalten a) bis e).", lsg: ["a) α = 120° → n = 360° : 120° = 3 · β = (180° − 120°) : 2 = 30°", "b) n = 4 → α = 90° · β = 45°", "c) n = 8 → α = 45° · β = 67,5°", "d) α = 40° → n = 9 · β = 70°", "e) β = 72° → α = 180° − 2 · 72° = 36° · n = 10"] },
     n4fi: { s: "S. 58", nr: "Nr. 4 f–i", text: "Ergänze die fehlenden Angaben für die Spalten f) bis i).", lsg: ["f) n = 12 → α = 30° · β = 75°", "g) α = 24° → n = 15 · β = 78°", "h) β = 80° → α = 180° − 160° = 20° · n = 18", "i) n = 24 → α = 15° · β = 82,5°"] },
     n5: { art: "zeichne", s: "S. 58", nr: "Nr. 5 a, b", text: "a) Zeichne einen Kreis mit r = 5 cm und trage den Radius auf der Kreislinie ab. Benenne die entstandene Figur. b) Verbinde die Eckpunkte mit dem Mittelpunkt. Welche besondere Form haben die Bestimmungsdreiecke?", lsg: ["a) Es entsteht ein regelmäßiges Sechseck.", "b) Die Bestimmungsdreiecke sind gleichseitig: Alle Seiten sind 5 cm lang, alle Winkel sind 60°."] }
@@ -86,7 +87,7 @@ window.S = {
   tracks: {
     b: [
       { title: "Teil 1: Regelmäßig oder nicht?", time: "10 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Ein Quadrat ist regelmäßig: 4 gleich lange Seiten, 4 gleich große Winkel. Ein Rechteck ist nicht regelmäßig: Die Seiten sind verschieden lang."] },
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Ein Quadrat ist regelmäßig: 4 gleich lange Seiten, 4 gleich große Winkel. Ein Rechteck mit verschieden langen Seiten ist nicht regelmäßig (die Winkel sind gleich, die Seiten nicht)."] },
         { bk: "n1" }
       ], done: "Deine Antworten zu a) und b) stehen im Heft." },
       { title: "Teil 2: Winkel berechnen", time: "15 Min.", cards: [

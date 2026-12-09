@@ -16,6 +16,7 @@ const card = k => k.table ? table(k.table)
   : k.video ? `<video controls playsinline preload="metadata" src="${esc(k.video)}"></video>`
   : k.svg ? `<figure class="fig">${k.svg}${k.cap ? `<figcaption>${esc(k.cap)}</figcaption>` : ""}</figure>`
   : k.link ? `<a class="lnk" href="${esc(k.link)}" target="_blank" rel="noopener"><span class="le">${k.yt ? "▶️" : "🔗"}</span><span><b>${esc(k.t)}</b><small>${esc(k.src)} · öffnet sich in einem neuen Fenster</small></span></a>`
+  : k.sol ? `<details class="sold"><summary>🔍 ${esc(k.t || "Lösung zum Vergleichen")}</summary>${k.sol.map(x => x.startsWith("<svg") ? `<figure class="fig">${x}</figure>` : `<p>${esc(x)}</p>`).join("")}</details>`
   : k.bk ? buchHTML(S.buch[k.bk])
   : k.steps ? PYR.blocks.steps(k) : k.fill ? PYR.blocks.fill(k) : k.lab ? PYR.blocks.lab(k)
   : `<div class="card stud" style="${cv(k.c || "L")}">${R(k.p)}</div>`;
