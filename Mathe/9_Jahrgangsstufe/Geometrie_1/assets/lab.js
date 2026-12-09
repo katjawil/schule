@@ -157,7 +157,7 @@ function initLab(el) {
     svg.innerHTML = poly(qa, "qa") + poly(qb, "qa") + poly(qc, "qc") + `<g class="gr">${grid}</g>` + poly([C, B, A], "tri") + ra +
       `<circle class="hd" data-h="B" cx="${B[0]}" cy="0" r=".45"/><circle class="hd" data-h="A" cx="${A[0]}" cy="${-A[1]}" r=".45"/>`;
     const sum = a2 + b2, eq = Math.abs(sum - c2) < 1e-9, cmp = eq ? "=" : sum < c2 ? "<" : ">";
-    out.innerHTML = `<div class="lv"><span class="ka">a² = ${a2}</span> + <span class="ka">b² = ${b2}</span> = <b>${sum}</b></div><div class="lv"><span class="kc">c² = ${fmt(c2)}</span></div><div class="lres ${eq ? "ok" : ""}">a² + b² ${cmp} c² ${eq ? "✔ rechter Winkel" : g > 90 ? "· stumpfer Winkel" : "· spitzer Winkel"}</div>`;
+    out.innerHTML = `<div class="lv"><span class="ka">a² = ${a2}</span> + <span class="ka">b² = ${b2}</span> = <b>${sum}</b></div><div class="lv"><span class="kc">c² = ${fmt(c2)}</span></div><div class="lres ${eq ? "ok" : ""}">a² + b² ${cmp} c² ${eq ? "✔ rechter Winkel bei C: Pythagoras gilt." : g > 90 ? "→ Winkel bei C ist stumpf (größer als 90°)." : "→ Winkel bei C ist spitz (kleiner als 90°)."}</div>${eq ? "" : `<div class="lv" style="font-size:14px;opacity:.85">Kein rechter Winkel: a² + b² ist nicht gleich c². Der Satz des Pythagoras gilt hier nicht.</div>`}`;
   }
   const pt = e => { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; return [vb.x + (e.clientX - r.left) / r.width * vb.width, -(vb.y + (e.clientY - r.top) / r.height * vb.height)]; };
   svg.addEventListener("pointerdown", e => { const h = e.target.dataset && e.target.dataset.h; if (h) { drag = h; svg.setPointerCapture(e.pointerId); } });
