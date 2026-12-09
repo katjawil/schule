@@ -109,8 +109,8 @@ window.S = {
   },
   tresor: {
     b: { frage: `Schau dir das Dreieck an. <b>An welcher Ecke</b> ist der rechte Winkel?<br>${RST.replace('<svg', '<svg style="background:#fff;border-radius:12px;max-width:260px;display:block;margin:10px 0"')}`, felder: [["Ecke mit dem rechten Winkel", ["S"], "text"]], tipp: "Suche das kleine gelbe Quadrat mit dem Punkt." },
-    m: { frage: `Schau dir das Dreieck an. <b>Wie heißt die Hypotenuse?</b> Gib den kleinen Buchstaben ein.<br>${RST.replace('<svg', '<svg style="background:#fff;border-radius:12px;max-width:260px;display:block;margin:10px 0"')}`, felder: [["Hypotenuse", ["s"], "text"]], tipp: "Die Hypotenuse liegt gegenüber vom rechten Winkel. Eine Seite heißt wie die gegenüberliegende Ecke, nur klein." },
-    e: { frage: `Hier liegt das Dreieck anders. Der rechte Winkel ist bei Z.<br>${XYZ.replace('<svg', '<svg style="background:#fff;border-radius:12px;max-width:260px;display:block;margin:10px 0"')}`, felder: [["Hypotenuse (kleiner Buchstabe)", ["z"], "text"], ["eine Kathete (kleiner Buchstabe)", ["x", "y"], "text"]], tipp: "Die Hypotenuse liegt gegenüber vom rechten Winkel. Die Katheten bilden den rechten Winkel." }
+    m: { frage: `Schau dir das Dreieck an. <b>Wie heißt die Hypotenuse?</b> Gib den kleinen Buchstaben ein.<br>${RST.replace('<svg', '<svg style="background:#fff;border-radius:12px;max-width:260px;display:block;margin:10px 0"')}`, felder: [["Hypotenuse", ["s"], "text", "exact"]], tipp: "Die Hypotenuse liegt gegenüber vom rechten Winkel. Eine Seite heißt wie die gegenüberliegende Ecke, nur klein." },
+    e: { frage: `Hier liegt das Dreieck anders. Der rechte Winkel ist bei Z.<br>${XYZ.replace('<svg', '<svg style="background:#fff;border-radius:12px;max-width:260px;display:block;margin:10px 0"')}`, felder: [["Hypotenuse (kleiner Buchstabe)", ["z"], "text", "exact"], ["eine Kathete (kleiner Buchstabe)", ["x", "y"], "text", "exact"]], tipp: "Die Hypotenuse liegt gegenüber vom rechten Winkel. Die Katheten bilden den rechten Winkel." }
   },
   siegel: ["🔺", "Dreieck"],
   quiz: [

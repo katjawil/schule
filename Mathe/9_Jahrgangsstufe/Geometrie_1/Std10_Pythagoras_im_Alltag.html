@@ -53,7 +53,7 @@ window.S = {
   einstieg: {
     title: "Probier es aus! 🏃", time: "5 Min.", heft: "Nur überlegen und reden",
     cards: [
-      { c: "P", p: ["Beim Weitwurf in der Leichtathletik wird ", ["senkrecht zur Messlinie", { b: 1 }], " gemessen. Ein Ball landet ein Stück neben der Messlinie."] },
+      { c: "P", p: ["Beim Weitwurf wird ", ["nur auf der Messlinie", { b: 1 }], " gemessen: vom Abwurf bis zu dem Punkt, der dem Landepunkt genau gegenüberliegt. Die Verbindung von dort zum Landepunkt steht senkrecht auf der Messlinie (siehe Skizze). Ein Ball landet ein Stück neben der Messlinie."] },
       { c: "Y", p: [["👉 Ist der echte Wurf länger oder kürzer als die gemessene Weite? Warum?", { b: 1 }], "\nTausche dich mit einem Mitschüler aus."] }
     ],
     done: "Ihr habt eine Vermutung besprochen."
@@ -61,7 +61,7 @@ window.S = {
   ziele: [["🔍", "Du findest in Sachsituationen das rechtwinklige Dreieck."], ["✏️", "Du zeichnest eine Skizze und markierst den rechten Winkel."], ["🧮", "Du berechnest die gesuchte Länge und schreibst einen Antwortsatz."]],
   wissen: [
     { title: "👣 Musterbeispiel: der Weitwurf", cards: [
-      { svg: WURF, cap: "Skizze, nicht maßstäblich" },
+      { svg: WURF, cap: "Skizze: gemessene Weite (blau), seitlicher Abstand (blau), echter Wurf (rot)" },
       { steps: [["Rechtwinkliges Dreieck finden", "Gemessene Weite und seitlicher Abstand stehen senkrecht aufeinander. Der echte Wurf ist die Hypotenuse."], ["x² = (40 m)² + (9 m)²", "Hypotenuse gesucht: Quadrate addieren."], ["x² = 1 600 m² + 81 m² = 1 681 m²", ""], ["x = √(1 681 m²) = 41 m", "Antwort: Der Ball flog 41 m weit, gemessen wurden nur 40 m."]] }
     ]},
     { title: "Die Raumdiagonale (für Experten)", cards: [
@@ -73,7 +73,7 @@ window.S = {
   trainer: { type: "seiten", ziel: 5, info: ["Übe das Berechnen von Seiten. Schreibe jede Aufgabe mit allen Zeilen ins Heft."] },
   wahlText: { b: "Buch S. 56 Nr. 3 a und Nr. 4", m: "Buch S. 56 Nr. 3 und Nr. 4", e: "Buch S. 56 Nr. 5 und S. 57 Nr. 7 bis 9" },
   buch: {
-    n3a: { s: "S. 56", nr: "Nr. 3 a", text: "Jochens Ball trifft 10 m seitlich der Messlinie auf. Wie viele Meter werden gemessen, und wie viele hat er tatsächlich geworfen? Runde auf eine Kommastelle.", lsg: ["gemessen: 45 m (senkrecht zur Messlinie)", "x² = (45 m)² + (10 m)² = 2 025 m² + 100 m² = 2 125 m²", "x = √(2 125 m²) ≈ 46,1 m", "Jochen hat etwa 46,1 m weit geworfen."] },
+    n3a: { s: "S. 56", nr: "Nr. 3 a", text: "Jochens Ball trifft 10 m seitlich der Messlinie auf. Wie viele Meter werden gemessen, und wie viele hat er tatsächlich geworfen? Runde auf eine Kommastelle.", lsg: ["gemessen: 45 m (auf der Messlinie bis zum Punkt gegenüber vom Landepunkt)", "x² = (45 m)² + (10 m)² = 2 025 m² + 100 m² = 2 125 m²", "x = √(2 125 m²) ≈ 46,1 m", "Jochen hat etwa 46,1 m weit geworfen."] },
     n3: { s: "S. 56", nr: "Nr. 3 a, b", text: "a) Wie viele Meter werden bei Jochen gemessen, wie viele hat er tatsächlich geworfen? b) Maria sprang 4,60 m, gewertet wurden 4,58 m. Wie weit ist sie von der Ideallinie abgekommen? Runde auf zwei Kommastellen.", lsg: ["a) gemessen 45 m · x² = 2 025 m² + 100 m² = 2 125 m² → x ≈ 46,1 m", "b) a² = (4,60 m)² − (4,58 m)² = 21,16 m² − 20,9764 m² = 0,1836 m²", "a = √(0,1836 m²) ≈ 0,43 m", "Maria ist etwa 0,43 m von der Ideallinie abgekommen."] },
     n4: { s: "S. 56", nr: "Nr. 4", text: "Ein Haus ist 8 m breit und hat eine Giebelhöhe von 3,50 m. Die Dachbalken sollen 20 cm überstehen. Wie lang müssen die Balken sein?", lsg: ["Halbe Hausbreite: 8 m : 2 = 4 m", "x² = (3,5 m)² + (4 m)² = 12,25 m² + 16 m² = 28,25 m²", "x = √(28,25 m²) ≈ 5,315 m", "Balken: 5,315 m + 0,2 m ≈ 5,52 m", "Die Dachbalken müssen etwa 5,52 m lang sein."] },
     n5: { s: "S. 56", nr: "Nr. 5", text: "Berechne jeweils den Flächeninhalt der Gesamtfigur. Runde auf zwei Kommastellen.", lsg: ["a) h des oberen Dreiecks ≈ 2,73 cm → A (Raute) ≈ 6,83 cm²", "b) h des Parallelogramms ≈ 6,67 cm → A ≈ 173,42 cm²", "c) Kathete des rechtwinkligen Dreiecks ≈ 1,25 cm · Grundseite des Trapezes = 5,5 cm → A ≈ 16,15 cm²"] },
@@ -98,7 +98,7 @@ window.S = {
     ]
   },
   tresor: {
-    b: { frage: "Buch S. 56 Nr. 3 a: <b>Wie viele Meter werden bei Jochen gemessen?</b>", felder: [["gemessene Weite in m", ["45"]]], tipp: "Gemessen wird senkrecht zur Messlinie. Lies die Zahl an der Messlinie ab." },
+    b: { frage: "Buch S. 56 Nr. 3 a: <b>Wie viele Meter werden bei Jochen gemessen?</b>", felder: [["gemessene Weite in m", ["45"]]], tipp: "Gemessen wird nur auf der Messlinie, bis zu dem Punkt gegenüber vom Landepunkt. Lies diese Zahl im Buch ab." },
     m: { frage: "Gib deine Ergebnisse ein (gerundet wie im Buch).", felder: [["Nr. 3 a: echter Wurf in m", ["46,1"], "decimal"], ["Nr. 4: Balkenlänge in m", ["5,52", "5,5", "5,515"], "decimal"]], tipp: "Nr. 4: Vergiss den Überstand von 20 cm = 0,2 m nicht." },
     e: { frage: "Buch S. 57: Gib deine Ergebnisse ein.", felder: [["Nr. 7 b: AF in cm", ["17"]], ["Nr. 8: BH in cm", ["18", "18,0"], "decimal"]], tipp: "Nr. 8: Erst e = BD berechnen, dann d² = e² + c²." }
   },
@@ -108,7 +108,7 @@ window.S = {
     { f: "Halbe Hausbreite 4 m, Giebelhöhe 3 m. Wie lang ist der Dachbalken ohne Überstand?", o: ["5 m", "7 m", "12 m"], ok: 0, r: "Genau! x² = 16 m² + 9 m² = 25 m², x = 5 m.", tip: "Tipp: Quadriere 4 und 3 und addiere." },
     { f: "Was ist eine Raumdiagonale?", o: ["eine Strecke quer durch den Körper von Ecke zu gegenüberliegender Ecke", "die Diagonale einer Seitenfläche", "eine Kante des Quaders"], ok: 0, r: "Richtig! Sie geht mitten durch den Quader.", tip: "Tipp: „Raum“ heißt: durch das Innere des Körpers." }
   ],
-  heftHTML: `<h3>Pythagoras im Alltag</h3><p>1. <b>Skizze</b> zeichnen und den rechten Winkel markieren</p><p>2. Die <b>schräge Strecke</b> ist die Hypotenuse.</p><p>3. Rechnen und <b>Antwortsatz</b> schreiben</p><p><b>Beispiel Weitwurf:</b> gemessen 40 m, seitlich 9 m</p><div class="eq"><span>x²</span><span>=</span><span>(40 m)² + (9 m)²</span><span>x²</span><span>=</span><span>1 600 m² + 81 m² = 1 681 m²</span><span>x</span><span>=</span><span>√(1 681 m²) = 41 m</span></div><p>Der Ball flog 41 m weit.</p>`,
+  heftHTML: `<h3>Pythagoras im Alltag</h3><p>1. <b>Skizze</b> zeichnen und den rechten Winkel markieren</p><p>2. <b>Hypotenuse</b> suchen: die Seite gegenüber vom rechten Winkel (oft die schräge Strecke im Hilfsdreieck).</p><p>3. Rechnen und <b>Antwortsatz</b> schreiben</p><p><b>Beispiel Weitwurf:</b> gemessen 40 m, seitlich 9 m</p><div class="eq"><span>x²</span><span>=</span><span>(40 m)² + (9 m)²</span><span>x²</span><span>=</span><span>1 600 m² + 81 m² = 1 681 m²</span><span>x</span><span>=</span><span>√(1 681 m²) = 41 m</span></div><p>Der Ball flog 41 m weit.</p>`,
   arbeitsheft: "Arbeitsheft S. 17: Übungen zum Satz des Pythagoras im Alltag.",
   hilfe: [
     ["Hilfe 1: Die Skizze", "Zeichne die Situation von oben (Sportplatz) oder von vorne (Haus). Markiere den rechten Winkel. Schreibe alle Längen dazu."],

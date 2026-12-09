@@ -46,7 +46,7 @@ a.ks:hover{outline:3px solid var(--ink);outline-offset:2px}
 <div id="list"></div>
 
 <div class="ki">ℹ️ Die Inhalte dieser Seite wurden mit KI erstellt und von zwei unabhängigen KI-Systemen gegengeprüft. Wenn dir trotzdem etwas komisch vorkommt, sprich mich an. Gemeinsam finden wir es heraus.</div>
-<details class="sol" style="margin-top:14px"><summary>🔑 Für die Lehrkraft</summary><p style="font-size:15px">Mit dem Lehrer-Schlüssel öffnest du alle Kammern. Speichert das Gerät nichts, gib den Schlüssel einfach an der Tür der Kammer ein.</p><div class="vrow"><label for="lk">Lehrer-Schlüssel</label><input id="lk" autocomplete="off"></div><button class="vbtn" id="lkok">Alle Kammern öffnen</button> <button class="vbtn" id="lkoff" style="background:var(--pane);color:var(--ink)">Sperre wieder einschalten</button></details>
+<details class="sol" style="margin-top:14px"><summary>🔑 Für die Lehrkraft</summary><p style="font-size:15px">Mit dem Lehrer-Schlüssel öffnest du alle Kammern. Speichert das Gerät nichts, gib den Schlüssel einfach an der Tür der Kammer ein.</p><p style="font-size:14px;opacity:.8">Hinweis: Türcodes und Lehrer-Schlüssel sind eine Spielmechanik für den Unterricht, kein Passwortschutz. Wer den Quelltext liest, findet sie.</p><div class="vrow"><label for="lk">Lehrer-Schlüssel</label><input id="lk" autocomplete="off"></div><button class="vbtn" id="lkok">Alle Kammern öffnen</button> <button class="vbtn" id="lkoff" style="background:var(--pane);color:var(--ink)">Sperre wieder einschalten</button></details>
 </main>
 <script>
 {
@@ -62,10 +62,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 let seals = {}; try { seals = JSON.parse(localStorage.getItem("pyr-siegel") || "{}"); } catch (e) {}
 const id = n => "Std" + String(n).padStart(2, "0");
 const state = n => { try { return JSON.parse(localStorage.getItem("pyr-" + id(n)) || "null"); } catch (e) { return null; } };
-const OFFEN = [1, 2, 3]; // immer offen (schon im Unterricht besprochen bzw. Start)
+const OFFEN = [1]; // Start ist immer offen, alle weiteren Kammern über Türcodes
 let key = false; try { key = localStorage.getItem("pyr-key") === "1"; } catch (e) {}
 const isOpen = n => key || OFFEN.includes(n) || !!seals[id(n - 1)];
 let nextUp = null;
+const render = () => { nextUp = null;
 document.getElementById("list").innerHTML = K.map(([e, t, s, c, rows]) => `<h2 class="kap">${e} ${esc(t)} <small>${esc(s)}</small></h2>` + rows.map(([n, a, b, href]) => {
   const st = state(n), done = seals[id(n)], begun = st && st.at, open = href && isOpen(n);
   if (open && !done && nextUp === null) nextUp = n;
@@ -73,11 +74,12 @@ document.getElementById("list").innerHTML = K.map(([e, t, s, c, rows]) => `<h2 c
   const inner = `<span class="no">${n}</span><span class="tx"><b>${esc(a)}</b><small>${esc(b)}${n <= 2 ? " · im Unterricht besprochen" : ""}</small></span>${tag}`;
   const sty = `--c:var(--${c});--o:var(--${c}o)`;
   return href ? `<a class="ks${done ? " done" : ""}" href="${href}" style="${sty}">${inner}</a>` : `<div class="ks soon" style="${sty}">${inner}</div>`;
-}).join("")).join("");
+}).join("")).join(""); };
+render();
 const all = K.flatMap(k => k[4]).filter(r => r[4]);
 document.getElementById("seals").innerHTML = all.map(r => `<span class="sl${seals[id(r[0])] ? " on" : ""}" title="Kammer ${r[0]}">${r[4]}</span>`).join("") + Array.from({ length: 16 - all.length }, () => `<span class="sl">?</span>`).join("");
-document.getElementById("lkok").onclick = () => { if (document.getElementById("lk").value.trim().toUpperCase() === "PHARAO") { try { localStorage.setItem("pyr-key", "1"); } catch (e) {} location.reload(); } else document.getElementById("lk").value = ""; };
-document.getElementById("lkoff").onclick = () => { try { localStorage.removeItem("pyr-key"); } catch (e) {} location.reload(); };
+document.getElementById("lkok").onclick = () => { if (document.getElementById("lk").value.trim().toUpperCase() === "PHARAO") { try { localStorage.setItem("pyr-key", "1"); } catch (e) {} key = true; render(); } else document.getElementById("lk").value = ""; };
+document.getElementById("lkoff").onclick = () => { try { localStorage.removeItem("pyr-key"); } catch (e) {} key = false; render(); };
 }
 </script>
 </body>

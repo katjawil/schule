@@ -34,7 +34,7 @@ window.S = {
   story: [["💰 Die Schatzkammer. ", { b: 1 }], "Die Baumeister müssen dem Pharao sagen, was die neuen Wände und Böden kosten. Wer sich verrechnet, bekommt Ärger. Rechnet genau."],
   material: "Heft, Lineal, Taschenrechner",
   kopf: {
-    text: "Ist das Dreieck rechtwinklig? Tipp: Die längste Seite ist die Hypotenuse. Rechne: kurz² + kurz² = lang²?",
+    text: "Ist das Dreieck rechtwinklig? Tipp: Quadriere die beiden kürzeren Seiten und addiere. Vergleiche mit dem Quadrat der längsten Seite. Sind beide gleich, ist das Dreieck rechtwinklig. (Nur dann ist die längste Seite die Hypotenuse.)",
     img: "img/kopf06.png", alt: "Tabelle mit 10 Dreiecken und ihren Seitenlängen a, b und c.",
     items: [
       { nr: "1", f: "3 cm, 4 cm, 5 cm", o: ["ja", "nein"], ok: 0 }, { nr: "2", f: "4 cm, 5 cm, 8 cm", o: ["ja", "nein"], ok: 1 },
@@ -63,23 +63,23 @@ window.S = {
     ]},
     { title: "👣 Beispiel Schritt für Schritt", cards: [
       { svg: WAND },
-      { steps: [["A Rechteck = 6 m · 3 m = 18 m²", "Unten ist ein Rechteck."], ["A Dreieck = 6 m · 2 m : 2 = 6 m²", "Oben ist ein Dreieck mit g = 6 m und h = 2 m."], ["A = 18 m² + 6 m² = 24 m²", "Die Teilflächen werden addiert."], ["Kosten = 24 · 4,50 € = 108 €", "Fläche mal Preis pro m²."], ["Antwort: Das Streichen kostet 108 €.", ""]] },
+      { steps: [["A Rechteck = 6 m · 3 m = 18 m²", "Unten ist ein Rechteck."], ["A Dreieck = 6 m · 2 m : 2 = 6 m²", "Oben ist ein Dreieck mit g = 6 m und h = 2 m."], ["A = 18 m² + 6 m² = 24 m²", "Die Teilflächen werden addiert."], ["Kosten = 24 m² · 4,50 €/m² = 108 €", "Fläche mal Preis pro m²."], ["Antwort: Das Streichen kostet 108 €.", ""]] },
       { c: "Y", p: [["✍️ Jetzt du: ", { b: 1 }], "Ein Boden besteht aus einem Rechteck mit 10 m² und einem Dreieck mit 5 m². Ein m² Fliesen kostet 20 €."] },
-      { fill: [["A = 10 m² + 5 m² = ", "15", " m²"], ["Kosten = 15 · 20 € = ", "300", " €"]] }
+      { fill: [["A = 10 m² + 5 m² = ", "15", " m²"], ["Kosten = 15 m² · 20 €/m² = ", "300", " €"]] }
     ]}
   ],
   wahlText: { b: "Buch S. 63 Nr. 4", m: "Buch S. 63 Nr. 4 und 5", e: "Buch S. 63 Nr. 6 bis 8" },
   buch: {
-    n4: { s: "S. 63", nr: "Nr. 4", text: "Lies die Aufgabe im Buch. Berechne zuerst die Fläche (Rechteck + Dreieck), dann die Kosten.", lsg: ["A = A Rechteck + A Dreieck", "A = 3,3 m · 3,4 m + 3,4 m · 0,9 m : 2", "A = 11,22 m² + 1,53 m² = 12,75 m²", "Kosten: 12,75 · 600 € = 7 650 €", "Antwort: Es kostet 7 650 €."] },
+    n4: { s: "S. 63", nr: "Nr. 4", text: "Lies die Aufgabe im Buch. Berechne zuerst die Fläche (Rechteck + Dreieck), dann die Kosten.", lsg: ["A = A Rechteck + A Dreieck", "A = 3,3 m · 3,4 m + 3,4 m · 0,9 m : 2", "A = 11,22 m² + 1,53 m² = 12,75 m²", "Kosten: 12,75 m² · 600 €/m² = 7 650 €", "Antwort: Es kostet 7 650 €."] },
     n5: { s: "S. 63", nr: "Nr. 5", text: "Berechne die Flächen der beiden Grundstücke. Zerlege sie in Dreiecke.", lsg: ["a) A = 12 m · 64 m : 2 + 22 m · 72 m : 2 + 14 m · 72 m : 2", "A = 384 m² + 792 m² + 504 m² = 1 680 m²", "b) A = 12 m · 28 m : 2 + 22 m · 55 m : 2 + 18 m · 55 m : 2 + 13 m · 52 m : 2", "A = 168 m² + 605 m² + 495 m² + 338 m² = 1 606 m²"] },
     n6: { s: "S. 63", nr: "Nr. 6", text: "Lies die Aufgabe im Buch. Berechne zuerst die Höhe des Bestimmungsdreiecks mit dem Satz des Pythagoras.", lsg: ["h² = (1,5 m)² − (0,75 m)² = 1,6875 m² → h ≈ 1,3 m", "A = 5 · 1,5 m · 1,3 m : 2 + 2,2 m · 1,3 m", "A = 4,875 m² + 2,86 m² ≈ 7,74 m²"] },
-    n7: { s: "S. 63", nr: "Nr. 7", text: "Lies die Aufgabe im Buch. Berechne die Fläche einer Giebelwand, dann beider Wände und dann die Kosten.", lsg: ["Eine Giebelwand: A = 8 m · 3 m : 2 + 4 m · 8 m + 1 m · 5 m : 2 + 3 m · 5 m", "A = 12 m² + 32 m² + 2,5 m² + 15 m² = 61,5 m²", "Zwei Giebelwände: 2 · 61,5 m² = 123 m²", "Kosten: 123 · 44,50 € = 5 473,50 €"] },
-    n8: { s: "S. 63", nr: "Nr. 8", text: "Lies die Aufgabe im Buch. Berechne beide Grundstücke und den Unterschied. Wie viel muss die Gemeinde zahlen?", lsg: ["Grundstück der Gemeinde: A = 30 m · 5 m : 2 + 30 m · 10 m : 2 = 75 m² + 150 m² = 225 m²", "Grundstück von Herrn Färber (zwei Trapeze): A = (20 m + 25 m) : 2 · 9 m + (10 m + 25 m) : 2 · 10 m", "A = 202,5 m² + 175 m² = 377,5 m²", "Unterschied: 377,5 m² − 225 m² = 152,5 m²", "152,5 · 176 € = 26 840 €", "Antwort: Die Gemeinde muss Herrn Färber 26 840 € zahlen."] }
+    n7: { s: "S. 63", nr: "Nr. 7", text: "Lies die Aufgabe im Buch. Berechne die Fläche einer Giebelwand, dann beider Wände und dann die Kosten.", lsg: ["Eine Giebelwand: A = 8 m · 3 m : 2 + 4 m · 8 m + 1 m · 5 m : 2 + 3 m · 5 m", "A = 12 m² + 32 m² + 2,5 m² + 15 m² = 61,5 m²", "Zwei Giebelwände: 2 · 61,5 m² = 123 m²", "Kosten: 123 m² · 44,50 €/m² = 5 473,50 €"] },
+    n8: { s: "S. 63", nr: "Nr. 8", text: "Lies die Aufgabe im Buch. Berechne beide Grundstücke und den Unterschied. Wie viel muss die Gemeinde zahlen?", lsg: ["Grundstück der Gemeinde: A = 30 m · 5 m : 2 + 30 m · 10 m : 2 = 75 m² + 150 m² = 225 m²", "Grundstück von Herrn Färber (zwei Trapeze): A = (20 m + 25 m) : 2 · 9 m + (10 m + 25 m) : 2 · 10 m", "A = 202,5 m² + 175 m² = 377,5 m²", "Unterschied: 377,5 m² − 225 m² = 152,5 m²", "152,5 m² · 176 €/m² = 26 840 €", "Antwort: Die Gemeinde muss Herrn Färber 26 840 € zahlen."] }
   },
   tracks: {
     b: [
       { title: "Teil 1: Buch S. 63 Nr. 4", time: "20 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Rechteck 4 m · 3 m = 12 m². Dreieck 4 m · 2 m : 2 = 4 m². Zusammen 16 m². Kosten: 16 · 10 € = 160 €."] },
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Rechteck 4 m · 3 m = 12 m². Dreieck 4 m · 2 m : 2 = 4 m². Zusammen 16 m². Kosten: 16 m² · 10 €/m² = 160 €."] },
         { bk: "n4" }
       ], done: "Fläche, Kosten und Antwortsatz stehen im Heft." }
     ],
@@ -94,17 +94,17 @@ window.S = {
   },
   trainer: { type: "flaechen", ziel: 5, info: ["Übe Flächen von Rechtecken und Dreiecken. Schreibe jede Rechnung mit Einheit ins Heft."] },
   tresor: {
-    b: { frage: "Buch S. 63 Nr. 4: Wie viel kostet es?", felder: [["Kosten in €", ["7650", "7650,00"]]], tipp: "Fläche in m² mal 600 €." },
+    b: { frage: "Buch S. 63 Nr. 4: Wie viel kostet es?", felder: [["Kosten in €", ["7650", "7650,00"]]], tipp: "Fläche in m² mal 600 €/m²." },
     m: { frage: "Buch S. 63: Gib deine Ergebnisse ein.", felder: [["Nr. 4: Fläche in m²", ["12,75"], "decimal"], ["Nr. 5 a): Fläche in m²", ["1680"]]], tipp: "Nr. 5: drei Dreiecke addieren." },
     e: { frage: "Buch S. 63: Gib deine Ergebnisse ein.", felder: [["Nr. 7: Kosten in €", ["5473,5", "5473,50"], "decimal"], ["Nr. 8: Betrag in €", ["26840"]]], tipp: "Nr. 7: Es gibt zwei Giebelwände." }
   },
   siegel: ["💰", "Schatz"],
   quiz: [
     { f: "Wie berechnest du die Kosten?", o: ["Fläche · Preis pro m²", "Fläche + Preis", "Umfang · Preis pro m²"], ok: 0, r: "Richtig!", tip: "Tipp: Der Preis gilt für jeden m²." },
-    { f: "Eine Wand hat 20 m². 1 m² kostet 5 €. Was kostet die Wand?", o: ["100 €", "25 €", "4 €"], ok: 0, r: "Genau! 20 · 5 € = 100 €.", tip: "Tipp: 20 mal 5" },
+    { f: "Eine Wand hat 20 m². 1 m² kostet 5 €. Was kostet die Wand?", o: ["100 €", "25 €", "4 €"], ok: 0, r: "Genau! 20 m² · 5 €/m² = 100 €.", tip: "Tipp: 20 mal 5" },
     { f: "Was gehört an das Ende jeder Sachaufgabe?", o: ["ein Antwortsatz", "eine Zeichnung", "nichts"], ok: 0, r: "Richtig! Der Antwortsatz beantwortet die Frage.", tip: "Tipp: Was wollte die Aufgabe wissen?" }
   ],
-  heftHTML: `<h3>Flächen und Kosten</h3>${WAND.replace("<svg", "<svg class=\"w\"")}<p>1. Fläche berechnen: A = 6 m · 3 m + 6 m · 2 m : 2 = 18 m² + 6 m² = 24 m²</p><p>2. Kosten = Fläche · Preis pro m² = 24 · 4,50 € = 108 €</p><p>3. Antwort: Das Streichen kostet 108 €.</p>`,
+  heftHTML: `<h3>Flächen und Kosten</h3>${WAND.replace("<svg", "<svg class=\"w\"")}<p>1. Fläche berechnen: A = 6 m · 3 m + 6 m · 2 m : 2 = 18 m² + 6 m² = 24 m²</p><p>2. Kosten = Fläche · Preis pro m² = 24 m² · 4,50 €/m² = 108 €</p><p>3. Antwort: Das Streichen kostet 108 €.</p>`,
   arbeitsheft: "Arbeitsheft: Übungen zu Flächen im Alltag (frag deine Lehrkraft nach der Seite).",
   hilfe: [
     ["Hilfe 1: Fläche zuerst", "Zerlege die Figur in Rechtecke und Dreiecke. Schreibe jede Teilfläche auf."],

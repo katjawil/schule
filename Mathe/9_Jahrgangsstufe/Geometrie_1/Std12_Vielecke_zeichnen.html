@@ -45,7 +45,7 @@ window.S = {
       { nr: "1", f: "Wie groß ist der Mittelpunktswinkel?", a: ["72"], u: "°", w: "360° : 5 = 72°" },
       { nr: "2", f: "Wie groß ist ein Basiswinkel?", a: ["54"], u: "°", w: "(180° − 72°) : 2 = 54°" },
       { nr: "3", f: "Die Seitenlänge a ist gegeben. Was zeichnest du zuerst?", o: ["das Bestimmungsdreieck", "den Umkreis mit r = 5 cm", "ein Sechseck"], ok: 0 },
-      { nr: "4", f: "Was zeichnest du danach?", o: ["den Umkreis um M durch die Ecken des Dreiecks", "einen rechten Winkel", "die Diagonale"], ok: 0 }
+      { nr: "4", f: "Was zeichnest du danach?", o: ["den Umkreis: Mittelpunkt M, durch die beiden Enden der Seite a", "einen rechten Winkel", "die Diagonale"], ok: 0 }
     ]
   },
   einstieg: {
@@ -67,7 +67,7 @@ window.S = {
     ]},
     { title: "Zeichnen mit gegebener Seitenlänge (Experten)", cards: [
       { c: "L", p: [["Gegeben: ", { b: 1 }], "regelmäßiges Fünfeck, a = 3 cm · α = 72° · β = (180° − 72°) : 2 = 54°"] },
-      { c: "B", p: ["1  Zeichne das ", ["Bestimmungsdreieck", { b: 1 }], ": Seite a = 3 cm, an beiden Enden 54° antragen. Wo sich die Schenkel schneiden, liegt M.\n2  Zeichne den ", ["Umkreis", { b: 1 }], " um M durch die Ecken.\n3  Trage die Seitenlänge mit dem Zirkel ab und verbinde die Ecken."] },
+      { c: "B", p: ["1  Zeichne das ", ["Bestimmungsdreieck", { b: 1 }], ": Seite a = 3 cm, an beiden Enden 54° antragen. Wo sich die Schenkel schneiden, liegt M.\n2  Stich mit dem Zirkel in M ein. Zeichne den ", ["Umkreis", { b: 1 }], " durch die beiden Enden der Seite a. M ist der Mittelpunkt, nicht ein Punkt auf dem Kreis.\n3  Trage die Seitenlänge mit dem Zirkel ab und verbinde die Ecken."] },
       { c: "Y", p: [["Tipp: ", { b: 1 }], "Trage die Ecken immer in derselben Richtung ab, zum Beispiel gegen den Uhrzeigersinn."] }
     ]}
   ],
@@ -78,7 +78,7 @@ window.S = {
     n7s: { art: "zeichne", s: "S. 59", nr: "Nr. 7 (Sechseck)", text: "Zeichne die regelmäßigen Sechsecke mit r = 5 cm und r = 6 cm.", lsg: ["Mittelpunktswinkel: 360° : 6 = 60°", "Kontrolle: Beim Sechseck ist jede Seite so lang wie der Radius: 5 cm bzw. 6 cm."] },
     n7: { art: "zeichne", s: "S. 59", nr: "Nr. 7 (Fünf-, Sechs-, Achteck)", text: "Zeichne ebenso die regelmäßigen Fünfecke (r = 3 cm, r = 4 cm), Sechsecke (r = 5 cm, r = 6 cm) und Achtecke (r = 5,5 cm, r = 6 cm).", lsg: ["Mittelpunktswinkel: Fünfeck 72° · Sechseck 60° · Achteck 45°", "Kontrolle, Seitenlänge messen (± 1 mm): Fünfeck r = 3 cm → a ≈ 3,5 cm · r = 4 cm → a ≈ 4,7 cm", "Sechseck: a = r (5 cm bzw. 6 cm)", "Achteck r = 5,5 cm → a ≈ 4,2 cm · r = 6 cm → a ≈ 4,6 cm"] },
     n7x: { art: "zeichne", s: "S. 59", nr: "Nr. 7 (Zehn-, Zwölfeck)", text: "Zeichne die regelmäßigen Zehnecke (r = 5 cm, r = 4,5 cm) und Zwölfecke (r = 4,5 cm, r = 6 cm).", lsg: ["Mittelpunktswinkel: Zehneck 36° · Zwölfeck 30°", "Kontrolle (± 1 mm): Zehneck r = 5 cm → a ≈ 3,1 cm · r = 4,5 cm → a ≈ 2,8 cm", "Zwölfeck r = 4,5 cm → a ≈ 2,3 cm · r = 6 cm → a ≈ 3,1 cm"] },
-    n8: { art: "zeichne", s: "S. 59", nr: "Nr. 8 a, b", text: "a) Beschreibe, wie im zweiten Merkkasten ein regelmäßiges Vieleck gezeichnet wird. b) Zeichne zuerst wie im Merkkasten, dann mit a = 4 cm.", lsg: ["a) Zuerst wird das Bestimmungsdreieck konstruiert (Seite a, an beiden Enden der Basiswinkel). Dann wird der Umkreis gezeichnet. Die Seitenlänge wird mit dem Zirkel auf dem Umkreis abgetragen und die Ecken werden verbunden.", "b) Fünfeck mit a = 4 cm: Basiswinkel 54°. Kontrolle: Der Umkreisradius ist etwa 3,4 cm."] },
+    n8: { art: "zeichne", s: "S. 59", nr: "Nr. 8 a, b", text: "a) Beschreibe, wie im zweiten Merkkasten ein regelmäßiges Vieleck gezeichnet wird. b) Zeichne zuerst wie im Merkkasten, dann mit a = 4 cm.", lsg: ["a) Zuerst wird das Bestimmungsdreieck konstruiert (Seite a, an beiden Enden der Basiswinkel). Dann wird der Umkreis um M gezeichnet: Er geht durch die beiden Enden der Seite a. Die Seitenlänge wird mit dem Zirkel auf dem Umkreis abgetragen und die Ecken werden verbunden.", "b) Fünfeck mit a = 4 cm: Basiswinkel 54°. Kontrolle: Der Umkreisradius ist etwa 3,4 cm."] },
     n9: { art: "zeichne", s: "S. 59", nr: "Nr. 9", text: "Zeichne ebenso die regelmäßigen Vielecke aus der Tabelle (Seitenlänge gegeben).", lsg: ["Basiswinkel: Viereck 45° · Fünfeck 54° · Sechseck 60° · Achteck 67,5° · Zwölfeck 75°", "Kontrolle Umkreisradius (± 1 mm): Viereck a = 4 cm → r ≈ 2,8 cm · Fünfeck a = 3,5 cm → r ≈ 3,0 cm · Sechseck a = 4,5 cm → r = 4,5 cm · Achteck a = 3,5 cm → r ≈ 4,6 cm · Zwölfeck a = 2 cm → r ≈ 3,9 cm"] },
     n10: { art: "zeichne", s: "S. 59", nr: "Nr. 10", text: "Trage die Punkte A(−2|2) und C(1|3) ein. a) Zeichne das Sechseck mit dem Bestimmungsdreieck AMC. b) Warum muss man keinen Winkel berechnen? c) Ergänze das Dreieck AMC zur Raute AMCD.", lsg: ["a) Kreis und Mittelpunkt M zeichnen, dann mit der Seitenlänge AC das Sechseck ergänzen.", "b) Das Bestimmungsdreieck eines regelmäßigen Sechsecks ist immer gleichseitig. Darum wird der Radius als Seitenlänge abgetragen, ein Winkel ist nicht nötig.", "c) Vergleiche deine Zeichnung mit deinem Nachbarn."] }
   },
@@ -101,7 +101,7 @@ window.S = {
   },
   trainer: { type: "winkel", ziel: 5, info: ["Wiederhole die Winkel, die du zum Zeichnen brauchst. Schreibe jede Rechnung ins Heft."] },
   tresor: {
-    b: { frage: "Dein Sechseck mit r = 4 cm: <b>Miss eine Seite.</b>", felder: [["Seitenlänge in cm", ["4"]]], tipp: "Beim Sechseck ist die Seite genauso lang wie der Radius." },
+    b: { frage: "Dein Sechseck mit r = 4 cm: <b>Miss eine Seite.</b>", felder: [["Seitenlänge in cm (auf 1 mm genau)", ["4"], "decimal", { tol: 0.1 }]], tipp: "Beim Sechseck ist die Seite genauso lang wie der Radius." },
     m: { frage: "Buch S. 59 Nr. 7: Welche Mittelpunktswinkel hast du angetragen?", felder: [["Fünfeck: α in °", ["72"]], ["Achteck: α in °", ["45"]]], tipp: "α = 360° : n" },
     e: { frage: "Gib die Winkel ein.", felder: [["Nr. 8: Basiswinkel beim Fünfeck in °", ["54"]], ["Nr. 7: Mittelpunktswinkel beim Zwölfeck in °", ["30"]]], tipp: "β = (180° − α) : 2" }
   },

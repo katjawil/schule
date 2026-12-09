@@ -29,7 +29,7 @@ ${STEP(2, `<line x1="30" y1="170" x2="190" y2="170" stroke="#272640" stroke-widt
 window.S = {
   id: "Std02",
   datei: "Std02_Rechtwinklige_Dreiecke_zeichnen.html",
-  vorher: "",
+  vorher: "Std01",
   kammer: "Kammer 2",
   titel: "Rechtwinklige Dreiecke zeichnen",
   frage: "Wie zeichnest du ein rechtwinkliges Dreieck ganz genau?",
@@ -98,9 +98,9 @@ window.S = {
     ]
   },
   tresor: {
-    b: { frage: "Dein Dreieck aus Teil 1: a = 3 cm, c = 4 cm, β = 90°. <b>Wie lang ist b?</b>", felder: [["b in cm", ["5"]]], tipp: "Miss noch einmal genau vom Nullpunkt aus. Ist dein rechter Winkel wirklich 90°?" },
-    m: { frage: "Dein großes Dreieck aus Nr. 2: a = 6 cm, c = 8 cm, β = 90°. <b>Wie lang ist b?</b>", felder: [["b in cm", ["10"]]], tipp: "Miss noch einmal genau. Ist der Winkel bei B wirklich 90°?" },
-    e: { frage: "Buch S. 51 Nr. 4 c: a = 7 cm, c = 5,5 cm, β = 90°. <b>Wie lang ist b?</b> Miss auf 1 mm genau.", felder: [["b in cm", ["8,8", "8,9", "9,0", "9"], "decimal"]], tipp: "Prüfe deine Planfigur: Der rechte Winkel liegt bei B, zwischen a und c." }
+    b: { frage: "Dein Dreieck aus Teil 1: a = 3 cm, c = 4 cm, β = 90°. <b>Wie lang ist b?</b>", felder: [["b in cm (auf 1 mm genau)", ["5"], "decimal", { tol: 0.1 }]], tipp: "Miss noch einmal genau vom Nullpunkt aus. Ist dein rechter Winkel wirklich 90°?" },
+    m: { frage: "Dein großes Dreieck aus Nr. 2: a = 6 cm, c = 8 cm, β = 90°. <b>Wie lang ist b?</b>", felder: [["b in cm (auf 1 mm genau)", ["10"], "decimal", { tol: 0.1 }]], tipp: "Miss noch einmal genau. Ist der Winkel bei B wirklich 90°?" },
+    e: { frage: "Buch S. 51 Nr. 4 c: a = 7 cm, c = 5,5 cm, β = 90°. <b>Wie lang ist b?</b> Miss auf 1 mm genau.", felder: [["b in cm", ["8,9"], "decimal", { tol: 0.1 }]], tipp: "Prüfe deine Planfigur: Der rechte Winkel liegt bei B, zwischen a und c." }
   },
   siegel: ["📐", "Winkelmaß"],
   quiz: [

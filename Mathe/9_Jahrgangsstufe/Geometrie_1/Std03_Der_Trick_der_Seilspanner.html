@@ -23,7 +23,7 @@
 window.S = {
   id: "Std03",
   datei: "Std03_Der_Trick_der_Seilspanner.html",
-  vorher: "",
+  vorher: "Std02",
   kammer: "Kammer 3",
   titel: "Der Trick der Seilspanner",
   frage: "Wie baut man einen rechten Winkel nur mit einem Seil?",
@@ -32,13 +32,12 @@ window.S = {
   story: [["🏺 Ihr steht in einer hohen Halle. ", { b: 1 }], "An der Wand hängt ein Seil mit 12 Knoten. Darunter steht eine Inschrift: ", ["„Nur wer mit diesem Seil einen rechten Winkel baut, findet den Weg weiter.“", { i: 1 }]],
   material: "Heft, Geodreieck, Zirkel, Bleistift, 12 Streichhölzer, Vorlage Koordinatensystem",
   kopf: {
-    text: "Schau dir die Figur an. Tippe alle passenden Dreiecke an. Prüfe dann.",
-    img: "img/kopf03.png", alt: "Großes Dreieck ABC mit Spitze C. Auf der Grundseite liegen die Punkte D, E und F. Von C gehen Linien zu D, E und F.",
-    cap: "Aufgabe: © C.C.Buchner Verlag, Bamberg",
-    lsg: [["Gleichschenklige Dreiecke: ", { b: 1 }], "AEC, EBC, ABC, DFC\n", ["Rechtwinklige Dreiecke: ", { b: 1 }], "AEC, EBC, ABC, DEC, EFC"],
+    text: "Schau dir die Figur an. Ein Kästchen ist 1 cm lang. Tippe alle passenden Dreiecke an. Prüfe dann.",
+    img: "img/kopf03.svg", alt: "Figur auf Karopapier: Grundseite RS mit den Punkten H und M. Von der Spitze T gehen Strecken zu R, H, M und S. T liegt 4 Kästchen über H.",
+    lsg: [["Gleichschenklige Dreiecke: ", { b: 1 }], "RMT, MST (MR = MS = MT = 5 cm)\n", ["Rechtwinklige Dreiecke: ", { b: 1 }], "RHT, HMT, HST (rechter Winkel bei H), RST (rechter Winkel bei T)"],
     items: [
-      { nr: "Gleichschenklig", f: "Welche Dreiecke sind gleichschenklig? (Mehrere sind richtig.)", o: ["ABC", "ADC", "AEC", "DEC", "DFC", "EBC", "EFC", "FBC"], ok: [0, 2, 4, 5], multi: 1 },
-      { nr: "Rechtwinklig", f: "Welche Dreiecke sind rechtwinklig? (Mehrere sind richtig.)", o: ["ABC", "ADC", "AEC", "DEC", "DFC", "EBC", "EFC", "FBC"], ok: [0, 2, 3, 5, 6], multi: 1 }
+      { nr: "Gleichschenklig", f: "Welche Dreiecke sind gleichschenklig? (Mehrere sind richtig.)", o: ["RHT", "RMT", "RST", "HMT", "HST", "MST"], ok: [1, 5], multi: 1, w: "MR = MS = 5 cm. MT: 3 Kästchen nach links, 4 nach oben → 3-4-5-Dreieck, also MT = 5 cm." },
+      { nr: "Rechtwinklig", f: "Welche Dreiecke sind rechtwinklig? (Mehrere sind richtig.)", o: ["RHT", "RMT", "RST", "HMT", "HST", "MST"], ok: [0, 2, 3, 4], multi: 1, w: "HT steht senkrecht auf RS. Bei T: Prüfe mit dem Geodreieck." }
     ]
   },
   einstieg: {

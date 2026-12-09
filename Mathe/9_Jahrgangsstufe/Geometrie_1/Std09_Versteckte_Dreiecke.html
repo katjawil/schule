@@ -60,7 +60,7 @@ window.S = {
       { c: "L", p: ["Die ", ["Katheten", { b: 1 }], " liegen auf den Gitterlinien. Du kannst sie ", ["abzählen", { b: 1 }], ". Dieses Hilfsdreieck heißt ", ["Plandreieck", { b: 1 }], "."] }
     ]},
     { title: "👣 Beispiel Schritt für Schritt", cards: [
-      { steps: [["Plandreieck einzeichnen: 4 Kästchen nach rechts, 3 nach oben.", "Die beiden Katheten liegen auf den Gitterlinien. Du zählst sie ab: 4 cm und 3 cm."], ["s² = (4 cm)² + (3 cm)²", "Die schräge Strecke s ist die Hypotenuse. Darum addierst du die Quadrate."], ["s² = 16 cm² + 9 cm² = 25 cm²", "Quadrieren und zusammenzählen."], ["s = √(25 cm²) = 5 cm", "Wurzel ziehen. Probe: Miss die Strecke mit dem Lineal."]] }
+      { steps: [["Plandreieck einzeichnen: 4 Kästchen nach rechts, 3 nach oben.", "Die beiden Katheten liegen auf den Gitterlinien. Du zählst sie ab: 4 cm und 3 cm."], ["s² = (4 cm)² + (3 cm)²", "Die Katheten stehen senkrecht aufeinander. Die schräge Strecke s liegt gegenüber vom rechten Winkel, also ist sie die Hypotenuse des Hilfsdreiecks. Darum addierst du die Quadrate."], ["s² = 16 cm² + 9 cm² = 25 cm²", "Quadrieren und zusammenzählen."], ["s = √(25 cm²) = 5 cm", "Wurzel ziehen. Probe: Miss die Strecke mit dem Lineal."]] }
     ]},
     { title: "✍️ Jetzt du", cards: [
       { c: "P", p: ["Eine schräge Strecke geht ", ["6 Kästchen nach rechts und 8 Kästchen nach oben", { b: 1 }], " (1 Kästchen = 1 cm)."] },
@@ -106,7 +106,7 @@ window.S = {
     { f: "Wo liegen die Katheten des versteckten Dreiecks?", o: ["auf den Gitterlinien", "schräg im Gitter", "außerhalb der Figur"], ok: 0, r: "Genau! Darum kannst du sie abzählen.", tip: "Tipp: Welche Seiten kannst du mit Kästchen abzählen?" },
     { f: "Die Höhe teilt die 8 cm lange Grundseite eines gleichschenkligen Dreiecks. Wie lang ist eine Hälfte?", o: ["4 cm", "8 cm", "16 cm"], ok: 0, r: "Richtig! 8 cm : 2 = 4 cm.", tip: "Tipp: Die Höhe teilt die Grundseite genau in der Mitte." }
   ],
-  heftHTML: `<h3>Versteckte rechtwinklige Dreiecke</h3><p>Eine schräge Strecke ist die Hypotenuse eines <span class="mk">Plandreiecks</span>.</p><p>Die Katheten liegen auf den Gitterlinien. Ich zähle sie ab.</p>${PLAN}<div class="eq"><span>s²</span><span>=</span><span>(4 cm)² + (3 cm)²</span><span>s²</span><span>=</span><span>16 cm² + 9 cm² = 25 cm²</span><span>s</span><span>=</span><span>√(25 cm²) = 5 cm</span></div>`,
+  heftHTML: `<h3>Versteckte rechtwinklige Dreiecke</h3><p>Eine schräge Strecke kann die Hypotenuse eines <span class="mk">Plandreiecks</span> sein: Die Katheten laufen entlang der Gitterlinien, die schräge Strecke liegt gegenüber vom rechten Winkel.</p><p>Die Katheten liegen auf den Gitterlinien. Ich zähle sie ab.</p>${PLAN}<div class="eq"><span>s²</span><span>=</span><span>(4 cm)² + (3 cm)²</span><span>s²</span><span>=</span><span>16 cm² + 9 cm² = 25 cm²</span><span>s</span><span>=</span><span>√(25 cm²) = 5 cm</span></div>`,
   arbeitsheft: "Arbeitsheft S. 17: Übungen zum Satz des Pythagoras in Figuren.",
   hilfe: [
     ["Hilfe 1: Das Plandreieck", "Gehe von einem Ende der schrägen Strecke waagerecht und dann senkrecht zum anderen Ende. So entsteht ein rechtwinkliges Dreieck."],

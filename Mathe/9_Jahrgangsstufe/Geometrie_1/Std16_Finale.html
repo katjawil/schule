@@ -35,7 +35,7 @@ window.S = {
   story: [["🗝️ Das Endtor. ", { b: 1 }], "Ihr habt alle Kammern geschafft. Vor euch liegt das letzte Tor. Es hat vier Schlösser. Jedes Schloss öffnet sich nur mit der richtigen Zahl. Arbeitet als Team!"],
   material: "Heft, Lineal, Geodreieck, Taschenrechner, ein Partner",
   einstieg: {
-    title: "Rückblick 🧭", time: "5 Min.", heft: "Notiere im Heft",
+    title: "Rückblick 🧭", time: "3 Min.", heft: "Notiere im Heft",
     cards: [
       { c: "P", p: ["Schau in dein Heft. Blättere durch alle Kammern."] },
       { c: "Y", p: [["👉 Was kannst du schon gut? Was ist noch schwer?", { b: 1 }], "\nSchreibe je eine Sache auf. Erzähle sie deinem Partner."] }
@@ -57,25 +57,27 @@ window.S = {
       { c: "P", p: [["Flächen: ", { b: 1 }], "Rechteck A = a · b · Dreieck A = g · h : 2 · Zusammengesetzt: zerlegen (addieren) oder ergänzen (abziehen)"] }
     ]}
   ],
-  wahlText: { b: "Vier Stationen mit Beispiel", m: "Vier Stationen", e: "Vier Stationen und Expertenaufgaben" },
+  wahlText: { b: "Station 1 und 2 mit Beispiel, dann 3 und 4", m: "Vier Stationen", e: "Vier Stationen und Expertenaufgaben" },
   buch: {
     s1: { s: "S. 64", nr: "Nr. 4 a", text: "Berechne die fehlenden Seiten der rechtwinkligen Dreiecke in der Tabelle.", lsg: ["Ⓐ c² = (9 cm)² + (12 cm)² = 81 cm² + 144 cm² = 225 cm² → c = 15 cm", "Ⓑ b² = (5 cm)² − (3 cm)² = 25 cm² − 9 cm² = 16 cm² → b = 4 cm", "Ⓒ a² = (30 dm)² − (18 dm)² = 900 dm² − 324 dm² = 576 dm² → a = 24 dm"] },
     s2: { s: "S. 65", nr: "Nr. 6 b", text: "Berechne die fehlende Länge x.", lsg: ["Die Hypotenuse ist 100 cm lang, eine Kathete 60 cm.", "x² = (100 cm)² − (60 cm)²", "x² = 10 000 cm² − 3 600 cm² = 6 400 cm²", "x = √6 400 cm² = 80 cm"] },
     s3: { s: "S. 68", nr: "Nr. 2", text: "Ergänze die Tabelle für die regelmäßigen Vielecke: Anzahl der Ecken, Mittelpunktswinkel, Basiswinkel.", lsg: ["a) 4 Ecken · α = 90° · β = 45°", "b) 5 Ecken · α = 72° · β = 54°", "c) 10 Ecken · α = 36° · β = 72°", "d) 12 Ecken · α = 30° · β = 75°", "Rechenweg c): β = 72° → α = 180° − 72° − 72° = 36° → n = 360° : 36° = 10"] },
     s4: { s: "S. 68", nr: "Nr. 4", text: "Berechne den Umfang und den Flächeninhalt des Dreiecks im Rechteck.", lsg: ["Seiten mit Pythagoras:", "c² = (3 cm)² + (2 cm)² = 13 cm² → c ≈ 3,6 cm", "b² = (4 cm)² + (3 cm)² = 25 cm² → b = 5 cm", "a² = (6 cm)² + (2 cm)² = 40 cm² → a ≈ 6,3 cm", "Umfang: u ≈ 3,6 cm + 5 cm + 6,3 cm = 14,9 cm", "Fläche (ergänzen): A = 6 cm · 4 cm − 6 cm² − 6 cm² − 3 cm²", "A = 24 cm² − 15 cm² = 9 cm²"] },
     x5: { s: "S. 64", nr: "Nr. 5", text: "Berechne die gesuchten Längen in den Figuren.", lsg: ["a) e² = (8 cm)² + (5 cm)² = 64 cm² + 25 cm² = 89 cm² → e ≈ 9,4 cm", "b) Höhe: h² = (14,6 cm)² − (11 cm)² = 213,16 cm² − 121 cm² = 92,16 cm² → h = 9,6 cm", "x² = (10,4 cm)² − (9,6 cm)² = 108,16 cm² − 92,16 cm² = 16 cm² → x = 4 cm"] },
-    x3: { art: "zeichne", s: "S. 68", nr: "Nr. 3", text: "Zeichne das regelmäßige Sechseck. Berechne Umfang und Flächeninhalt.", lsg: ["r = a = 3 cm · gemessene Höhe h ≈ 2,6 cm", "u = 3 cm · 6 = 18 cm", "A = 3 cm · 2,6 cm : 2 · 6 = 23,4 cm²"] },
+    x3: { art: "zeichne", s: "S. 68", nr: "Nr. 3", text: "Zeichne das regelmäßige Sechseck. Berechne Umfang und Flächeninhalt.", lsg: ["r = a = 3 cm · gemessene Höhe h ≈ 2,6 cm (genau ≈ 2,598 cm)", "u = 3 cm · 6 = 18 cm", "A ≈ 3 cm · 2,6 cm : 2 · 6 = 23,4 cm² (Näherungswert, weil h gemessen ist; genau ≈ 23,38 cm²)"] },
     x5b: { s: "S. 68", nr: "Nr. 5", text: "Berechne die fehlenden Seiten der rechtwinkligen Dreiecke. Runde auf zwei Stellen nach dem Komma.", lsg: ["a) Hypotenuse = √((11 cm)² + (7,5 cm)²) = √177,25 cm² ≈ 13,31 cm", "b) Kathete a = √((17 m)² − (9,5 m)²) = √198,75 m² ≈ 14,10 m", "c) Kathete b = √((25,6 dm)² − (16 dm)²) = √399,36 dm² ≈ 19,98 dm", "d) Achtung, Einheiten: 74 mm = 7,4 cm. Kathete b = √((7,4 cm)² − (4,9 cm)²) = √30,75 cm² ≈ 5,55 cm"] },
-    x6: { s: "S. 68", nr: "Nr. 6", text: "Berechne Umfang und Flächeninhalt der regelmäßigen Vielecke.", lsg: ["a) Fünfeck: u = 3 cm · 5 = 15 cm · A = 3 cm · 2,5 cm : 2 · 5 = 18,75 cm²", "b) h² = (11 m)² − (5,5 m)² = 90,75 m² → h ≈ 9,5 m · u = 11 m · 6 = 66 m · A = 11 m · 9,5 m : 2 · 6 = 313,5 m²", "(Mit h ≈ 9,53 m ohne Runden: A ≈ 314,4 m². Beides ist richtig.)", "c) Achteck: x² = (4,9 cm)² − (4,5 cm)² = 3,76 cm² → x ≈ 1,94 cm → a ≈ 3,88 cm", "u ≈ 3,88 cm · 8 ≈ 31,0 cm · A ≈ 3,88 cm · 4,5 cm : 2 · 8 ≈ 69,8 cm²", "(Wenn du x auf 1,9 cm rundest: a = 3,8 cm, u = 30,4 cm, A = 68,4 cm². Auch das ist richtig, nur ungenauer.)"] }
+    x6: { s: "S. 68", nr: "Nr. 6", text: "Berechne Umfang und Flächeninhalt der regelmäßigen Vielecke.", lsg: ["a) Fünfeck: u = 3 cm · 5 = 15 cm · A = 3 cm · 2,5 cm : 2 · 5 = 18,75 cm²", "b) h² = (11 m)² − (5,5 m)² = 90,75 m² → h ≈ 9,5 m · u = 11 m · 6 = 66 m · A ≈ 11 m · 9,5 m : 2 · 6 = 313,5 m²", "(Mit h ≈ 9,53 m ohne Runden: A ≈ 314,4 m². Beides ist richtig.)", "c) Achteck: x² = (4,9 cm)² − (4,5 cm)² = 3,76 cm² → x ≈ 1,94 cm → a ≈ 3,88 cm", "u ≈ 3,88 cm · 8 ≈ 31,0 cm · A ≈ 3,88 cm · 4,5 cm : 2 · 8 ≈ 69,8 cm²", "(Wenn du x auf 1,9 cm rundest: a = 3,8 cm, u = 30,4 cm, A = 68,4 cm². Auch das ist richtig, nur ungenauer.)"] }
   },
   tracks: {
     b: [
-      { title: "Die vier Stationen", time: "35 Min.", cards: [
+      { title: "Station 1 und 2", time: "20 Min.", cards: [
         ST(1, "Die lange Seite"), BSP("a = 6 cm, b = 8 cm: c² = 36 cm² + 64 cm² = 100 cm² → c = 10 cm"), { bk: "s1" },
-        ST(2, "Die fehlende Kathete"), BSP("Hypotenuse 13 cm, Kathete 5 cm: x² = 169 cm² − 25 cm² = 144 cm² → x = 12 cm"), { bk: "s2" },
+        ST(2, "Die fehlende Kathete"), BSP("Hypotenuse 13 cm, Kathete 5 cm: x² = 169 cm² − 25 cm² = 144 cm² → x = 12 cm"), { bk: "s2" }
+      ], done: "Station 1 und 2 sind im Heft gerechnet und verglichen." },
+      { title: "Station 3 und 4", time: "15 Min.", cards: [
         ST(3, "Die Vielecke"), BSP("n = 6: α = 360° : 6 = 60° · β = (180° − 60°) : 2 = 60°"), { bk: "s3" },
         ST(4, "Das Dreieck im Rechteck"), BSP("Rechteck 4 cm · 3 cm = 12 cm². Drei Dreiecke abziehen: 12 cm² − 2 cm² − 3 cm² − 1 cm² = 6 cm²"), { bk: "s4" }
-      ], done: "Alle vier Stationen sind im Heft gerechnet und verglichen." }
+      ], done: "Station 3 und 4 sind gerechnet." }
     ],
     m: [
       { title: "Die vier Stationen", time: "30 Min.", cards: [ST(1, "Die lange Seite"), { bk: "s1" }, ST(2, "Die fehlende Kathete"), { bk: "s2" }, ST(3, "Die Vielecke"), { bk: "s3" }, ST(4, "Das Dreieck im Rechteck"), { bk: "s4" }], done: "Alle vier Stationen sind im Heft gerechnet und verglichen." },
@@ -86,7 +88,7 @@ window.S = {
       { title: "Expertenaufgaben: Buch S. 68 Nr. 5 und 6", time: "15 Min.", cards: [{ bk: "x5b" }, { bk: "x6" }], done: "Nr. 5 und Nr. 6 a, b sind gerechnet." }
     ]
   },
-  tresor: { b: TRE, m: TRE, e: TRE },
+  tresor: { b: { frage: "<b>Das Endtor:</b> Gebt die Ergebnisse von Station 1 und 2 ein.", felder: TRE.felder.slice(0, 2), tipp: TRE.tipp }, m: TRE, e: TRE },
   siegel: ["🗝️", "Schlüssel des Pharao"],
   quiz: [
     { f: "Welche Seite ist im rechtwinkligen Dreieck die Hypotenuse?", o: ["die längste Seite, gegenüber vom rechten Winkel", "die kürzeste Seite", "jede Seite am rechten Winkel"], ok: 0, r: "Richtig!", tip: "Tipp: Sie liegt gegenüber vom rechten Winkel." },

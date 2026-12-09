@@ -97,7 +97,7 @@ details.sol summary{cursor:pointer;font-weight:700;min-height:32px}
 .fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
 .heftl{background:#fff;color:#272640;border:1px solid var(--line);border-radius:6px 14px 14px 6px;padding:16px 18px 16px 50px;border-left:6px double var(--Ro);background-image:linear-gradient(transparent calc(1.9em - 1px),#e8e3da 1px);background-size:100% 1.9em;line-height:1.9;font-size:18px}
 .heftl h3{margin:0;font-size:21px}.heftl p{margin:0}.heftl .mk{background:#dff0e3;border-radius:4px;padding:0 4px}
-.heftl .eq{display:grid;grid-template-columns:auto auto 1fr;column-gap:8px;width:max-content;font-variant-numeric:tabular-nums}
+.heftl .eq{display:grid;grid-template-columns:auto auto 1fr;column-gap:8px;width:max-content;max-width:100%;font-variant-numeric:tabular-nums}
 .heftl .eq span:nth-child(3n+1){text-align:right}
 .heftl svg{max-width:280px;height:auto;display:block;margin:4px 0}
 .ks.done{filter:grayscale(.85);opacity:.7}
@@ -146,3 +146,4 @@ details.sol summary{cursor:pointer;font-weight:700;min-height:32px}
 .uhrb{position:fixed;left:50%;transform:translateX(-50%);top:96px;z-index:25;background:var(--Y);color:var(--cardink);border:3px solid var(--Yo);border-radius:16px;padding:10px 16px;box-shadow:0 8px 30px rgba(0,0,0,.25);width:min(640px,94vw);font-size:17px}
 .labsvg .kreis{fill:none;stroke:rgba(255,255,255,.5);stroke-width:.05}.labsvg .ray{stroke:rgba(255,255,255,.45);stroke-width:.04}
 .labsvg .bd{fill:rgba(255,224,138,.8);stroke:#fff;stroke-width:.06}.labsvg .arc{fill:none;stroke:#f08a80;stroke-width:.08}
+@media (max-width:420px){.heftl .eq{font-size:14px;column-gap:4px}.heftl .eq span{overflow-wrap:anywhere}}

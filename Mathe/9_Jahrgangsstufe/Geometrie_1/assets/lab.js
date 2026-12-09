@@ -2,7 +2,7 @@
    Wird vor engine.js geladen und stellt window.PYR bereit. Alle Rechnungen mit Toleranz geprüft. */
 {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const num = v => { const t = String(v).trim().replace(/\s/g, "").replace(",", "."); return t === "" || isNaN(+t) ? NaN : +t; };
+const num = v => { const t = String(v == null ? "" : v).trim().replace(/\s+/g, "").replace(/[\u2212\u2013]/g, "-"); return /^[-+]?\d+([.,]\d+)?$/.test(t) ? +t.replace(",", ".") : NaN; };
 const fmt = x => { const r = Math.round(x * 100) / 100; return String(r).replace(".", ","); };
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];

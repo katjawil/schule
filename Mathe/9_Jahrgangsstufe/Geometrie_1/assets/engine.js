@@ -24,8 +24,10 @@ function buchHTML(b) {
   return `<div class="bk"><div class="bkh">📘 Buch ${esc(b.s)} · <b>${esc(b.nr)}</b></div><div class="bkt">${R(b.text)}</div><div class="bkh2">${({ zeichne: "✏️ Zeichne ins Heft.", begruende: "✏️ Schreibe deine Antwort ins Heft.", lege: "✋ Lege zuerst. Zeichne dann ins Heft.", zaehle: "✏️ Zähle und schreibe ins Heft." })[b.art] || "✏️ Rechne im Heft. Schreibe den Rechenweg auf."}</div><button class="wbtn" data-bk>✅ Fertig – Musterlösung zeigen</button><div class="bkl" hidden>${b.lsg ? `<div class="bklh">Musterlösung</div>${b.lsg.map(l => `<div class="bkm">${R(l)}</div>`).join("")}<p class="foot">🔍 Vergleiche mit deinem Heft. Verbessere Fehler mit einer anderen Farbe.</p>` : `<p>Zu dieser Aufgabe gibt es hier keine Musterlösung. Vergleiche mit deinem Nachbarn oder lass deine Lehrkraft kontrollieren.</p>`}</div></div>`;
 }
 
-let st = { at: null, lvl: null, q: {}, self: null, tr: false };
+let st = { at: null, lvl: null, q: {}, self: null, tr: {} };
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) st = Object.assign(st, s); } catch (e) {}
+if (!st.tr || typeof st.tr !== "object") st.tr = st.tr === true && st.lvl ? { [st.lvl]: true } : {}; /* Tresor je Lernweg */
+const trOpen = () => !!(st.lvl && st.tr[st.lvl]);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 
 function seq() {
@@ -46,7 +48,21 @@ function seq() {
 let A = seq(), i = Math.max(0, A.findIndex(x => x.id === st.at));
 const app = document.getElementById("app");
 const go = id => { A = seq(); const j = A.findIndex(x => x.id === id); if (j >= 0) { i = j; draw(); } };
-const norm = s => String(s).toUpperCase().replace(/[\s,;.\-/+]/g, "");
+/* ---------- Antwortprüfung: Zahlen, Text, Buchstabenmengen, Türcodes getrennt ---------- */
+const toNum = v => { const t = String(v == null ? "" : v).trim().replace(/\s+/g, "").replace(/[\u2212\u2013]/g, "-");
+  if (!/^[-+]?\d+([.,]\d+)?$/.test(t)) return NaN; return +t.replace(",", "."); };
+const isNumAns = a => a.every(x => !isNaN(toNum(x)));
+const txt = v => String(v == null ? "" : v).trim().toUpperCase().replace(/Ä/g, "AE").replace(/Ö/g, "OE").replace(/Ü/g, "UE").replace(/ß/g, "SS").replace(/[\s,;.]+/g, "");
+const norm = txt; /* Türcodes, Lehrer-Schlüssel */
+/* answers: Liste richtiger Antworten; opt: "set" (Reihenfolge egal), "exact" (Groß-/Kleinschreibung zählt) oder {tol: Zahl} (nur wo die Aufgabe es verlangt) */
+function matchAns(input, answers, opt) {
+  if (String(input == null ? "" : input).trim() === "") return false;
+  if (isNumAns(answers)) { const x = toNum(input); if (isNaN(x)) return false; const tol = opt && opt.tol ? opt.tol : 1e-9; return answers.some(a => Math.abs(toNum(a) - x) <= tol + 1e-12); }
+  if (opt === "exact") { const x = String(input).trim(); return answers.some(a => a === x); } /* Groß/klein zählt (Seitenname vs. Eckname) */
+  if (opt === "set") { const f = v => txt(v).replace(/[^A-Z]/g, "").split("").sort().join(""); const x = f(input); return x !== "" && answers.some(a => f(a) === x); }
+  const x = txt(input); return x !== "" && answers.some(a => txt(a) === x);
+}
+window.PYR_CHECK = { toNum, matchAns, norm };
 
 const V = {
   titel: () => `<section class="hero" style="background-image:url('${esc(S.bild)}')"><div class="in"><p class="kick">${esc(S.kammer)}</p><h1>${esc(S.titel)}</h1><p class="q">${esc(S.frage)}</p><div class="pills">${S.pills.map(p => `<span class="pill">${esc(p)}</span>`).join("")}</div></div></section>${card({ c: "L", p: S.story })}<div class="start">👉 Tippe unten auf <b>Weiter</b>. Arbeite Schritt für Schritt.<br>✏️ Lege bereit: ${esc(S.material)}</div>`,
@@ -61,7 +77,7 @@ const V = {
   trainer: () => `<h2>🎯 Extra-Training</h2><div class="chips"><span class="chip heft">✏️ Rechenweg ins Heft</span><button class="chip" data-go="wahl">Lernweg wechseln</button></div>${card({ c: "L", p: S.trainer.info })}${PYR.trainerHTML(S.trainer, st.lvl, st)}<div class="done">⭐ <span><b>Für alle, die fertig sind:</b> Übe, solange du Zeit hast. Du kannst auch gleich zum Tresor weitergehen.</span></div>`,
   wahl: () => `<h2>✏️ Wähle deinen Lernweg</h2><p style="margin:0 0 4px">Alle lernen dasselbe. Die Wege sind verschieden schwer. <b>Lies und tippe auf den Weg, der zu dir passt.</b></p><div class="lvl">${["b", "m", "e"].map(l => `<button data-lvl="${l}" class="${st.lvl === l ? "on" : ""}" style="${cv(LV[l][2])}"><span class="e">${LV[l][0]}</span><b>${LV[l][1]}</b><span style="display:block;margin:6px 0">„${esc(WHO[l])}“</span><span style="display:block;font-size:15px;opacity:.8">Heute: ${esc(S.wahlText[l])}</span></button>`).join("")}</div>${card({ c: "Y", p: [["💡 Du darfst jederzeit wechseln. ", { b: 1 }], "Zu schwer? Nimm einen leichteren Weg. Zu leicht? Nimm einen schwereren.\n", ["🔑 Muss", { b: 1 }], " schafft jeder. ", ["➕ Weiter", { b: 1 }], " und ", ["⭐ Extra", { b: 1 }], " machst du, wenn du noch Zeit hast. Nach 35 Minuten schreiben alle den Merkhefteintrag."] })}`,
   tresor: () => { const t = S.tresor[st.lvl];
-    if (st.tr) return `<h2>🔓 Kammer geöffnet!</h2><div class="vault" style="text-align:center"><div class="seal">${S.siegel[0]}</div><p class="q"><b>Du hast das Siegel „${esc(S.siegel[1])}“ gefunden.</b></p>${(() => { const nx = "Std" + String(+S.id.slice(3) + 1).padStart(2, "0"); const c = (window.PYR_TUER || {})[nx]; return c ? `<p class="q">🗝️ Türcode für die nächste Kammer:</p><div class="code">${esc(c)}</div><p class="q"><b>✏️ Schreibe den Code jetzt in dein Heft!</b></p>` : ""; })()}</div>${card({ c: "G", p: ["Weiter geht es mit dem ", ["Quiz", { b: 1 }], ". Tippe auf Weiter."] })}`;
+    if (trOpen()) return `<h2>🔓 Kammer geöffnet!</h2><div class="vault" style="text-align:center"><div class="seal">${S.siegel[0]}</div><p class="q"><b>Du hast das Siegel „${esc(S.siegel[1])}“ gefunden.</b></p>${(() => { const nx = "Std" + String(+S.id.slice(3) + 1).padStart(2, "0"); const c = (window.PYR_TUER || {})[nx]; return c ? `<p class="q">🗝️ Türcode für die nächste Kammer:</p><div class="code">${esc(c)}</div><p class="q"><b>✏️ Schreibe den Code jetzt in dein Heft!</b></p>` : ""; })()}</div>${card({ c: "G", p: ["Weiter geht es mit dem ", ["Quiz", { b: 1 }], ". Tippe auf Weiter."] })}`;
     return `<h2>🔐 Der Tresor der Kammer</h2><div class="vault"><p class="q">${t.frage}</p>${t.felder.map((f, n) => `<div class="vrow"><label for="v${n}">${esc(f[0])}</label><input id="v${n}" inputmode="${f[2] || "numeric"}" autocomplete="off" maxlength="6"></div>`).join("")}<button class="vbtn" id="vok">🔑 Tresor öffnen</button><div id="vfb"></div></div><p class="foot">Den Code findest du in deinen Ergebnissen im Heft.</p>`; },
   quiz: (q, x) => { const a = st.q[x.n]; const tried = (a && a.t) || [];
     return `<h2>🧠 Quiz ${x.n + 1}/${S.quiz.length}</h2><p style="font-size:20px;font-weight:600">${esc(q.f)}</p><div class="opts">${q.o.map((o, n) => `<button class="opt${tried.includes(n) ? (n === q.ok ? " ok" : " no") : ""}" data-opt="${n}">${"ABC"[n]}&nbsp; ${esc(o)}</button>`).join("")}</div>${tried.includes(q.ok) ? `<div class="fb ok">✅ ${esc(q.r)}</div>` : tried.length ? `<div class="fb no">🤔 Noch nicht. ${esc(q.tip)} Versuch es noch einmal!</div>` : `<p class="foot">👆 Tippe auf deine Antwort.</p>`}`; },
@@ -80,7 +96,7 @@ function draw() {
   const tr = app.querySelector(".trn"); if (tr) PYR.initTrainer(tr, st, save, S.trainer);
   document.getElementById("prev").disabled = i === 0;
   const nx = document.getElementById("next");
-  const lock = (x.k === "wahl" && !st.lvl) || (x.k === "quiz" && !(st.q[x.n] && st.q[x.n].t.includes(x.d.ok))) || (x.k === "tresor" && !st.tr);
+  const lock = (x.k === "wahl" && !st.lvl) || (x.k === "quiz" && !(st.q[x.n] && st.q[x.n].t.includes(x.d.ok))) || (x.k === "tresor" && !trOpen());
   nx.disabled = lock || i === A.length - 1;
   nx.textContent = x.k === "wahl" && !st.lvl ? "Wähle einen Weg" : x.k === "quiz" && lock ? "Erst antworten" : x.k === "tresor" && lock ? "Erst Tresor öffnen" : x.k === "ende" ? "Lösungen ▶" : "Weiter ▶";
   document.getElementById("cnt").innerHTML = (i + 1) + " / " + A.length + ' · <span id="uhr"></span>'; uhr();
@@ -88,9 +104,9 @@ function draw() {
 }
 
 function openVault() {
-  const t = S.tresor[st.lvl]; const nz = (v, f) => { const x = norm(v); return f[3] === "set" ? x.split("").sort().join("") : x; };
-  const ok = t.felder.every((f, n) => f[1].map(a => nz(a, f)).includes(nz(document.getElementById("v" + n).value, f)));
-  if (ok) { st.tr = true; save(); try { const s = JSON.parse(localStorage.getItem("pyr-siegel") || "{}"); s[S.id] = true; localStorage.setItem("pyr-siegel", JSON.stringify(s)); } catch (e) {} draw(); }
+  const t = S.tresor[st.lvl];
+  const ok = t.felder.every((f, n) => matchAns(document.getElementById("v" + n).value, f[1], f[3]));
+  if (ok) { st.tr[st.lvl] = true; save(); try { const s = JSON.parse(localStorage.getItem("pyr-siegel") || "{}"); s[S.id] = true; localStorage.setItem("pyr-siegel", JSON.stringify(s)); } catch (e) {} draw(); }
   else document.getElementById("vfb").innerHTML = `<div class="fb no">🤔 Der Tresor bleibt zu. ${esc(t.tipp)}</div>`;
 }
 
@@ -98,7 +114,7 @@ function checkKopf() {
   let r = 0; const it = S.kopf.items;
   document.querySelectorAll(".kq").forEach(box => { const q = it[+box.dataset.k]; let ok;
     if (q.o) { const sel = [...box.querySelectorAll(".kc.on")].map(x => +x.dataset.kc).sort().join(","); ok = sel === [].concat(q.ok).sort().join(","); }
-    else { const v = norm(box.querySelector(".kin").value); ok = q.a.map(norm).includes(v); }
+    else ok = matchAns(box.querySelector(".kin").value, q.a, q.tol ? { tol: q.tol } : null);
     if (ok) r++;
     box.classList.toggle("good", ok); box.classList.toggle("bad", !ok);
     box.querySelector(".kf").textContent = ok ? "✅ richtig" : "❌ Richtig ist: " + (q.o ? [].concat(q.ok).map(m => q.o[m]).join(", ") : q.a[0] + (q.u ? " " + q.u : "")) + (q.w ? " · " + q.w : ""); });
@@ -142,7 +158,7 @@ modal.onclick = e => { if (e.target === modal || e.target.id === "mclose") modal
 document.addEventListener("keydown", e => { if (e.key === "Escape") modal.hidden = true; if (!modal.hidden || e.target.tagName === "INPUT") return; if (e.key === "ArrowRight" && !document.getElementById("next").disabled) document.getElementById("next").click(); if (e.key === "ArrowLeft") document.getElementById("prev").click(); });
 /* ---------- Sperre über Türcodes (funktioniert auch ohne Speichern) ---------- */
 const LKEY = "PHARAO"; // Lehrer-Schlüssel (hier ändern)
-const TUER = { Std04: "SONNE", Std05: "PALME", Std06: "KAMEL", Std07: "FALKE", Std08: "LOTUS", Std09: "SPHINX", Std10: "OASE", Std11: "TEMPEL", Std12: "SKARABAEUS", Std13: "PAPYRUS", Std14: "OBELISK", Std15: "KROKODIL", Std16: "PHARAONIN" };
+const TUER = { Std02: "NIL", Std03: "SAND", Std04: "SONNE", Std05: "PALME", Std06: "KAMEL", Std07: "FALKE", Std08: "LOTUS", Std09: "SPHINX", Std10: "OASE", Std11: "TEMPEL", Std12: "SKARABAEUS", Std13: "PAPYRUS", Std14: "OBELISK", Std15: "KROKODIL", Std16: "PHARAONIN" };
 window.PYR_TUER = TUER;
 function locked() {
   if (!TUER[S.id]) return false;
@@ -154,9 +170,10 @@ if (locked()) {
   document.querySelector(".nav").hidden = true; document.getElementById("steps").hidden = true;
   document.getElementById("sec").textContent = S.kammer + " · " + S.titel;
   app.innerHTML = `<h2>🚪 Die Tür ist verschlossen</h2>${card({ c: "Y", p: ["Gib den ", ["Türcode", { b: 1 }], " ein. Du hast ihn im Tresor der vorherigen Kammer bekommen und in dein Heft geschrieben."] })}<div class="vault"><div class="vrow"><label for="lk">Türcode</label><input id="lk" autocomplete="off" inputmode="text"></div><button class="vbtn" id="lkok">🗝️ Tür öffnen</button><div id="lkfb"></div></div><a class="big" href="index.html">🏠 Zum Pyramiden-Plan</a>`;
+  const unlock = () => { document.querySelector(".nav").hidden = false; document.getElementById("steps").hidden = false; draw(); }; /* sofort öffnen, ohne Neuladen: klappt auch ohne Browserspeicher */
   const tryOpen = () => { const v = norm(document.getElementById("lk").value);
-    if (v === LKEY) { try { localStorage.setItem("pyr-key", "1"); } catch (e) {} try { sessionStorage.setItem("pyr-open-" + S.id, "1"); } catch (e) {} return location.reload(); }
-    if (v === norm(TUER[S.id])) { try { const s = JSON.parse(localStorage.getItem("pyr-siegel") || "{}"); s["tuer-" + S.id] = true; localStorage.setItem("pyr-siegel", JSON.stringify(s)); } catch (e) {} try { sessionStorage.setItem("pyr-open-" + S.id, "1"); } catch (e) {} if (!locked()) return location.reload(); document.querySelector(".nav").hidden = false; document.getElementById("steps").hidden = false; return draw(); }
+    if (v !== "" && v === norm(LKEY)) { try { localStorage.setItem("pyr-key", "1"); } catch (e) {} try { sessionStorage.setItem("pyr-open-" + S.id, "1"); } catch (e) {} return unlock(); }
+    if (v !== "" && v === norm(TUER[S.id])) { try { const s = JSON.parse(localStorage.getItem("pyr-siegel") || "{}"); s["tuer-" + S.id] = true; localStorage.setItem("pyr-siegel", JSON.stringify(s)); } catch (e) {} try { sessionStorage.setItem("pyr-open-" + S.id, "1"); } catch (e) {} return unlock(); }
     document.getElementById("lkfb").innerHTML = `<div class="fb no">🤔 Der Code stimmt nicht. Schau in deinem Heft nach.</div>`; };
   document.getElementById("lkok").onclick = tryOpen;
   document.getElementById("lk").addEventListener("keydown", ev => { if (ev.key === "Enter") tryOpen(); });
