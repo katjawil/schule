@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission PC-Werkstatt</title>
+<meta name="claude:search" content="Interaktive Lernseite für Schüler über Computer-Hardware: EVA-Prinzip, Anschlüsse, Prozessor und Arbeitsspeicher, Hauptplatine und Fälle aus der PC-Werkstatt. Drei Lernwege (DaZ, Basis, Experten) mit Vorlesefunktion, Spielen, Quiz mit Sofort-Feedback, Sternen und Diplom. Dazu ein Gruppenprojekt, in dem die Klasse das Thema jüngeren Schülern kreativ vorstellt. Sieht aus wie eine grüne Computer-Platine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, klar, mutmachend – eine Werkstatt für Jugendliche, die wenig lesen wollen.
+   IDEA: die Seite ist eine Computer-Platine; jede Mission ist ein Bauteil, das aufleuchtet.
+   PICTURE: eine gezeichnete Hauptplatine (CPU, RAM, Leiterbahnen), später antippbar.
+   COLOUR+TYPE: Platinengrün als Feld, Mint-Papier, Kupfer-Akzent; Pastell für die drei Lernwege. Fredoka + Nunito.
+   LAYOUT: Kopfband mit Platine, darunter Lernweg-Wahl, Missionskarte, Missionsansicht mit 3 Reitern. */
+:root{color-scheme:light dark;--bg:light-dark(#eef6f1,#0e1c17);--ink:light-dark(#15302a,#e4f1eb);--soft:light-dark(#4d6a61,#a9c4ba);--card:light-dark(#ffffff,#16302a);--line:light-dark(#cfe3d8,#2a4a40);--pcb:#1d6a4e;--pcb2:#16563f;--cu:#e9b85c;--acc:#ff8a3d;--ok:light-dark(#2f9e5b,#5fd08d);--bad:light-dark(#d9534f,#ff7b72);--daz:light-dark(#e6dcfb,#3a3160);--bas:light-dark(#d8f3e1,#21493a);--exp:light-dark(#d9eafb,#233f5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pcb);color:#fff;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0);background-size:18px 18px}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:clamp(20px,3.5vw,44px)}
+.top h1{font-size:clamp(32px,5vw,50px);color:#fff}
+.top p{margin:.2em 0 1em;color:#d6efe3;max-width:34em}
+.who{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.who input{font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid #7cc4a3;background:#0f4a36;color:#fff;min-height:46px;width:min(260px,100%)}
+.who input::placeholder{color:#9fd1ba}
+.hero{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.3))}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;font-weight:700;font-size:15px}
+@media(max-width:700px){.top .wrap{grid-template-columns:1fr}.hero{max-height:230px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <span class="chip" id="pathChip">🔧 PC-Werkstatt</span>
+      <h1>Mission PC-Werkstatt</h1>
+      <p>Du lernst, wie ein Computer innen arbeitet. Danach erklärst du es den 5. Klassen.</p>
+      <div class="who">
+        <label for="name" class="hide">Dein Name</label>
+        <input id="name" placeholder="Dein Vorname" autocomplete="off">
+        <span id="starTotal" class="chip">⭐ 0</span>
+      </div>
+    </div>
+    <svg class="hero" id="heroBoard" viewBox="0 0 400 290" role="img" aria-label="Gezeichnete Hauptplatine mit Prozessor, Arbeitsspeicher und Leiterbahnen"></svg>
+  </div>
+</header>
+
+<style>
+main{padding-block:26px 60px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.path{text-align:left;border-radius:20px;padding:18px;border:3px solid transparent;min-height:150px;transition:transform .15s}
+.path:hover{transform:translateY(-3px)}
+.path b{font-family:Fredoka;font-size:24px;display:block;margin:4px 0}
+.path .big{font-size:40px}
+.path.on{border-color:var(--acc)}
+.p-daz{background:var(--daz)}.p-bas{background:var(--bas)}.p-exp{background:var(--exp)}
+@media(max-width:700px){.paths{grid-template-columns:1fr}.path{min-height:0}}
+.sec-t{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:28px 0 12px}
+.sec-t h2{font-size:28px;margin:0}
+.muted{color:var(--soft)}
+</style>
+<main class="wrap">
+
+<style>
+.how{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:4px}
+.how h2{font-size:28px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stp{background:var(--bg);border-radius:16px;padding:14px;position:relative}
+.stp .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-family:Fredoka;margin-bottom:6px}
+.stp b{display:block;font-size:18px}
+.stp p{margin:.3em 0}
+.steps5{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:900px){.steps5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.steps,.steps5{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.steps,.steps5{grid-template-columns:1fr}}
+.fchips{display:flex;gap:8px;flex-wrap:wrap}
+.fchip{background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;min-height:44px}
+.fchip.on{background:var(--pcb);border-color:var(--pcb);color:#fff}
+.flab{margin:12px 0 6px;font-weight:800}
+.idea{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.idea summary{display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none;min-height:44px}
+.idea summary::-webkit-details-marker{display:none}
+.idea .ic{font-size:30px;flex:none;width:40px;text-align:center}
+.idea[open]{border-color:var(--acc)}
+.idea ol{margin:.3em 0;padding-left:1.3em}
+</style>
+  <section id="vHow">
+    <div class="how">
+      <h2>🗺️ So geht's – dein Auftrag</h2>
+      <p>Die <b>5. Klassen</b> kommen zu uns. Sie wollen wissen, wie ein Computer innen arbeitet. <b>Du</b> wirst ihr Lehrer! Dafür wirst du zuerst Experte.</p>
+      <div class="steps steps5">
+        <div class="stp"><span class="num">1</span><b>🧭 Starten</b><p>Name eintragen. Lernweg und <b>deine Gruppe</b> wählen.</p><span class="muted">⏱️ 5 Minuten</span></div>
+        <div class="stp"><span class="num">2</span><b>🎓 Experte werden</b><p>Deine Gruppe macht <b>nur ihre Mission (1–4)</b>: Lernen, Üben, Check. Ziel: ⭐⭐.</p><span class="muted">⏱️ 1 Stunde</span></div>
+        <div class="stp"><span class="num">3</span><b>💡 Etwas Cooles bauen</b><p>Eine Show, ein Spiel, ein Video, eine LearningApp … zu eurer Mission.</p><span class="muted">⏱️ 2 Stunden</span></div>
+        <div class="stp"><span class="num">4</span><b>🖼️ Gallery Walk</b><p>Generalprobe in unserer Klasse. Du besuchst alle Stationen und lernst <b>alle 4 Missionen</b> kennen. Danach: <b>PC-Doktor</b> für alle.</p><span class="muted">⏱️ 1–2 Stunden</span></div>
+        <div class="stp"><span class="num">5</span><b>🎉 Auftritt</b><p>Deine Gruppe präsentiert ihre Station der 5. Klasse.</p><span class="muted">⏱️ Termin</span></div>
+      </div>
+      <p class="done-if">✅ <b>Fertig, wenn:</b> Du hast deinen Experten-Ausweis 🎓, warst beim Gallery Walk an allen Stationen, hast die PC-Doktor-Fälle gelöst und deine Gruppe hat vor der 5. Klasse präsentiert.</p>
+    </div>
+  </section>
+  <section id="vStart">
+    <div class="sec-t"><h2>1. Wähle deinen Lernweg</h2><span class="muted">Du kannst später wechseln.</span></div>
+    <div class="paths" id="paths"></div>
+    <div class="sec-t"><h2>2. Wähle deine Gruppe</h2><span class="muted">Deine Gruppe ist für eine Mission verantwortlich.</span></div>
+    <div class="fchips" id="groups"></div>
+  </section>
+
+<style>
+.missions{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.mis{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:150px;position:relative;overflow:hidden}
+.mis::after{content:"";position:absolute;right:-18px;bottom:-18px;width:70px;height:70px;border-radius:14px;background:var(--pcb);opacity:.08}
+.mis .ic{font-size:34px}
+.mis b{font-family:Fredoka;font-size:20px}
+.mis .st{margin-top:auto;font-size:18px;letter-spacing:2px}
+.mis.mine{border:3px solid var(--acc)}.mis .tag{font-size:14px;font-weight:800;color:var(--acc)}
+.mis.proj{background:linear-gradient(135deg,var(--daz),var(--exp));border-color:transparent}
+.diplomBtn{background:var(--acc);color:#fff;font-weight:800;padding:12px 18px;border-radius:14px;min-height:46px}
+</style>
+  <section id="vMap" class="hide">
+    <div class="sec-t"><h2>3. Deine Missionen</h2><button class="diplomBtn hide" id="dipBtn">🎓 Mein Experten-Ausweis</button></div>
+    <div class="missions" id="missions"></div>
+    <p class="muted" id="dipHint" style="margin-top:12px">🎓 Deinen Experten-Ausweis bekommst du, wenn du in <b>deiner</b> Mission 🎮 Üben geschafft und im ✅ Check mindestens 60 % richtig hast. Danach kommt das Projekt. Die anderen Missionen lernst du beim Gallery Walk kennen – du kannst sie auch selbst ausprobieren.</p>
+  </section>
+
+<style>
+.mhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
+.back{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700;min-height:44px}
+.mhead h2{font-size:clamp(26px,4vw,36px);margin:0}
+.story{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--card);border-left:8px solid var(--acc);border-radius:16px;padding:16px;margin-bottom:12px}
+.story .face{font-size:44px;line-height:1}
+.goals{background:var(--bas);border-radius:16px;padding:12px 16px;margin-bottom:16px}
+.goals ul{margin:.3em 0 0;padding-left:1.2em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:800;min-height:46px}
+.tab.on{background:var(--pcb);color:#fff;border-color:var(--pcb)}
+.done-if{font-size:15px;background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:8px 12px;margin:14px 0 0}
+.say{background:var(--exp);border-radius:999px;padding:4px 10px;font-size:15px;font-weight:800;margin-left:6px;vertical-align:middle;min-height:32px}
+</style>
+  <section id="vMission" class="hide">
+    <div class="mhead"><button class="back" id="backBtn">← Missionen</button><h2 id="mTitle"></h2></div>
+    <div id="mStory"></div>
+    <div class="tabs" id="mTabs"></div>
+    <div id="mBody"></div>
+  </section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+.lc .ic{font-size:30px}
+.lc h3{font-size:20px;margin:.2em 0}
+.lc p{margin:.2em 0}
+.words{width:100%;border-collapse:collapse;margin-top:8px;font-size:16px}
+.words td,.words th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.langsel{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.qq{font-size:20px;font-weight:800;margin:.2em 0 .7em}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px;font-weight:700}
+.opt.ok{background:color-mix(in srgb,var(--ok) 22%,var(--card));border-color:var(--ok)}
+.opt.no{background:color-mix(in srgb,var(--bad) 18%,var(--card));border-color:var(--bad)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-weight:700}
+.fb.ok{background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.fb.no{background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.next{background:var(--pcb);color:#fff;font-weight:800;border-radius:12px;padding:10px 18px;margin-top:12px;min-height:46px}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.bucket{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.bk{border-radius:16px;padding:14px;font-weight:800;font-size:18px;min-height:70px;border:3px solid var(--line);background:var(--card)}
+.item{font-size:22px;font-weight:800;background:var(--daz);border-radius:16px;padding:16px;text-align:center}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+
+<style>
+.photo{position:relative;max-width:880px;margin:0 auto;border-radius:14px;overflow:hidden;border:3px solid var(--line)}
+.photo img{display:block;width:100%;height:auto}
+.hs{position:absolute;transform:translate(-50%,-50%);border:3px dashed rgba(255,255,255,.75);border-radius:10px;background:rgba(255,255,255,.08)}
+.hs:hover{background:rgba(255,138,61,.25)}
+.hs.ok{border:3px solid #5fd08d;background:rgba(95,208,141,.35)}
+.hs.no{border:3px solid #ff7b72;background:rgba(255,123,114,.35)}
+.prompt{font-size:22px;font-weight:800;text-align:center;margin:8px 0 12px}
+</style>
+
+<style>
+.kitchen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.zone{border-radius:16px;padding:12px;min-height:150px;border:2px solid var(--line);background:var(--card)}
+.zone h3{font-size:18px}
+.zone .things{font-size:30px;display:flex;gap:8px;flex-wrap:wrap;min-height:40px}
+.kbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.kb{border-radius:12px;padding:10px 16px;font-weight:800;min-height:46px;background:var(--exp)}
+@media(max-width:600px){.kitchen{grid-template-columns:1fr}}
+.boardwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+.boardwrap svg{width:100%;height:auto;display:block}
+.part{cursor:pointer}
+.part:hover,.part.sel{filter:brightness(1.25) drop-shadow(0 0 6px #ffd27a)}
+@media(max-width:700px){.boardwrap{grid-template-columns:1fr}}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs .col{display:grid;gap:8px}
+.pb{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px;font-weight:700;min-height:48px;text-align:left}
+.pb.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,var(--card))}
+.pb.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card));opacity:.75}
+</style>
+
+<style>
+.fmt{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;align-items:start}
+.plan label{display:block;font-weight:800;margin:12px 0 4px}
+.plan input,.plan textarea,.plan select{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.plan textarea{min-height:76px}
+.check{display:flex;gap:10px;align-items:center;padding:8px 0;font-weight:700}
+.check input{width:24px;height:24px;flex:none}
+.heft{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px;background-image:repeating-linear-gradient(transparent 0 31px,color-mix(in srgb,var(--line) 70%,transparent) 31px 32px);border-left:6px solid #e88b8b}
+.heft ul{margin:.3em 0;padding-left:1.2em;line-height:2}
+.mboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;margin:8px 0}
+.mboard svg{width:100%;height:auto}
+.legend{list-style:none;padding:0;margin:0;line-height:1.9}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;margin-right:8px;vertical-align:-3px}
+@media(max-width:600px){.mboard{grid-template-columns:1fr}}
+.stamp{cursor:pointer;min-height:44px}
+.gw{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:2px dotted var(--acc);cursor:help;min-height:0;font-weight:inherit;display:inline;text-align:inherit}
+.gw:hover{background:color-mix(in srgb,var(--acc) 15%,transparent)}
+#glbox{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:var(--card);border:3px solid var(--acc);border-radius:16px;padding:14px 44px 14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:50}
+#glbox p{margin:.4em 0 0}.glx{position:absolute;right:8px;top:6px;font-size:20px;min-width:36px;min-height:36px}
+.dip{max-width:640px;margin:10px auto;text-align:center;border:6px double var(--pcb);border-radius:22px;padding:28px;background:var(--card)}
+.dip .nm{font-family:Fredoka;font-size:clamp(30px,6vw,46px);color:var(--pcb)}
+:root[data-theme=dark] .dip .nm{color:#7fd8ac}
+</style>
+<style>.kinote{margin-top:30px;font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}</style>
+  <p class="kinote" id="kiNote">ℹ️ Die Inhalte dieser Seite wurden mit KI erstellt und von zwei unabhängigen KI-Systemen gegengeprüft. Wenn dir trotzdem etwas komisch vorkommt, sprich mich an. Gemeinsam finden wir es heraus.</p>
+</main>
+
+<div id="glbox" class="hide" role="dialog" aria-live="polite"></div>
+<script>
+{
+/* ---------- Daten ---------- */
+const LANGS={en:"English",tr:"Türkçe",ar:"العربية",uk:"Українська"};
+const W={ // [Bild, Deutsch, en, tr, ar, uk]
+ eva:[["⌨️","die Tastatur","keyboard","klavye","لوحة المفاتيح","клавіатура"],["🖱️","die Maus","mouse","fare","فأرة","миша"],["🖥️","der Bildschirm","screen","ekran","شاشة","екран"],["🔊","der Lautsprecher","speaker","hoparlör","مكبر الصوت","динамік"],["🖨️","der Drucker","printer","yazıcı","طابعة","принтер"],["🎤","das Mikrofon","microphone","mikrofon","ميكروفون","мікрофон"]],
+ ports:[["🔌","der Stecker","plug","fiş","قابس","штекер"],["➰","das Kabel","cable","kablo","كابل","кабель"],["⭕","der Anschluss","port","bağlantı noktası","منفذ","роз'єм"],["🎧","der Kopfhörer","headphones","kulaklık","سماعات الرأس","навушники"],["🌐","das Netzwerk","network","ağ","شبكة","мережа"],["📶","kabellos","wireless","kablosuz","لاسلكي","бездротовий"]],
+ cpu:[["⚙️","der Befehl","command","komut","أمر","команда"],["🔲","der Prozessor","processor","işlemci","معالج","процесор"],["🗂️","der Arbeitsspeicher","random-access memory (RAM)","RAM (rastgele erişimli bellek)","ذاكرة الوصول العشوائي (RAM)","оперативна пам'ять (RAM)"],["💾","speichern","to save","kaydetmek","يحفظ","зберігати"],["🗑️","löschen","to delete","silmek","يحذف","видаляти"],["🔥","heiß","hot","sıcak","ساخن","гарячий"],["🌀","der Lüfter","fan","fan","مروحة","вентилятор"]],
+ board:[["🟩","die Hauptplatine","motherboard","anakart","اللوحة الأم","материнська плата"],["▭","der Steckplatz","slot","yuva","فتحة","слот"],["⚡","der Strom","electricity","elektrik","كهرباء","електрика"],["🎮","die Grafikkarte","graphics card","ekran kartı","بطاقة الرسومات","відеокарта"]],
+ doc:[["🩺","das Problem","problem","sorun","مشكلة","проблема"],["✅","die Lösung","solution","çözüm","حل","рішення"],["📺","der Fernseher","TV","televizyon","تلفاز","телевізор"]]
+};
+
+const PATHS={
+ daz:{ic:"🌍",name:"DaZ-Weg",sub:"Einfaches Deutsch, Bilder, Vorlesen 🔊, Wörter in deiner Sprache.",cls:"p-daz"},
+ bas:{ic:"🟢",name:"Basis-Weg",sub:"Kurze Texte. Schritt für Schritt.",cls:"p-bas"},
+ exp:{ic:"🔵",name:"Experten-Weg",sub:"Mehr Wissen, schwere Fragen, Profi-Fälle.",cls:"p-exp"}
+};
+
+/* Lernkarten: [Icon, Titel, DaZ, Basis, Experte] */
+const M=[
+{id:"eva",ic:"🔁",t:"Mission 1: Das EVA-Prinzip",time:"ca. 15 Min.",
+ face:"👦",story:{daz:"Tom tippt ein A. Dann sieht er das A auf dem Bildschirm. Wie geht das?",bas:"Tom tippt auf der Tastatur ein „A“. Eine Sekunde später ist es auf dem Bildschirm. Was passiert dazwischen?",exp:"Tom tippt ein „A“ – und es erscheint sofort auf dem Bildschirm. Erkläre den Weg des „A“ durch den Computer."},
+ goals:["Was bedeutet E – V – A?","Welche Geräte sind Eingabe, welche Ausgabe?","Was machen Prozessor und Arbeitsspeicher bei der Verarbeitung?"],
+ learn:[
+  ["⌨️","E = Eingabe","Ich gebe etwas ein. Mit Tastatur ⌨️, Maus 🖱️, Mikrofon 🎤.","Mit Eingabegeräten gibst du Daten in den Computer: Tastatur, Maus, Mikrofon, Kamera.","Eingabegeräte wandeln deine Aktion in Daten um: Tastatur, Maus, Mikrofon, Kamera, Scanner, Touchscreen."],
+  ["🔲","V = Verarbeitung","Der Computer verarbeitet die Daten 🔲. Der Prozessor führt Befehle aus.","Der Prozessor (CPU) verarbeitet die Daten und führt Befehle aus. Der Arbeitsspeicher (RAM) stellt die Daten und Programme bereit, die gerade gebraucht werden.","Die CPU führt die Befehle eines Programms aus und verarbeitet Daten. Der RAM hält die gerade benötigten Programme und Daten bereit, damit die CPU schnell darauf zugreifen kann."],
+  ["🖥️","A = Ausgabe","Der Computer zeigt etwas. Auf dem Bildschirm 🖥️. Aus dem Lautsprecher 🔊.","Mit Ausgabegeräten zeigt der Computer das Ergebnis: Bildschirm, Lautsprecher, Drucker, Kopfhörer.","Ausgabegeräte machen das Ergebnis sichtbar oder hörbar: Bildschirm, Lautsprecher, Kopfhörer, Drucker, Beamer."],
+  ["🔁","Beispiel","A tippen ⌨️ → Computer verarbeitet 🔲 → A auf dem Bildschirm 🖥️.","Du tippst „A“ (E). Der Prozessor verarbeitet das Signal (V). Das „A“ erscheint auf dem Bildschirm (A).","Profi-Wissen: Ein Touchscreen ist Eingabe und Ausgabe zugleich. Oft kommt noch S für Speichern dazu (EVA-S): Daten bleiben auf Festplatte oder SSD."]
+ ],
+ sort:{buckets:[["E","⌨️ Eingabe"],["V","🔲 Verarbeitung"],["A","🖥️ Ausgabe"]],
+  items:[["⌨️ Tastatur","E",3],["🖱️ Maus","E",3],["🎤 Mikrofon","E",2],["📷 Webcam","E",1],["🔲 Prozessor (führt Befehle aus)","V",3],["🗂️ Arbeitsspeicher (stellt Daten bereit)","V",2],["🖥️ Bildschirm","A",3],["🔊 Lautsprecher","A",3],["🖨️ Drucker","A",2],["🎧 Kopfhörer","A",1],["📽️ Beamer","A",1]]},
+ quiz:{
+  daz:[["Tastatur ⌨️ ist …",["Eingabe","Ausgabe","Verarbeitung"],"Mit der Tastatur gebe ich etwas ein."],["Bildschirm 🖥️ ist …",["Ausgabe","Eingabe","Verarbeitung"],"Der Bildschirm zeigt etwas."],["Der Computer verarbeitet die Daten 🔲. Das ist …",["Verarbeitung","Eingabe","Ausgabe"],"Daten verarbeiten = Verarbeitung."],["Lautsprecher 🔊 ist …",["Ausgabe","Eingabe","Verarbeitung"],"Aus dem Lautsprecher kommt Ton."]],
+  bas:[["Wofür steht EVA?",["Eingabe – Verarbeitung – Ausgabe","Einschalten – Verbinden – Ausschalten","Erst – Vorher – Am Ende"],"E = Eingabe, V = Verarbeitung, A = Ausgabe."],["Welches Gerät ist ein Eingabegerät?",["Maus","Drucker","Lautsprecher"],"Mit der Maus gibst du Befehle ein."],["Welches Gerät ist ein Ausgabegerät?",["Drucker","Mikrofon","Tastatur"],"Der Drucker gibt das Ergebnis auf Papier aus."],["Welches Bauteil führt die Befehle aus und verarbeitet die Daten?",["Prozessor (CPU)","Lautsprecher (Box)","Bildschirm (Monitor)"],"Der Prozessor führt Befehle aus. Der Arbeitsspeicher stellt die Daten dafür bereit."],["Du sprichst ins Mikrofon. Das ist …",["Eingabe","Ausgabe","Verarbeitung"],"Deine Stimme geht in den Computer hinein."]],
+  exp:[["Ordne richtig: Taste drücken → verarbeiten → Buchstabe sehen",["E → V → A","A → V → E","V → E → A"],"Erst Eingabe, dann Verarbeitung, dann Ausgabe."],["Warum ist ein Touchscreen etwas Besonderes?",["Er ist Eingabe und Ausgabe zugleich","Er verarbeitet die Daten","Er speichert alles dauerhaft"],"Du tippst darauf (Eingabe) und er zeigt das Bild (Ausgabe)."],["Was macht der Arbeitsspeicher (RAM) bei der Verarbeitung?",["Er stellt benötigte Daten und Programme bereit","Er führt die Befehle der Programme aus","Er speichert alles dauerhaft auf der SSD"],"Die CPU führt Befehle aus, der RAM stellt Daten und Programme bereit."],["Was bedeutet das S in EVA-S?",["Speichern","Starten","Senden"],"Daten werden dauerhaft gespeichert, z. B. auf der SSD."],["Ein Smartphone hat …",["Eingabe, Verarbeitung und Ausgabe in einem Gerät","nur Eingabe und Ausgabe, keine Verarbeitung","nur Verarbeitung, aber keine Ausgabe"],"Touchscreen, Mikrofon, Kamera, Prozessor, Lautsprecher – alles drin."],["Welches Gerät ist KEIN Ausgabegerät?",["Scanner","Beamer","Kopfhörer"],"Der Scanner liest ein Bild ein: Eingabe."]]},
+ done:"Du hast alle Geräte sortiert und das Quiz geschafft."},
+
+{id:"ports",ic:"🔌",t:"Mission 2: Welches Kabel muss wohin?",time:"ca. 25 Min.",
+ face:"🎮",story:{daz:"Leon will mit dem PC am Fernseher 📺 spielen. Welches Kabel braucht er?",bas:"Leon will am Wochenende mit seinem PC am Fernseher zocken. Er hat 5 Kabel. Welches passt?",exp:"Leon will seinen PC an den Fernseher anschließen – mit Bild und Ton. Sein Kumpel sagt: „Nimm VGA!“ Hat er recht?"},
+ goals:["Wofür brauche ich USB?","Welche Anschlüsse bringen das Bild zum Bildschirm?","Was ist ein LAN – und was ist der Unterschied zwischen Netzwerkkabel und WLAN?","Welches Kabel braucht Leon?"],
+ learn:[
+  ["▭","USB","Flach und eckig. Für Maus 🖱️, Tastatur ⌨️, USB-Stick.","Flacher, rechteckiger Stecker (USB-A). Für Maus, Tastatur, USB-Stick, Drucker oder zum Laden. Blau oder das Zeichen „SS“ sind oft ein Hinweis auf USB 3.","Universal Serial Bus. Farbe und „SS“-Zeichen sind nur Hinweise, keine sicheren Kennzeichen. Theoretische Höchstwerte: USB 2.0 bis 480 Megabit/s, USB 3.0 bis 5 Gigabit/s – in der Praxis weniger. USB-C ist eine Steckerform: klein, oval, in beide Richtungen steckbar. Wie schnell ein USB-C-Anschluss ist, hängt vom Gerät ab."],
+  ["🎧","Audio (Klinke)","Klein und rund. Für Kopfhörer 🎧 und Lautsprecher 🔊.","Kleines rundes Loch (3,5 mm). Für Kopfhörer, Headset oder Lautsprecher. Das kleine Bild daneben zeigt, wofür.","3,5-mm-Klinke. Headset = Kopfhörer mit Mikrofon. Das Symbol neben der Buchse zeigt, ob sie für Headset, Mikrofon oder Lautsprecher gedacht ist."],
+  ["📺","HDMI","Bild 🖥️ und Ton 🔊 zum Fernseher.","Flach, zwei Ecken schräg. Bringt Bild und Ton zu Monitor, Fernseher oder Beamer.","High-Definition Multimedia Interface. Digitaler Anschluss für Bild und Ton. Fast jeder Fernseher hat HDMI."],
+  ["🖥️","DisplayPort","Bild 🖥️ zum Monitor. Eine Ecke ist schräg.","Ein eigener digitaler Anschluss. Eine Ecke ist abgeschrägt. Bringt das Bild (oft auch Ton) zum Monitor.","Eigenständiger digitaler Standard für Bild und Ton – nicht dasselbe wie HDMI. Oft an Monitoren und Grafikkarten. Mit passendem Adapter oder Kabel auch an HDMI-Geräten nutzbar."],
+  ["🔵","VGA","Oft blau. 2 Schrauben. Nur Bild. Kein Ton. Alt.","Oft blau, 15 Löcher in 3 Reihen, 2 Schrauben. Nur Bild, kein Ton. Veraltet.","Video Graphics Array. Überträgt das Bild analog und ohne Ton. Blau ist üblich, aber kein sicheres Kennzeichen."],
+  ["🌐","LAN, Netzwerkkabel und WLAN","Netzwerkkabel ➰ = mit Kabel. WLAN 📶 = lokales Netzwerk ohne Kabel, über Funk.","LAN heißt lokales Netzwerk, z. B. zu Hause oder in der Schule. Mit Kabel verbunden: Netzwerkkabel (Ethernet). Lokales Netzwerk ohne Kabel, über Funk: WLAN.","LAN = Local Area Network = lokales Netzwerk. Kabelgebunden über Ethernet (Netzwerkkabel) oder kabellos über WLAN (Wireless LAN, Funk). Ein Kabel ist oft stabiler, WLAN ist bequemer. Wie schnell es ist, hängt von Geräten, Router und Umgebung ab."]
+ ],
+ photo:{
+  daz:[["usb","Tippe auf USB ▭"],["hdmi","Tippe auf HDMI 📺"],["lan","Tippe auf den Netzwerk-Anschluss (LAN) 🌐"],["audio","Tippe auf Audio 🎧"],["vga","Tippe auf VGA (2 Schrauben)"],["dp","Tippe auf DisplayPort"]],
+  bas:[["usb","Tippe auf einen USB-Anschluss."],["hdmi","Tippe auf HDMI."],["lan","Tippe auf den Netzwerk-Anschluss (LAN)."],["audio","Tippe auf einen Audio-Anschluss (Klinke)."],["vga","Tippe auf VGA."],["dp","Tippe auf DisplayPort."]],
+  exp:[["hdmi","Bild UND Ton zum Fernseher – welcher Anschluss?"],["vga","Nur Bild, analog, mit Schrauben – welcher?"],["lan","Netzwerkkabel zum Router – welcher?"],["usb","Tippe auf einen USB-Anschluss mit SS-Zeichen (SuperSpeed)!"],["dp","Eigener digitaler Standard, eine Ecke abgeschrägt – welcher?"],["audio","Kopfhörer oder Headset – tippe auf einen Audio-Anschluss (Klinke)."]]},
+ quiz:{
+  daz:[["Netzwerk mit Kabel ➰ – welcher Anschluss?",["LAN-Anschluss","HDMI-Anschluss","Klinke (Audio)"],"Das Netzwerkkabel kommt in den LAN-Anschluss."],["Lokales Netzwerk ohne Kabel 📶 = ?",["WLAN","HDMI","USB"],"WLAN = lokales Netzwerk ohne Kabel, über Funk."],["Die Maus 🖱️ kommt in …",["USB","VGA","LAN"],"Die Maus kommt in USB."],["Kopfhörer 🎧 kommen in …",["Audio (Klinke)","HDMI (Bild)","LAN (Netzwerk)"],"Kopfhörer: kleines rundes Loch."],["PC + Fernseher 📺 → Leon braucht …",["HDMI","LAN","Audio"],"HDMI bringt Bild und Ton."]],
+  bas:[["Wofür ist USB?",["Maus, Tastatur, USB-Stick","Netzwerkkabel und Router","Bild und Ton zum Fernseher"],"USB ist für viele Geräte, z. B. Maus und USB-Stick."],["Welcher Anschluss bringt Bild UND Ton?",["HDMI","VGA","LAN"],"HDMI überträgt Bild und Ton."],["Welcher Anschluss bringt nur das Bild, keinen Ton?",["VGA","HDMI","USB"],"VGA ist alt und bringt nur das Bild."],["LAN bedeutet …",["lokales Netzwerk","Internet ohne Kabel","Strom"],"LAN = Local Area Network = lokales Netzwerk. Mit Kabel verbunden heißt das Ethernet."],["WLAN bedeutet …",["kabelloses lokales Netzwerk (Funk)","lokales Netzwerk nur mit Kabel","Anschluss für Kopfhörer (Klinke)"],"Das W heißt wireless = kabellos."],["Welches Kabel braucht Leon für PC und Fernseher?",["HDMI","LAN","Audio"],"Fast jeder Fernseher hat HDMI."]],
+  exp:[["Ein USB-Anschluss ist blau und hat das Zeichen „SS“. Was bedeutet das?",["Wahrscheinlich USB 3 – sicher ist das aber nicht","Bestimmt USB 3, denn blau bedeutet immer USB 3","Wahrscheinlich nur zum Laden, nicht für Daten"],"SS = SuperSpeed. Farbe und Zeichen sind Hinweise, keine Garantie."],["Was ist USB-C?",["Eine Steckerform","Immer der schnellste USB-Standard","Ein Anschluss nur zum Laden"],"USB-C beschreibt die Form. Wie schnell er ist, hängt vom Gerät ab."],["Wie unterscheidest du HDMI und DisplayPort am Aussehen?",["DisplayPort hat nur eine schräge Ecke","HDMI hat nur eine schräge Ecke","DisplayPort hat zwei Schrauben"],"Beides sind eigene digitale Standards."],["VGA überträgt das Bild …",["analog und ohne Ton","digital mit Ton","gar nicht"],"VGA ist analog und hat keinen Ton."],["Laptop nur HDMI, Beamer nur VGA. Was tun?",["HDMI-zu-VGA-Konverter, Ton extra übertragen","Einfaches HDMI-VGA-Kabel, Ton kommt mit","LAN-Kabel vom Laptop zum Beamer"],"HDMI ist digital, VGA analog – ein Konverter muss das Signal umwandeln. VGA hat keinen Ton."],["Hat Leons Kumpel recht („Nimm VGA!“)?",["Nein – VGA hat keinen Ton, HDMI ist besser","Ja – VGA hat das schärfere Bild und Ton","Ja – VGA ist neuer und überträgt auch Ton"],"Für Bild und Ton ist HDMI richtig."],["Warum nehmen viele beim Online-Zocken ein Netzwerkkabel?",["Die Verbindung ist oft stabiler als WLAN","Mit Kabel braucht man keinen Router","Mit Kabel ist das Internet immer schneller"],"Kabel ist weniger störanfällig. Wie schnell es ist, hängt aber von Router und Internetanschluss ab."]]},
+ done:"Du hast alle Anschlüsse auf dem Foto gefunden und das Quiz geschafft."},
+
+{id:"cpu",ic:"🍳",t:"Mission 3: Die Computer-Küche",time:"ca. 25 Min.",
+ face:"📱",story:{daz:"Dein Handy wird beim Spielen warm 🔥. Und: Der Strom ist weg – dein Text ist weg! Warum?",bas:"Dein Handy wird beim Zocken warm. Und: Der Strom fällt aus, dein Text ist weg. Warum?",exp:"Zwei Rätsel: Warum wird dein Handy beim Zocken warm? Und warum ist ein Text nach einem Stromausfall weg, ein gespeichertes Foto aber nicht?"},
+ goals:["Was macht der Prozessor?","Warum braucht er eine Kühlung?","Was ist der Arbeitsspeicher?","Was passiert mit dem RAM, wenn der Computer ausgeht?"],
+ learn:[
+  ["👨‍🍳","Prozessor (CPU) = Koch","Führt Befehle aus und rechnet. Wird warm 🔥 → braucht Kühlung 🌀. Tempo: GHz.","Der Prozessor führt die Befehle von Programmen aus, verarbeitet Daten und steuert viele Abläufe. Man nennt ihn oft „Gehirn des Computers“ – er denkt aber nicht selbst. Er rechnet mit 0 und 1 (Binärcode). Er wird warm und braucht eine Kühlung, meist einen Kühler mit Lüfter. Die Taktfrequenz misst man in Gigahertz (GHz).","Central Processing Unit. Intern sind alle Daten als 0 und 1 dargestellt (Binärcode) – das sind zwei unterscheidbare elektrische Zustände. Taktfrequenz: 3 GHz = 3 Milliarden Takte pro Sekunde. Wie schnell eine CPU ist, hängt aber auch von Kernen und Bauweise ab. Moderne CPUs haben mehrere Kerne – wie mehrere Köche."],
+  ["🍽️","Arbeitsspeicher (RAM) = Arbeitsfläche","Kurz merken ⏱️. Ohne Strom ⏻ → leer!","Der Arbeitsspeicher stellt die Daten und Programme bereit, die gerade gebraucht werden. Er ist ein Kurzzeitspeicher. Größe in Gigabyte (GB). Ohne Strom verliert er seinen Inhalt.","Random Access Memory. Sehr schnell, aber flüchtig: Ohne Strom ist der Inhalt weg. Mehr RAM hilft vor allem, wenn der Arbeitsspeicher zu knapp ist – z. B. bei vielen offenen Programmen."],
+  ["🗄️","Festplatte / SSD = Vorratsschrank","Hier bleiben Daten. Darum: oft speichern 💾!","Hier bleiben Daten auch ohne Strom. Darum: regelmäßig speichern!","Langsamer als RAM, aber dauerhaft. Beim Speichern kommen Daten vom RAM auf die SSD/Festplatte."],
+  ["🧩","Zentraleinheit","Im Unterrichtsmodell: Prozessor + Arbeitsspeicher = Zentraleinheit.","Im vereinfachten Unterrichtsmodell heißen Prozessor und Arbeitsspeicher zusammen Zentraleinheit. Der Computer rechnet mit Daten – darum sagt man auch Rechner.","Im vereinfachten Unterrichtsmodell: Prozessor + Arbeitsspeicher = Zentraleinheit (Verarbeitung im EVA-Prinzip). Auch ein Smartphone hat CPU und RAM."]
+ ],
+ sort:{buckets:[["P","👨‍🍳 Prozessor"],["A","🍽️ Arbeitsspeicher"]],bucketsExp:[["P","👨‍🍳 Prozessor"],["A","🍽️ Arbeitsspeicher"],["F","🗄️ Festplatte/SSD"]],
+  items:[["⚙️ führt Befehle aus","P",3],["🔥 wird warm, braucht Kühlung","P",3],["🐇 Taktfrequenz in GHz","P",2],["10110 rechnet mit 0 und 1","P",2],["🎮 steuert viele Abläufe","P",1],["⏱️ Kurzzeitspeicher","A",3],["⏻ ohne Strom → Inhalt weg","A",3],["📦 stellt Daten und Programme bereit","A",2],["📏 Größe in GB","A",1,"noExp"],["💾 behält Daten auch ohne Strom","F",0,"exp"],["🗄️ der Vorratsschrank","F",0,"exp"]]},
+ quiz:{
+  daz:[["Er führt Befehle aus. Wer ist das?",["Prozessor","Arbeitsspeicher","Maus"],"Der Prozessor führt Befehle aus."],["Computer aus ⏻ → Arbeitsspeicher ist …",["leer","voll","heiß"],"Ohne Strom ist der Arbeitsspeicher leer."],["Prozessor wird warm 🔥. Er braucht …",["Kühlung 🌀","Kopfhörer","ein Kabel"],"Ein Kühler, oft mit Lüfter, kühlt ihn."],["Ich muss meine Arbeit immer …",["speichern 💾","löschen","ausschalten"],"Gespeicherte Daten bleiben normalerweise auch ohne Strom erhalten."]],
+  bas:[["Der Computer rechnet mit Daten. Man sagt auch …",["Rechner","Drucker","Router"],"Computer = Rechner."],["Welches Teil führt die Befehle aus und verarbeitet die Daten?",["Prozessor (CPU)","Lautsprecher (Box)","Bildschirm (Monitor)"],"Die CPU führt Befehle aus und steuert viele Abläufe."],["Der Arbeitsspeicher ist ein …",["Kurzzeitspeicher","Langzeitspeicher","Lüfter"],"Er stellt bereit, was gerade gebraucht wird."],["Was passiert mit dem RAM beim Ausschalten?",["Er verliert seinen Inhalt","Er speichert alles dauerhaft","Er wird langsam heiß"],"Ohne Strom ist der RAM leer."],["Im vereinfachten Unterrichtsmodell heißen Prozessor und Arbeitsspeicher zusammen …",["Zentraleinheit","Peripherie","Hauptplatine"],"In unserem Unterrichtsmodell sind sie zusammen die Zentraleinheit."],["Warum kann ein Text nach einem Stromausfall weg sein?",["Er war noch nicht gespeichert","Der Bildschirm war kaputt","Die Maus war ausgeschaltet"],"Der Arbeitsspeicher verliert ohne Strom seinen Inhalt. Nicht gespeicherte Änderungen können deshalb verloren gehen. Manche Programme speichern automatisch Zwischenstände."]],
+  exp:[["3 GHz bedeutet …",["3 Milliarden Takte pro Sekunde","3 Gigabyte Arbeitsspeicher","3 Programme gleichzeitig offen"],"Giga = Milliarde, Hertz = pro Sekunde."],["CPU steht für …",["Central Processing Unit","Computer Power Unit","Central Program Usage"],"Zentrale Recheneinheit."],["Was stimmt? Der Prozessor …",["führt Befehle aus, denkt aber nicht selbst","denkt selbst nach wie ein Mensch","speichert Daten auch ohne Strom"],"Er führt nur aus, was Programme ihm vorgeben."],["Ein PC wird langsam, weil der Arbeitsspeicher voll ist. Was hilft am ehesten?",["Mehr RAM","Eine bessere Grafikkarte","Ein schnellerer Internetanschluss"],"Mehr RAM hilft vor allem bei Arbeitsspeichermangel."],["Stromausfall: Was bleibt erhalten?",["Das gespeicherte Foto auf der SSD","Der offene, ungespeicherte Text","Alles im RAM"],"Gespeicherte Daten bleiben normalerweise auch ohne Strom erhalten. Ungespeicherte Änderungen können verloren gehen."],["Ein Prozessor mit 4 Kernen …",["hat 4 Recheneinheiten, die parallel arbeiten","hat 4 GB Arbeitsspeicher eingebaut","braucht 4 Lüfter zur Kühlung"],"Wie 4 Köche in einer Küche."]]},
+ done:"Du hast die Küche ausprobiert, alles sortiert und das Quiz geschafft."},
+
+{id:"board",ic:"🏙️",t:"Mission 4: Die Stadt im Computer",time:"ca. 25 Min.",
+ face:"🔧",story:{daz:"Wir öffnen einen Desktop-PC. Innen ist eine große Platte. Sie sieht aus wie eine Stadt 🏙️!",bas:"Ein Techniker schraubt einen typischen Desktop-PC auf. Innen ist eine große Platte mit vielen Linien. Wie eine Stadt von oben!",exp:"Du schaust in einen offenen Desktop-PC. Woran erkennst du, wo man mehr Arbeitsspeicher oder eine neue Grafikkarte einbaut?"},
+ goals:["Was ist die Hauptplatine?","Wo steckt der Arbeitsspeicher?","Was machen die Leiterbahnen?","Wo kommt die Grafikkarte meist rein?"],
+ parts:{
+  cpu:["🏛️ CPU mit Kühler","Rathaus","Hier sitzt der Prozessor. Der Kühler kühlt ihn.","Der Prozessor sitzt in einem Sockel. Darauf sitzt ein Kühler, meist mit Lüfter, weil er warm wird.","Der Kühler leitet die Wärme ab, ein Lüfter bläst sie weg. Es gibt auch andere Kühlungen, z. B. Wasserkühlung oder lüfterlose Kühlung."],
+  ram:["🅿️ RAM-Steckplätze","Parkplätze","Hier steckt der Arbeitsspeicher.","Lange, schmale Schlitze. Hier werden die Arbeitsspeicher-Riegel eingesteckt.","Mehr RAM? Ein passender Riegel kommt in einen freien Steckplatz – einbauen nur durch fachkundige Personen."],
+  atx:["⚡ Stromanschluss vom Netzteil","Leitung vom Kraftwerk (Netzteil)","Hier kommt Strom ⚡ vom Netzteil rein.","Hier kommt das dicke Kabel vom Netzteil an. Das Netzteil ist wie ein Kraftwerk: Es wandelt den Strom aus der Steckdose um und versorgt die Hauptplatine. Anders als ein Kraftwerk erzeugt es aber keinen Strom.","Der Stecker heißt ATX-Stromanschluss. ATX ist ein Standard: Er legt z. B. Größe, Befestigung und Stromanschlüsse von Hauptplatine, Netzteil und Gehäuse fest. So passen Teile verschiedener Firmen grundsätzlich zusammen. Ob ein Bauteil wirklich passt, muss man trotzdem im Einzelfall prüfen."],
+  pcie:["🏗️ PCI-Express (lang)","Bauplatz","Hier kommt z. B. die Grafikkarte 🎮 rein.","Steckplatz für Erweiterungskarten. In den langen Steckplatz kommt meist die Grafikkarte. Sie berechnet das Bild für den Monitor.","PCIe-Steckplätze gibt es in verschiedenen Längen. Lange nutzt man meist für Grafikkarten, man kann aber auch andere Karten einstecken."],
+  pcies:["🏗️ PCI-Express (kurz)","kleine Bauplätze","Hier kommt z. B. eine Soundkarte rein.","Kürzere Steckplätze, z. B. für Soundkarte, Netzwerkkarte oder WLAN-Karte.","Kurze Steckplätze (z. B. PCIe x1) passen für kleinere Erweiterungskarten. Welche Karte wo passt, steht im Handbuch der Hauptplatine."],
+  traces:["🛣️ Leiterbahnen","Straßen","Dünne Linien. Sie leiten Strom ⚡ und Signale.","Feine Linien aus Metall (meist Kupfer). Sie übertragen elektrische Energie und Signale zwischen den Bauteilen.","Kupfer leitet elektrisch, der Kunststoff der Platine nicht. So kommen Strom und Daten-Signale genau dorthin, wo sie hin sollen."],
+  io:["🚪 Peripherie-Anschlüsse","Stadttore","Hier kommen Maus 🖱️, Tastatur ⌨️, Bildschirm 🖥️ dran.","Die Anschlüsse hinten am PC (USB, HDMI, LAN …). Peripherie = Geräte, die an den Computer angeschlossen werden, z. B. Maus, Tastatur, Bildschirm, Drucker.","Peripheriegeräte sind Geräte außerhalb der Zentraleinheit (im Unterrichtsmodell): Eingabe-, Ausgabe- und externe Speichergeräte (z. B. USB-Stick)."]
+ },
+ quiz:{
+  daz:[["Hauptplatine auf Englisch = ?",["Motherboard","Keyboard","Monitor"],"Hauptplatine = Motherboard."],["Hier steckt der Arbeitsspeicher:",["RAM-Steckplatz","LAN-Anschluss","HDMI-Anschluss"],"RAM-Steckplätze = Parkplätze."],["Leiterbahnen leiten …",["Strom ⚡ und Signale","Wasser 💧 und Luft","Licht 💡 und Ton"],"Strom und Signale fahren auf den Straßen."],["Grafikkarte 🎮 kommt meist in …",["PCI-Express","RAM-Steckplatz","USB"],"Meist in den langen PCI-Express-Steckplatz."]],
+  bas:[["Was ist die Hauptplatine?",["Die große Platte, auf der die Teile stecken","Der Bildschirm, auf dem das Bild erscheint","Das Kabel, das den PC mit Strom versorgt"],"Die Bauteile stecken auf ihr und sind verbunden."],["Wo steckt der Arbeitsspeicher?",["In den RAM-Steckplätzen","Im Stromanschluss","Im Lüfter"],"Die RAM-Steckplätze sind die Parkplätze."],["Was kommt am großen Stromanschluss vom Netzteil an?",["Strom","Ton","Internet"],"Das Netzteil ist wie das Kraftwerk der Stadt – es wandelt Strom um, erzeugt ihn aber nicht."],["Wo kommt die Grafikkarte meist rein?",["In den langen PCI-Express-Steckplatz","In einen freien RAM-Steckplatz","In den Stromanschluss vom Netzteil"],"Lange PCIe-Steckplätze nutzt man meist für Grafikkarten."],["Die Peripherie-Anschlüsse sind wie …",["Stadttore","Straßen","das Rathaus"],"Hier kommen die Geräte von außen rein."]],
+  exp:[["Leiterbahnen bestehen meistens aus …",["Kupfer","Kunststoff","Silizium"],"Kupfer leitet Strom sehr gut. Silizium steckt in Chips, Kunststoff ist die Platine selbst."],["Was sind Peripheriegeräte?",["Angeschlossene Geräte wie Maus, Monitor, USB-Stick","Bauteile im Inneren des Prozessors und Lüfters","Kabel, Stecker und Schalter im Netzteil"],"Eingabe-, Ausgabe- und externe Speichergeräte."],["Ein Kunde will mehr RAM. Wohin damit?",["In einen freien, passenden RAM-Steckplatz","In einen freien PCI-Express-Steckplatz","In den CPU-Sockel neben den Prozessor"],"Freier, passender RAM-Steckplatz."],["Eine Soundkarte kommt in …",["einen passenden, z. B. kurzen PCIe-Steckplatz","einen freien RAM-Steckplatz daneben","den Sockel neben dem Prozessor"],"PCIe-Steckplätze sind für Erweiterungskarten."],["Warum braucht ein Prozessor eine geeignete Kühlung?",["Beim Betrieb entsteht Wärme, die abgeführt werden muss","Ohne Luftzug kann er keine Befehle empfangen","Die Kühlung speichert Daten bei Stromausfall"],"Elektronische Bauteile können sich beim Betrieb erwärmen. Besonders leistungsstarke Prozessoren benötigen eine geeignete Kühlung."],["Was ist ATX?",["Ein Standard für Hauptplatine, Netzteil und Gehäuse","Ein Anschluss für Grafikkarten und Monitore","Ein Speicher für Programme und Daten"],"Standard = Teile passen zusammen."]]},
+ done:"Du hast alle Teile der Platine angetippt, alle Paare gefunden und das Quiz geschafft."},
+{id:"proj",ic:"🎤",t:"Projekt: Wir erklären es den 5. Klassen!",time:"2–3 Stunden + Auftritt",proj:true,
+ face:"🧒",story:{daz:"Die 5. Klasse kommt zu uns. Wir zeigen ihnen den Computer. Du bist jetzt Lehrer! 🎓",bas:"Die 5. Klassen kennen schon Eingabe und Ausgabe aus ihrem Informatik-Unterricht. Jetzt zeigt ihr ihnen, was im Computer passiert. Ihr seid die Lehrer!",exp:"Die 5. Klassen lernen in Informatik die Bauteile von Computern und das EVA-Prinzip. Eure Aufgabe: Erklärt es so, dass Zehnjährige es verstehen – und Spaß haben!"},
+ goals:["Wir erklären ein Thema kurz und klar.","Wir zeigen Bilder oder etwas zum Anfassen.","Die 5. Klässler machen mit.","Am Ende stellen wir 3 Quizfragen."]},
+{id:"merk",ic:"🖼️",t:"Gallery Walk & Zusammenfassung",time:"1–2 Stunden",merk:true,
+ face:"🖼️",story:{daz:"Jede Gruppe hat eine Station. Du gehst zu allen Stationen. Dann kennst du alle Missionen!",bas:"Jede Gruppe kennt nur ihre Mission. Beim Gallery Walk stellt jede Gruppe ihre Station vor. So lernst du alle 4 Missionen kennen. Danach löst ihr gemeinsam die PC-Doktor-Fälle.",exp:"Generalprobe! Ihr testet eure Stationen an euren Mitschülern, bevor die 5. Klasse kommt. Mit dem Feedback macht ihr eure Station noch besser."},
+ goals:["Ich habe alle Stationen besucht.","Ich kenne das Wichtigste aus allen Missionen.","Unsere Station ist bereit für die 5. Klasse."]},
+{id:"doc",ic:"🩺",t:"Mission 5: PC-Doktor (für alle)",time:"ca. 20 Min.",
+ face:"🩺",story:{daz:"Du kennst jetzt alle Stationen. Du bist PC-Doktor 🩺! Ein Doktor prüft zuerst.",bas:"Ihr habt beim Gallery Walk alle Stationen besucht. Jetzt seid ihr PC-Doktoren! Wichtig: Ein guter Doktor sagt „Das könnte sein …“ – er prüft erst.",exp:"Profi-Werkstatt: Jeder Kunde braucht eine Diagnose. Achtung: Viele Probleme haben mehrere mögliche Ursachen!"},
+ goals:["Ich kann Probleme mit Kabeln lösen.","Ich weiß, warum man speichern muss.","Ich weiß: Ein Problem kann mehrere mögliche Ursachen haben."],
+ learn:[
+  ["🔌","Werkzeug 1: Kabel-Check","Fernseher 📺 → HDMI. Netzwerkkabel → LAN-Anschluss. Kopfhörer 🎧 → Klinke.","Welches Gerät? Welcher Anschluss? HDMI = Bild und Ton, VGA = nur Bild, Netzwerkkabel = LAN-Anschluss.","Prüfe: Bild, Ton oder Daten? Digital oder analog? Brauche ich einen Adapter oder Konverter?"],
+  ["💾","Werkzeug 2: Speicher-Check","Strom weg → Arbeitsspeicher leer. Darum: speichern!","Nicht gespeicherte Änderungen können bei Stromausfall verloren gehen. Manche Programme speichern automatisch Zwischenstände.","RAM ist flüchtig, SSD/Festplatte dauerhaft. Ist der RAM zu knapp, kann der PC langsam werden."],
+  ["🛠️","Werkzeug 3: Prüfen statt raten","Heiß 🔥 → Kühlung prüfen. Das macht eine Fachperson.","Ein Problem kann verschiedene Ursachen haben. Zu heiß → Kühlung und Staub von einer Fachperson prüfen lassen.","Erst mögliche Ursachen sammeln, dann prüfen. Arbeiten im PC-Inneren nur durch fachkundige Personen, Netzstecker gezogen."]
+ ],
+ quiz:{
+  daz:[["👩 Frau Yilmaz: „Laptop an Fernseher 📺 anschließen.“",["HDMI-Kabel","LAN-Kabel","Kopfhörer"],"HDMI bringt Bild und Ton."],["👦 Jonas: „Kein WLAN 📶. Wie komme ich ins Netzwerk?“",["Netzwerkkabel zum Router","HDMI-Kabel zum Router","USB-Stick in den PC"],"Das Netzwerkkabel kommt in den LAN-Anschluss."],["👧 Amira: „Wo kommen meine Kopfhörer 🎧 rein?“",["Audio (Klinke)","HDMI (Bild)","LAN (Netzwerk)"],"Kleines rundes Loch."],["👴 Herr Berger: „Strom weg – Text weg!“",["Oft speichern 💾","Neuen Bildschirm kaufen","Maus putzen"],"Der Text war nur im Arbeitsspeicher. Ohne Strom kann er verloren gehen."]],
+  bas:[["👩 Frau Yilmaz: „Ich will meinen Laptop an den Fernseher anschließen – mit Bild und Ton.“",["HDMI-Kabel","VGA-Kabel","LAN-Kabel"],"HDMI überträgt Bild und Ton."],["👦 Jonas: „Mein PC hat kein WLAN. Wie komme ich ins Netzwerk?“",["Netzwerkkabel (LAN) zum Router","HDMI-Kabel vom PC zum Router","Kopfhörer an den PC stecken"],"Mit dem Netzwerkkabel geht es auch ohne WLAN."],["👧 Amira: „Meine Kopfhörer haben einen kleinen runden Stecker.“",["Audio-Anschluss (Klinke)","USB-Anschluss (USB-A)","DisplayPort-Anschluss"],"Klinke = kleines rundes Loch."],["👴 Herr Berger: „Strom ausgefallen – mein Text ist weg!“",["Noch nicht gespeichert – öfter speichern","Die Festplatte ist kaputt – neue kaufen","Der Bildschirm war aus – heller stellen"],"Ohne Strom verliert der RAM seinen Inhalt. Ungespeicherte Änderungen können verloren gehen. Manche Programme speichern automatisch Zwischenstände."],["👩‍🦰 Mia: „Mein PC wird sehr heiß und laut. Manchmal geht er aus.“",["Möglich: Er wird zu heiß – Kühlung prüfen lassen","Möglich: Die Maus ist kaputt – neue kaufen","Möglich: Das WLAN ist schwach – Router neu starten"],"Heiß, laut und Abschalten passen am besten zu Überhitzung. Sicher ist das erst nach dem Prüfen. Den PC öffnet nur eine Fachperson."],["🏫 Schule: „Alter Beamer – nur ein Anschluss mit 15 Löchern und zwei Schrauben.“",["VGA – überträgt keinen Ton","HDMI – überträgt Bild und Ton","USB-C – überträgt nur Strom"],"VGA bringt nur das Bild."]],
+  exp:[["👩 Frau Yilmaz: „Laptop an Fernseher, Bild UND Ton.“",["HDMI","VGA","DisplayPort auf VGA"],"HDMI überträgt Bild und Ton, VGA keinen Ton."],["👦 Jonas: „PC ohne WLAN, aber Router im Zimmer.“",["Netzwerkkabel – oder WLAN nachrüsten lassen","Neuen Prozessor einbauen lassen","Mehr Arbeitsspeicher einbauen lassen"],"Kabel geht sofort, WLAN kann man nachrüsten."],["👴 Herr Berger: „Strom weg – ungespeicherter Text weg.“",["RAM ist flüchtig – öfter speichern","SSD ist voll – Dateien löschen","CPU ist zu langsam – neue kaufen"],"Ungespeicherte Änderungen liegen nur im RAM und können verloren gehen. Manche Programme speichern automatisch Zwischenstände."],["👩‍🦰 Mia: „PC heiß, laut, schaltet sich ab.“",["Möglich: Überhitzung – Kühlung prüfen und reinigen lassen","Möglich: RAM ist voll – mehr Speicher kaufen","Möglich: WLAN zu schwach – Router näher stellen"],"Heiß, laut, Abschalten: Das passt am besten zu Überhitzung – ein PC schaltet sich dann oft zum Schutz ab. Sicher ist es erst nach dem Prüfen."],["🏫 Schule: „Alter Beamer nur mit VGA, Laptop nur mit HDMI.“",["HDMI-zu-VGA-Konverter, Ton über Lautsprecher","Einfaches Kabel ohne Konverter, Ton über VGA","USB-Stick einstecken, Film darauf kopieren"],"HDMI ist digital, VGA analog – das Signal muss umgewandelt werden. VGA hat keinen Ton."],["👨 Tim: „Viele Programme offen – PC wird langsam.“",["Möglich: zu wenig RAM – Programme schließen","Möglich: Netzwerkkabel zu langsam – WLAN nutzen","Möglich: Maus-Akku fast leer – Akku laden"],"Mehr RAM hilft, wenn der Arbeitsspeicher wirklich knapp ist. Es gibt auch andere Ursachen."],["👩 Lena: „Neue Spiele ruckeln.“",["Möglich: Grafikkarte zu schwach – bessere einbauen lassen","Möglich: USB-Stick zu voll – Stick leeren","Möglich: Netzteil zu stark – schwächeres einbauen"],"Eine mögliche Ursache. Auch Prozessor, RAM oder Einstellungen können eine Rolle spielen."],["👦 Ali: „Mein USB-Stick ist beim Kopieren langsam.“",["Anschluss mit SS-Zeichen nutzen – falls der Stick das kann","Stick vorher formatieren – dann ist er doppelt so schnell","Bildschirm ausschalten – dann hat USB mehr Strom"],"SS = SuperSpeed. Die Farbe allein ist kein sicherer Hinweis. Auch der Stick selbst muss schnell sein."]]},
+ done:"Du hast alle Kunden behandelt."}
+];
+
+
+/* ---------- Wort-Erklärungen ---------- */
+const GLOSS={ // Begriff: [DaZ einfach, Erklärung]
+"Eingabe":["Ich gebe etwas in den Computer.","Daten kommen in den Computer, z. B. über Tastatur, Maus oder Mikrofon."],
+"Verarbeitung":["Der Computer arbeitet mit den Daten.","Der Prozessor verarbeitet die Daten und führt Befehle aus. Der Arbeitsspeicher stellt die Daten bereit."],
+"Ausgabe":["Der Computer zeigt oder spielt etwas.","Der Computer gibt ein Ergebnis aus, z. B. auf dem Bildschirm, über Lautsprecher oder Drucker."],
+"EVA":["Eingabe – Verarbeitung – Ausgabe.","Abkürzung für Eingabe – Verarbeitung – Ausgabe. So arbeitet jeder Computer."],
+"Prozessor":["Teil im Computer. Er führt Befehle aus.","Der Prozessor (CPU) führt die Befehle von Programmen aus und verarbeitet Daten."],
+"CPU":["Der Prozessor.","Abkürzung für Central Processing Unit = Prozessor."],
+"Arbeitsspeicher":["Speicher für jetzt. Ohne Strom leer.","Kurzzeitspeicher (RAM). Er stellt die Daten und Programme bereit, die gerade gebraucht werden. Ohne Strom verliert er seinen Inhalt."],
+"RAM-Steckplätze":["Schlitze für den Arbeitsspeicher.","Lange, schmale Schlitze auf der Hauptplatine. Dort stecken die Arbeitsspeicher-Riegel."],
+"RAM-Steckplatz":["Schlitz für den Arbeitsspeicher.","Langer, schmaler Schlitz auf der Hauptplatine für einen Arbeitsspeicher-Riegel."],
+"RAM":["Der Arbeitsspeicher.","Abkürzung für Random Access Memory = Arbeitsspeicher."],
+"Festplatte":["Hier bleiben Daten.","Dauerhafter Speicher im Computer. Gespeicherte Daten bleiben normalerweise auch ohne Strom erhalten."],
+"SSD":["Moderner Speicher. Hier bleiben Daten.","Dauerhafter Speicher ohne bewegliche Teile. Schneller als eine klassische Festplatte."],
+"Zentraleinheit":["Prozessor + Arbeitsspeicher.","Im vereinfachten Unterrichtsmodell: Prozessor und Arbeitsspeicher zusammen."],
+"Hauptplatine":["Große Platte im PC. Alle Teile sind darauf.","Große Platine im Computer. Auf ihr stecken wichtige Bauteile, und sie verbindet sie miteinander."],
+"Motherboard":["Englisch für Hauptplatine.","Englisches Wort für Hauptplatine (auch Mainboard)."],
+"Leiterbahnen":["Dünne Metall-Linien. Sie leiten Strom.","Feine Linien aus Metall (meist Kupfer) auf der Platine. Sie übertragen Strom und Signale."],
+"Netzteil":["Gibt dem PC Strom.","Wandelt den Strom aus der Steckdose so um, dass die Bauteile im Computer ihn nutzen können."],
+"ATX":["Eine Norm für PC-Teile.","Ein Standard für Größe, Befestigung und Stromanschlüsse von Hauptplatine, Netzteil und Gehäuse."],
+"PCI-Express":["Steckplatz für Karten.","Steckplätze auf der Hauptplatine für Erweiterungskarten, z. B. Grafikkarte oder Soundkarte. Kurz: PCIe."],
+"PCIe":["Steckplatz für Karten.","Kurzform von PCI-Express: Steckplätze für Erweiterungskarten."],
+"Grafikkarte":["Macht das Bild für den Bildschirm.","Erweiterungskarte, die das Bild für den Bildschirm berechnet."],
+"Soundkarte":["Macht den Ton.","Erweiterungskarte für Ton, z. B. für Lautsprecher oder Mikrofon."],
+"Netzwerkkarte":["Verbindet mit dem Netzwerk.","Erweiterungskarte, mit der sich der Computer mit einem Netzwerk verbindet."],
+"Erweiterungskarte":["Zusatz-Karte für den PC.","Karte, die man in einen Steckplatz steckt, um dem Computer neue Fähigkeiten zu geben."],
+"Erweiterungskarten":["Zusatz-Karten für den PC.","Karten, die man in Steckplätze steckt, um dem Computer neue Fähigkeiten zu geben."],
+"Peripherie":["Geräte außen am PC.","Geräte, die an den Computer angeschlossen werden, z. B. Maus, Tastatur, Bildschirm, Drucker, USB-Stick."],
+"Steckplatz":["Platz zum Einstecken.","Eine Stelle auf der Hauptplatine, in die man ein Bauteil einstecken kann."],
+"Sockel":["Platz für den Prozessor.","Halterung auf der Hauptplatine, in der der Prozessor sitzt."],
+"Kühler":["Macht den Prozessor kühl.","Bauteil aus Metall, das Wärme vom Prozessor ableitet."],
+"Lüfter":["Ein kleiner Ventilator.","Kleiner Ventilator, der warme Luft wegbläst."],
+"Kühlung":["Macht Teile kühl.","Alles, was Wärme von Bauteilen abführt, z. B. Kühler und Lüfter."],
+"USB-Stick":["Kleiner Speicher zum Einstecken.","Kleiner Speicher, den man in einen USB-Anschluss steckt. Gespeicherte Daten bleiben normalerweise auch ohne Strom erhalten."],
+"USB-C":["Kleiner, ovaler Stecker.","Eine Steckerform: klein, oval, in beide Richtungen steckbar. Wie schnell er ist, hängt vom Gerät ab."],
+"USB":["Anschluss für Maus, Tastatur, Stick.","Universal Serial Bus: sehr verbreiteter Anschluss für viele Geräte."],
+"HDMI":["Kabel für Bild und Ton.","Digitaler Anschluss, der Bild und Ton zu Monitor, Fernseher oder Beamer überträgt."],
+"DisplayPort":["Kabel für das Bild.","Eigener digitaler Anschluss für Bild (oft auch Ton), vor allem an Monitoren."],
+"VGA":["Altes Kabel nur für das Bild.","Älterer Anschluss. Überträgt das Bild analog und ohne Ton."],
+"Klinke":["Kleiner runder Stecker für Ton.","Runder Audio-Stecker (meist 3,5 mm) für Kopfhörer, Headset oder Lautsprecher."],
+"Headset":["Kopfhörer mit Mikrofon.","Kopfhörer mit eingebautem Mikrofon."],
+"Netzwerkkabel":["Kabel für das Netzwerk.","Kabel, das den Computer mit dem Router oder Netzwerk verbindet (Ethernet)."],
+"LAN":["Netzwerk in der Nähe.","Local Area Network = lokales Netzwerk, z. B. zu Hause oder in der Schule."],
+"WLAN":["Lokales Netzwerk ohne Kabel.","Wireless LAN = kabelloses lokales Netzwerk. Die Geräte sind über Funk verbunden."],
+"Ethernet":["Netzwerk mit Kabel.","Technik für Netzwerke mit Kabel (Netzwerkkabel)."],
+"Router":["Gerät für Internet zu Hause.","Gerät, das Geräte im Netzwerk verbindet und den Zugang zum Internet herstellt."],
+"Netzwerk":["Computer sind verbunden.","Mehrere Geräte sind miteinander verbunden und können Daten austauschen."],
+"Binärcode":["Nur 0 und 1.","Darstellung von Daten nur mit den Zeichen 0 und 1."],
+"Taktfrequenz":["Wie schnell der Prozessor arbeitet.","Wie viele Arbeitstakte der Prozessor pro Sekunde macht. Man misst sie in Gigahertz (GHz)."],
+"Gigahertz":["Milliarden Takte pro Sekunde.","Einheit für die Taktfrequenz: 1 GHz = 1 Milliarde Takte pro Sekunde."],
+"GHz":["Gigahertz.","Gigahertz: 1 GHz = 1 Milliarde Takte pro Sekunde."],
+"Gigabyte":["Maß für Speicher.","Maßeinheit für die Größe von Speicher. Abkürzung: GB."],
+"GB":["Gigabyte.","Gigabyte: Maßeinheit für die Größe von Speicher."],
+"Kerne":["Mehrere Rechner im Prozessor.","Recheneinheiten im Prozessor, die gleichzeitig arbeiten können."],
+"Daten":["Informationen im Computer.","Informationen, die der Computer speichert und verarbeitet, z. B. Texte, Bilder, Zahlen."],
+"Befehle":["Aufgaben für den Computer.","Einzelne Arbeitsanweisungen eines Programms an den Prozessor."],
+"Programme":["Software, z. B. ein Spiel.","Software mit Befehlen, die der Computer ausführt, z. B. ein Spiel oder ein Schreibprogramm."],
+"digital":["Mit 0 und 1.","Das Signal besteht aus Zahlen (0 und 1)."],
+"analog":["Nicht mit 0 und 1.","Das Signal ändert sich stufenlos, z. B. eine Spannung."],
+"Adapter":["Stück zum Verbinden.","Zwischenstück, mit dem man zwei verschiedene Stecker verbinden kann."],
+"Konverter":["Wandelt das Signal um.","Gerät, das ein Signal umwandelt, z. B. von digital (HDMI) zu analog (VGA)."],
+"Signale":["Nachrichten im Kabel.","Elektrische Zeichen, mit denen Daten übertragen werden."],
+"Touchscreen":["Bildschirm zum Antippen.","Bildschirm, der auf Berührung reagiert: Eingabe und Ausgabe zugleich."],
+"Beamer":["Zeigt das Bild an der Wand.","Gerät, das das Bild groß an die Wand oder Leinwand wirft."],
+"Scanner":["Macht ein Bild von Papier.","Gerät, das Bilder oder Texte von Papier in den Computer einliest."],
+"flüchtig":["Ohne Strom weg.","Der Speicher verliert ohne Strom seinen Inhalt."],
+"Standard":["Eine feste Regel für alle.","Eine Regel, an die sich viele Hersteller halten, damit Teile zusammenpassen."],
+"Modell":["Ein Vergleich.","Eine vereinfachte Darstellung. Sie hilft beim Verstehen, stimmt aber nicht in allem."]
+};
+const GLKEYS=Object.keys(GLOSS).sort((a,b)=>b.length-a.length);
+const GLRE=new RegExp("(?<![\\wÄÖÜäöüß-])("+GLKEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\-]/g,"\\$&")).join("|")+")(?![\\wÄÖÜäöüß])","g");
+function gl(html){const used=new Set();return html.split(/(<[^>]+>)/).map(part=>part.startsWith("<")?part:part.replace(GLRE,w=>{if(used.has(w))return w;used.add(w);return `<button class="gw" data-gw="${w}">${w}</button>`})).join("")}
+function showGloss(w){const g=GLOSS[w];if(!g)return;const t=L()==="daz"?g[0]:g[1];let tr="";if(L()==="daz"){const lk=["en","tr","ar","uk"],li=lk.indexOf(S.lang)+2;for(const list of Object.values(W))for(const x of list)if(x[1].replace(/^(der|die|das) /,"")===w)tr=x[li];}
+ const p=$("#glbox");p.innerHTML=`<button class="glx" aria-label="Schließen">✕</button><b>📖 ${esc(w)}</b> ${sayBtn(w+". "+t)}<p>${esc(t)}</p>${L()==="daz"&&g[1]!==t?`<p class="muted">${esc(g[1])}</p>`:""}${tr?`<p dir="auto">🌍 ${esc(LANGS[S.lang])}: <b>${esc(tr)}</b></p>`:""}`;p.classList.remove("hide");}
+
+/* ---------- Zustand ---------- */
+const KEY="pcwerkstatt-v1";
+let S={name:"",path:"",group:0,stars:{},seen:{},tried:{},plan:{},checks:{},lang:"en",walk:{},pc:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(S.group>4)S.group=0;S.seen=S.seen||{};S.tried=S.tried||{};S.play=S.play||{};S.qok=S.qok||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function mkQs(list){return list.map(q=>({q:q[0],a:q[1][0],o:shuffle(q[1]),why:q[2]}))}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L=()=>S.path||"bas";
+const lvlIdx=()=>({daz:2,bas:3,exp:4})[L()];
+function speak(t){try{const u=new SpeechSynthesisUtterance(t.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,"").replace(/→/g,", dann "));u.lang="de-DE";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Vorlesen">🔊</button>`;
+
+/* ---------- Platine (SVG) ---------- */
+function boardSVG(interactive){
+ const p=(id,inner)=>interactive?`<g class="part" data-part="${id}" tabindex="0" role="button" aria-label="${esc(M[3].parts[id][0])}">${inner}</g>`:`<g>${inner}</g>`;
+ const traces=[ "M60 70 H140 V95","M60 120 H150","M60 160 H120 V200 H300","M230 110 H255","M230 125 H255 V190","M310 90 H325","M190 150 V200","M110 230 V260 H340 V140","M60 190 H90 V215" ];
+ const fan=[0,72,144,216,288].map(a=>`<path d="M190 110 l0 -26 a12 12 0 0 1 10 8 z" fill="#9aa3ad" transform="rotate(${a} 190 110)"/>`).join("");
+ return `
+ <defs><linearGradient id="pcbg${interactive?1:0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8a63"/><stop offset="1" stop-color="#185c43"/></linearGradient></defs>
+ <rect x="8" y="12" width="384" height="272" rx="14" fill="#0d3b2b"/>
+ <rect x="8" y="6" width="384" height="272" rx="14" fill="url(#pcbg${interactive?1:0})"/>
+ ${p("traces",`<g stroke="#e9b85c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85">${traces.map(d=>`<path d="${d}"/>`).join("")}</g>${traces.map((d,i)=>`<circle cx="${d.match(/M(\d+)/)[1]}" cy="${d.match(/M\d+ (\d+)/)[1]}" r="3.5" fill="#f5d48a"/>`).join("")}`)}
+ ${p("io",`<rect x="18" y="40" width="40" height="170" rx="6" fill="#8c96a1"/><rect x="24" y="52" width="28" height="14" rx="3" fill="#3b67c9"/><rect x="24" y="74" width="28" height="14" rx="3" fill="#3b67c9"/><rect x="24" y="98" width="28" height="12" rx="3" fill="#222"/><rect x="24" y="120" width="28" height="18" rx="3" fill="#ddd"/><circle cx="38" cy="160" r="6" fill="#55c271"/><circle cx="38" cy="184" r="6" fill="#e86f9a"/>`)}
+ ${p("cpu",`<rect x="146" y="66" width="88" height="88" rx="10" fill="#c3c8ce"/><rect x="152" y="72" width="76" height="76" rx="8" fill="#4a5058"/><circle cx="190" cy="110" r="32" fill="#2e3338"/>${fan}<circle cx="190" cy="110" r="7" fill="#c3c8ce"/>`)}
+ ${p("ram",`<rect x="258" y="36" width="58" height="148" fill="transparent"/>`+[262,276,290,304].map(x=>`<rect x="${x}" y="40" width="9" height="140" rx="3" fill="#3b7bd9"/><rect x="${x+1}" y="60" width="7" height="12" fill="#1f4f99"/>`).join(""))}
+ ${p("atx",`<rect x="330" y="50" width="44" height="70" rx="5" fill="#f1f1f1"/>${[0,1,2,3,4,5].map(r=>[0,1].map(c=>`<rect x="${336+c*18}" y="${56+r*10}" width="12" height="7" rx="1.5" fill="#bbb"/>`).join("")).join("")}`)}
+ ${p("pcie",`<rect x="84" y="212" width="236" height="12" rx="3" fill="#1e1e1e"/><rect x="90" y="215" width="224" height="6" rx="2" fill="#444"/>`)}
+ ${p("pcies",`<rect x="80" y="236" width="78" height="36" fill="transparent"/><rect x="84" y="240" width="70" height="10" rx="3" fill="#1e1e1e"/><rect x="84" y="258" width="70" height="10" rx="3" fill="#1e1e1e"/>`)}
+ `;
+}
+$("#heroBoard").innerHTML=boardSVG(false);
+
+/* ---------- Start ---------- */
+function renderPaths(){
+ $("#paths").innerHTML=Object.entries(PATHS).map(([k,p])=>`<button class="path ${p.cls} ${S.path===k?"on":""}" data-path="${k}"><span class="big">${p.ic}</span><b>${p.name}</b><span>${p.sub}</span></button>`).join("");
+ $("#pathChip").textContent=S.path?`${PATHS[S.path].ic} ${PATHS[S.path].name}`:"🔧 PC-Werkstatt";
+}
+function totalStars(){return Object.values(S.stars).reduce((a,b)=>a+b,0)}
+function renderGroups(){
+ $("#groups").innerHTML=GROUPS.map((g,i)=>`<button class="fchip ${S.group===i+1?"on":""}" data-grp="${i+1}">${g[0]} ${esc(g[1])}</button>`).join("");
+}
+function renderMap(){
+ $("#vMap").classList.toggle("hide",!S.path);
+ $("#missions").innerHTML=M.map((m,i)=>{const st=S.stars[m.id]||0,mine=S.group===i+1;
+  const status=isDone(m)?"✅ abgeschlossen":S.qok[m.id]?"🔄 Check bestanden – Üben fehlt":(st>=1||S.tried[m.id])?"🔄 bearbeitet – noch nicht geschafft":S.seen[m.id]?"▶️ begonnen":"⬜ noch offen";
+  const lab=m.proj?"🎤 Schritt 3: nach dem Ausweis":m.merk?"🖼️ Schritt 4: Generalprobe":"⭐".repeat(st)+"☆".repeat(3-st)+`<br><span style="font-size:14px;letter-spacing:0;font-weight:800">${status}</span>`;
+  const isDoc=m.id==="doc";
+  const tag=isDoc?`<span class="muted" style="font-size:14px">👥 für alle – nach dem Gallery Walk</span>`:mine?`<span class="tag">⭐ Deine Experten-Mission</span>`:(!m.proj&&!m.merk&&S.group?`<span class="muted" style="font-size:14px">📚 lernst du beim Gallery Walk</span>`:"");
+  return `<button class="mis ${m.proj?"proj":""} ${mine?"mine":""}" data-mis="${i}"><span class="ic">${m.ic}</span>${tag}<b>${esc(m.t)}</b><span class="muted">⏱️ ${m.time}</span><span class="st" style="${m.proj||m.merk?"letter-spacing:0;font-size:15px;font-weight:800":""}">${lab}</span></button>`}).join("");
+ $("#starTotal").textContent="⭐ "+totalStars();
+ const ok=S.group&&isDone(M[S.group-1]);
+ $("#dipBtn").classList.toggle("hide",!ok);$("#dipHint").classList.toggle("hide",!!ok);
+}
+function isDone(m){return !!S.qok[m.id]&&(m.id==="doc"||!!S.play[m.id])}
+function setStar(id,n){S.stars[id]=Math.max(S.stars[id]||0,n);save();$("#starTotal").textContent="⭐ "+totalStars()}
+
+/* ---------- Mission ---------- */
+let cur=null,tab="learn";
+function openMission(i){cur=M[i];S.seen[M[i].id]=true;save();tab=M[i].merk?"walk":"learn";$("#vHow").classList.add("hide");$("#vStart").classList.add("hide");$("#vMap").classList.add("hide");$("#vMission").classList.remove("hide");renderMission();window.scrollTo({top:0,behavior:"smooth"})}
+function closeMission(){$("#vMission").classList.add("hide");$("#vHow").classList.remove("hide");$("#vStart").classList.remove("hide");renderMap();cur=null}
+function renderMission(){
+ const m=cur,l=L();
+ $("#mTitle").textContent=m.ic+" "+m.t;
+ $("#mStory").innerHTML=`<div class="story"><span class="face">${m.face}</span><div><b>Einstieg</b> ${sayBtn(m.story[l])}<p style="margin:.3em 0">${gl(esc(m.story[l]))}</p><span class="muted">💭 Was meinst du? Sag es deinem Nachbarn oder schreib es ins Heft.</span><br><span class="muted">💡 Wörter mit gepunkteter Linie kannst du antippen. Dann bekommst du eine Erklärung.</span></div></div><div class="goals"><b>🎯 Am Ende weißt du:</b><ul>${m.goals.map(g=>`<li>${gl(esc(g))}</li>`).join("")}</ul></div>`;
+ const tabs=m.proj?[["learn","📋 Auftrag & Ablauf"],["fmt","💡 Ideen-Finder"],["plan","🗂️ Unser Plan"]]:m.merk?[["walk","🖼️ Gallery Walk"],["merk","📌 Zusammenfassung"]]:[["learn","📖 Lernen"],["play","🎮 Üben"],["quiz","✅ Check"]];
+ if(l==="daz"&&!m.proj&&!m.merk)tabs.splice(1,0,["words","🌍 Wörter"]);
+ const mi=M.indexOf(m),mine=S.group===mi+1;
+ const duty=m.proj||m.merk?"":m.id==="doc"?`<p class="done-if" style="margin:0 0 12px">📌 <b>Pflicht für alle</b> nach dem Gallery Walk: Lernen → Check (mindestens 60 % richtig). Freiwillig: 🔵 Profi-Infos.</p>`:mine?`<p class="done-if" style="margin:0 0 12px">📌 <b>Pflicht für dich:</b> 📖 Lernen → 🎮 Üben → ✅ Check (mindestens 60 % richtig). Erst dann ist die Mission abgeschlossen. <b>Freiwillig:</b> 🔵 Profi-Infos und Links.</p>`:`<p class="done-if" style="margin:0 0 12px">➕ <b>Freiwillig:</b> Diese Mission lernst du beim Gallery Walk von einer anderen Gruppe kennen. Du kannst sie zusätzlich ausprobieren.</p>`;
+ $("#mStory").insertAdjacentHTML("beforeend",duty);
+ $("#mTabs").innerHTML=tabs.map(([k,t])=>`<button class="tab ${tab===k?"on":""}" data-tab="${k}">${t}</button>`).join("");
+ const f={learn:m.proj?projTask:learn,words:words,play:play,quiz:quiz,fmt:projFormats,plan:projPlan,walk:walk,merk:merkheft}[tab];
+ f(m);
+}
+const FIVE={eva:["Mit Eingabegeräten geben wir etwas in den Computer ein, z. B. mit Tastatur und Maus.","Im Computer werden die Daten verarbeitet.","Mit Ausgabegeräten zeigt der Computer das Ergebnis, z. B. auf dem Bildschirm."],
+ ports:["Jeder Stecker passt nur in seinen Anschluss.","USB ist z. B. für Maus und USB-Stick, HDMI für Bild und Ton.","Ins lokale Netzwerk kommt man mit Kabel oder ohne Kabel über WLAN."],
+ cpu:["Der Prozessor führt die Befehle aus – wie ein Koch.","Der Arbeitsspeicher ist wie die Arbeitsfläche: Ohne Strom ist er leer.","Darum soll man regelmäßig speichern."],
+ board:["In einem PC steckt eine große Platte: die Hauptplatine.","Darauf stecken wichtige Teile, z. B. Prozessor und Arbeitsspeicher.","Feine Metall-Linien verbinden die Teile – wie Straßen in einer Stadt."]};
+const fiveBox=id=>FIVE[id]?`<div class="box" style="background:var(--daz)"><h3>🧒 Das sollen die Fünftklässler verstehen</h3><ul>${FIVE[id].map(x=>`<li>${gl(esc(x))}</li>`).join("")}</ul><p class="muted">Das reicht für eure Präsentation. Beim Gallery Walk beantworten eure Mitschüler genau dazu 3 Fragen. Fachwörter wie GHz, ATX, PCIe oder USB-Geschwindigkeiten sind nur freiwilliges Expertenwissen 🔵.</p></div>`:"";
+const modelNote=w=>`<p class="muted">ℹ️ Die ${w} ist nur ein Vergleich (Modell). Ein echter Computer funktioniert nicht in allem so.</p>`;
+const doneIf=t=>`<p class="done-if">✅ <b>Fertig, wenn:</b> ${t}</p>`;
+
+function learn(m){
+ const li=lvlIdx();
+ let h="";
+ if(m.id==="board"){
+  h=`<div class="boardwrap"><svg viewBox="0 0 400 290" id="iBoard" role="img" aria-label="Hauptplatine zum Antippen">${boardSVG(true)}</svg><div class="box" id="partInfo" style="margin:0"><b>👆 Tippe auf ein Teil der Platine.</b><p class="muted">Es gibt 7 Teile. Finde alle!</p><p id="partCount">0 / 7 gefunden</p></div></div>${modelNote("Stadt")}${fiveBox("board")}`+doneIf("Du hast alle 7 Teile angetippt.");
+  $("#mBody").innerHTML=h;return;
+ }
+ h=`<div class="grid">${m.learn.map(c=>`<div class="lc"><span class="ic">${c[0]}</span><h3>${esc(c[1])} ${sayBtn(c[1]+". "+c[li])}</h3><p>${gl(esc(c[li]))}</p>${L()==="exp"?`<p class="muted" style="font-size:15px">${gl(esc(c[3]))}</p>`:""}</div>`).join("")}</div>`;
+ if(m.id==="cpu")h+=kitchenHTML()+modelNote("Computer-Küche");
+ h+=fiveBox(m.id);
+ if(m.id==="ports"&&L()==="exp")h+=`<p class="muted">📎 Mehr Infos: <a href="https://www.test.de/PC-Anschluesse-Die-10-wichtigsten-Laptop-Anschluesse-5974253-0/" target="_blank" rel="noopener">Stiftung Warentest – Die wichtigsten Anschlüsse</a></p>`;
+ if(m.id==="cpu"&&L()==="exp")h+=`<p class="muted">🎬 Video: <a href="https://studyflix.de/informatik/was-ist-ein-prozessor-7521" target="_blank" rel="noopener">Studyflix – Was ist ein Prozessor?</a></p>`;
+ $("#mBody").innerHTML=h+doneIf(m.id==="cpu"?"Du hast alle Karten gelesen und die Küche ausprobiert.":"Du hast alle Karten gelesen (oder angehört 🔊).");
+ if(m.id==="cpu")kitchenInit();
+}
+
+function words(m){
+ const list=W[m.id]||[];
+ const lk=["en","tr","ar","uk"],li=lk.indexOf(S.lang)+2;
+ $("#mBody").innerHTML=`<div class="box" style="margin-top:0"><label for="lang"><b>Meine Sprache:</b></label> <select id="lang" class="langsel">${lk.map(k=>`<option value="${k}" ${S.lang===k?"selected":""}>${LANGS[k]}</option>`).join("")}</select>
+ <table class="words"><thead><tr><th>Bild</th><th>Deutsch</th><th>${LANGS[S.lang]}</th><th></th></tr></thead><tbody>${list.map(w=>`<tr><td style="font-size:26px">${w[0]}</td><td><b>${esc(w[1])}</b></td><td dir="auto">${esc(w[li])}</td><td>${sayBtn(w[1])}</td></tr>`).join("")}</tbody></table></div>
+ <div class="box"><b>💬 Satzanfänge</b><ul>${["Das ist ein … / Das ist eine …","Der USB-Anschluss ist für …","Ins Netzwerk komme ich mit Netzwerkkabel oder mit WLAN.","Der Prozessor führt Befehle aus.","Computer aus → der Arbeitsspeicher ist leer.","Auf der Hauptplatine steckt …"].map(s=>`<li>${esc(s)} ${sayBtn(s)}</li>`).join("")}</ul></div>`+doneIf("Du hast alle Wörter angehört und 3 Wörter ins Heft geschrieben.");
+}
+
+/* --- Üben --- */
+function play(m){
+ if(m.id==="ports")return photoGame(m);
+ if(m.id==="board")return pairGame(m);
+ if(m.id==="doc"){$("#mBody").innerHTML=`<div class="box" style="margin-top:0">🩺 Bei dieser Mission ist das Üben der Check: Geh zu <b>✅ Check</b> und behandle die Kunden.</div>`;return}
+ sortGame(m);
+}
+function sortGame(m){
+ const l=L();
+ const buckets=(l==="exp"&&m.sort.bucketsExp)?m.sort.bucketsExp:m.sort.buckets;
+ let items=m.sort.items.filter(it=>{if(it[3]==="exp")return l==="exp";if(it[3]==="noExp")return l!=="exp";return l==="exp"?true:(l==="daz"?it[2]>=2:it[2]>=1)});
+ items=shuffle(items);let k=0,err=0;
+ const draw=()=>{
+  if(k>=items.length){$("#mBody").innerHTML=`<div class="box" style="margin-top:0;text-align:center"><h3>🎉 Super! Alles sortiert.</h3><p>Fehler: ${err}</p><button class="next" data-go="quiz">Weiter zum Check ✅</button></div>`;setStar(m.id,1);S.tried[m.id]=true;S.play[m.id]=true;save();return}
+  const it=items[k];
+  $("#mBody").innerHTML=`<div class="box" style="margin-top:0"><div class="bar"><i style="width:${k/items.length*100}%"></i></div><p class="muted">Wohin gehört das? (${k+1} / ${items.length})</p><div class="item" id="itm">${gl(esc(it[0]))} ${sayBtn(it[0])}</div><div class="bucket">${buckets.map(b=>`<button class="bk" data-b="${b[0]}">${esc(b[1])}</button>`).join("")}</div><div id="sfb"></div></div>`+doneIf("Alle Karten sind sortiert.");
+  $("#mBody").querySelectorAll(".bk").forEach(b=>b.onclick=()=>{
+   if(b.dataset.b===it[1]){b.style.borderColor="var(--ok)";k++;setTimeout(draw,450)}
+   else{err++;$("#itm").classList.remove("shake");void $("#itm").offsetWidth;$("#itm").classList.add("shake");$("#sfb").innerHTML=`<div class="fb no">Noch nicht. Schau noch einmal auf die Lernkarten.</div>`}
+  });
+ };draw();
+}
+const HS=[[1,"usb",53,17,7,13],[2,"usb",64,17,7,13],[3,"audio",74,17,5,12],[4,"audio",80,17,5,12],[5,"hdmi",18,81,9,12],[6,"dp",30.5,81,9,12],[7,"usb",58,77.5,7,19],[8,"usb",68,77.5,7,19],[9,"vga",81,64,10,11],[10,"lan",81,82,7,11]];
+const PNAME={usb:"USB",audio:"Audio (Klinke)",hdmi:"HDMI",dp:"DisplayPort",vga:"VGA",lan:"LAN (Netzwerkkabel)"};
+function photoGame(m){
+ const tasks=shuffle(m.photo[L()]);let k=0,err=0;
+ const draw=()=>{
+  if(k>=tasks.length){$("#mBody").innerHTML=`<div class="box" style="margin-top:0;text-align:center"><h3>🎉 Alle Anschlüsse gefunden!</h3><p>Fehler: ${err}</p><button class="next" data-go="quiz">Weiter zum Check ✅</button></div>`;setStar(m.id,1);S.play[m.id]=true;save();return}
+  const [want,txt]=tasks[k];
+  $("#mBody").innerHTML=`<div class="bar"><i style="width:${k/tasks.length*100}%"></i></div><p class="prompt">${esc(txt)} ${sayBtn(txt)}</p><div class="photo"><img src="anschluesse.jpg" alt="Computer von vorne und hinten mit nummerierten Anschlüssen 1 bis 10">${HS.map(h=>`<button class="hs" data-t="${h[1]}" data-n="${h[0]}" style="left:${h[2]}%;top:${h[3]}%;width:${h[4]}%;height:${h[5]}%" aria-label="Anschluss ${h[0]}"></button>`).join("")}</div><div id="pfb"></div>`+doneIf("Du hast alle 6 Anschlüsse auf dem Foto gefunden.");
+  $("#mBody").querySelectorAll(".hs").forEach(b=>b.onclick=()=>{
+   const n=b.dataset.n,t=b.dataset.t;
+   if(t===want&&(want!=="usb"||L()!=="exp"||["1","2","7"].includes(n))){b.classList.add("ok");$("#pfb").innerHTML=`<div class="fb ok">✅ Richtig! Nr. ${n} ist ${PNAME[t]}.</div>`;k++;setTimeout(draw,1100)}
+   else{err++;b.classList.add("no");$("#pfb").innerHTML=`<div class="fb no">Das ist Nr. ${n}: ${PNAME[t]}${t==="usb"&&want==="usb"?" – aber ohne SS-Zeichen, wahrscheinlich USB 2.0.":""}. Versuch es noch einmal!</div>`;setTimeout(()=>b.classList.remove("no"),900)}
+  });
+ };draw();
+}
+function pairGame(m){
+ const l=L(),ids=Object.keys(m.parts);
+ const right=shuffle(ids);let sel=null,done=new Set();
+ const lab=id=>l==="exp"?m.parts[id][3]:m.parts[id][1];
+ const draw=()=>{
+  $("#mBody").innerHTML=`<div class="box" style="margin-top:0"><p><b>Finde die Paare.</b> Tippe links ein Teil, dann rechts ${l==="exp"?"die passende Aufgabe":"den Ort in der Stadt"}.</p><div class="pairs"><div class="col">${ids.map(id=>`<button class="pb ${done.has(id)?"done":""} ${sel===id?"sel":""}" data-l="${id}">${esc(m.parts[id][0])}</button>`).join("")}</div><div class="col">${right.map(id=>`<button class="pb ${done.has(id)?"done":""}" data-r="${id}">${esc(lab(id))}</button>`).join("")}</div></div><div id="mfb"></div></div>`+doneIf("Alle 7 Paare sind grün.");
+  $("#mBody").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(!done.has(b.dataset.l)){sel=b.dataset.l;draw()}});
+  $("#mBody").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
+   if(!sel||done.has(b.dataset.r))return;
+   if(b.dataset.r===sel){done.add(sel);sel=null;if(done.size===ids.length){$("#mBody").innerHTML=`<div class="box" style="margin-top:0;text-align:center"><h3>🎉 Alle Paare gefunden!</h3><button class="next" data-go="quiz">Weiter zum Check ✅</button></div>`;setStar(m.id,1);S.play[m.id]=true;save();return}draw()}
+   else{b.classList.add("shake");$("#mfb").innerHTML=`<div class="fb no">Passt nicht. Versuch es noch einmal!</div>`}
+  });
+ };draw();
+}
+
+/* --- Check --- */
+function quiz(m){
+ const qs=mkQs(m.quiz[L()]);
+ let k=0,score=0,answered=false;
+ const draw=()=>{
+  if(k>=qs.length){
+   const n=qs.length,r=score/n,st=r===1?3:r>=.6?2:1;setStar(m.id,st);S.tried[m.id]=true;if(r>=.6)S.qok[m.id]=true;save();const fin=isDone(m);
+   $("#mBody").innerHTML=`<div class="box" style="margin-top:0;text-align:center"><h3>${r===1?"🏆 Perfekt!":r>=.6?"🎉 Geschafft!":"💪 Fast!"}</h3><p style="font-size:22px"><b>${score} von ${n}</b> richtig</p><p style="font-size:30px">${"⭐".repeat(Math.max(st,S.stars[m.id]||0))}</p><p><b>${fin?"✅ Mission abgeschlossen!":r>=.6?"✅ Check bestanden! Mach noch 🎮 Üben – dann ist die Mission abgeschlossen.":"🔄 Noch nicht abgeschlossen – du brauchst mindestens 60 % richtige Antworten."}</b></p><p class="muted">${r>=.6?"Super! Zeig deine Sterne deiner Lehrkraft.":"Lies die Lernkarten noch einmal und versuch es dann wieder."}</p><button class="next" id="again">🔁 Nochmal</button> <button class="next" id="toMap">🗺️ Zu den Missionen</button></div>`+doneIf(cur.done);
+   $("#again").onclick=()=>quiz(m);$("#toMap").onclick=closeMission;return}
+  const q=qs[k];answered=false;
+  $("#mBody").innerHTML=`<div class="box" style="margin-top:0"><div class="bar"><i style="width:${k/qs.length*100}%"></i></div><p class="muted">Frage ${k+1} von ${qs.length}</p><p class="qq">${gl(esc(q.q))} ${sayBtn(q.q)}</p><div class="opts">${q.o.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div id="qfb"></div></div>`;
+  $("#mBody").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+   if(answered)return;answered=true;
+   const ok=b.dataset.o===q.a;if(ok)score++;
+   $("#mBody").querySelectorAll(".opt").forEach(x=>{if(x.dataset.o===q.a)x.classList.add("ok")});
+   if(!ok)b.classList.add("no");
+   $("#qfb").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"✅ Richtig!":"❌ Nicht ganz."} ${gl(esc(q.why))}</div><button class="next" id="nx">Weiter →</button>`;
+   $("#nx").onclick=()=>{k++;draw()};
+  });
+ };draw();
+}
+
+/* --- Küche --- */
+function kitchenHTML(){return `<div class="box"><h3>🍳 Probier es aus: Die Computer-Küche</h3><div class="kitchen"><div class="zone" style="background:var(--exp)"><h3>👨‍🍳 Koch = Prozessor</h3><div class="things" id="kCook">👨‍🍳</div><span class="muted" id="kCookT">wartet …</span></div><div class="zone" style="background:var(--bas)"><h3>🍽️ Arbeitsfläche = RAM</h3><div class="things" id="kRam"></div></div><div class="zone" style="background:var(--daz)"><h3>🗄️ Vorratsschrank = SSD</h3><div class="things" id="kSsd">🖼️</div></div></div><div class="kbtns"><button class="kb" id="kOpen">📄 Text öffnen</button><button class="kb" id="kGame">🎮 Spiel starten</button><button class="kb" id="kSave">💾 Speichern</button><button class="kb" id="kOff" style="background:var(--acc);color:#fff">⏻ Strom aus!</button></div><p id="kMsg" class="fb" style="background:var(--bg)">Tippe auf die Knöpfe und schau, was passiert.</p></div>`}
+function kitchenInit(){
+ let ram=[],ssd=["🖼️"];
+ const r=(msg)=>{$("#kRam").textContent=ram.join(" ");$("#kSsd").textContent=ssd.join(" ");$("#kMsg").textContent=msg;$("#kCookT").textContent=ram.length?"arbeitet … 🔥 (Kühlung an 🌀)":"wartet …"};
+ $("#kOpen").onclick=()=>{if(!ram.includes("📄"))ram.push("📄");r("Der Text liegt jetzt auf der Arbeitsfläche (RAM). Der Koch (Prozessor) arbeitet damit.")};
+ $("#kGame").onclick=()=>{if(!ram.includes("🎮"))ram.push("🎮");r("Das Spiel liegt auch auf der Arbeitsfläche. Der Koch hat viel zu tun – er wird warm und braucht Kühlung.")};
+ $("#kSave").onclick=()=>{ram.forEach(x=>{if(x==="📄"&&!ssd.includes("📄"))ssd.push("📄")});r(ram.includes("📄")?"Gespeichert! Der Text ist jetzt auch im Vorratsschrank (SSD).":"Es ist kein Text offen. Öffne zuerst einen Text.")};
+ $("#kOff").onclick=()=>{const had=ram.length;ram=[];r(had?"Strom aus! Der RAM verliert ohne Strom seinen Inhalt – die Arbeitsfläche ist leer. Was gespeichert war, ist noch im Vorratsschrank (SSD). Manche Programme speichern auch automatisch Zwischenstände.":"Strom aus! Die Arbeitsfläche war schon leer.")};
+}
+
+/* --- Projekt --- */
+function projTask(m){
+ const l=L();
+ const role={daz:"🖼️ <b>Bilder- und Wort-Profi:</b> Du zeigst die Bilder oder die echten Teile und sagst die wichtigen Wörter laut und deutlich (z. B. „Das ist der Prozessor.“).",bas:"🗣️ <b>Erklärer:</b> Du erklärst einen Teil mit 2–3 kurzen Sätzen und einem Vergleich (Koch, Stadt …).",exp:"🎤 <b>Moderator:</b> Du begrüßt, führst durch den Auftritt, stellst die Quizfragen und achtest auf die Zeit."}[l];
+ $("#mBody").innerHTML=`<div class="box" style="margin-top:0"><h3>📋 Euer Auftrag</h3><p>Ihr seid jetzt Computer-Experten. 🎓 Die 5. Klassen haben auch Informatik. Sie kennen schon <b>Eingabe – Verarbeitung – Ausgabe (EVA)</b>. Ihr zeigt ihnen jetzt, was <b>im</b> Computer passiert.</p><p><b>Wichtig:</b> Nicht nur reden! Die 5. Klässler sollen <b>mitmachen</b>, <b>staunen</b> und <b>lachen</b>.</p></div>
+ <div class="box"><h3>👥 4 Expertengruppen – jede Gruppe ist für eine Mission verantwortlich</h3><p>Jede Gruppe hat <b>nur ihre eigene Mission</b> gemacht. Darum müsst ihr sie richtig gut erklären – beim Gallery Walk lernen die anderen sie von euch! Schaut auch in den Experten-Weg 🔵.</p><div class="grid">
+ ${GROUPS.map(g=>`<div class="lc"><span class="ic">${g[0]}</span><h3>${g[1]}</h3><p>${g[2]}</p></div>`).join("")}
+ </div></div>
+ <div class="box"><h3>🗓️ So läuft euer Projekt</h3><div class="steps">${[["1","🗂️ Planen","Thema, Rollen und Idee wählen. 3 Kernsätze schreiben.","1 Stunde"],["2","✂️ Bauen","Material machen: Karten, Plakat, Video, Requisiten …","1 Stunde"],["3","🖼️ Gallery Walk","Generalprobe in der eigenen Klasse: Alle besuchen eure Station. Feedback holen und verbessern.","1–2 Stunden"],["4","🎉 Auftritt","Ihr zeigt es der 5. Klasse. Max. 7 Minuten pro Gruppe – 4 Gruppen passen gut in eine Stunde.","Termin"]].map(x=>`<div class="stp"><span class="num">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p><span class="muted">⏱️ ${x[3]}</span></div>`).join("")}</div></div>
+ <div class="box" style="background:var(--${l==="daz"?"daz":l==="bas"?"bas":"exp"})"><h3>⭐ Deine Rolle in der Gruppe</h3><p>${role}</p><p class="muted">Jede Gruppe braucht: 1 Moderator 🎤, Erklärer 🗣️, 1 Bilder-Profi 🖼️, 1 Zeitwächter ⏱️, 1 Material-Chef 📦.</p></div>
+ <div class="box"><h3>✅ Der 5er-Check: So verstehen es 10-Jährige</h3><ul><li>Kurze Sätze. Jedes Fachwort erklären („Prozessor – er führt die Befehle aus“).</li><li>Etwas zeigen: Bild, Kabel, echtes Bauteil.</li><li>Ein Vergleich aus dem Alltag (Koch, Stadt, Briefträger …).</li><li>Die 5. Klässler machen selbst etwas.</li><li>Am Ende 3 Quizfragen – mit kleinem Preis? 🍬</li></ul></div>
+ <button class="next" data-tab="fmt">💡 Weiter zum Ideen-Finder →</button>`+doneIf("Ihr kennt euer Thema und jeder kennt seine Rolle.");
+}
+const GROUPS=[["🔁","Gruppe 1: Das EVA-Prinzip","Mission 1: Eingabe – Verarbeitung – Ausgabe. Welche Geräte gehören wohin?"],["🔌","Gruppe 2: Welches Kabel muss wohin?","Mission 2: USB, HDMI, VGA & Co. Netzwerkkabel oder WLAN?"],["🍳","Gruppe 3: Die Computer-Küche","Mission 3: Prozessor = Koch, Arbeitsspeicher = Arbeitsfläche. Warum muss man speichern?"],["🏙️","Gruppe 4: Die Stadt im Computer","Mission 4: Die Hauptplatine eines Desktop-PCs mit Rathaus, Parkplätzen, Straßen und Kraftwerk."]];
+/* Ideen: ic, name, Gruppen, Art, DaZ-tauglich, kurz, Schritte, Material */
+const FMT=[
+ {ic:"🧍",n:"Der Mensch-Computer",g:[1,3],a:"spielen",daz:1,k:"Ihr seid der Computer! Jeder spielt ein Bauteil. Ein Papier-„A“ reist von der Tastatur über den Prozessor zum Bildschirm.",s:["Schreibt Schilder: Tastatur, Prozessor, Arbeitsspeicher, Bildschirm.","Ein 5. Klässler „tippt“ und gibt das Papier-A an die Tastatur.","Jedes Bauteil sagt einen Satz: „Ich bin der Prozessor. Ich führe Befehle aus!“","Dann spielen die 5. Klässler selbst den Computer."],m:"Schilder, Schnur zum Umhängen, großes Papier-A"},
+ {ic:"👨‍🍳",n:"Live-Kochshow „Der Computer kocht“",g:[3],a:"vorführen",daz:1,k:"Wie im Fernsehen: Der Koch (Prozessor) kocht auf der Arbeitsfläche (RAM). Dann ruft jemand „Strom aus!“ – Licht aus, Tisch abräumen!",s:["Tisch = Arbeitsfläche, Schrank/Kiste = Vorratsschrank (SSD), Kochmütze für den Prozessor.","Der Koch legt „Text“ und „Spiel“ (Karten) auf den Tisch.","Einmal speichern = Karte in den Schrank. Dann: Licht aus! Tisch leer räumen.","Frage an die 5er: Was ist noch da? Warum?"],m:"Kochmütze, Tisch, Kiste, Karten mit 📄 🎮"},
+ {ic:"🗺️",n:"Computer-Stadt zum Durchlaufen",g:[4],a:"basteln",daz:1,k:"Ihr baut die Hauptplatine groß auf den Boden. Die 5. Klässler sind „Datenpakete“ und laufen auf den Straßen (Leiterbahnen).",s:["Mit Kreppband Straßen auf den Boden kleben.","Plakate hinlegen: Rathaus (CPU), Parkplätze (RAM), Kraftwerk (Netzteil), Bauplatz (Grafikkarte), Stadttore.","Auftragskarten: „Bring das Bild vom Rathaus zur Grafikkarte!“","Die 5er laufen den Weg – ihr erklärt jede Station."],m:"Kreppband, 5–6 Plakate, Auftragskarten"},
+ {ic:"🔐",n:"Kabel-Rallye mit Lösungswort",g:[2],a:"spielen",daz:1,k:"7 Stationen, an jeder ein Rätsel zu einem Anschluss. Jede richtige Antwort gibt einen Buchstaben. Am Ende: das Lösungswort!",s:["Wählt ein Lösungswort, z. B. RECHNER (7 Buchstaben = 7 Stationen).","Jede Station: Foto oder echtes Kabel + Frage („Welches Kabel bringt Bild und Ton?“).","Antwort richtig → Buchstabe auf der Rückseite der Karte.","Wer das Wort zuerst hat, gewinnt."],m:"Kabel (USB, HDMI, LAN, Klinke), Stationskarten, Laufzettel"},
+ {ic:"🏆",n:"Quiz-Show „Wer wird PC-Profi?“",g:[1,2,3,4],a:"vorführen",daz:0,k:"Eine echte Show mit Moderator, Kandidaten, Jokern und Publikum. Die Fragen sind zu eurer Mission.",s:["10 Fragen mit A/B/C schreiben – von leicht bis schwer.","Joker basteln: Publikums-Joker, Telefon-Joker (frag einen Freund).","Die 5er stimmen mit Farbkarten (rot/gelb/grün) ab.","Nach jeder Frage erklärt ein Experte die Lösung in 1 Satz."],m:"Fragekarten oder Präsentation, Farbkarten, kleine Preise"},
+ {ic:"🎬",n:"Erklärvideo in Legetechnik",g:[1,2,3,4],a:"filmen",daz:1,k:"Ihr legt Bilder auf einen Tisch und schiebt sie hin und her. Das Tablet filmt von oben, einer spricht dazu. Max. 2 Minuten.",s:["Drehbuch: 5 Sätze schreiben.","Bilder zeichnen und ausschneiden (Koch, Tisch, A, Bildschirm …).","Tablet über dem Tisch fest machen, filmen und dabei sprechen.","Den 5ern zeigen und danach 3 Fragen stellen."],m:"Tablet, Papier, Stifte, Schere"},
+ {ic:"🎙️",n:"Hörspiel „Die Reise des Buchstaben A“",g:[1,3],a:"filmen",daz:0,k:"Das A erzählt seine Abenteuer: Es wird getippt, vom Prozessor berechnet und landet auf dem Bildschirm. Mit Geräuschen!",s:["Geschichte in 6 Szenen schreiben.","Rollen verteilen: A, Tastatur, Prozessor, Bildschirm, Erzähler.","Geräusche machen: Tippen, Lüfter (Föhn), „Pling“.","Mit dem Tablet aufnehmen und den 5ern vorspielen."],m:"Tablet zum Aufnehmen, Dinge für Geräusche"},
+ {ic:"🧩",n:"Riesen-Puzzle Hauptplatine",g:[4],a:"basteln",daz:1,k:"Ihr malt die Hauptplatine groß auf ein Plakat und schneidet sie in Teile. Die 5er puzzeln und legen die Namenskarten richtig.",s:["Hauptplatine groß auf ein Plakat malen (Vorlage: Mission 4).","In 8–10 Teile schneiden.","Namenskarten schreiben: CPU, RAM, Leiterbahnen, Stromanschluss …","Die 5er puzzeln – ihr gebt Tipps."],m:"Plakat, Farben, Schere, Namenskarten"},
+ {ic:"🃏",n:"Computer-Memory",g:[1,2,3,4],a:"basteln",daz:1,k:"Bildkarte + Wortkarte = ein Paar. Die 5er spielen in kleinen Gruppen, ihr helft und erklärt.",s:["12 Paare auswählen (Maus, USB, Prozessor, RAM …).","Bildkarten zeichnen, Wortkarten schreiben.","Karten gleich groß schneiden (am besten laminieren).","Spielen: Wer ein Paar findet, sagt einen Satz dazu."],m:"Karton, Stifte, Schere"},
+ {ic:"🕵️",n:"Detektiv-Suche am Schul-PC",g:[2],a:"spielen",daz:1,k:"Die 5er bekommen eine Suchkarte und suchen Anschlüsse an echten Geräten. ⚠️ Nur schauen, nichts ausstecken!",s:["Suchkarte machen: „Finde 2 USB, 1 HDMI, 1 LAN, 1 Kopfhörer-Anschluss.“","Mit Bildern auf der Karte, damit es alle verstehen.","Die 5er suchen zu zweit, ihr seid die Detektiv-Chefs.","Am Ende: Wer hat alle gefunden? Detektiv-Stempel!"],m:"Suchkarten, Stempel oder Sticker"},
+ {ic:"🎵",n:"EVA-Rap",g:[1,3],a:"vorführen",daz:0,k:"Ihr schreibt einen eigenen kurzen Rap oder Merkspruch über E-V-A und den Computer. Die 5er rappen den Refrain mit!",s:["Einen Refrain mit 4 Zeilen schreiben (z. B. mit „E-V-A“).","2 Strophen: Eingabe-Geräte, Prozessor führt Befehle aus …","Beat klatschen oder einen Beat vom Tablet nehmen.","Refrain mit den 5ern üben."],m:"Text, evtl. Tablet für den Beat"},
+ {ic:"📱",n:"LearningApp: Zuordnung auf Bild",g:[4,2],a:"digital",daz:1,k:"Ihr macht ein Foto oder eine Zeichnung von der Hauptplatine (oder vom PC mit Anschlüssen). In der LearningApp ziehen die 5er die Namen an die richtige Stelle.",s:["Bild machen: eigenes Foto oder eigene Zeichnung (keine Bilder aus dem Internet).","Auf LearningApps die Vorlage „Zuordnung auf Bild“ wählen und das Bild hochladen.","Markierungen setzen und Namen eintippen: CPU, RAM, Leiterbahnen … – Tipp-Texte für Hilfe dazuschreiben.","Selbst testen, dann den 5ern den Link oder QR-Code geben."],m:"Tablet/PC, LearningApps-Zugang (von der Lehrkraft)"},
+ {ic:"💰",n:"LearningApp: Wer wird PC-Millionär?",g:[3,2],a:"digital",daz:0,k:"Mit der Vorlage „Millionenspiel“ baut ihr ein Quiz wie im Fernsehen. Die 5er spielen es in Teams auf dem Tablet oder am Beamer.",s:["10 Fragen mit je 4 Antworten schreiben – von leicht bis schwer (Ideen: eure Check-Fragen).","Auf LearningApps die Vorlage „Millionenspiel“ wählen.","Fragen eintippen, richtige Antwort markieren.","Probespielen in der eigenen Klasse, dann mit den 5ern am Beamer spielen."],m:"Tablet/PC, Beamer, LearningApps-Zugang"},
+ {ic:"🗂️",n:"LearningApp: EVA-Sortierspiel",g:[1],a:"digital",daz:1,k:"Mit der Vorlage „Gruppenzuordnung“ sortieren die 5er Geräte in Eingabe, Verarbeitung und Ausgabe – wie in Mission 1.",s:["3 Gruppen anlegen: Eingabe, Verarbeitung, Ausgabe.","Je 4 Geräte pro Gruppe eintragen – gern mit eigenen Fotos (Maus, Bildschirm …).","Selbst testen: Ist alles richtig einsortiert?","QR-Code ausdrucken und den 5ern geben."],m:"Tablet/PC, LearningApps-Zugang, evtl. eigene Fotos"},
+ {ic:"🔤",n:"LearningApp: Kreuzworträtsel / Paare",g:[1,2,3,4],a:"digital",daz:1,k:"Einfach und schnell: ein Kreuzworträtsel oder „Paare zuordnen“ (Bild ↔ Wort) mit den wichtigsten Computer-Wörtern.",s:["8–10 Wörter auswählen (Maus, Prozessor, USB …).","Zu jedem Wort einen kurzen Hinweis schreiben („Führt die Befehle aus“).","Vorlage wählen, Wörter und Hinweise eintippen.","Testen und den 5ern zum Spielen geben."],m:"Tablet/PC, LearningApps-Zugang"},
+ {ic:"📲",n:"QR-Code-Rallye",g:[1,2,3,4],a:"digital",daz:1,k:"Die Profi-Kombi: Jede Gruppe hängt im Raum QR-Codes auf. Dahinter: eure LearningApps und Erklärvideos. Die 5er laufen von Station zu Station.",s:["Jede Gruppe macht 1 LearningApp oder 1 kurzes Erklärvideo.","Zu jeder App den QR-Code ausdrucken (LearningApps zeigt ihn an).","Stationen im Raum aufhängen, mit Titel und Bild.","Die 5er bekommen einen Laufzettel und sammeln Sterne ⭐."],m:"Tablets für die 5er, ausgedruckte QR-Codes, Laufzettel"},
+ {ic:"📖",n:"Comic / Bilderbuch",g:[1,2,3,4],a:"basteln",daz:1,k:"Ein Comic mit 6 Bildern. Die 5er lesen ihn und beantworten danach Fragen.",s:["6 Bilder planen: Wer? Was passiert?","Sprechblasen kurz halten (max. 8 Wörter).","Groß zeichnen und anmalen.","Vorlesen oder an die Wand hängen."],m:"Papier, Stifte"}
+];
+const ART={digital:"📱 digital (LearningApps)",spielen:"🎲 spielen",basteln:"✂️ basteln",filmen:"🎬 filmen / aufnehmen",vorführen:"🎭 vorführen"};
+let fG=0,fA="",fD=0;
+function projFormats(){
+ const list=FMT.filter(f=>(!fG||f.g.includes(fG))&&(!fA||f.a===fA)&&(!fD||f.daz));
+ const chip=(on,attr,val,txt)=>`<button class="fchip ${on?"on":""}" data-${attr}="${val}">${txt}</button>`;
+ $("#mBody").innerHTML=`<div class="box" style="margin-top:0"><h3>💡 Ideen-Finder</h3><p>Wählt aus, was zu euch passt. Dann sucht euch <b>eine</b> Idee aus.</p>
+ <p class="flab">Unsere Gruppe:</p><div class="fchips">${chip(!fG,"fg",0,"alle")}${GROUPS.map((g,i)=>chip(fG===i+1,"fg",i+1,g[0]+" "+(i+1))).join("")}</div>
+ <p class="flab">Wir mögen:</p><div class="fchips">${chip(!fA,"fa","","alles")}${Object.entries(ART).map(([k,v])=>chip(fA===k,"fa",k,v)).join("")}</div>
+ <div class="fchips" style="margin-top:8px">${chip(fD,"fd",fD?0:1,"🌍 gut mit wenig Deutsch")}</div></div>
+ <p class="muted">${list.length} Ideen gefunden</p>
+ <div class="fmt">${list.map(f=>`<details class="idea"><summary><span class="ic">${f.ic}</span><span><b>${esc(f.n)}</b><br><span class="muted" style="font-size:14px">${ART[f.a]} · Gruppe ${f.g.join(", ")}${f.daz?" · 🌍":""}</span></span></summary><p>${esc(f.k)} ${sayBtn(f.n+". "+f.k)}</p><b>So geht's:</b><ol>${f.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="muted">📦 Material: ${esc(f.m)}</p></details>`).join("")||`<p>Keine Idee passt. Nehmt einen Filter weg.</p>`}</div>
+ <div class="box" style="background:var(--exp)"><h3>📱 Tipps für LearningApps</h3><ul><li><b>LearningApps.org</b> ist kostenlos. Zum <b>Erstellen</b> braucht ihr einen Zugang – den bekommt ihr von eurer Lehrkraft.</li><li>Gute Vorlagen für Anfänger: <b>Paare zuordnen</b>, <b>Gruppenzuordnung</b>, <b>Zuordnung auf Bild</b>, <b>Millionenspiel</b>, <b>Kreuzworträtsel</b>.</li><li>Die 5er brauchen <b>kein</b> Konto: Sie spielen über den Link oder den QR-Code.</li><li>Nur eigene Fotos und Zeichnungen hochladen – und keine Namen oder Fotos von Mitschülern.</li><li>Immer zuerst selbst testen!</li></ul><p><a href="https://learningapps.org" target="_blank" rel="noopener">➜ LearningApps.org öffnen</a></p></div>
+ <div class="box"><b>🧠 Eigene Idee?</b> Super! Sie muss nur den 5er-Check bestehen: kurz, mit Bildern, die 5er machen mit.</div>
+ <button class="next" data-tab="plan">🗂️ Weiter zu „Unser Plan“ →</button>`+doneIf("Eure Gruppe hat eine Idee gewählt.");
+ $("#mBody").querySelectorAll("[data-fg]").forEach(b=>b.onclick=()=>{fG=+b.dataset.fg;projFormats()});
+ $("#mBody").querySelectorAll("[data-fa]").forEach(b=>b.onclick=()=>{fA=b.dataset.fa;projFormats()});
+ $("#mBody").querySelectorAll("[data-fd]").forEach(b=>b.onclick=()=>{fD=+b.dataset.fd;projFormats()});
+}
+const STEPS=["Thema und Rollen verteilt","Idee gewählt (Ideen-Finder)","3 Kernsätze für die 5. Klasse geschrieben","Mitmach-Idee geplant","Material gebaut (Karten, Plakat, Video, LearningApp …)","3 Quizfragen geschrieben","Lehrkraft hat unser Produkt fachlich kontrolliert (Pflicht vor dem Gallery Walk)","Gallery Walk in der eigenen Klasse (Generalprobe)","Auftritt bei der 5. Klasse 🎉"];
+function projPlan(){
+ const P=S.plan;
+ $("#mBody").innerHTML=`<div class="box plan" style="margin-top:0"><h3>🗂️ Unser Plan</h3><p class="muted">Wird nur auf diesem Gerät gespeichert. Mit „Plan kopieren“ könnt ihr ihn weitergeben, z. B. an eure Lehrkraft.</p>
+ <label for="pg">Unsere Gruppe</label><select id="pg">${["",...GROUPS.map(g=>g[1])].map(o=>`<option ${P.pg===o?"selected":""}>${o}</option>`).join("")}</select>
+ <label for="pf">Unser Format</label><select id="pf">${["",...FMT.map(f=>f.n),"Eigene Idee"].map(o=>`<option ${P.pf===o?"selected":""}>${o}</option>`).join("")}</select>
+ <label for="pr">Wer macht was? (Namen + Rolle)</label><textarea id="pr" placeholder="z. B. Aylin – Moderatorin, Max – Erklärer …">${esc(P.pr||"")}</textarea>
+ <label for="pk">Unsere 3 Kernsätze für die 5. Klasse</label><textarea id="pk" placeholder="1. Der Prozessor führt die Befehle aus. …">${esc(P.pk||"")}</textarea>
+ <label for="pm">So machen die 5. Klässler mit</label><textarea id="pm">${esc(P.pm||"")}</textarea>
+ <label for="pq">Unsere 3 Quizfragen</label><textarea id="pq">${esc(P.pq||"")}</textarea>
+ <h3 style="margin-top:18px">Checkliste</h3>${STEPS.map((s,i)=>`<label class="check"><input type="checkbox" data-c="${i}" ${S.checks[i]?"checked":""}> ${esc(s)}</label>`).join("")}
+ <button class="next" id="copyPlan">📋 Plan kopieren</button> <span id="copied" class="muted"></span></div>`+doneIf("Alle Felder sind ausgefüllt und die Checkliste ist abgehakt.");
+ ["pg","pf","pr","pk","pm","pq"].forEach(id=>{$("#"+id).oninput=e=>{S.plan[id]=e.target.value;save()}});
+ $("#mBody").querySelectorAll("[data-c]").forEach(c=>c.onchange=()=>{S.checks[c.dataset.c]=c.checked;save()});
+ $("#copyPlan").onclick=()=>{const t=`${P.pg||"Gruppe ?"}\nFormat: ${P.pf||"-"}\nRollen: ${P.pr||"-"}\nKernsätze: ${P.pk||"-"}\nMitmachen: ${P.pm||"-"}\nQuiz: ${P.pq||"-"}`;try{navigator.clipboard.writeText(t).then(()=>$("#copied").textContent="✅ Kopiert!",()=>$("#copied").textContent="Kopieren ging nicht – bitte markieren und kopieren.")}catch(e){$("#copied").textContent="Kopieren ging nicht."}};
+}
+
+/* --- Gallery Walk --- */
+function walk(){
+ const l=L();
+ $("#mBody").innerHTML=`<div class="box" style="margin-top:0"><h3>🖼️ So läuft der Gallery Walk</h3><div class="steps steps5">${[
+  ["1","🏗️ Aufbauen","Jede Gruppe baut ihre Station im Raum auf.","5 Min."],
+  ["2","🅰️ Runde A","Die Hälfte jeder Gruppe bleibt und stellt vor. Die anderen besuchen die 3 anderen Stationen: 3 Min. zuhören, 2 Min. Laufzettel.","3 × 5 Min."],
+  ["3","🅱️ Runde B","Tauschen! Jetzt stellt die andere Hälfte vor, die anderen wandern.","3 × 5 Min."],
+  ["4","💬 Feedback","Jede Station bekommt Feedback-Karten.","5 Min."],
+  ["5","📌 Zusammenfassung","Alle schauen gemeinsam die Zusammenfassung an. Danach löst ihr zusammen Mission 5: PC-Doktor.","10 Min."]].map(x=>`<div class="stp"><span class="num">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p><span class="muted">⏱️ ${x[3]}</span></div>`).join("")}</div>
+ <p class="muted">⏱️ Der Zeitwächter jeder Gruppe gibt ein Zeichen zum Wechseln. Eure eigene Station kennt ihr schon – besucht die 3 anderen. Gesamtzeit ca. 50–60 Minuten. Reicht die Zeit nicht, machen Feedback und Zusammenfassung in der nächsten Stunde weiter.</p></div>
+ <div class="box"><h3>🎫 Mein Laufzettel</h3><p>Nach jeder Station: Tippe auf die Station und beantworte 3 Fragen. Dann bekommst du einen Stempel ✅.</p><div class="grid">${GROUPS.map((g,i)=>`<button class="lc stamp" data-st="${i}" style="text-align:left"><span class="ic">${S.walk&&S.walk[i]?"✅":g[0]}</span><h3>Station ${i+1}</h3><p>${esc(M[i].t.replace(/^Mission \d: /,""))}</p>${S.group===i+1?`<span class="tag" style="color:var(--acc);font-weight:800">⭐ EURE STATION – hier präsentiert ihr</span>`:""}</button>`).join("")}</div><div id="stq"></div></div>
+ <div class="box"><h3>💬 Feedback-Karte</h3><p>Schreibe für jede Station auf einen Zettel:</p><ul><li>⭐ Das war super: …</li><li>⭐ Das habe ich gut verstanden: …</li><li>💡 Tipp für die 5. Klasse: …</li></ul><p class="muted">Die Gruppen lesen das Feedback und verbessern ihre Station vor dem Auftritt bei der 5. Klasse.</p></div>`+doneIf("Du hast 3 oder 4 Stempel ✅ und alle Feedback-Karten abgegeben. Deine Gruppe hat ihr Feedback gelesen und die Station verbessert.");
+ $("#mBody").querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>stationQuiz(+b.dataset.st));
+}
+const WALKQ=[
+ {daz:[["Tastatur ⌨️ = ?",["Eingabe","Ausgabe","Verarbeitung"],"Mit der Tastatur gebe ich etwas ein."],["Lautsprecher 🔊 = ?",["Ausgabe","Eingabe","Verarbeitung"],"Aus dem Lautsprecher kommt Ton."],["Maus 🖱️ = ?",["Eingabe","Verarbeitung","Ausgabe"],"Mit der Maus gebe ich etwas ein."]],
+  bas:[["Wofür steht das E bei EVA?",["Eingabe","Ende","Einschalten"],"E = Eingabe."],["Welches Gerät ist ein Ausgabegerät?",["Lautsprecher","Tastatur","Mikrofon"],"Der Lautsprecher gibt Ton aus."],["Was passiert bei V wie Verarbeitung?",["Die Daten werden verarbeitet","Das Bild wird angezeigt","Ich tippe etwas ein"],"Im Computer werden die Daten verarbeitet."]]},
+ {daz:[["Fernseher 📺 → ?",["HDMI","USB","Klinke"],"HDMI bringt Bild und Ton."],["Maus 🖱️ → ?",["USB","HDMI","Klinke"],"Die Maus kommt in USB."],["Lokales Netzwerk ohne Kabel 📶 = ?",["WLAN","Netzwerkkabel","HDMI"],"WLAN = lokales Netzwerk ohne Kabel."]],
+  bas:[["Welcher Anschluss bringt Bild und Ton zum Fernseher?",["HDMI","USB","Klinke"],"HDMI überträgt Bild und Ton."],["Wofür ist USB zum Beispiel?",["Maus und USB-Stick","Nur Bild zum Beamer","Nur das Netzwerkkabel"],"USB ist für viele Geräte, z. B. Maus und USB-Stick."],["Was ist WLAN?",["Lokales Netzwerk ohne Kabel, über Funk","Lokales Netzwerk nur mit Kabel","Ein Anschluss für Bild und Ton"],"WLAN verbindet über Funk."]]},
+ {daz:[["Der Koch 👨‍🍳 ist der …",["Prozessor","Arbeitsspeicher","Bildschirm"],"Der Prozessor führt die Befehle aus."],["Strom aus ⏻ → Arbeitsspeicher ist …",["leer","voll","neu"],"Ohne Strom ist der Arbeitsspeicher leer."],["Darum muss ich oft …",["speichern 💾","löschen","ausschalten"],"Gespeicherte Daten bleiben normalerweise auch ohne Strom erhalten."]],
+  bas:[["Was macht der Prozessor?",["Er führt Befehle aus","Er speichert dauerhaft","Er zeigt das Bild an"],"Der Prozessor führt die Befehle aus."],["Was passiert mit dem Arbeitsspeicher ohne Strom?",["Er verliert seinen Inhalt","Er behält alles","Er wird größer"],"Ohne Strom ist der RAM leer."],["Im Küchen-Vergleich ist der Arbeitsspeicher …",["die Arbeitsfläche","der Koch","der Vorratsschrank"],"Koch = Prozessor, Arbeitsfläche = RAM, Vorratsschrank = SSD."]]},
+ {daz:[["Hauptplatine = ?",["Motherboard","Keyboard","Monitor"],"Hauptplatine heißt auf Englisch Motherboard."],["Leiterbahnen sind wie …",["Straßen 🛣️","Parkplätze 🅿️","ein Rathaus 🏛️"],"Leiterbahnen verbinden die Teile wie Straßen."],["Der Arbeitsspeicher steckt in …",["RAM-Steckplätzen","dem LAN-Anschluss","dem HDMI-Anschluss"],"RAM-Steckplätze sind wie Parkplätze."]],
+  bas:[["Wie heißt die große Platte im PC?",["Hauptplatine","Festplatte","Bildschirm"],"Auf der Hauptplatine stecken wichtige Teile."],["Was steckt in den RAM-Steckplätzen?",["Der Arbeitsspeicher","Der Prozessor","Das Netzteil"],"Dort stecken die Arbeitsspeicher-Riegel."],["Was machen die Leiterbahnen?",["Sie verbinden die Bauteile","Sie kühlen den Prozessor","Sie speichern die Daten"],"Sie übertragen Strom und Signale zwischen den Bauteilen."]]}
+];
+function stationQuiz(i){
+ const qs=mkQs(WALKQ[i][L()==="daz"?"daz":"bas"]);
+ let k=0,score=0;
+ const box=$("#stq");
+ const draw=()=>{
+  if(k>=qs.length){
+   if(score>=2){S.walk=S.walk||{};S.walk[i]=true;save()}
+   box.innerHTML=`<div class="box" style="text-align:center">${score>=2?`<h3>✅ Stempel für Station ${i+1}!</h3>`:`<h3>💪 ${score} von 3</h3><p>Frag an der Station noch einmal nach und versuch es dann wieder.</p>`}<button class="next" id="wb">Zurück zum Laufzettel</button></div>`;
+   $("#wb").onclick=walk;box.scrollIntoView({behavior:"smooth",block:"center"});return}
+  const q=qs[k];let done=false;
+  box.innerHTML=`<div class="box"><p class="muted">Station ${i+1} · Frage ${k+1} von 3</p><p class="qq">${gl(esc(q.q))} ${sayBtn(q.q)}</p><div class="opts">${q.o.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div id="sfb2"></div></div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=b.dataset.o===q.a;if(ok)score++;
+   box.querySelectorAll(".opt").forEach(x=>{if(x.dataset.o===q.a)x.classList.add("ok")});if(!ok)b.classList.add("no");
+   $("#sfb2").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"✅":"❌"} ${gl(esc(q.why))}</div><button class="next" id="sn">Weiter →</button>`;$("#sn").onclick=()=>{k++;draw()}});
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+ };draw();
+}
+
+/* --- Zusammenfassung --- */
+const MERK=[
+ {t:"1. Das EVA-Prinzip",ic:"🔁",
+  bas:["Ein Computer arbeitet nach dem **EVA-Prinzip**:","**E = Eingabe:** Ich gebe Daten ein, z. B. mit Tastatur, Maus, Mikrofon, Kamera.","**V = Verarbeitung:** Der Prozessor (CPU) verarbeitet die Daten und führt Befehle aus. Der Arbeitsspeicher (RAM) stellt die benötigten Daten und Programme bereit.","**A = Ausgabe:** Der Computer gibt das Ergebnis aus, z. B. auf Bildschirm, Lautsprecher, Drucker.","Beispiel: Taste „A“ drücken (E) → der Prozessor verarbeitet das Signal (V) → „A“ auf dem Bildschirm (A)."],
+  daz:["**E** = Eingabe ⌨️ 🖱️ 🎤","**V** = Verarbeitung 🔲 (der Computer verarbeitet die Daten)","**A** = Ausgabe 🖥️ 🔊 🖨️"],
+  exp:["Profi: Ein Touchscreen ist Eingabe und Ausgabe zugleich. Oft sagt man EVA-S: S = Speichern."]},
+ {t:"2. Anschlüsse und Netzwerk",ic:"🔌",
+  bas:["**USB:** für Maus, Tastatur, USB-Stick, Drucker. Blau oder „SS“ ist oft ein Hinweis auf USB 3 – aber kein sicheres Zeichen.","**HDMI:** digitaler Anschluss für Bild **und** Ton zum Monitor, Fernseher oder Beamer.","**DisplayPort:** eigener digitaler Anschluss für Bild (oft auch Ton). Eine Ecke ist schräg.","**VGA:** nur Bild, analog, kein Ton. Oft blau, mit 2 Schrauben. Veraltet.","**Audio (Klinke):** für Kopfhörer, Headset, Lautsprecher.","**LAN** = **L**ocal **A**rea **N**etwork = lokales Netzwerk. Verbindung mit Netzwerkkabel (Ethernet) oder über WLAN.","**WLAN** = **W**ireless **L**ocal **A**rea **N**etwork = kabelloses (drahtloses) lokales Netzwerk. Die Geräte sind **über Funk** verbunden."],
+  daz:["**USB** ▭ = Maus, Tastatur, USB-Stick","**HDMI** 📺 = Bild und Ton","**VGA** = nur Bild, alt","**Klinke** 🎧 = Kopfhörer","**LAN** = lokales Netzwerk 🌐","Netzwerkkabel ➰ = mit Kabel. **WLAN** 📶 = lokales Netzwerk ohne Kabel"],
+  exp:["Profi: USB-C ist eine Steckerform. HDMI ist digital, VGA analog – von HDMI auf VGA braucht man einen Konverter, der Ton muss extra übertragen werden."]},
+ {t:"3. Die Zentraleinheit",ic:"🍳",
+  bas:["Der Computer rechnet mit Daten. Deshalb sagt man auch **Rechner**.","Im vereinfachten Unterrichtsmodell besteht die **Zentraleinheit** aus **Prozessor (CPU)** und **Arbeitsspeicher (RAM)**.","**Prozessor (CPU = Central Processing Unit):** führt die Befehle von Programmen aus, verarbeitet Daten und steuert viele Abläufe. Er rechnet mit 0 und 1 (Binärcode). Taktfrequenz in Gigahertz (GHz). Er wird warm und braucht eine Kühlung, meist einen Kühler mit Lüfter.","**Arbeitsspeicher (RAM = Random Access Memory):** Kurzzeitspeicher. Er stellt die Daten und Programme bereit, die gerade gebraucht werden. Größe in Gigabyte (GB). Ohne Strom verliert er seinen Inhalt.","Merke: Prozessor = Koch 👨‍🍳, Arbeitsspeicher = Arbeitsfläche 🍽️, Festplatte/SSD = Vorratsschrank 🗄️."],
+  daz:["Im Unterrichtsmodell: Zentraleinheit = **Prozessor (CPU)** + **Arbeitsspeicher (RAM)**","**Prozessor (CPU):** führt Befehle aus ⚙️, rechnet mit 0 und 1, wird warm 🔥 → Kühlung 🌀, Taktfrequenz in GHz","**Arbeitsspeicher (RAM):** Kurzzeitspeicher ⏱️, Größe in GB, ohne Strom ⏻ → leer","Computer = Rechner"],
+  exp:["Profi: 3 GHz = 3 Milliarden Takte pro Sekunde. Wie schnell eine CPU ist, hängt auch von Kernen und Bauweise ab. Mehr RAM hilft vor allem bei Arbeitsspeichermangel."]},
+ {t:"4. Die Hauptplatine (typischer Desktop-PC)",ic:"🏙️",board:true,
+  bas:["Auf der **Hauptplatine** (englisch: **Motherboard**) stecken die wichtigen Bauteile. Sie verbindet sie miteinander.","**CPU mit Kühler** (meist mit Lüfter) – der Prozessor sitzt in seinem Sockel.","**RAM-Steckplätze** – hier steckt der Arbeitsspeicher.","**ATX-Stromanschluss** – hier kommt der Strom vom **Netzteil** an.","**Peripherie-Anschlüsse** – hier werden Geräte wie Maus, Tastatur, Bildschirm angeschlossen.","**PCI-Express-Steckplätze** – für Erweiterungskarten, z. B. Grafikkarte (meist im langen Steckplatz), Soundkarte, Netzwerkkarte.","**Leiterbahnen** – aus Metall (meist Kupfer). Sie übertragen elektrische Energie und Signale."],
+  daz:["**Hauptplatine** = Motherboard 🟩","**CPU** mit Kühler 🌀","**RAM-Steckplätze** 🔵 = Arbeitsspeicher","**Stromanschluss** ⚡ = Strom vom Netzteil","**Peripherie-Anschlüsse** 🔌 = Maus, Tastatur …","**PCI-Express** = z. B. Grafikkarte 🎮, Soundkarte","**Leiterbahnen** 〰️ = leiten Strom und Signale"],
+  exp:["Profi: ATX ist ein Standard für Größe, Befestigung und Stromanschlüsse von Hauptplatine, Netzteil und Gehäuse. Ob Teile wirklich passen, muss man trotzdem prüfen. Laptops und Handys sind anders aufgebaut."]},
+ {t:"5. PC-Doktor: Merksätze",ic:"🩺",
+  bas:["Bild **und** Ton zum Fernseher → **HDMI**.","Ins Netzwerk mit Kabel → **Netzwerkkabel (LAN-Anschluss)**. Lokales Netzwerk ohne Kabel → **WLAN**.","**Regelmäßig speichern!** Der Arbeitsspeicher verliert ohne Strom seinen Inhalt – ungespeicherte Änderungen können verloren gehen. Manche Programme speichern automatisch Zwischenstände.","Ein Problem kann **mehrere mögliche Ursachen** haben – erst prüfen, dann handeln.","Arbeiten im PC-Inneren nur durch **fachkundige Personen**."],
+  daz:["Fernseher 📺 → HDMI","Netzwerkkabel ➰ → LAN-Anschluss","Oft speichern 💾!","Problem? Erst prüfen 🔍","Den PC öffnet nur eine Fachperson"],
+  exp:["Profi: USB-Geschwindigkeit nicht nur an der Farbe erkennen – auch das Gerät selbst muss schnell sein."]}
+];
+function md(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
+function merkheft(){
+ const l=L();
+ $("#mBody").innerHTML=`<div class="box" style="margin-top:0;background:var(--bas)"><b>📌 Das Wichtigste aus allen Missionen auf einen Blick.</b> Nutzt es auch, um eure Präsentation für die 5. Klasse zu prüfen: Stimmt alles? ${l==="daz"?"🔊 liest vor.":l==="exp"?"Die 🔵 Profi-Sätze sind für Experten.":""}</div>
+ ${MERK.map((m,i)=>{const lines=l==="daz"?m.daz:m.bas;return `<div class="heft"><h3>${m.ic} ${esc(m.t)} ${sayBtn(m.t+". "+lines.join(" ").replace(/\*\*/g,""))}</h3>${m.board?`<div class="mboard"><svg viewBox="0 0 400 290" role="img" aria-label="Hauptplatine mit Legende">${boardSVG(false)}</svg><ul class="legend"><li><i style="background:#4a5058"></i>CPU mit Kühler (Mitte)</li><li><i style="background:#3b7bd9"></i>RAM-Steckplätze (blau)</li><li><i style="background:#f1f1f1;border:1px solid #999"></i>ATX-Stromanschluss vom Netzteil (weiß)</li><li><i style="background:#8c96a1"></i>Peripherie-Anschlüsse (links)</li><li><i style="background:#1e1e1e"></i>PCI-Express-Steckplätze (unten)</li><li><i style="background:#e9b85c"></i>Leiterbahnen (gold)</li></ul></div>`:""}<ul>${lines.map(x=>`<li>${gl(md(x))}</li>`).join("")}</ul>${l==="exp"?`<p class="muted">🔵 ${gl(md(m.exp[0]))}</p>`:""}</div>`}).join("")}`+doneIf("Du kennst das Wichtigste aus allen Missionen. Weiter mit Mission 5: PC-Doktor.");
+}
+/* --- Diplom --- */
+function diploma(){
+ $("#vHow").classList.add("hide");$("#vStart").classList.add("hide");$("#vMap").classList.add("hide");$("#vMission").classList.remove("hide");
+ $("#mTitle").textContent="🎓 Experten-Ausweis";$("#mStory").innerHTML="";$("#mTabs").innerHTML="";
+ const d=new Date();
+ $("#mBody").innerHTML=`<div class="dip"><p style="font-size:44px;margin:0">🎓</p><h3>Experten-Ausweis</h3><p>Hiermit bestätigen wir:</p><p class="nm">${esc(S.name||"Mein Name")}</p><p>ist jetzt <b>Experte / Expertin für ${esc(S.group?M[S.group-1].t:"den Computer")}</b> (${PATHS[L()].name}) und darf es der Klasse und der 5. Klasse erklären!</p><p style="font-size:26px">${"⭐".repeat(S.group?(S.stars[M[S.group-1].id]||0):0)}</p><p class="muted">${d.toLocaleDateString("de-DE")}</p><p>📸 Mach einen Screenshot und zeig ihn deiner Lehrkraft!</p></div><p style="text-align:center"><button class="next" data-mis="4">🎤 Weiter zum Projekt für die 5. Klasse →</button></p>`;
+}
+
+/* ---------- Events ---------- */
+$("#name").value=S.name;
+$("#name").oninput=e=>{S.name=e.target.value;save()};
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t){if(!e.target.closest("#glbox"))$("#glbox").classList.add("hide");return}
+ if(t.dataset.gw){showGloss(t.dataset.gw);return}
+ if(t.classList.contains("glx")){$("#glbox").classList.add("hide");return}
+ if(t.dataset.say!==undefined){e.stopPropagation();speak(t.dataset.say);return}
+ if(t.dataset.path){S.path=t.dataset.path;save();renderPaths();renderMap();$("#vMap").scrollIntoView({behavior:"smooth"});return}
+ if(t.dataset.grp){S.group=+t.dataset.grp;save();renderGroups();renderMap();return}
+ if(t.dataset.mis){openMission(+t.dataset.mis);return}
+ if(t.dataset.tab){tab=t.dataset.tab;renderMission();return}
+ if(t.dataset.go){tab=t.dataset.go;renderMission();return}
+});
+$("#backBtn").onclick=closeMission;
+$("#dipBtn").onclick=diploma;
+document.addEventListener("change",e=>{if(e.target.id==="lang"){S.lang=e.target.value;save();renderMission()}});
+let found=new Set();
+const pickPart=g=>{const id=g.dataset.part,p=M[3].parts[id],li=lvlIdx();document.querySelectorAll(".part").forEach(x=>x.classList.toggle("sel",x===g));found.add(id);$("#partInfo").innerHTML=`<h3>${esc(p[0])} ${sayBtn(p[0]+". "+p[li])}</h3><p><b>In der Stadt:</b> ${esc(p[1])}</p><p>${gl(esc(p[li]))}</p><p id="partCount" class="muted">${found.size} / 7 gefunden${found.size===7?" 🎉":""}</p>`};
+document.addEventListener("click",e=>{const g=e.target.closest(".part");if(g)pickPart(g)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#glbox").classList.add("hide");const g=e.target.closest&&e.target.closest(".part");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pickPart(g)}});
+
+renderPaths();renderGroups();renderMap();
+}
+</script>
+</body>
+</html>
