@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammer 7: Die Diagonale</title>
+<meta name="claude:search" content="Interaktive Mathe-Lernseite für Klasse 9 aus der Escape-Lernwelt Mission Pyramide: Kammer 7: Die Diagonale. Schülerinnen und Schüler arbeiten Schritt für Schritt im Heft, wählen einen von drei Lernwegen und öffnen am Ende einen Code-Tresor. Dunkles Titelbild mit Pyramiden-Motiv, helle Pastellkarten.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="toprow">
+<a class="ib" href="index.html" aria-label="Zum Pyramiden-Plan mit allen Kammern">🏠 <span class="lab">Alle Kammern</span></a>
+<button class="ib" id="plan" aria-label="Plan dieser Kammer">🗺️</button>
+<div class="sec" id="sec"></div>
+<button class="ib" id="vorl" aria-label="Vorlesen">🔊</button>
+<button class="ib" id="wortb">📚 <span class="lab">Wörter</span></button>
+<button class="ib help" id="helpb">🆘 <span class="lab">Hilfe</span></button>
+</div><div class="steps" id="steps"></div></header>
+<main id="app" aria-live="polite"></main>
+<nav class="nav"><div class="navrow"><button class="nb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="nb next" id="next">Weiter ▶</button></div></nav>
+<div class="modal" id="modal" hidden><div class="mpane" id="mpane"></div></div>
+<script>
+const REC = `<svg viewBox="0 0 320 200" role="img" aria-label="Rechteck mit den Seiten a unten und b rechts. Die Diagonale e teilt es in zwei rechtwinklige Dreiecke." font-family="system-ui,sans-serif">
+<rect x="40" y="30" width="240" height="140" fill="#fbf7ef" stroke="#6f9fd3" stroke-width="4"/>
+<line x1="40" y1="170" x2="280" y2="30" stroke="#e8879b" stroke-width="5"/>
+<polygon points="280,170 264,170 264,154 280,154" fill="#ffe08a" stroke="#272640"/>
+<g font-size="18" font-weight="700"><text x="150" y="192" fill="#3f73ab">a</text><text x="290" y="106" fill="#3f73ab">b</text><text x="148" y="90" fill="#c4566c">e</text></g></svg>`;
+window.S = {
+  id: "Std07",
+  datei: "Std07_Die_Diagonale.html",
+  vorher: "Std06",
+  kammer: "Kammer 7",
+  titel: "Die Diagonale",
+  frage: "Wie lang ist der Weg quer durch ein Rechteck?",
+  pills: ["Kapitel 2 · Halle der Quadrate", "Buch S. 55 Nr. 1, 2", "✏️ Heft"],
+  bild: "img/titel_kap2.jpg",
+  story: [["🟨 Eine rechteckige Steintür. ", { b: 1 }], "Ein Riegel muss quer von Ecke zu Ecke passen. Wie lang muss er sein?"],
+  material: "Heft, Lineal, Taschenrechner",
+  kopf: {
+    text: "Schau dir die Planfigur an. Beantworte die Fragen zur Konstruktion.",
+    img: "img/kopf07.png", alt: "Planfigur eines rechtwinkligen Dreiecks mit a = 3, c = 4 und β = 90° und drei Zeichenschritte.",
+    lsg: [["Gegeben: ", { b: 1 }], "a = 3 cm · c = 4 cm · β = 90°\n① c = 4 cm zeichnen (A und B) · ② in B den rechten Winkel anlegen und a = 3 cm zeichnen → C · ③ C mit A verbinden (b)"],
+    items: [
+      { nr: "1", f: "a = ?", a: ["3"], u: "cm" }, { nr: "2", f: "c = ?", a: ["4"], u: "cm" }, { nr: "3", f: "β = ?", a: ["90"], u: "°" },
+      { nr: "4", f: "Was zeichnest du zuerst?", o: ["die Seite c", "die Seite a", "die Seite b"], ok: 0 },
+      { nr: "5", f: "Was machst du in B?", o: ["Bogen mit dem Zirkel", "rechten Winkel anlegen und a zeichnen", "C mit A verbinden"], ok: 1 },
+      { nr: "6", f: "Was ist der letzte Schritt?", o: ["c zeichnen", "C mit A verbinden", "Winkel messen"], ok: 1 }
+    ]
+  },
+  einstieg: {
+    title: "Probier es aus! 📏", time: "5 Min.", heft: "Schätzen und messen",
+    cards: [
+      { c: "P", p: ["Miss die ", ["Länge und Breite", { b: 1 }], " deines Hefts."] },
+      { c: "Y", p: [["👉 Wie lang ist die Strecke von einer Ecke zur gegenüberliegenden Ecke?", { b: 1 }], "\nSchätze zuerst. Miss dann. Tausche dich mit einem Mitschüler aus."] }
+    ],
+    done: "Ihr habt geschätzt, gemessen und verglichen."
+  },
+  ziele: [["🔍", "Du findest rechtwinklige Dreiecke in Figuren."], ["▭", "Du berechnest die Diagonale im Rechteck."], ["📐", "Du entscheidest, wann der Satz des Pythagoras passt."]],
+  wissen: [
+    { title: "Die Diagonale im Rechteck", cards: [
+      { svg: REC },
+      { c: "B", p: ["Die ", ["Diagonale e", { b: 1 }], " teilt das Rechteck in zwei rechtwinklige Dreiecke. a und b sind die Katheten, e ist die Hypotenuse."] },
+      { c: "G", p: [["Also: ", { b: 1 }], "e² = a² + b²"] },
+      { c: "Y", p: [["Wichtig: ", { b: 1 }], "Der Satz des Pythagoras passt nur, wenn ein ", ["rechter Winkel", { b: 1 }], " da ist. Und alle Längen brauchen die ", ["gleiche Einheit", { b: 1 }], "."] }
+    ]},
+    { title: "🎬 Erklärvideo", cards: [
+      { link: "https://youtu.be/PY1MsZGxzNA", yt: 1, t: "Satz des Pythagoras – Diagonale im Rechteck berechnen", src: "Lehrerschmidt (YouTube)" },
+      { link: "https://studyflix.de/mathematik/diagonale-berechnen-2616", t: "Diagonale berechnen", src: "Studyflix" }
+    ]}
+  ],
+  wahlText: { b: "Buch S. 55 Nr. 1 (entscheiden) und Nr. 2 a", m: "Buch S. 55 Nr. 1 und Nr. 2 a–c", e: "Buch S. 55 Nr. 1 und Nr. 2 d–g" },
+  buch: {
+    n1e: { art: "begruende", s: "S. 55", nr: "Nr. 1 (entscheiden)", text: "Schau dir die Dreiecke A bis E an. Bei welchen kannst du die fehlende Seite mit dem Satz des Pythagoras berechnen? Schreibe: A: geht / geht nicht.", lsg: ["A, B, D und E: geht (es gibt einen rechten Winkel; bei E zwei rechtwinklige Dreiecke).", "C: geht nicht – kein rechter Winkel."] },
+    n1: { s: "S. 55", nr: "Nr. 1", text: "Welche fehlenden Seiten kannst du mit dem Satz des Pythagoras berechnen? Berechne, wo möglich. Runde auf zwei Stellen.", lsg: ["A: c² = (2 m)² + (11 m)² = 4 m² + 121 m² = 125 m² → c ≈ 11,18 m", "B: b² = (16 cm)² − (9,4 cm)² = 256 cm² − 88,36 cm² = 167,64 cm² → b ≈ 12,95 cm", "C: geht nicht – kein rechter Winkel", "D: 4 dm = 40 cm → c² = (40 cm)² + (85 cm)² = 1 600 cm² + 7 225 cm² = 8 825 cm² → c ≈ 93,94 cm", "E: a² = (30 m)² − (22 m)² = 900 m² − 484 m² = 416 m² → a = √(416 m²) ≈ 20,396 m", "fehlende Seite: 2 · 20,396 m ≈ 40,79 m"] },
+    n2a: { s: "S. 55", nr: "Nr. 2 a", text: "a = 77 cm, b = 36 cm. Berechne die Diagonale e.", lsg: ["e² = (77 cm)² + (36 cm)²", "e² = 5 929 cm² + 1 296 cm²", "e² = 7 225 cm²", "e = √(7 225 cm²) = 85 cm"] },
+    n2bc: { s: "S. 55", nr: "Nr. 2 b, c", text: "Berechne die fehlende Seite a.", lsg: ["b) a² = (117 cm)² − (108 cm)² = 13 689 cm² − 11 664 cm² = 2 025 cm² → a = 45 cm", "c) a² = (145 cm)² − (144 cm)² = 21 025 cm² − 20 736 cm² = 289 cm² → a = 17 cm"] },
+    n2dg: { s: "S. 55", nr: "Nr. 2 d bis g", text: "Berechne die fehlenden Werte. Rechne bei f) und g) zuerst in cm um.", lsg: ["d) b² = (408 mm)² − (192 mm)² = 166 464 mm² − 36 864 mm² = 129 600 mm² → b = 360 mm", "e) b² = (9,7 m)² − (6,5 m)² = 94,09 m² − 42,25 m² = 51,84 m² → b = 7,2 m", "f) 4,5 dm = 45 cm → e² = (45 cm)² + (28 cm)² = 2 025 cm² + 784 cm² = 2 809 cm² → e = 53 cm", "g) 0,11 m = 11 cm → b² = (61 cm)² − (11 cm)² = 3 721 cm² − 121 cm² = 3 600 cm² → b = 60 cm"] }
+  },
+  tracks: {
+    b: [
+      { title: "Teil 1: Geht Pythagoras?", time: "10 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "Rechter Winkel da (kleines Quadrat mit Punkt)? → geht. Kein rechter Winkel → geht nicht."] },
+        { bk: "n1e" }
+      ], done: "Zu A bis E steht geht oder geht nicht im Heft." },
+      { title: "Teil 2: Die Diagonale berechnen", time: "15 Min.", cards: [
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a = 6 cm, b = 8 cm → e² = 36 cm² + 64 cm² = 100 cm² → e = 10 cm"] },
+        { bk: "n2a" }
+      ], done: "Nr. 2 a ist mit allen Zeilen im Heft." }
+    ],
+    m: [
+      { title: "Teil 1: Buch S. 55 Nr. 1", time: "12 Min.", cards: [{ bk: "n1" }], done: "Nr. 1 steht im Heft." },
+      { title: "Teil 2: Buch S. 55 Nr. 2 a–c", time: "12 Min.", cards: [{ bk: "n2a" }, { bk: "n2bc" }], done: "a) bis c) stehen mit Rechnung im Heft." }
+    ],
+    e: [
+      { title: "Teil 1: Buch S. 55 Nr. 1", time: "10 Min.", cards: [{ bk: "n1" }], done: "Nr. 1 steht vollständig im Heft." },
+      { title: "Teil 2: Buch S. 55 Nr. 2 d–g", time: "15 Min.", cards: [{ bk: "n2dg" }], done: "d) bis g) stehen mit Rechnung im Heft." }
+    ]
+  },
+  tresor: {
+    b: { frage: "Buch S. 55 Nr. 1: Bei welchem Dreieck geht Pythagoras nicht?", felder: [["Dreieck (Buchstabe)", ["C"], "text"]], tipp: "Pythagoras gilt nur mit rechtem Winkel." },
+    m: { frage: "Buch S. 55 Nr. 1: Gib deine Ergebnisse ein (2 Stellen nach dem Komma).", felder: [["A: c in m", ["11,18"], "decimal"], ["D: c in cm", ["93,94"], "decimal"]], tipp: "D: Rechne zuerst 4 dm in cm um." },
+    e: { frage: "Buch S. 55 Nr. 1: Gib deine Ergebnisse ein (2 Stellen nach dem Komma).", felder: [["B: b in cm", ["12,95"], "decimal"], ["E: fehlende Seite in m", ["40,79"], "decimal"]], tipp: "E: Es sind zwei gleiche rechtwinklige Dreiecke." }
+  },
+  siegel: ["🚪", "Steintür"],
+  quiz: [
+    { f: "Ein Rechteck ist 6 cm lang und 8 cm breit. Wie lang ist die Diagonale?", o: ["14 cm", "10 cm", "48 cm"], ok: 1, r: "Richtig! e² = 36 cm² + 64 cm² = 100 cm², e = 10 cm.", tip: "Tipp: e² = a² + b², dann die Wurzel." },
+    { f: "Wann darfst du den Satz des Pythagoras benutzen?", o: ["bei jedem Dreieck", "nur bei einem rechten Winkel", "nur bei gleichseitigen Dreiecken"], ok: 1, r: "Genau! Ohne rechten Winkel geht es nicht.", tip: "Tipp: Denk an Dreieck C aus Nr. 1." },
+    { f: "a = 4,5 dm, b = 28 cm. Was machst du zuerst?", o: ["sofort rechnen", "in die gleiche Einheit umrechnen", "die Zahlen zusammenzählen"], ok: 1, r: "Richtig! Zuerst umrechnen: 4,5 dm = 45 cm.", tip: "Tipp: Rechne beide Längen zuerst in dieselbe Einheit um." }
+  ],
+  heftHTML: `<h3>Die Diagonale im Rechteck</h3>${REC}<p>Die Diagonale e teilt das Rechteck in zwei rechtwinklige Dreiecke.</p><p><span class="mk">e² = a² + b²</span></p><p><b>Beispiel:</b> a = 6 cm, b = 8 cm</p><div class="eq"><span>e²</span><span>=</span><span>(6 cm)² + (8 cm)²</span><span>e²</span><span>=</span><span>36 cm² + 64 cm² = 100 cm²</span><span>e</span><span>=</span><span>√(100 cm²) = 10 cm</span></div><p>Vorher: alle Längen in die gleiche Einheit umrechnen!</p>`,
+  arbeitsheft: "Schau in deinem Arbeitsheft nach Übungen zur Diagonale im Rechteck.",
+  hilfe: [
+    ["Hilfe 1: Rechter Winkel?", "Suche das kleine Quadrat mit Punkt. Ohne rechten Winkel darfst du den Satz des Pythagoras nicht benutzen."],
+    ["Hilfe 2: Diagonale oder Seite?", "Die Diagonale ist die Hypotenuse. Ist e gesucht → plus. Ist a oder b gesucht → e² minus die andere Seite²."],
+    ["Hilfe 3: Einheiten", "1 dm = 10 cm. 1 m = 100 cm. 1 cm = 10 mm. Rechne immer zuerst alles in dieselbe Einheit um."]
+  ],
+  woerter: [["die Diagonale", "Strecke von Ecke zu gegenüberliegender Ecke"], ["das Rechteck", "4 rechte Winkel, gegenüberliegende Seiten gleich lang"], ["die Ecke", "dort treffen sich zwei Seiten"], ["gegenüber", "auf der anderen Seite"], ["umrechnen", "in eine andere Einheit ändern"], ["runden", "auf weniger Stellen kürzen"]],
+  saetze: ["Die Diagonale teilt das Rechteck in zwei rechtwinklige Dreiecke.", "Die Diagonale ist die Hypotenuse.", "Ich rechne zuerst in Zentimeter um."],
+  lsg: [
+    { title: "🔍 Lösung: Nr. 1", cards: [
+      { c: "G", p: ["A: 11,18 m (Hypotenuse) · B: 12,95 cm (Kathete) · D: 93,94 cm (4 dm = 40 cm) · E: halbe Grundseite ≈ 20,396 m, ganze Grundseite ≈ 40,79 m"] },
+      { c: "R", p: [["C geht nicht: ", { b: 1 }], "Das Dreieck hat keinen rechten Winkel."] }
+    ]},
+    { title: "🔍 Lösung: Nr. 2", cards: [
+      { table: { head: ["", "a)", "b)", "c)", "d)", "e)", "f)", "g)"], rows: [["Seite a", "77 cm", "45 cm", "17 cm", "192 mm", "6,5 m", "45 cm", "11 cm"], ["Seite b", "36 cm", "108 cm", "144 cm", "360 mm", "7,2 m", "28 cm", "60 cm"], ["Diagonale e", "85 cm", "117 cm", "145 cm", "408 mm", "9,7 m", "53 cm", "61 cm"]] } }
+    ]}
+  ],
+  next: "Nächste Kammer: Sachaufgaben mit Lösungsplan (Buch S. 55 Nr. 3–5)"
+};
+</script>
+<script src="assets/lab.js"></script>
+<script src="assets/engine.js"></script>
+</body>
+</html>

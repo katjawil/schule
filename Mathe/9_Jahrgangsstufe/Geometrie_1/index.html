@@ -34,41 +34,53 @@ a.ks:hover{outline:3px solid var(--ink);outline-offset:2px}
 <div class="pills"><span class="pill">16 Kammern</span><span class="pill">3 Lernwege</span><span class="pill">✏️ Heft</span></div>
 </div></section>
 
+<div class="ki" style="margin:16px 0 0;border-top:none;padding-top:0">ℹ️ Die Inhalte dieser Seite wurden mit KI erstellt und von zwei unabhängigen KI-Systemen gegengeprüft. Wenn dir trotzdem etwas komisch vorkommt, sprich mich an. Gemeinsam finden wir es heraus.</div>
 <div class="intro">
 <div class="box"><h3>So geht's</h3>
 <p>👉 Tippe auf die Kammer, die heute dran ist.</p>
 <p>✏️ Du rechnest und zeichnest alles in dein Heft.</p>
-<p>🔐 Am Ende jeder Kammer öffnest du einen Tresor und bekommst ein Siegel.</p>
+<p>🔐 Am Ende jeder Kammer öffnest du einen Tresor. Dort bekommst du den <b>Türcode</b> für die nächste Kammer. Schreibe ihn in dein Heft!</p>
 <p>🦁 Tapfere · 🧱 Basis · 🚀 Experten: Du wählst deinen Lernweg selbst.</p></div>
 <div class="box"><h3>Deine Siegel</h3><p style="font-size:15px;color:var(--mut)">Alle Siegel öffnen am Ende die Grabkammer.</p><div class="seals" id="seals"></div></div>
 </div>
 
 <div id="list"></div>
 
-<p class="ki">🤖 <b>KI-Hinweis:</b> Diese Lernwelt wurde mit Unterstützung von KI (Claude) erstellt und von der Lehrkraft geprüft. Die Aufgaben stammen aus dem Mathematikbuch der Klasse. Die Geschichte ist erfunden.</p>
+
+<details class="sol" style="margin-top:14px"><summary>🔑 Für die Lehrkraft</summary><p style="font-size:15px">Mit dem Lehrer-Schlüssel öffnest du alle Kammern. Speichert das Gerät nichts, gib den Schlüssel einfach an der Tür der Kammer ein.</p><p style="font-size:14px;opacity:.8">Hinweis: Türcodes und Lehrer-Schlüssel sind eine Spielmechanik für den Unterricht, kein Passwortschutz. Wer den Quelltext liest, findet sie.</p><div class="vrow"><label for="lk">Lehrer-Schlüssel</label><input id="lk" autocomplete="off"></div><button class="vbtn" id="lkok">Alle Kammern öffnen</button> <button class="vbtn" id="lkoff" style="background:var(--pane);color:var(--ink)">Sperre wieder einschalten</button></details>
 </main>
 <script>
 {
 const K = [
-  ["🏛️", "Kapitel 1: Vorhof der Seilspanner", "Buch S. 50–52", "G", [[1, "Rechtwinklige Dreiecke erkennen", "Wo ist der rechte Winkel?"], [2, "Rechtwinklige Dreiecke zeichnen", "Mit Planfigur und Geodreieck"], [3, "Der Trick der Seilspanner", "Ein Seil, 12 Knoten, ein rechter Winkel", "Std03_Der_Trick_der_Seilspanner.html", "🪢"], [4, "Rechtwinklig, spitz- oder stumpfwinklig?", "Vergleiche a² + b² mit c²"]]],
-  ["🟨", "Kapitel 2: Halle der Quadrate", "Buch S. 53–55", "Y", [[5, "Der Satz des Pythagoras", "Quadrate über den Seiten"], [6, "Seitenlängen berechnen", "Hypotenuse und Kathete"], [7, "Die Diagonale", "Quer durchs Rechteck"], [8, "Sachaufgaben mit Lösungsplan", "Leiter, Baum, Balken"]]],
-  ["🔺", "Kapitel 3: Gänge der Pyramide", "Buch S. 56–57", "P", [[9, "Versteckte Dreiecke", "Rechtwinklige Dreiecke in Figuren"], [10, "Pythagoras im Alltag", "Sport, Haus und Raum"]]],
-  ["⬡", "Kapitel 4: Sonnentempel der Vielecke", "Buch S. 58–61", "B", [[11, "Regelmäßige Vielecke und ihre Winkel", "Mittelpunktswinkel und Basiswinkel"], [12, "Vielecke zeichnen", "Mit Zirkel und Radius"], [13, "Fläche und Umfang von Vielecken", "Aus gleichen Dreiecken"]]],
-  ["🧩", "Kapitel 5: Werkstatt der Baumeister", "Buch S. 62–63", "L", [[14, "Zerlegen oder ergänzen?", "Zusammengesetzte Figuren"], [15, "Flächen und Kosten", "Wie im Quali"]]],
-  ["🔐", "Kapitel 6: Die Grabkammer", "Buch S. 64–68", "R", [[16, "Escape-Finale", "Alle Siegel öffnen den Endtresor"]]]
+  ["🏛️", "Kapitel 1: Vorhof der Seilspanner", "Buch S. 50–52", "G", [[1, "Rechtwinklige Dreiecke erkennen", "Wo ist der rechte Winkel?", "Std01_Rechtwinklige_Dreiecke_erkennen.html", "🔺"], [2, "Rechtwinklige Dreiecke zeichnen", "Mit Planfigur und Geodreieck", "Std02_Rechtwinklige_Dreiecke_zeichnen.html", "📐"], [3, "Der Trick der Seilspanner", "Ein Seil, 12 Knoten, ein rechter Winkel", "Std03_Der_Trick_der_Seilspanner.html", "🪢"], [4, "Rechtwinklig, spitz- oder stumpfwinklig?", "Vergleiche a² + b² mit c²", "Std04_Rechtwinklig_spitz_oder_stumpfwinklig.html", "🏺"]]],
+  ["🟨", "Kapitel 2: Halle der Quadrate", "Buch S. 53–55", "Y", [[5, "Der Satz des Pythagoras", "Quadrate über den Seiten", "Std05_Der_Satz_des_Pythagoras.html", "🟨"], [6, "Seitenlängen berechnen", "Hypotenuse und Kathete", "Std06_Seitenlaengen_berechnen.html", "📏"], [7, "Die Diagonale", "Quer durchs Rechteck", "Std07_Die_Diagonale.html", "🚪"], [8, "Sachaufgaben mit Lösungsplan", "Leiter, Baum, Balken", "Std08_Sachaufgaben_mit_Loesungsplan.html", "🪜"]]],
+  ["🔺", "Kapitel 3: Gänge der Pyramide", "Buch S. 56–57", "P", [[9, "Versteckte Dreiecke", "Rechtwinklige Dreiecke in Figuren", "Std09_Versteckte_Dreiecke.html", "🔦"], [10, "Pythagoras im Alltag", "Sport, Haus und Raum", "Std10_Pythagoras_im_Alltag.html", "🏹"]]],
+  ["⬡", "Kapitel 4: Sonnentempel der Vielecke", "Buch S. 58–61", "B", [[11, "Regelmäßige Vielecke und ihre Winkel", "Mittelpunktswinkel und Basiswinkel", "Std11_Regelmaessige_Vielecke.html", "☀️"], [12, "Vielecke zeichnen", "Mit Zirkel und Radius", "Std12_Vielecke_zeichnen.html", "🧭"], [13, "Fläche und Umfang von Vielecken", "Aus gleichen Dreiecken", "Std13_Flaeche_Umfang_Vielecke.html", "🐝"]]],
+  ["🧩", "Kapitel 5: Werkstatt der Baumeister", "Buch S. 62–63", "L", [[14, "Zusammengesetzte Figuren", "Zerlegen oder ergänzen?", "Std14_Zusammengesetzte_Figuren.html", "🧩"], [15, "Flächen und Kosten", "Wie im Quali", "Std15_Flaechen_und_Kosten.html", "💰"]]],
+  ["🔐", "Kapitel 6: Die Grabkammer", "Buch S. 64–68", "R", [[16, "Das Finale", "Vier Schlösser öffnen das Endtor", "Std16_Finale.html", "🗝️"]]]
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let seals = {}; try { seals = JSON.parse(localStorage.getItem("pyr-siegel") || "{}"); } catch (e) {}
 const id = n => "Std" + String(n).padStart(2, "0");
 const state = n => { try { return JSON.parse(localStorage.getItem("pyr-" + id(n)) || "null"); } catch (e) { return null; } };
+const OFFEN = [1]; // Start ist immer offen, alle weiteren Kammern über Türcodes
+let key = false; try { key = localStorage.getItem("pyr-key") === "1"; } catch (e) {}
+const isOpen = n => key || OFFEN.includes(n) || !!seals["tuer-" + id(n)];
+let nextUp = null;
+const render = () => { nextUp = null;
 document.getElementById("list").innerHTML = K.map(([e, t, s, c, rows]) => `<h2 class="kap">${e} ${esc(t)} <small>${esc(s)}</small></h2>` + rows.map(([n, a, b, href]) => {
-  const st = state(n), done = seals[id(n)], begun = st && st.at;
-  const tag = href ? `<span class="ok">${done ? "🔓 geschafft" : begun ? "▶ weiter" : "Start ▶"}</span>` : `<span class="ok" style="opacity:.7">kommt bald</span>`;
-  const inner = `<span class="no">${n}</span><span class="tx"><b>${esc(a)}</b><small>${esc(b)}</small></span>${tag}`;
-  return href ? `<a class="ks" href="${href}" style="--c:var(--${c});--o:var(--${c}o)">${inner}</a>` : `<div class="ks soon" style="--c:var(--${c});--o:var(--${c}o)">${inner}</div>`;
-}).join("")).join("");
+  const st = state(n), done = seals[id(n)], begun = st && st.at, open = href && isOpen(n);
+  if (open && !done && nextUp === null) nextUp = n;
+  const tag = !href ? `<span class="ok" style="opacity:.7">kommt bald</span>` : done ? `<span class="ok">✔ geschafft</span>` : !open ? `<span class="ok">🔒 Türcode</span>` : `<span class="ok">${begun ? "▶ weiter" : "Start ▶"}</span>`;
+  const inner = `<span class="no">${n}</span><span class="tx"><b>${esc(a)}</b><small>${esc(b)}${n <= 2 ? " · im Unterricht besprochen" : ""}</small></span>${tag}`;
+  const sty = `--c:var(--${c});--o:var(--${c}o)`;
+  return href ? `<a class="ks${done ? " done" : ""}" href="${href}" style="${sty}">${inner}</a>` : `<div class="ks soon" style="${sty}">${inner}</div>`;
+}).join("")).join(""); };
+render();
 const all = K.flatMap(k => k[4]).filter(r => r[4]);
 document.getElementById("seals").innerHTML = all.map(r => `<span class="sl${seals[id(r[0])] ? " on" : ""}" title="Kammer ${r[0]}">${r[4]}</span>`).join("") + Array.from({ length: 16 - all.length }, () => `<span class="sl">?</span>`).join("");
+document.getElementById("lkok").onclick = () => { if (document.getElementById("lk").value.trim().toUpperCase() === "PHARAO") { try { localStorage.setItem("pyr-key", "1"); } catch (e) {} key = true; render(); } else document.getElementById("lk").value = ""; };
+document.getElementById("lkoff").onclick = () => { try { localStorage.removeItem("pyr-key"); } catch (e) {} key = false; render(); };
 }
 </script>
 </body>
