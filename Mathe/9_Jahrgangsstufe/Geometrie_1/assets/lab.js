@@ -103,7 +103,7 @@ GEN.vieleck = function (lv, k) {
       return "";
     },
     hints: typ === "U" ? ["Der Umfang ist der Weg einmal außen herum.", "u = a · n", `u = ${fmt(a)} cm · ${n}`] : typ === "A" ? ["Das Vieleck besteht aus n gleichen Bestimmungsdreiecken.", "A = a · h : 2 · n", `A = ${fmt(a)} cm · ${fmt(h)} cm : 2 · ${n}`] : typ === "h" ? ["Setze in A = a · h : 2 · n ein und rechne rückwärts.", `${fmt(A)} = ${fmt(a)} · h : 2 · ${n}`, `h = ${fmt(A)} · 2 : (${fmt(a)} · ${n})`] : ["u = a · n, also a = u : n", `a = ${fmt(U)} cm : ${n}`, ""].filter(Boolean),
-    lsg: typ === "U" ? `u = ${fmt(a)} cm · ${n} = ${fmt(U)} cm` : typ === "A" ? `A = ${fmt(a)} cm · ${fmt(h)} cm : 2 · ${n} = ${fmt(A)} cm²` : typ === "h" ? `h = ${fmt(A)} cm² · 2 : (${fmt(a)} cm · ${n}) = ${fmt(h)} cm` : `a = ${fmt(U)} cm : ${n} = ${fmt(a)} cm`
+    lsg: typ === "U" ? `u = ${fmt(a)} · ${n} = ${fmt(U)} cm` : typ === "A" ? `A = ${fmt(a)} · ${fmt(h)} : 2 · ${n} = ${fmt(A)} cm²` : typ === "h" ? `h = ${fmt(A)} · 2 : (${fmt(a)} · ${n}) = ${fmt(h)} cm` : `a = ${fmt(U)} : ${n} = ${fmt(a)} cm`
   };
 };
 
