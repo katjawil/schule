@@ -37,7 +37,7 @@ const GEN = {
         return "";
       },
       hints: [miss === "c" ? "Gesucht ist das große Quadrat c² an der Hypotenuse." : `Gesucht ist ein kleines Quadrat (${ask}).`, miss === "c" ? "c² = a² + b²" : `${ask} = c² − ${miss === "a" ? "b²" : "a²"}`, miss === "c" ? `c² = ${fmt(a2)} + ${fmt(b2)}` : `${ask} = ${fmt(c2)} − ${fmt(miss === "a" ? b2 : a2)}`],
-      lsg: miss === "c" ? `c² = ${fmt(a2)} ${u} + ${fmt(b2)} ${u} = ${fmt(c2)} ${u}` : `${ask} = ${fmt(c2)} ${u} − ${fmt(miss === "a" ? b2 : a2)} ${u} = ${fmt(val)} ${u}`
+      lsg: miss === "c" ? `c² = ${fmt(a2)} + ${fmt(b2)} = ${fmt(c2)} → Das Quadrat hat ${fmt(c2)} ${u}.` : `${ask} = ${fmt(c2)} − ${fmt(miss === "a" ? b2 : a2)} = ${fmt(val)} → Das Quadrat hat ${fmt(val)} ${u}.`
     };
   },
   /* Kammer 6: fehlende Seitenlänge */
@@ -59,8 +59,8 @@ const GEN = {
         if (miss !== "c" && Math.abs(x - (c - o)) < .02) return "Nicht einfach c − " + (miss === "a" ? "b" : "a") + ". Erst quadrieren, dann abziehen, dann die Wurzel.";
         return "";
       },
-      hints: [miss === "c" ? "Gesucht ist die Hypotenuse c. Hypotenuse gesucht → Quadrate addieren." : `Gesucht ist eine Kathete (${miss}). Kathete gesucht → Quadrate subtrahieren.`, miss === "c" ? "c² = a² + b², dann c = √(…)" : `${miss}² = c² − ${miss === "a" ? "b" : "a"}², dann ${miss} = √(…)`, miss === "c" ? `c² = (${fmt(a)} cm)² + (${fmt(b)} cm)² = ${fmt(a * a)} cm² + ${fmt(b * b)} cm²` : `${miss}² = (${fmt(c)} cm)² − (${fmt(o)} cm)² = ${fmt(c * c)} cm² − ${fmt(o * o)} cm²`],
-      lsg: miss === "c" ? `c² = ${fmt(a * a)} cm² + ${fmt(b * b)} cm² = ${fmt(c * c)} cm² → c = √(${fmt(c * c)} cm²) ${Number.isInteger(c) ? "=" : "≈"} ${fmt(c)} cm` : `${miss}² = ${fmt(c * c)} cm² − ${fmt(o * o)} cm² = ${fmt(val * val)} cm² → ${miss} = √(${fmt(val * val)} cm²) ${Number.isInteger(val) ? "=" : "≈"} ${fmt(val)} cm`
+      hints: [miss === "c" ? "Gesucht ist die Hypotenuse c. Hypotenuse gesucht → Quadrate addieren." : `Gesucht ist eine Kathete (${miss}). Kathete gesucht → Quadrate subtrahieren.`, miss === "c" ? "c² = a² + b², dann c = √(…)" : `${miss}² = c² − ${miss === "a" ? "b" : "a"}², dann ${miss} = √(…)`, miss === "c" ? `c² = ${fmt(a)}² + ${fmt(b)}² = ${fmt(a * a)} + ${fmt(b * b)}` : `${miss}² = ${fmt(c)}² − ${fmt(o)}² = ${fmt(c * c)} − ${fmt(o * o)}`],
+      lsg: miss === "c" ? `c² = ${fmt(a)}² + ${fmt(b)}² = ${fmt(a * a)} + ${fmt(b * b)} = ${fmt(c * c)} → c = √${fmt(c * c)} ${Number.isInteger(c) ? "=" : "≈"} ${fmt(c)} cm` : `${miss}² = ${fmt(c)}² − ${fmt(o)}² = ${fmt(c * c)} − ${fmt(o * o)} = ${fmt(val * val)} → ${miss} = √${fmt(val * val)} ${Number.isInteger(val) ? "=" : "≈"} ${fmt(val)} cm`
     };
   }
 };

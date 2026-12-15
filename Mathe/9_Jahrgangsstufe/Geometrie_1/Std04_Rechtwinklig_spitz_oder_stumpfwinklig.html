@@ -69,8 +69,8 @@ window.S = {
   ],
   wahlText: { b: "Buch S. 52 Nr. 4, Zeilen c) und d)", m: "Buch S. 52 Nr. 4, alle Zeilen", e: "Buch S. 52 Nr. 4 und Nr. 5" },
   buch: {
-    n4c: { s: "S. 52", nr: "Nr. 4, Zeile c)", text: "a = 4 cm, b = 3 cm, c = 5 cm. Berechne a², b², a² + b² und c². Vergleiche. Welche Dreiecksform?", lsg: ["a² = 4 · 4 = 16 cm²", "b² = 3 · 3 = 9 cm²", "a² + b² = 16 + 9 = 25 cm²", "c² = 5 · 5 = 25 cm²", "25 = 25 → rechtwinklig"] },
-    n4d: { s: "S. 52", nr: "Nr. 4, Zeile d)", text: "a = 6 cm, b = 8 cm, c = 10 cm. Rechne wie bei Zeile c).", lsg: ["a² = 36 cm² · b² = 64 cm²", "a² + b² = 100 cm²", "c² = 100 cm²", "100 = 100 → rechtwinklig"] },
+    n4c: { s: "S. 52", nr: "Nr. 4, Zeile c)", text: "a = 4 cm, b = 3 cm, c = 5 cm. Berechne a², b², a² + b² und c². Vergleiche. Welche Dreiecksform?", lsg: ["a² = 4 · 4 = 16", "b² = 3 · 3 = 9", "a² + b² = 16 + 9 = 25", "c² = 5 · 5 = 25", "25 = 25 → rechtwinklig"] },
+    n4d: { s: "S. 52", nr: "Nr. 4, Zeile d)", text: "a = 6 cm, b = 8 cm, c = 10 cm. Rechne wie bei Zeile c).", lsg: ["a² = 36 · b² = 64", "a² + b² = 100", "c² = 100", "100 = 100 → rechtwinklig"] },
     n4: { s: "S. 52", nr: "Nr. 4", text: "Übertrage die Tabelle ins Heft und fülle alle Zeilen a) bis f) aus. Was fällt dir bei den rechtwinkligen Dreiecken auf?", lsg: ["a) 16 + 25 = 41 < 49 → stumpfwinklig", "b) 25 + 25 = 50 > 25 → gleichseitig (spitzwinklig)", "c) 16 + 9 = 25 = 25 → rechtwinklig", "d) 36 + 64 = 100 = 100 → rechtwinklig", "e) 16 + 49 = 65 > 49 → spitzwinklig", "f) 17,64 + 31,36 = 49 = 49 → rechtwinklig", "Ergebnis: Bei rechtwinkligen Dreiecken gilt a² + b² = c². (alle Werte in cm²)"] },
     n4z: { art: "zeichne", s: "S. 52", nr: "Nr. 4 (zeichnen)", text: "Zeichne die Dreiecke aus den Zeilen c) und d) mit dem Zirkel. Prüfe den Winkel bei C mit dem Geodreieck.", lsg: ["Bei beiden Dreiecken ist der Winkel bei C genau 90°."] },
     n5: { s: "S. 52", nr: "Nr. 5", text: "Welche Dreiecke sind nach der Erkenntnis von Nr. 4 rechtwinklig? Rechne nach und zeichne zwei zur Kontrolle.", lsg: ["a) 9 + 16 = 25 = 25 → rechtwinklig", "b) 16 + 25 = 41, aber 64 → nicht rechtwinklig", "c) 25 + 144 = 169 = 169 → rechtwinklig", "d) 4 + 16 = 20, aber 25 → nicht rechtwinklig", "e) 20,25 + 36 = 56,25 = 56,25 → rechtwinklig", "f) 12,96 + 23,04 = 36 = 36 → rechtwinklig"] }
@@ -81,7 +81,7 @@ window.S = {
         { c: "P", p: [["👀 Beispiel Zeile a): ", { b: 1 }], "a² = 16 · b² = 25 · a² + b² = 41 · c² = 49 · 41 < 49 → stumpfwinklig"] },
         { bk: "n4c" }
       ], done: "Zeile c) ist komplett ausgefüllt." },
-      { title: "Teil 2: Zeile d) rechnen", time: "12 Min.", cards: [{ c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a = 5 cm, b = 12 cm, c = 13 cm: a² + b² = 25 cm² + 144 cm² = 169 cm². c² = 169 cm². Gleich → rechtwinklig."] }, { bk: "n4d" }], done: "Zeile d) ist ausgefüllt." }
+      { title: "Teil 2: Zeile d) rechnen", time: "12 Min.", cards: [{ c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a = 5 cm, b = 12 cm, c = 13 cm: a² + b² = 25 + 144 = 169. c² = 169. Gleich → rechtwinklig."] }, { bk: "n4d" }], done: "Zeile d) ist ausgefüllt." }
     ],
     m: [
       { title: "Teil 1: Die Tabelle", time: "15 Min.", cards: [{ bk: "n4" }], done: "Die Tabelle ist in allen Zeilen ausgefüllt." },
@@ -93,7 +93,7 @@ window.S = {
     ]
   },
   tresor: {
-    b: { frage: "Schau in deine Tabelle, Zeile c).", felder: [["a² + b² in cm²", ["25"]], ["c² in cm²", ["25"]]], tipp: "Rechne 4 · 4 + 3 · 3 und 5 · 5." },
+    b: { frage: "Schau in deine Tabelle, Zeile c).", felder: [["a² + b²", ["25"]], ["c²", ["25"]]], tipp: "Rechne 4 · 4 + 3 · 3 und 5 · 5." },
     m: { frage: "Welche Zeilen aus Nr. 4 sind <b>rechtwinklig</b>? Gib die Buchstaben ein, zum Beispiel AB.", felder: [["Rechtwinklige Zeilen", ["CDF"], "text", "set"]], tipp: "Rechtwinklig heißt: a² + b² ist genau gleich c². Es sind drei Zeilen." },
     e: { frage: "Welche Dreiecke aus Nr. 5 sind <b>rechtwinklig</b>? Gib die Buchstaben ein.", felder: [["Rechtwinklige Dreiecke", ["ACEF"], "text", "set"]], tipp: "Rechne bei jedem Dreieck a² + b² und c². Es sind vier Dreiecke." }
   },
@@ -103,7 +103,7 @@ window.S = {
     { f: "Bei welchen Dreiecken gilt a² + b² = c²?", o: ["bei allen Dreiecken", "nur bei rechtwinkligen Dreiecken", "nur bei gleichseitigen Dreiecken"], ok: 1, r: "Genau! a² + b² = c² gilt nur bei rechtwinkligen Dreiecken.", tip: "Tipp: Schau dir die Zeilen c), d) und f) an." },
     { f: "Ein Dreieck hat die Seiten 5 cm, 5 cm und 5 cm. Was stimmt?", o: ["a² + b² = 50 und c² = 25. Es ist spitzwinklig.", "a² + b² = 25. Es ist rechtwinklig.", "a² + b² = 15. Es ist stumpfwinklig."], ok: 0, r: "Richtig! 50 ist größer als 25. Das gleichseitige Dreieck ist spitzwinklig.", tip: "Tipp: Rechne 5 · 5 + 5 · 5 und vergleiche mit 5 · 5." }
   ],
-  heftHTML: `<h3>Welche Dreiecksform?</h3><p>Nenne die längste Seite c. Vergleiche a² + b² mit c²:</p><p>a² + b² <b>=</b> c² → <span class="mk">rechtwinklig</span></p><p>a² + b² <b>&lt;</b> c² → stumpfwinklig</p><p>a² + b² <b>&gt;</b> c² → spitzwinklig</p><p><b>Beispiel:</b> a = 6 cm, b = 8 cm, c = 10 cm</p><div class="eq"><span>a² + b²</span><span>=</span><span>36 cm² + 64 cm² = 100 cm²</span><span>c²</span><span>=</span><span>10 cm · 10 cm = 100 cm²</span></div><p>100 cm² = 100 cm² → rechtwinklig</p>`,
+  heftHTML: `<h3>Welche Dreiecksform?</h3><p>Nenne die längste Seite c. Vergleiche a² + b² mit c²:</p><p>a² + b² <b>=</b> c² → <span class="mk">rechtwinklig</span></p><p>a² + b² <b>&lt;</b> c² → stumpfwinklig</p><p>a² + b² <b>&gt;</b> c² → spitzwinklig</p><p><b>Beispiel:</b> a = 6 cm, b = 8 cm, c = 10 cm</p><div class="eq"><span>a² + b²</span><span>=</span><span>36 + 64 = 100</span><span>c²</span><span>=</span><span>10 · 10 = 100</span></div><p>100 = 100 → rechtwinklig</p>`,
   arbeitsheft: "Schau in deinem Arbeitsheft nach Übungen zum Satz des Pythagoras: Ist das Dreieck rechtwinklig?",
   hilfe: [
     ["Hilfekarte 1: Die Tabelle (S. 52 Nr. 4)", "Rechne a · a, b · b und c · c. Rechne dann a² + b². Vergleiche a² + b² mit c²: kleiner (<), gleich (=) oder größer (>)? Gleich heißt: rechtwinklig. Kleiner: stumpfwinklig. Größer: spitzwinklig."],

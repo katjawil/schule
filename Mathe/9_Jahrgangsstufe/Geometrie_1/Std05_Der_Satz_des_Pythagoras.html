@@ -72,14 +72,14 @@ window.S = {
       { c: "Y", p: [["Satz des Pythagoras: ", { b: 1 }], "Im rechtwinkligen Dreieck sind die beiden Kathetenquadrate zusammen genauso groß wie das Hypotenusenquadrat: ", ["a² + b² = c²", { b: 1 }], "\nHier: 9 + 16 = 25"] }
     ]},
     { title: "👣 Beispiel Schritt für Schritt", cards: [
-      { c: "L", p: [["Gegeben: ", { b: 1 }], "c² = 117 cm², b² = 36 cm² · ", ["Gesucht: ", { b: 1 }], "a²"] },
-      { steps: [["Welches Quadrat fehlt? a² – ein kleines Quadrat.", "Das große Quadrat c² ist schon gegeben. Darum rechnest du minus."], ["a² = c² − b²", "Vom großen Quadrat ziehst du das andere kleine Quadrat ab."], ["a² = 117 cm² − 36 cm²", "Setze die Zahlen ein."], ["a² = 81 cm²", "Ausrechnen. Probe: 81 + 36 = 117 ✔"]] }
+      { c: "L", p: [["Gegeben: ", { b: 1 }], "c² = 117, b² = 36 · ", ["Gesucht: ", { b: 1 }], "a²"] },
+      { steps: [["Welches Quadrat fehlt? a² – ein kleines Quadrat.", "Das große Quadrat c² ist schon gegeben. Darum rechnest du minus."], ["a² = c² − b²", "Vom großen Quadrat ziehst du das andere kleine Quadrat ab."], ["a² = 117 − 36", "Setze die Zahlen ein."], ["a² = 81", "Ausrechnen. Probe: 81 + 36 = 117 ✔"]] }
     ]},
     { title: "✍️ Jetzt du", cards: [
-      { c: "P", p: [["c² fehlt: ", { b: 1 }], "a² = 36 cm², b² = 64 cm²"] },
-      { fill: [["c² = ", "36", " cm² + 64 cm²"], ["c² = ", "100", " cm²"]] },
-      { c: "B", p: [["a² fehlt: ", { b: 1 }], "c² = 169 cm², b² = 144 cm²"] },
-      { fill: [["a² = 169 cm² − ", "144", " cm²"], ["a² = ", "25", " cm²"]] }
+      { c: "P", p: [["c² fehlt: ", { b: 1 }], "a² = 36, b² = 64"] },
+      { fill: [["c² = ", "36", " + 64"], ["c² = ", "100", ""]] },
+      { c: "B", p: [["a² fehlt: ", { b: 1 }], "c² = 169, b² = 144"] },
+      { fill: [["a² = 169 − ", "144", ""], ["a² = ", "25", ""]] }
     ]},
     { title: "Ein Quadrat fehlt", cards: [
       { c: "G", p: [["c² fehlt? ", { b: 1 }], "Zähle zusammen: c² = a² + b²"] },
@@ -87,13 +87,13 @@ window.S = {
       { link: "https://youtu.be/akgYT4Ol3CE", yt: 1, t: "Satz des Pythagoras – eine einfache Einführung", src: "Lehrerschmidt (YouTube)" }
     ]}
   ],
-  trainer: { type: "flaechen", ziel: 5, info: ["Löse 5 Aufgaben richtig. Schreibe jede Aufgabe mit Rechnung ins Heft, zum Beispiel: ", ["c² = 25 + 36 = 61 cm²", { i: 1 }], ". Danach kommen die Buchaufgaben."] },
+  trainer: { type: "flaechen", ziel: 5, info: ["Löse 5 Aufgaben richtig. Schreibe jede Aufgabe mit Rechnung ins Heft, zum Beispiel: ", ["c² = 25 + 36 = 61", { i: 1 }], ". Danach kommen die Buchaufgaben."] },
   wahlText: { b: "Buch S. 53 Nr. 1 und Nr. 2 a–c", m: "Buch S. 53 Nr. 1 und Nr. 2 a–d", e: "Buch S. 53 Nr. 2 und S. 54 Nr. 1" },
   buch: {
     n1: { art: "zaehle", s: "S. 53", nr: "Nr. 1", text: "Bei welchem Dreieck A bis D müsste a² + b² = c² gelten? Vermute zuerst. Prüfe dann durch Auszählen der Kästchen.", lsg: ["Dreieck D ist rechtwinklig. Also müsste dort gelten: a² + b² = c².", "Prüfe durch Auszählen: Die Kästchen der zwei kleinen Quadrate sind zusammen genauso viele wie im großen Quadrat."] },
-    n2abc: { s: "S. 53", nr: "Nr. 2 a, b, c", text: "Berechne den Flächeninhalt des fehlenden Quadrats.", lsg: ["a) c² = 25 cm² + 36 cm² = 61 cm²", "b) a² = 117 cm² − 36 cm² = 81 cm²", "c) b² = 113 cm² − 49 cm² = 64 cm²"] },
-    n2d: { s: "S. 53", nr: "Nr. 2 d", text: "Berechne den Flächeninhalt des fehlenden Quadrats.", lsg: ["d) a² = 157 cm² − 36 cm² = 121 cm²"] },
-    n2efg: { s: "S. 53", nr: "Nr. 2 e, f, g", text: "Berechne die fehlenden Quadrate. Achte bei g) auf die Einheiten.", lsg: ["e) c² = 16 dm² + 2,25 dm² = 18,25 dm²", "f) b² = 1,57 m² − 1,21 m² = 0,36 m²", "g) 2,25 m² = 225 dm² → a² = 225 dm² − 169 dm² = 56 dm² = 0,56 m²"] },
+    n2abc: { s: "S. 53", nr: "Nr. 2 a, b, c", text: "Berechne den Flächeninhalt des fehlenden Quadrats.", lsg: ["a) c² = 25 + 36 = 61", "b) a² = 117 − 36 = 81", "c) b² = 113 − 49 = 64"] },
+    n2d: { s: "S. 53", nr: "Nr. 2 d", text: "Berechne den Flächeninhalt des fehlenden Quadrats.", lsg: ["d) a² = 157 − 36 = 121"] },
+    n2efg: { s: "S. 53", nr: "Nr. 2 e, f, g", text: "Berechne die fehlenden Quadrate. Achte bei g) auf die Einheiten.", lsg: ["e) c² = 16 + 2,25 = 18,25", "f) b² = 1,57 − 1,21 = 0,36", "g) 2,25 m² = 225 dm² → a² = 225 − 169 = 56 → 56 dm² = 0,56 m²"] },
     s54: { art: "begruende", s: "S. 54", nr: "Nr. 1", text: "Beweis über Auszählen von Kästchen: Erkläre in 3 Sätzen, warum das Bild den Satz des Pythagoras zeigt.", lsg: ["Das Kathetenquadrat an a hat 16 Kästchen, das an b hat 9 Kästchen.", "Zusammen sind das 25 Kästchen.", "Genau 25 Kästchen passen in das Hypotenusenquadrat. Also a² + b² = c²."] }
   },
   tracks: {
@@ -103,7 +103,7 @@ window.S = {
         { bk: "n1" }
       ], done: "Zu A bis D stehen die Kästchenzahlen im Heft." },
       { title: "Teil 2: Das fehlende Quadrat", time: "15 Min.", cards: [
-        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a² = 9 cm², b² = 16 cm². c² fehlt → c² = 9 + 16 = 25 cm²."] },
+        { c: "P", p: [["👀 Beispiel: ", { b: 1 }], "a² = 9, b² = 16. c² fehlt → c² = 9 + 16 = 25."] },
         { bk: "n2abc" }
       ], done: "a), b) und c) sind gerechnet." }
     ],
@@ -124,10 +124,10 @@ window.S = {
   siegel: ["🟨", "Quadrat"],
   quiz: [
     { f: "Was sagt der Satz des Pythagoras?", o: ["a + b = c", "a² + b² = c²", "a² · b² = c²"], ok: 1, r: "Richtig! Die beiden Kathetenquadrate sind zusammen so groß wie das Hypotenusenquadrat.", tip: "Tipp: Es geht um Quadrate, also um a², b² und c²." },
-    { f: "a² = 9 cm² und b² = 16 cm². Wie groß ist c²?", o: ["7 cm²", "25 cm²", "144 cm²"], ok: 1, r: "Genau! 9 + 16 = 25.", tip: "Tipp: c² fehlt. Rechne plus." },
-    { f: "c² = 100 cm² und a² = 64 cm². Wie groß ist b²?", o: ["36 cm²", "164 cm²", "8 cm²"], ok: 0, r: "Richtig! 100 − 64 = 36.", tip: "Tipp: Eine Kathete fehlt. Rechne c² minus a²." }
+    { f: "a² = 9 und b² = 16. Wie groß ist c²?", o: ["7 cm²", "25 cm²", "144 cm²"], ok: 1, r: "Genau! 9 + 16 = 25.", tip: "Tipp: c² fehlt. Rechne plus." },
+    { f: "c² = 100 und a² = 64. Wie groß ist b²?", o: ["36 cm²", "164 cm²", "8 cm²"], ok: 0, r: "Richtig! 100 − 64 = 36.", tip: "Tipp: Eine Kathete fehlt. Rechne c² minus a²." }
   ],
-  heftHTML: `<h3>Der Satz des Pythagoras</h3><p><b>Kathetenquadrate:</b> a² und b² · <b>Hypotenusenquadrat:</b> c²</p><p>Im rechtwinkligen Dreieck gilt:</p><p><span class="mk">a² + b² = c²</span></p><p>Fehlt ein Quadrat:</p><div class="eq"><span>c²</span><span>=</span><span>a² + b²</span><span>a²</span><span>=</span><span>c² − b²</span><span>b²</span><span>=</span><span>c² − a²</span></div><p><b>Beispiel:</b> c² = 117 cm², b² = 36 cm²</p><div class="eq"><span>a²</span><span>=</span><span>117 cm² − 36 cm²</span><span>a²</span><span>=</span><span>81 cm²</span></div>`,
+  heftHTML: `<h3>Der Satz des Pythagoras</h3><p><b>Kathetenquadrate:</b> a² und b² · <b>Hypotenusenquadrat:</b> c²</p><p>Im rechtwinkligen Dreieck gilt:</p><p><span class="mk">a² + b² = c²</span></p><p>Fehlt ein Quadrat:</p><div class="eq"><span>c²</span><span>=</span><span>a² + b²</span><span>a²</span><span>=</span><span>c² − b²</span><span>b²</span><span>=</span><span>c² − a²</span></div><p><b>Beispiel:</b> c² = 117, b² = 36</p><div class="eq"><span>a²</span><span>=</span><span>117 − 36</span><span>a²</span><span>=</span><span>81</span></div>`,
   arbeitsheft: "Arbeitsheft S. 16: Übungen zum Satz des Pythagoras.",
   hilfe: [
     ["Hilfe 1: Welches Quadrat ist welches?", "Das größte Quadrat liegt an der längsten Seite. Das ist c², das Hypotenusenquadrat. Die zwei kleineren sind a² und b²."],
