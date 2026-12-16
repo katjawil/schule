@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POP! Studio</title>
+<meta name="claude:search" content="Interaktive Lernwelt zur Pop Art für Kunst in der 9. Klasse Mittelschule: acht Unterrichtsstunden zum selbstständigen Arbeiten mit Schritten, Selbstkontrolle, HELP BOX und QUALI HUB. Comic-Look mit Rasterpunkten, Sprechblasen und eigenen Illustrationen. Enthält Rasterpunkt-Labor, Farblabor, Pop-Art-Sofortbild, Vorlesefunktion und Lernfortschritt. Auch: Lernpfad, Lernplattform, Pop-Art-Werkstatt.">
+<meta name="description" content="POP! Studio – selbstständige Lernwelt zur Pop Art, Kunst 9. Klasse Mittelschule">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ffd60a' stroke='%23111' stroke-width='8'/%3E%3Ctext x='50' y='64' font-size='40' text-anchor='middle' font-family='Impact'%3EP!%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top t0"><div class="in">
+  <a class="logo" href="#start"><b>POP!</b> STUDIO</a>
+  <nav class="nav" aria-label="Stunden">
+    <a href="#s1" data-n="1" title="Stunde 1">1</a><a href="#s2" data-n="2" title="Stunde 2">2</a><a href="#s3" data-n="3" title="Stunde 3">3</a><a href="#s4" data-n="4" title="Stunde 4">4</a><a href="#s5" data-n="5" title="Stunde 5">5</a><a href="#s6" data-n="6" title="Stunde 6">6</a><a href="#s7" data-n="7" title="Stunde 7">7</a><a href="#s8" data-n="8" title="Stunde 8">8</a>
+    <a href="#quali">📘 QUALI HUB</a>
+  </nav>
+  <span class="lvl" id="lvl"></span><div class="prog" aria-label="Lernfortschritt"><span class="bar"><i id="barFill"></i></span><span id="barTxt">0 %</span></div>
+</div></header>
+<div class="kihint" role="note"><span>ℹ️</span><p>Die Inhalte dieser Seite wurden mit KI erstellt und von zwei unabhängigen KI-Systemen gegengeprüft. Wenn dir trotzdem etwas komisch vorkommt, sprich mich an. Gemeinsam finden wir es heraus.</p></div>
+<main id="main"><noscript><p class="card">Bitte JavaScript aktivieren, um die Lernwelt zu nutzen.</p></noscript></main>
+<footer style="max-width:1180px;margin:0 auto 90px;padding:0 14px" class="note">POP! Studio · Kunst 9 · Mittelschule Bayern · <a href="#lehrkraft">Lehrkraft</a> · Illustrationen ✏️ selbst gestaltet · Original-Kunstwerke 🏛️ nur als Link</footer>
+<button class="helpfab" id="helpFab" aria-label="HELP BOX öffnen">🆘 HELP BOX</button>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="HELP BOX"><div class="bg"></div><div class="panel" tabindex="-1"><button id="helpClose" style="float:right">✕ Schließen</button><h2>🆘 HELP BOX</h2><p class="note">Hilfen sind erlaubt. Wer sie nutzt, bekommt keine Punkte abgezogen.</p><div id="helpBody"></div></div></div>
+<div class="timer" id="timer" role="timer"><span>⏱</span><small></small><button>Stopp</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printarea"></div>
+<div id="glpop" class="glpop" role="dialog" aria-label="Erklärung"></div>
+<script src="assets/motifs.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
