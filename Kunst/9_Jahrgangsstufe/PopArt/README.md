@@ -1,4 +1,4 @@
-# POP! Studio – Lernwelt Pop Art (Kunst 9, Mittelschule Bayern)
+# Pop-Art-Studio – Lernwelt Pop Art (Kunst 9, Mittelschule Bayern)
 
 Eine selbstständige HTML-Lernwelt mit 8 Stunden à 45 Minuten, ohne Kurzprobe in der Sequenz. Sie folgt dem Churer Modell ohne Inputkreis, alle Schüler haben denselben Lernweg, Unterstützung gibt es über eine freiwillige HELP BOX, und der QUALI HUB ist immer erreichbar.
 

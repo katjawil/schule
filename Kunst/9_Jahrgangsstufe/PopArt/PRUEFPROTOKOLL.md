@@ -1,4 +1,4 @@
-# Prüfprotokoll – POP! Studio V3.4 (16.12.2026)
+# Prüfprotokoll – Pop-Art-Studio V3.4 (16.12.2026)
 
 V3.4: Die Änderungen zur selbstständigen Bearbeitbarkeit (siehe AENDERUNGSPROTOKOLL) sind in Chrome getestet: Schülerablauf mit gesperrtem „Erledigt“, Bestätigung, Öffnen der Lösung, „Stunde abschließen“ nur bei allen Schritten, Hinweis auf die Vorstunde, Bild-Anleitungen. Kein seitlicher Überlauf bei 390, 820 und 1180 px.
 

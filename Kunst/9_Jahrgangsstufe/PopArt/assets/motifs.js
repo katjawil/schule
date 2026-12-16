@@ -1,4 +1,4 @@
-/* POP! Studio – eigene Motiv-Illustrationen (selbst gezeichnet, frei nutzbar im Projekt).
+/* Pop-Art-Studio – eigene Motiv-Illustrationen (selbst gezeichnet, frei nutzbar im Projekt).
    Bereiche mit class="a|b|c" werden im Farblabor eingefärbt. viewBox 0 0 200 200. */
 const MOTIFS = {
   dose: { name: 'Getränkedose', svg: `

@@ -1,4 +1,4 @@
-/* POP! Studio – Inhalte. Alle Fakten entsprechen dem Quali-Lernskript (druck/10_...). */
+/* Pop-Art-Studio – Inhalte. Alle Fakten entsprechen dem Quali-Lernskript (druck/10_...). */
 const LINKS = {
   zoom: { label: '🏛️ „Look Mickey“ zum Zoomen (Google Arts & Culture)', url: 'https://artsandculture.google.com/asset/look-mickey/lAHVoVdZIhA1ow' },
   nga: { label: '🏛️ „Look Mickey“ im Museum (National Gallery of Art, Englisch)', url: 'https://www.nga.gov/artworks/71479-look-mickey' },
@@ -215,10 +215,10 @@ const EVERYWHERE = ['👟 Sneaker und Kleidung mit Comic-Mustern, Knallfarben un
 
 /* ===== Die 8 Stunden ===== */
 const LESSONS = [
-  { n: 1, title: 'Willkommen im POP! Studio', sub: 'Entstehung und Merkmale der Pop Art', theme: 't1', why: 'Du lernst, woher die Pop Art kommt. Das brauchst du für alles, was du später gestaltest – und für den Quali.',
+  { n: 1, title: 'Willkommen im Pop-Art-Studio', sub: 'Entstehung und Merkmale der Pop Art', theme: 't1', why: 'Du lernst, woher die Pop Art kommt. Das brauchst du für alles, was du später gestaltest – und für den Quali.',
     goal: 'Heute erfährst du, wann und wo Pop Art entstanden ist und was sie zeigt. Am Ende kannst du 3 Fachbegriffe erklären.',
     material: ['Pop-Pass', 'Lernskript', 'Stift', 'grüner Stift', 'Kopfhörer'],
-    intro: { min: 5, text: 'Willkommen im Team! Im POP! Studio entstehen Bilder aus Dingen, die du jeden Tag siehst. Erste Frage an dich: <b>Ist eine Chipstüte Kunst?</b> Stimme ab. Schreibe in deinen Pop-Pass: „Ich denke …, weil …“.', widget: 'barometer1' },
+    intro: { min: 5, text: 'Willkommen im Team! Im Pop-Art-Studio entstehen Bilder aus Dingen, die du jeden Tag siehst. Erste Frage an dich: <b>Ist eine Chipstüte Kunst?</b> Stimme ab. Schreibe in deinen Pop-Pass: „Ich denke …, weil …“.', widget: 'barometer1' },
     steps: [
       { min: 5, icon: '📸', title: 'Dein Pop-Art-Sofortbild', text: 'Fotografiere einen Gegenstand, den du jeden Tag benutzt: Sneaker, Kopfhörer, Federmäppchen, Getränkedose … <b>Nur Gegenstände, keine Personen!</b> Die Lernwelt macht daraus sofort ein Bild im Pop-Art-Stil. Achtung: Das ist ein <b>digitaler Effekt</b> – Warhol hat mit Farbe, Pinsel und Sieb gearbeitet. Schau genau: Was hat sich verändert? Schreibe 2 Dinge in den Pop-Pass.', widget: 'sofortbild', req: 'sb', where: 'Pop-Pass, Stunde 1: Sofortbild', done: '2 Veränderungen stehen im Pop-Pass.', help: ['Kein Foto möglich? Tippe auf „Beispiel ohne Foto“.', 'Achte auf: Farben, Punkte, wie oft das Bild da ist.'] },
       { min: 5, icon: '🔍', title: 'Schau genau hin', text: 'Öffne das Bild „Look Mickey“. Zoome hinein. Schreibe 3 Dinge in den Pop-Pass, die dir auffallen.', links: ['zoom'], where: 'Pop-Pass, Stunde 1', done: '3 Dinge stehen im Pop-Pass.', help: ['Satzanfang: „Mir fällt auf, dass …“', 'Achte auf: Farben, Punkte, Schrift, Figuren.'] },
@@ -333,7 +333,7 @@ const LESSONS = [
   { n: 8, title: 'Vernissage', sub: 'Ausstellung – Künstlergespräch – Reflexion', theme: 't8', why: 'Künstler zeigen ihre Werke und sprechen darüber. So siehst du, was du gelernt hast – und lernst von den Ideen der anderen.',
     goal: 'Du präsentierst dein Werk, würdigst andere Werke mit Fachbegriffen und überprüfst dein Pop-Art-Wissen.',
     material: ['dein Bild', 'Ausstellungsschild (Vorlage)', '3 Klebepunkte (rot, gelb, blau)', 'Pop-Pass', 'Stift', 'Tablet'],
-    intro: { min: 2, text: 'Heute eröffnet das POP! Studio seine Ausstellung. Du bist Künstler und Besucher zugleich.' },
+    intro: { min: 2, text: 'Heute eröffnet das Pop-Art-Studio seine Ausstellung. Du bist Künstler und Besucher zugleich.' },
     steps: [
       { min: 6, icon: '🏷️', title: 'Schild und Galerie', text: 'Hol dein Bild bei deiner Lehrkraft ab. Fülle dein Ausstellungsschild aus: Titel, Name, Jahr, Technik, deine Idee. Lege Bild und Schild an deinen Platz. So wird der Raum zur Tisch-Galerie.', where: 'Ausstellungsschild und dein Tisch', done: 'Bild und ausgefülltes Schild liegen an deinem Platz.' },
       { min: 11, icon: '🏆', title: 'Rundgang und Pop-Awards', text: 'Gehe durch die Galerie. Vergib deine Klebepunkte: 🔴 beste Rasterpunkte, 🟡 stärkste Farben, 🔵 beste Idee oder Schrift. Jeder Punkt an ein anderes Bild, nicht an dein eigenes. Schreibe in den Pop-Pass: „Mein Lieblingsbild ist …, weil …“ – mit Fachbegriff.', where: 'Pop-Pass, Stunde 8', done: '3 Punkte sind vergeben, der Satz steht im Pop-Pass.', help: ['Fachbegriffe: Kontur, flächig, Rasterpunkte, Kontrast, Wiederholung, Sprechblase.'] },

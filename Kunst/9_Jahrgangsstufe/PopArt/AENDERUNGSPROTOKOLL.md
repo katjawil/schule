@@ -66,7 +66,7 @@
 - **Navigation:** „← vorherige Stunde“ am Ende jeder Stunde.
 
 ## V3.3 → V3.4 (selbstständige Bearbeitbarkeit im Churer Modell)
-1. **Startanleitung „So arbeitest du im POP! Studio“** mit Bildern: Pop-Pass, Lernskript, HELP BOX, Selbstkontrolle, Lernfortschritt und der Ablauf einer Stunde.
+1. **Startanleitung „So arbeitest du im Pop-Art-Studio“** mit Bildern: Pop-Pass, Lernskript, HELP BOX, Selbstkontrolle, Lernfortschritt und der Ablauf einer Stunde.
 2. **„Ich komme nicht weiter – was tue ich?“** steht als 6-Stufen-Hilfe an erster Stelle der HELP BOX. Die HELP BOX ist jetzt auf jeder Seite erreichbar.
 3. **„Nicht fertig geworden?“** in jeder Stunde: Was ist Pflicht, was braucht die nächste Stunde, wann wird es nachgeholt. Beim Öffnen einer Stunde gibt es einen Hinweis, wenn in der Vorstunde etwas offen ist.
 4. **Zwischenstände mit Bildern** in den Stunden 5–7 (Vorzeichnung → Hintergrund → Punkte/Motiv → Konturen/Schrift).

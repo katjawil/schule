@@ -1,8 +1,8 @@
-# Stundenplanung POP! Studio (automatisch aus der Lernwelt erzeugt)
+# Stundenplanung Pop-Art-Studio (automatisch aus der Lernwelt erzeugt)
 
 Alle Schülertexte entsprechen exakt der Lernwelt. Keine Kurzprobe in der Sequenz.
 
-## Stunde 1: Willkommen im POP! Studio (45 Min.)
+## Stunde 1: Willkommen im Pop-Art-Studio (45 Min.)
 
 **Ziel:** Heute erfährst du, wann und wo Pop Art entstanden ist und was sie zeigt. Am Ende kannst du 3 Fachbegriffe erklären.
 
@@ -10,7 +10,7 @@ Alle Schülertexte entsprechen exakt der Lernwelt. Keine Kurzprobe in der Sequen
 
 **Material:** Pop-Pass, Lernskript, Stift, grüner Stift, Kopfhörer
 
-**Einstieg (5 Min.):** Willkommen im Team! Im POP! Studio entstehen Bilder aus Dingen, die du jeden Tag siehst. Erste Frage an dich: Ist eine Chipstüte Kunst? Stimme ab. Schreibe in deinen Pop-Pass: „Ich denke …, weil …“.
+**Einstieg (5 Min.):** Willkommen im Team! Im Pop-Art-Studio entstehen Bilder aus Dingen, die du jeden Tag siehst. Erste Frage an dich: Ist eine Chipstüte Kunst? Stimme ab. Schreibe in deinen Pop-Pass: „Ich denke …, weil …“.
 
 | Nr. | Schritt | Min. | Ergebnis festhalten | Fertig, wenn … |
 |---|---|---|---|---|
@@ -194,7 +194,7 @@ Alle Schülertexte entsprechen exakt der Lernwelt. Keine Kurzprobe in der Sequen
 
 **Material:** dein Bild, Ausstellungsschild (Vorlage), 3 Klebepunkte (rot, gelb, blau), Pop-Pass, Stift, Tablet
 
-**Einstieg (2 Min.):** Heute eröffnet das POP! Studio seine Ausstellung. Du bist Künstler und Besucher zugleich.
+**Einstieg (2 Min.):** Heute eröffnet das Pop-Art-Studio seine Ausstellung. Du bist Künstler und Besucher zugleich.
 
 | Nr. | Schritt | Min. | Ergebnis festhalten | Fertig, wenn … |
 |---|---|---|---|---|

@@ -1,4 +1,4 @@
-# PRÜFAUFTRAG – unabhängige Abschlussprüfung „POP! Studio“
+# PRÜFAUFTRAG – unabhängige Abschlussprüfung „Pop-Art-Studio“
 
 Bitte prüfe die fertige Lernwelt (Kunst 9, Mittelschule Bayern, 8 × 45 Min., leistungsschwache Lerngruppe mit DaZ, Churer Modell ohne Inputkreis). Melde **nur echte Fehler** als Liste: **Datei – Stelle – Problem – Korrekturvorschlag**. Kennzeichne Unsicheres als „unsicher“.
 
