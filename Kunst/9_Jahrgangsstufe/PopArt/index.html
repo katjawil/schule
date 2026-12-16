@@ -3,32 +3,330 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pop-Art-Studio</title>
-<meta name="claude:search" content="Interaktive Lernwelt zur Pop Art für Kunst in der 9. Klasse Mittelschule: acht Unterrichtsstunden zum selbstständigen Arbeiten mit Schritten, Selbstkontrolle, HELP BOX und QUALI HUB. Comic-Look mit Rasterpunkten, Sprechblasen und eigenen Illustrationen. Enthält Rasterpunkt-Labor, Farblabor, Pop-Art-Sofortbild, Vorlesefunktion und Lernfortschritt. Auch: Lernpfad, Lernplattform, Pop-Art-Werkstatt.">
-<meta name="description" content="Pop-Art-Studio – selbstständige Lernwelt zur Pop Art, Kunst 9. Klasse Mittelschule">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ffd60a' stroke='%23111' stroke-width='8'/%3E%3Ctext x='50' y='64' font-size='40' text-anchor='middle' font-family='Impact'%3EP!%3C/text%3E%3C/svg%3E">
+<title>Pop-Art-Studio – Lernwelt Pop Art</title>
+<style>
+:root{--ink:#1d1d1f;--bg:#fffdf7;--card:#fff;--rot:#f4a6a6;--gelb:#ffe08a;--blau:#a9cdf2;--gruen:#b9e4c9;--lila:#d7c4ef;--grau:#6b6b70}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:19px;line-height:1.55;color:var(--ink);background:var(--bg)}
+.ki{background:#eef4fb;border-bottom:2px solid #c9dcef;padding:10px 16px;font-size:15px;text-align:center}
+header{background:var(--gelb);background-image:radial-gradient(#f4a6a6 22%,transparent 23%);background-size:16px 16px;border-bottom:4px solid var(--ink);padding:18px 16px;text-align:center}
+header h1{display:inline-block;margin:0;font-family:"Arial Black",Impact,sans-serif;font-size:clamp(28px,6vw,46px);letter-spacing:1px;background:#fff;border:4px solid var(--ink);padding:4px 18px;transform:rotate(-2deg);box-shadow:6px 6px 0 var(--ink)}
+main{max-width:860px;margin:0 auto;padding:18px 14px 80px}
+h2{font-family:"Arial Black",Impact,sans-serif;font-size:26px;margin:6px 0 12px}
+h3{font-size:20px;margin:0 0 8px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:16px 18px;margin:16px 0;box-shadow:4px 4px 0 var(--ink)}
+.card.info{background:#f3f8fd}.card.aufg{background:#fbf8ff}.card.check{background:#f2fbf5}.card.start{background:#fffbea}
+.lbl{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:20px;border:2px solid var(--ink);margin-bottom:8px;background:#fff}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--blau);border:3px solid var(--ink);border-radius:12px;padding:10px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink);margin:4px 6px 4px 0}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.gelb{background:var(--gelb)}.btn.gruen{background:var(--gruen)}.btn.rot{background:var(--rot)}.btn.weiss{background:#fff}
+.say{background:#fff;border:2px solid var(--ink);border-radius:50%;width:44px;height:44px;font-size:20px;float:right;margin:0 0 6px 10px}
+.wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.weg{border:3px solid var(--ink);border-radius:14px;padding:14px;text-align:left;background:#fff}
+.weg b{font-size:21px;display:block}.weg.on{outline:5px solid #333;outline-offset:2px}
+.weg.daz{background:var(--gruen)}.weg.basis{background:var(--blau)}.weg.exp{background:var(--lila)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tile{text-align:left;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:12px 14px;box-shadow:3px 3px 0 var(--ink)}
+.tile .n{font-family:"Arial Black",Impact,sans-serif;font-size:15px;color:var(--grau)}
+.tile .t{font-weight:700;font-size:19px;display:block}
+.tile.done{background:var(--gruen)}
+.teil{margin:22px 0 4px;font-weight:800;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--grau)}
+.bar{height:22px;border:3px solid var(--ink);border-radius:20px;background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,#f4a6a6 0 10px,#ffe08a 10px 20px)}
+ol.steps{padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+ol.steps li:before{content:counter(s);flex:0 0 34px;height:34px;border:3px solid var(--ink);border-radius:50%;background:var(--gelb);font-weight:800;display:flex;align-items:center;justify-content:center}
+.zeit{color:var(--grau);font-size:16px;white-space:nowrap}
+.fertig{background:var(--gruen);border-radius:10px;padding:6px 12px;margin-top:10px;font-weight:600}
+details{border:2px dashed var(--ink);border-radius:12px;padding:8px 12px;margin:12px 0;background:#fff}
+summary{font-weight:700;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0;padding:8px;border-radius:10px;background:#fff;border:2px solid #ddd}
+select{font:inherit;font-size:18px;padding:6px 8px;border:2px solid var(--ink);border-radius:8px;background:#fff;max-width:100%}
+select.ok{background:var(--gruen)}select.no{background:var(--rot)}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;margin:6px 0}
+.opt.ok{background:var(--gruen)}.opt.no{background:var(--rot)}
+.fb{font-weight:700;margin-top:6px}
+.q{margin:14px 0}
+.bank{background:var(--gelb);border-radius:10px;padding:6px 12px;font-weight:600}
+.w{background:none;border:none;border-bottom:3px dotted #4a78b5;padding:0;color:inherit;font:inherit}
+.pop{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(92vw,560px);background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);padding:14px 16px;z-index:9}
+.icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.icons figure{margin:0;text-align:center;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px}
+.icons svg{width:80px;height:80px}
+.link{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 14px;box-shadow:3px 3px 0 var(--ink);margin:10px 0}
+.link svg{flex:0 0 64px;width:64px;height:64px}
+.link b{display:block}.link span{color:var(--grau);font-size:16px}
+.vorl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vorl figure{margin:0;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:6px;text-align:center;font-weight:700}
+.vorl svg{width:100%;height:auto}
+.nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hint{color:var(--grau);font-size:16px}
+.merk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.merk figure{display:flex;gap:12px;align-items:center;text-align:left;margin:0;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px}.merk svg{flex:0 0 64px;width:64px;height:64px}
+.ico svg{width:70px;height:70px;display:block}
+.cb{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.cb input{width:26px;height:26px;flex:0 0 26px;margin-top:2px}
+@media(max-width:520px){body{font-size:18px}.vorl{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
-<header class="top t0"><div class="in">
-  <a class="logo" href="#start"><b>POP ART</b> STUDIO</a>
-  <nav class="nav" aria-label="Stunden">
-    <a href="#s1" data-n="1" title="Stunde 1">1</a><a href="#s2" data-n="2" title="Stunde 2">2</a><a href="#s3" data-n="3" title="Stunde 3">3</a><a href="#s4" data-n="4" title="Stunde 4">4</a><a href="#s5" data-n="5" title="Stunde 5">5</a><a href="#s6" data-n="6" title="Stunde 6">6</a><a href="#s7" data-n="7" title="Stunde 7">7</a><a href="#s8" data-n="8" title="Stunde 8">8</a>
-    <a href="#quali">📘 QUALI HUB</a>
-  </nav>
-  <span class="lvl" id="lvl"></span><div class="prog" aria-label="Lernfortschritt"><span class="bar"><i id="barFill"></i></span><span id="barTxt">0 %</span></div>
-</div></header>
-<div class="kihint" role="note"><span>ℹ️</span><p>Die Inhalte dieser Seite wurden mit KI erstellt und von zwei unabhängigen KI-Systemen gegengeprüft. Wenn dir trotzdem etwas komisch vorkommt, sprich mich an. Gemeinsam finden wir es heraus.</p></div>
-<main id="main"><noscript><p class="card">Bitte JavaScript aktivieren, um die Lernwelt zu nutzen.</p></noscript></main>
-<footer style="max-width:1180px;margin:0 auto 90px;padding:0 14px" class="note">Pop-Art-Studio · Kunst 9 · Mittelschule Bayern · <a href="#lehrkraft">Lehrkraft</a> · Illustrationen ✏️ selbst gestaltet · Original-Kunstwerke 🏛️ nur als Link</footer>
-<button class="helpfab" id="helpFab" aria-label="HELP BOX öffnen">🆘 HELP BOX</button>
-<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="HELP BOX"><div class="bg"></div><div class="panel" tabindex="-1"><button id="helpClose" style="float:right">✕ Schließen</button><h2>🆘 HELP BOX</h2><p class="note">Hilfen sind erlaubt. Wer sie nutzt, bekommt keine Punkte abgezogen.</p><div id="helpBody"></div></div></div>
-<div class="timer" id="timer" role="timer"><span>⏱</span><small></small><button>Stopp</button></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div id="printarea"></div>
-<div id="glpop" class="glpop" role="dialog" aria-label="Erklärung"></div>
-<script src="assets/motifs.js"></script>
-<script src="assets/data.js"></script>
-<script src="assets/app.js"></script>
+<div class="ki">ℹ️ Die Inhalte dieser Seite wurden mit KI erstellt und von zwei unabhängigen KI-Systemen gegengeprüft. Wenn dir trotzdem etwas komisch vorkommt, sprich mich an. Gemeinsam finden wir es heraus.</div>
+<header><h1>POP-ART-STUDIO</h1></header>
+<main id="app"></main>
+<div id="pop" class="pop" hidden></div>
+<script>
+const SVG = {"katze": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 800\"><rect width=\"600\" height=\"848\" fill=\"white\"/><g fill=\"white\" stroke=\"black\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M420 650 C545 630 565 500 505 450 C475 425 440 445 460 472 C500 515 480 590 410 605 Z\"/>\n<ellipse cx=\"300\" cy=\"590\" rx=\"140\" ry=\"150\"/>\n<ellipse cx=\"300\" cy=\"615\" rx=\"80\" ry=\"95\"/>\n<ellipse cx=\"235\" cy=\"740\" rx=\"58\" ry=\"30\"/><ellipse cx=\"365\" cy=\"740\" rx=\"58\" ry=\"30\"/>\n<ellipse cx=\"175\" cy=\"575\" rx=\"32\" ry=\"72\" transform=\"rotate(18 175 575)\"/>\n<ellipse cx=\"440\" cy=\"470\" rx=\"32\" ry=\"72\" transform=\"rotate(-35 440 470)\"/>\n<circle cx=\"470\" cy=\"410\" r=\"34\"/>\n<polygon points=\"155,250 170,95 260,185\"/><polygon points=\"445,250 430,95 340,185\"/>\n<polygon points=\"178,215 186,140 230,185\" fill=\"none\" stroke-width=\"6\"/><polygon points=\"422,215 414,140 370,185\" fill=\"none\" stroke-width=\"6\"/>\n<ellipse cx=\"300\" cy=\"310\" rx=\"172\" ry=\"148\"/>\n<path d=\"M140 290 Q300 235 460 290 L452 350 Q300 300 148 350 Z\"/>\n<ellipse cx=\"238\" cy=\"316\" rx=\"34\" ry=\"38\"/><ellipse cx=\"362\" cy=\"316\" rx=\"34\" ry=\"38\"/>\n<circle cx=\"242\" cy=\"320\" r=\"17\" fill=\"black\"/><circle cx=\"358\" cy=\"320\" r=\"17\" fill=\"black\"/>\n<circle cx=\"248\" cy=\"313\" r=\"6\" stroke=\"none\"/><circle cx=\"364\" cy=\"313\" r=\"6\" stroke=\"none\"/>\n<path d=\"M283 372 L317 372 L300 390 Z\" fill=\"black\"/>\n<path d=\"M300 390 Q300 412 272 410 M300 390 Q300 412 328 410\" fill=\"none\" stroke-width=\"7\"/>\n<path d=\"M200 380 L120 365 M200 398 L118 405 M400 380 L480 365 M400 398 L482 405\" fill=\"none\" stroke-width=\"6\"/>\n<polygon points=\"300.0,515.0 311.2,544.6 342.8,546.1 318.1,565.9 326.5,596.4 300.0,579.0 273.5,596.4 281.9,565.9 257.2,546.1 288.8,544.6\"/></g>\n</svg>", "hund": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 800\"><rect width=\"600\" height=\"848\" fill=\"white\"/><g fill=\"white\" stroke=\"black\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M205 420 L115 770 Q300 730 485 770 L395 420 Z\"/>\n<ellipse cx=\"300\" cy=\"595\" rx=\"128\" ry=\"148\"/>\n<ellipse cx=\"300\" cy=\"620\" rx=\"72\" ry=\"90\"/>\n<ellipse cx=\"235\" cy=\"742\" rx=\"58\" ry=\"30\"/><ellipse cx=\"365\" cy=\"742\" rx=\"58\" ry=\"30\"/>\n<ellipse cx=\"180\" cy=\"590\" rx=\"32\" ry=\"70\" transform=\"rotate(15 180 590)\"/>\n<ellipse cx=\"420\" cy=\"590\" rx=\"32\" ry=\"70\" transform=\"rotate(-15 420 590)\"/>\n<ellipse cx=\"300\" cy=\"295\" rx=\"152\" ry=\"138\"/>\n<path d=\"M180 215 C105 225 85 380 135 425 C172 455 205 370 210 270 Z\"/>\n<path d=\"M420 215 C495 225 515 380 465 425 C428 455 395 370 390 270 Z\"/>\n<ellipse cx=\"360\" cy=\"262\" rx=\"48\" ry=\"42\"/>\n<circle cx=\"245\" cy=\"268\" r=\"23\" fill=\"black\"/><circle cx=\"355\" cy=\"268\" r=\"23\" fill=\"black\"/>\n<circle cx=\"252\" cy=\"260\" r=\"7\" stroke=\"none\"/><circle cx=\"362\" cy=\"260\" r=\"7\" stroke=\"none\"/>\n<ellipse cx=\"300\" cy=\"360\" rx=\"78\" ry=\"56\"/>\n<path d=\"M287 388 Q300 432 313 388 Z\"/>\n<ellipse cx=\"300\" cy=\"332\" rx=\"28\" ry=\"19\" fill=\"black\"/>\n<path d=\"M300 351 L300 378 M300 378 Q276 398 255 378 M300 378 Q324 398 345 378\" fill=\"none\" stroke-width=\"7\"/>\n<path d=\"M200 440 Q300 482 400 440 L400 468 Q300 510 200 468 Z\"/>\n<polygon points=\"300.0,470.0 307.6,489.5 328.5,490.7 312.4,504.0 317.6,524.3 300.0,513.0 282.4,524.3 287.6,504.0 271.5,490.7 292.4,489.5\"/></g>\n</svg>", "roboter": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 800\"><rect width=\"600\" height=\"848\" fill=\"white\"/><g fill=\"white\" stroke=\"black\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<line x1=\"300\" y1=\"95\" x2=\"300\" y2=\"152\"/><circle cx=\"300\" cy=\"80\" r=\"20\"/>\n<rect x=\"140\" y=\"208\" width=\"32\" height=\"76\" rx=\"10\"/><rect x=\"428\" y=\"208\" width=\"32\" height=\"76\" rx=\"10\"/>\n<rect x=\"170\" y=\"150\" width=\"260\" height=\"192\" rx=\"34\"/>\n<circle cx=\"240\" cy=\"235\" r=\"36\"/><circle cx=\"360\" cy=\"235\" r=\"36\"/>\n<circle cx=\"240\" cy=\"235\" r=\"15\" fill=\"black\"/><circle cx=\"360\" cy=\"235\" r=\"15\" fill=\"black\"/>\n<rect x=\"228\" y=\"288\" width=\"144\" height=\"30\" rx=\"9\"/>\n<path d=\"M264 288 V318 M300 288 V318 M336 288 V318\" fill=\"none\" stroke-width=\"6\"/>\n<rect x=\"268\" y=\"342\" width=\"64\" height=\"30\"/>\n<rect x=\"80\" y=\"392\" width=\"68\" height=\"165\" rx=\"30\"/><rect x=\"452\" y=\"392\" width=\"68\" height=\"165\" rx=\"30\"/>\n<circle cx=\"114\" cy=\"588\" r=\"34\"/><circle cx=\"486\" cy=\"588\" r=\"34\"/>\n<rect x=\"195\" y=\"625\" width=\"72\" height=\"105\" rx=\"14\"/><rect x=\"333\" y=\"625\" width=\"72\" height=\"105\" rx=\"14\"/>\n<rect x=\"172\" y=\"722\" width=\"116\" height=\"44\" rx=\"20\"/><rect x=\"312\" y=\"722\" width=\"116\" height=\"44\" rx=\"20\"/>\n<rect x=\"148\" y=\"372\" width=\"304\" height=\"262\" rx=\"34\"/>\n<circle cx=\"300\" cy=\"472\" r=\"66\"/><polygon points=\"310,415 262,482 296,482 280,530 340,456 304,456 324,415\"/>\n<circle cx=\"215\" cy=\"590\" r=\"13\"/><circle cx=\"255\" cy=\"590\" r=\"13\"/><rect x=\"320\" y=\"578\" width=\"70\" height=\"24\" rx=\"8\"/></g>\n</svg>", "blasen": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 800\"><rect width=\"600\" height=\"848\" fill=\"white\"/><g fill=\"white\" stroke=\"black\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<polygon points=\"220,265 200,330 285,272\"/>\n<ellipse cx=\"300\" cy=\"165\" rx=\"205\" ry=\"112\"/>\n<circle cx=\"440\" cy=\"450\" r=\"46\"/> <circle cx=\"413\" cy=\"486\" r=\"46\"/> <circle cx=\"343\" cy=\"509\" r=\"46\"/> <circle cx=\"257\" cy=\"509\" r=\"46\"/> <circle cx=\"187\" cy=\"486\" r=\"46\"/> <circle cx=\"160\" cy=\"450\" r=\"46\"/> <circle cx=\"187\" cy=\"414\" r=\"46\"/> <circle cx=\"257\" cy=\"391\" r=\"46\"/> <circle cx=\"343\" cy=\"391\" r=\"46\"/> <circle cx=\"413\" cy=\"414\" r=\"46\"/><ellipse cx=\"300\" cy=\"450\" rx=\"150\" ry=\"66\" stroke=\"none\"/>\n<circle cx=\"140\" cy=\"555\" r=\"18\"/><circle cx=\"112\" cy=\"585\" r=\"10\"/>\n<polygon points=\"428.8,705.0 378.8,730.5 408.8,789.0 355.3,749.2 354.7,808.1 301.6,778.4 300.0,808.0 268.2,768.0 195.0,792.0 244.7,749.2 171.1,748.8 208.2,706.3 171.2,705.0 221.2,679.5 191.2,621.0 244.7,660.8 245.3,601.9 298.4,631.6 300.0,602.0 331.8,642.0 405.0,618.0 355.3,660.8 428.9,661.2 391.8,703.7\"/></g>\n</svg>"};
+const IC = {
+ farbe:'<svg viewBox="0 0 80 80"><circle cx="24" cy="28" r="16" fill="#e53935" stroke="#000" stroke-width="3"/><circle cx="56" cy="28" r="16" fill="#fdd835" stroke="#000" stroke-width="3"/><circle cx="40" cy="55" r="16" fill="#1e63d6" stroke="#000" stroke-width="3"/></svg>',
+ umriss:'<svg viewBox="0 0 80 80"><polygon points="40,6 49,30 75,30 54,46 62,72 40,57 18,72 26,46 5,30 31,30" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"/></svg>',
+ flaeche:'<svg viewBox="0 0 80 80"><rect x="6" y="6" width="34" height="34" fill="#e53935" stroke="#000" stroke-width="3"/><rect x="40" y="6" width="34" height="34" fill="#fdd835" stroke="#000" stroke-width="3"/><rect x="6" y="40" width="68" height="34" fill="#1e63d6" stroke="#000" stroke-width="3"/></svg>',
+ punkte:'<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#fff6c8"/>'+Array.from({length:25},(_,i)=>`<circle cx="${8+(i%5)*16}" cy="${8+Math.floor(i/5)*16}" r="5" fill="#e53935"/>`).join('')+'</svg>',
+ wiederholung:'<svg viewBox="0 0 80 80">'+[['#e53935',0,0],['#fdd835',40,0],['#1e63d6',0,40],['#43a047',40,40]].map(([c,x,y])=>`<rect x="${x+2}" y="${y+2}" width="36" height="36" fill="${c}" stroke="#000" stroke-width="2"/><path d="M${x+20} ${y+31} L${x+9} ${y+19} A6 6 0 0 1 ${x+20} ${y+12} A6 6 0 0 1 ${x+31} ${y+19} Z" fill="#fff" stroke="#000" stroke-width="2"/>`).join('')+'</svg>',
+ comic:'<svg viewBox="0 0 80 80"><path d="M10 12 H70 V52 H38 L22 68 L26 52 H10 Z" fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round"/><text x="40" y="44" font-size="30" font-weight="900" text-anchor="middle" font-family="Arial Black,Arial">!</text></svg>',
+ dose:'<svg viewBox="0 0 64 64"><rect x="16" y="8" width="32" height="48" rx="6" fill="#fff" stroke="#000" stroke-width="3"/><rect x="16" y="20" width="32" height="20" fill="#f4a6a6" stroke="#000" stroke-width="3"/><ellipse cx="32" cy="9" rx="16" ry="4" fill="#ddd" stroke="#000" stroke-width="3"/></svg>',
+ loeffel:'<svg viewBox="0 0 64 64"><ellipse cx="22" cy="22" rx="13" ry="9" transform="rotate(-40 22 22)" fill="#ddd" stroke="#000" stroke-width="3"/><path d="M30 30 L56 56" stroke="#000" stroke-width="7" stroke-linecap="round"/><path d="M30 30 L56 56" stroke="#ddd" stroke-width="2" stroke-linecap="round"/></svg>',
+ boom:'<svg viewBox="0 0 64 64"><polygon points="32,2 38,20 56,10 46,27 62,32 46,37 56,54 38,44 32,62 26,44 8,54 18,37 2,32 18,27 8,10 26,20" fill="#ffe08a" stroke="#000" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="9" fill="#f4a6a6" stroke="#000" stroke-width="2"/></svg>',
+ m_punkte:'<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#a9cdf2" stroke="#000" stroke-width="3"/>'+Array.from({length:16},(_,i)=>`<circle cx="${10+(i%4)*20}" cy="${10+Math.floor(i/4)*20}" r="6" fill="#fff"/>`).join('')+'</svg>',
+ m_streifen:'<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#ffe08a" stroke="#000" stroke-width="3"/>'+[0,1,2,3].map(i=>`<rect x="0" y="${5+i*20}" width="80" height="10" fill="#f4a6a6"/>`).join('')+'</svg>',
+ m_strahlen:'<svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#f4a6a6" stroke="#000" stroke-width="3"/>'+Array.from({length:8},(_,i)=>{const a=i*Math.PI/4,b=a+Math.PI/8;return `<polygon points="40,40 ${40+70*Math.cos(a)},${40+70*Math.sin(a)} ${40+70*Math.cos(b)},${40+70*Math.sin(b)}" fill="#ffe08a"/>`}).join('')+'<rect width="80" height="80" fill="none" stroke="#000" stroke-width="3"/></svg>'
+};
+const LINKS = {
+ warhol:{u:'https://www.moma.org/collection/works/79809',t:'Andy Warhol: Campbell\'s Soup Cans (1962)',m:'Museum of Modern Art, New York',i:'dose'},
+ oldenburg:{u:'https://walkerart.org/collections/artworks/spoonbridge-and-cherry',t:'Claes Oldenburg und Coosje van Bruggen: Spoonbridge and Cherry (1985–1988)',m:'Walker Art Center, Minneapolis',i:'loeffel'},
+ whaam:{u:'https://www.tate.org.uk/art/artworks/lichtenstein-whaam-t00897',t:'Roy Lichtenstein: Whaam! (1963)',m:'Tate, London',i:'boom'}
+};
+const GL = [
+ ['Pop Art','Kunstrichtung ab den 1950er-Jahren. Sie zeigt Dinge aus dem Alltag, Werbung und Comics.'],
+ ['Alltagsdinge','Dinge, die man jeden Tag benutzt, zum Beispiel eine Dose oder ein Löffel.'],
+ ['Grundfarben','Rot, Gelb und Blau. Man kann sie nicht aus anderen Farben mischen.'],
+ ['Umrisse','Die Linien, die eine Form außen begrenzen.'],
+ ['flächig','Eine Fläche hat nur eine Farbe. Es gibt keinen Schatten.'],
+ ['Rasterpunkte','Viele gleich große Punkte mit gleichem Abstand, wie im Comicdruck.'],
+ ['Ben-Day-Punkte','Rasterpunkte im Druck. Sie sind nach dem Drucker Benjamin Day benannt.'],
+ ['Wiederholung','Dasselbe Motiv kommt mehrmals vor.'],
+ ['Motiv','Das, was auf einem Bild zu sehen ist.'],
+ ['Sprechblase','Eine Form im Comic. Darin steht, was eine Figur sagt.'],
+ ['Lautwort','Ein Wort, das wie ein Geräusch klingt, zum Beispiel BOOM! Der Fachbegriff heißt Lautmalerei.'],
+ ['Lautmalerei','Ein Wort, das ein Geräusch nachahmt, zum Beispiel BOOM! oder ZISCH!'],
+ ['Werbung','Bilder und Texte, die zum Kaufen anregen sollen.'],
+ ['Massenware','Dinge, die in sehr großer Zahl gleich hergestellt werden.'],
+ ['Siebdruck','Farbe wird durch ein feines Sieb gedrückt. So kann man ein Bild oft wiederholen.'],
+ ['Skulpturen','Kunstwerke, die man von allen Seiten ansehen kann.'],
+ ['Collage','Ein Bild aus aufgeklebten Bildteilen, zum Beispiel aus Zeitschriften.'],
+ ['Leinwänden','Leinwand: fester Stoff auf einem Holzrahmen, auf den man malt.'],
+ ['Kontrast','Ein starker Unterschied, zum Beispiel hell und dunkel.'],
+ ['Schablonen','Formen zum Nachzeichnen oder Ausmalen.'],
+ ['Comic','Eine Geschichte in Bildern, oft mit Sprechblasen.']
+];
+const WEGE = {daz:{n:'DaZ',d:'Mit Bildern und einfachen Wörtern',c:'daz'},basis:{n:'Basis',d:'Das Wichtigste Schritt für Schritt',c:'basis'},exp:{n:'Experten',d:'Mehr Wissen, auch für den Quali',c:'exp'}};
+
+/* Aufgabentypen: text, match, gap, tf, pick, write, list */
+const L = [
+{t:'Kunst aus dem Supermarkt?',teil:1,
+ ein:'Ist eine Getränkedose Kunst? Schreibe Ja oder Nein und einen Grund in dein Heft.',
+ ziel:'Was ist Pop Art? Woran erkennst du ein Pop-Art-Bild?',
+ info:['Pop Art ist eine Kunstrichtung. Sie entstand in den 1950er-Jahren in England und um 1960 in den USA. Das Wort „Pop“ kommt vom englischen Wort „popular“. Das heißt: beliebt, bei vielen Menschen bekannt.','Die Künstler zeigten Alltagsdinge: Werbung, Verpackungen, Comics und berühmte Menschen. Das war damals neu. Viele Menschen fanden: So etwas ist keine Kunst.'],
+ merkmale:true,
+ steps:[['Lies oder höre den Infotext. Sieh dir die 6 Merkmale an.','10 Min.'],['Bearbeite die Aufgabe deines Lernwegs.','20 Min.'],['Mache die Selbstkontrolle.','10 Min.']],
+ a:{
+  daz:[{type:'match',h:'Welches Wort passt zum Bild? Wähle aus.',items:[['farbe','Farbe'],['umriss','Umriss'],['flaeche','Fläche'],['punkte','Punkte'],['wiederholung','Wiederholung'],['comic','Comic']]},
+       {type:'write',h:'Schreibe die 6 Wörter mit Artikel in dein Heft.',lines:['die Farbe','der Umriss','die Fläche','die Punkte','die Wiederholung','der Comic']}],
+  basis:[{type:'gap',h:'Fülle die Lücken. Wähle das passende Wort.',bank:['Alltag','England','beliebt','Umrisse','Punkte','Grundfarben'],text:'Pop Art entstand in den 1950er-Jahren in {England} und in den USA. „Pop“ kommt von „popular“, das heißt {beliebt}. Die Künstler malten Dinge aus dem {Alltag}. Pop-Art-Bilder haben oft die {Grundfarben} Rot, Gelb und Blau. Sie haben dicke schwarze {Umrisse}. Oft sieht man viele gleich große {Punkte}.'}],
+  exp:[{type:'write',h:'Erkläre in 2 bis 3 Sätzen in deinem Heft: Warum kann eine Getränkedose Kunst sein?'},
+       {type:'text',h:'Zusatzwissen für den Quali',p:'Der englische Künstler Richard Hamilton schrieb 1957 in einem Brief, was Pop Art sein soll. Einige seiner Wörter: populär, kurzlebig, billig, massenhaft hergestellt, jung, witzig, Big Business.'},
+       {type:'write',h:'Wähle 3 dieser Wörter. Schreibe zu jedem Wort ein Beispiel aus deinem Alltag in dein Heft.'}]
+ },
+ fertig:{daz:'6 Wörter mit Artikel stehen in deinem Heft.',basis:'Alle 6 Lücken sind grün.',exp:'Deine Erklärung und 3 Beispiele stehen in deinem Heft.'},
+ quiz:[['Woher kommt das Wort „Pop“?',['von „Popcorn“','von „popular“','von „Popmusik“'],1],['Wo entstand Pop Art zuerst?',['in England und den USA','in Italien','in China'],0],['Welche Farben sind typisch?',['Grau und Braun','Rot, Gelb, Blau','nur Schwarz'],1],['Was zeigen Pop-Art-Bilder oft?',['Landschaften','Dinge aus dem Alltag','Engel'],1]]},
+
+{t:'Die Stars der Pop Art',teil:1,
+ ein:'Welche Marke oder welche Verpackung erkennst du sofort? Schreibe eine auf.',
+ ziel:'Drei wichtige Pop-Art-Künstler und ihre Werke.',
+ artists:[
+  ['Andy Warhol (1928–1987, USA)','Warhol malte 1962 das Werk „Campbell\'s Soup Cans“. Es sind 32 Bilder. Auf jedem Bild ist eine Suppendose. Jede Dose ist eine andere Suppensorte. Warhol malte die Bilder mit der Hand. Sie sehen aber aus wie Werbung. Später druckte Warhol viele Bilder mit dem Siebdruck. So konnte er ein Motiv oft wiederholen.','warhol'],
+  ['Roy Lichtenstein (1923–1997, USA)','Lichtenstein malte Bilder aus Comics. Seine Bilder sind sehr groß. Er malte die Rasterpunkte aus dem Comicdruck groß und gut sichtbar. Dazu nutzte er Schablonen. Ein Bild von ihm lernst du in Stunde 3 kennen.',null],
+  ['Claes Oldenburg (1929–2022, geboren in Schweden, lebte in den USA)','Oldenburg machte Skulpturen von Alltagsdingen, oft riesig groß. Zusammen mit seiner Frau Coosje van Bruggen baute er „Spoonbridge and Cherry“ (1985–1988). Das ist ein riesiger Löffel mit einer Kirsche, etwa 9 Meter hoch. Er steht als Brunnen in einem Skulpturenpark in Minneapolis (USA).','oldenburg']],
+ steps:[['Lies oder höre die drei Infotexte. Sieh dir die Originale über die Links an.','15 Min.'],['Bearbeite die Aufgabe deines Lernwegs.','20 Min.'],['Mache die Selbstkontrolle.','10 Min.']],
+ a:{
+  daz:[{type:'match',h:'Wer macht was? Wähle aus.',opts:['Suppendose','Comic mit Punkten','Löffel mit Kirsche'],items:[['Andy Warhol','Suppendose'],['Roy Lichtenstein','Comic mit Punkten'],['Claes Oldenburg','Löffel mit Kirsche']]},
+       {type:'gap',h:'Ergänze die Sätze. Schreibe sie dann in dein Heft.',bank:['Suppendosen','Comics','Löffel'],text:'Andy Warhol malt {Suppendosen}. Roy Lichtenstein malt {Comics}. Claes Oldenburg baut einen großen {Löffel}.'}],
+  basis:[{type:'write',h:'Wähle einen Künstler. Schreibe einen Steckbrief in dein Heft:',lines:['Name:','Lebensdaten:','Land:','Bekanntes Werk:','Das ist typisch:']},
+         {type:'tf',h:'Richtig oder falsch?',items:[['Warhol malte 32 Bilder mit Suppendosen.',true],['Lichtenstein machte riesige Löffel.',false],['Oldenburg zeigte Alltagsdinge sehr groß.',true],['Mit dem Siebdruck kann man ein Motiv oft wiederholen.',true]]}],
+  exp:[{type:'write',h:'Vergleiche zwei Künstler in einer Tabelle in deinem Heft.',lines:['Was zeigt er?','Wie arbeitet er (malen, drucken, bauen)?','Welches Pop-Art-Merkmal erkennst du?']},
+       {type:'write',h:'Warum malt jemand Suppendosen? Schreibe deine Meinung in 3 Sätzen. Nutze das Wort „Alltag“ oder „Massenware“.'},
+       {type:'text',h:'Zusatzwissen für den Quali',p:'Richard Hamilton (1922–2011, England) machte 1956 eine Collage aus Bildern aus Zeitschriften und Werbung. Sie gilt als eines der frühesten Werke der Pop Art.'},
+       {type:'write',h:'Erkläre in deinem Heft: Was ist eine Collage?'}]
+ },
+ fertig:{daz:'Alles ist grün und 3 Sätze stehen in deinem Heft.',basis:'Dein Steckbrief ist vollständig und alle 4 Antworten sind grün.',exp:'Tabelle, Meinung und Erklärung stehen in deinem Heft.'},
+ quiz:[['Ich habe 32 Suppendosen gemalt. Wer bin ich?',['Andy Warhol','Roy Lichtenstein','Claes Oldenburg'],0],['Ich habe einen riesigen Löffel mit Kirsche gebaut. Wer bin ich?',['Andy Warhol','Roy Lichtenstein','Claes Oldenburg'],2],['Ich habe Comicbilder mit großen Punkten gemalt. Wer bin ich?',['Andy Warhol','Roy Lichtenstein','Claes Oldenburg'],1]]},
+
+{t:'WHAAM! – ein Bild genau ansehen',teil:1,
+ ein:'Welche Comic-Wörter kennst du, zum Beispiel BOOM!? Schreibe zwei auf.',
+ ziel:'Ein berühmtes Pop-Art-Bild genau beschreiben. Die Rasterpunkte kennenlernen.',
+ info:['Roy Lichtenstein malte 1963 das Bild „Whaam!“. Es besteht aus zwei Leinwänden. Zusammen sind sie etwa 1,70 Meter hoch und 4 Meter breit. Die Vorlage war ein kleines Bild aus einem Comicheft von 1962.','Links siehst du ein Kampfflugzeug. Es schießt eine Rakete ab. Rechts explodiert ein anderes Flugzeug. Dort stehen große gelbe Buchstaben: WHAAM! Das ist ein Lautwort. Es zeigt das Geräusch der Explosion. Das Bild hängt heute in der Tate Modern in London.'],
+ info2:['Früher wurden Comics mit Punkten gedruckt. Die Punkte sind gleich groß und haben den gleichen Abstand. Von weitem sieht man keine Punkte, sondern eine Farbfläche. Diese Ben-Day-Punkte sind nach dem Drucker Benjamin Day benannt (1879). Lichtenstein malte diese Punkte groß. So sieht jeder: Das kommt aus dem Comic.'],
+ link:'whaam',
+ steps:[['Lies oder höre den Infotext. Sieh dir das Bild über den Link genau an.','10 Min.'],['Bearbeite die Aufgabe deines Lernwegs.','20 Min.'],['Punkte-Test für alle: Zeichne mit einem Filzstift ein Quadrat (5 × 5 cm) aus gleich großen Punkten mit gleichem Abstand. Halte das Heft weit weg. Was siehst du?','5 Min.'],['Mache die Selbstkontrolle.','10 Min.']],
+ a:{
+  daz:[{type:'pick',h:'Was ist im Bild? Tippe alles an, was du siehst. Tippe dann auf „Prüfen“.',items:[['Flugzeug',true],['Auto',false],['Rakete',true],['Explosion',true],['Haus',false],['Buchstaben',true],['Hund',false]]},
+       {type:'write',h:'Schreibe 2 Sätze in dein Heft:',lines:['Ich sehe ein …','Ich sehe eine …']}],
+  basis:[{type:'write',h:'Beschreibe das Bild. Schreibe zu jedem Satzanfang einen Satz in dein Heft:',lines:['Das Bild heißt … und ist von …','Links sehe ich …','Rechts sehe ich …','Die Farben sind …','Ich finde das Bild …, weil …']}],
+  exp:[{type:'write',h:'Finde im Bild mindestens 4 Pop-Art-Merkmale. Schreibe zu jedem Merkmal in dein Heft, wo du es siehst.'},
+       {type:'write',h:'Quali: Die Vorlage war ein kleines Comicbild. Was hat Lichtenstein verändert? Nenne 2 Unterschiede.'},
+       {type:'write',h:'Erkläre den Fachbegriff Lautmalerei mit einem eigenen Beispiel.'}]
+ },
+ fertig:{daz:'Du hast „Prüfen“ gedrückt, alles ist richtig und 2 Sätze stehen in deinem Heft.',basis:'5 Sätze stehen in deinem Heft.',exp:'4 Merkmale, 2 Unterschiede und die Erklärung stehen in deinem Heft.'},
+ quiz:[['Wie viele Leinwände hat „Whaam!“?',['eine','zwei','vier'],1],['Was zeigt das Wort WHAAM!?',['einen Namen','ein Geräusch','eine Stadt'],1],['Was sind Ben-Day-Punkte?',['gleich große Punkte im Druck','Punkte beim Sport','Farbkleckse'],0],['Woher nahm Lichtenstein seine Bildideen?',['aus Comics','aus der Bibel','aus der Natur'],0]]},
+
+{t:'Planen – meine Figur',teil:2,
+ ein:'Welche Figur passt zu dir? Katze, Hund, Roboter oder eine eigene?',
+ ziel:'Ein Bild planen und eine Figur übertragen.',
+ vorlagen:true,
+ steps:[['Hol dir das Planungsblatt. Wähle deine Figur. Kreuze an: Figur, 3 Farben, Muster und ein Wort für die Sprechblase.','10 Min.'],['Übertrage die Figur mit Bleistift auf weißes Papier. Die Figur soll etwa so groß wie ein A4-Blatt sein.','25 Min.'],['Schreibe deinen Namen auf die Rückseite. Lege alles in deine Mappe.','5 Min.']],
+ hilfe:['So überträgst du die Figur','Abpausen: Lege die Vorlage unter dein Papier. Halte beides an das Fenster. Fahre die Linien mit Bleistift nach.<br>Abmalen: Lege die Vorlage neben dein Papier. Zeichne zuerst die großen Formen (Kopf, Körper). Dann zeichnest du die kleinen Formen (Augen, Hände).'],
+ a:{
+  daz:[{type:'write',h:'Kreuze auf dem Planungsblatt an: Figur, 3 Farben, Muster, Wort (WOW! / BOOM! / HALLO! / ZACK!). Pause die Figur ab.'}],
+  basis:[{type:'write',h:'Fülle das Planungsblatt aus. Schreibe ein eigenes Lautwort oder einen kurzen Satz für die Sprechblase. Pause die Figur ab oder male sie ab.'}],
+  exp:[{type:'write',h:'Male die Figur ab oder erfinde eine eigene Figur. Begründe auf dem Planungsblatt in 2 Sätzen: Warum wählst du diese Farben?'},{type:'text',h:'Tipp',p:'Eine helle Figur auf dunklem Hintergrund fällt stark auf. Das nennt man Kontrast.'}]
+ },
+ fertig:{daz:'Alles ist angekreuzt und deine Figur ist mit Bleistift gezeichnet.',basis:'Dein Planungsblatt ist vollständig und deine Figur ist gezeichnet.',exp:'Deine Figur und deine Begründung sind fertig.'},
+ list:['Ich habe eine Figur gewählt.','Ich habe 3 Farben geplant.','Ich habe ein Muster gewählt.','Ich habe ein Wort für die Sprechblase.','Meine Figur ist mit Bleistift gezeichnet.']},
+
+{t:'Schritt 1: der Hintergrund',teil:2,
+ ein:'Sieh dir die drei Muster an: Punkte, Streifen, Strahlen. Welches passt zu deiner Figur?',
+ ziel:'Einen Pop-Art-Hintergrund flächig malen.',
+ muster:true,
+ steps:[['Male das A3-Blatt flächig mit einer Grundfarbe an. Die Farbe soll decken: Man sieht kein Weiß.','15 Min.'],['Lass die Farbe trocknen. Räume in der Zeit deinen Platz auf.','5 Min.'],['Male das Muster in einer zweiten Farbe.','20 Min.']],
+ hilfe:['So werden die Punkte gleichmäßig','Lege das Lineal waagerecht auf das trockene Blatt. Tauche ein Wattestäbchen in die Farbe. Setze die Punkte am Lineal entlang, immer 2 cm Abstand. Schiebe das Lineal 2 cm nach unten und mache die nächste Reihe. So brauchst du keine Linien, und man sieht später kein Raster.'],
+ a:{
+  daz:[{type:'write',h:'Mache es so: 1. Blatt anmalen. 2. Trocknen lassen. 3. Punkte mit dem Wattestäbchen.'}],
+  basis:[{type:'list',h:'Hake ab, wenn es stimmt:',items:['Die Farbe deckt.','Das Muster ist gleichmäßig.','Der Rand ist sauber.']}],
+  exp:[{type:'write',h:'Kombiniere zwei Muster, zum Beispiel Strahlen und Punkte. Achte darauf, dass in der Mitte Platz für die Figur bleibt.'}]
+ },
+ fertig:{daz:'Dein Blatt ist bunt und hat ein Muster.',basis:'Alle 3 Punkte sind abgehakt.',exp:'Zwei Muster sind gleichmäßig gemalt und die Mitte wirkt ruhig.'},
+ bewert:'Prüfe deinen Hintergrund mit dem Bewertungsbogen, Punkt 1 und 2.'},
+
+{t:'Schritt 2: Comicblase und Schrift',teil:2,
+ ein:'Was sagt deine Figur? Sprich es einmal laut.',
+ ziel:'Eine Sprechblase und Comic-Buchstaben gestalten.',
+ blasen:true,
+ steps:[['Wähle eine Form: runde Blase, Wolke oder Zacke. Die Schablonen bekommst du bei der Lehrkraft. Die Blase soll zur Größe deiner Figur und zu deinem Wort passen. Zeichne sie mit Bleistift auf farbiges Papier.','10 Min.'],['Fahre den Rand mit dem schwarzen Filzstift nach. Schneide die Blase aus.','10 Min.'],['Zeichne die Buchstaben groß und dick. Umrande sie schwarz. Schneide sie aus.','15 Min.'],['Klebe die Buchstaben in die Sprechblase.','5 Min.']],
+ hilfe:['So werden die Buchstaben dick','Schreibe das Wort mit Bleistift dünn. Zeichne um jeden Buchstaben eine Linie mit etwa 1 cm Abstand. Radiere die dünne Linie in der Mitte weg.'],
+ a:{
+  daz:[{type:'write',h:'Wähle ein Wort: WOW! – BOOM! – HALLO! – ZACK! Mache dann die Schritte.'}],
+  basis:[{type:'write',h:'Schreibe ein Lautwort oder einen Satz mit höchstens 3 Wörtern.'}],
+  exp:[{type:'write',h:'Gestalte die Buchstaben so, dass sie Bewegung zeigen: zum Beispiel schräg, unterschiedlich groß oder zum Ende hin größer. Die Schrift bleibt flächig, ohne Schatten.'}]
+ },
+ fertig:{daz:'Deine Sprechblase mit dem Wort ist fertig.',basis:'Deine Sprechblase ist sauber geschnitten und die Schrift ist gut lesbar.',exp:'Deine Schrift wirkt bewegt und ist gut lesbar.'},
+ bewert:'Prüfe mit dem Bewertungsbogen, Punkt 6.'},
+
+{t:'Schritt 3: Figur ausmalen und einfügen',teil:2,
+ ein:'Wie malt man im Comic? Mit Schatten oder ohne Schatten?',
+ ziel:'Eine Figur flächig ausmalen und schwarz umranden.',
+ steps:[['Male die Figur flächig aus. Jede Fläche bekommt eine Farbe. Male ohne Schatten.','20 Min.'],['Lass die Farbe trocknen. Fahre alle Umrisse mit dem dicken schwarzen Filzstift nach.','10 Min.'],['Schneide die Figur aus. Lass einen schmalen weißen Rand.','5 Min.'],['Lege die Figur auf den Hintergrund. Klebe sie fest. Lass Platz für die Sprechblase.','5 Min.']],
+ hilfe:['So malst du sauber','Male zuerst die großen Flächen. Male die Ränder mit einem dünnen Pinsel. Warte, bis eine Farbe trocken ist, bevor du daneben malst.'],
+ a:{
+  daz:[{type:'write',h:'Schreibe auf dein Planungsblatt:',lines:['Kopf = …','Körper = …']},{type:'write',h:'Male dann deine Figur.'}],
+  basis:[{type:'list',h:'Hake ab, wenn es stimmt:',items:['Die Farben decken.','Es gibt keinen Schatten.','Die Umrisse sind schwarz.','Die Figur ist sauber ausgeschnitten.']}],
+  exp:[{type:'write',h:'Gestalte eine Fläche der Figur zusätzlich mit kleinen Rasterpunkten, zum Beispiel die Wangen oder ein Kleidungsstück. So hat es auch Lichtenstein gemacht.'}]
+ },
+ fertig:{daz:'Deine Figur ist bunt, schwarz umrandet und aufgeklebt.',basis:'Alle 4 Punkte sind abgehakt und die Figur klebt.',exp:'Deine Figur hat eine Punktefläche und klebt auf dem Hintergrund.'},
+ bewert:'Prüfe mit dem Bewertungsbogen, Punkt 3, 4 und 5. Nicht fertig? Mache in Stunde 8 zuerst hier weiter.'},
+
+{t:'Schritt 4: fertig! Mein Pop-Art-Bild',teil:2,
+ ein:'Halte dein Bild weit weg. Was fällt zuerst auf?',
+ ziel:'Dein Bild fertigstellen und erklären, warum es Pop Art ist.',
+ steps:[['Lege die Sprechblase an verschiedene Stellen. Die Spitze zeigt zur Figur. Klebe sie fest.','10 Min.'],['Bessere kleine Fehler aus. Prüfe dein Bild mit dem Bewertungsbogen (Spalte „Ich“).','15 Min.'],['Schreibe in dein Heft: Darum ist mein Bild Pop Art.','15 Min.']],
+ a:{
+  daz:[{type:'gap',h:'Ergänze die Sätze. Schreibe sie dann in dein Heft.',bank:['Farben','Umrisse','Punkte'],text:'Mein Bild hat leuchtende {Farben}. Meine Figur hat schwarze {Umrisse}. Im Hintergrund sind {Punkte}.',note:'Hast du Streifen oder Strahlen gemalt? Dann schreibe das Wort in dein Heft.'}],
+  basis:[{type:'write',h:'Schreibe zu jedem Satzanfang einen Satz in dein Heft:',lines:['Mein Bild ist Pop Art, weil …','Am besten gefällt mir …','Nächstes Mal mache ich …']}],
+  exp:[{type:'write',h:'Schreibe 5 bis 6 Sätze in dein Heft. Nutze mindestens 4 Fachbegriffe, zum Beispiel Grundfarben, flächig, Umriss, Rasterpunkte, Lautmalerei. Vergleiche dein Bild mit einem Werk von Warhol, Lichtenstein oder Oldenburg.'}]
+ },
+ fertig:{daz:'3 Sätze stehen in deinem Heft.',basis:'3 Sätze stehen in deinem Heft.',exp:'Dein Text hat 4 Fachbegriffe und einen Vergleich.'},
+ bewert:'Gib dein Bild und den Bewertungsbogen bei der Lehrkraft ab. Super gemacht!'}
+];
+
+/* Speicher */
+const KEY='popart-lernwelt-v2';
+let S={weg:null,done:[]};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* Vorlesen */
+function speak(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu,''));u.lang='de-DE';u.rate=0.9;const v=s.getVoices().find(v=>v.lang&&v.lang.startsWith('de'));if(v)u.voice=v;s.speak(u)}catch(e){}}
+const say=()=>`<button class="say" aria-label="Vorlesen" data-say>🔊</button>`;
+
+/* Fachwörter */
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function gl(html,used){let out=html;GL.forEach(([w],i)=>{if(used.has(i))return;const re=new RegExp('(^|[^\\wäöüÄÖÜß-])('+esc(w)+')(?![\\wäöüß-])');if(re.test(out)&&!/<[^>]*$/.test(out.split(re)[0])){out=out.replace(re,(m,a,b)=>`${a}<button class="w" data-g="${i}">${b}</button>`);used.add(i)}});return out}
+
+function task(x,k){
+ let h=`<h3>${x.h}</h3>`;
+ if(x.type==='text')h+=`<p>${x.p}</p>`;
+ if(x.type==='write'&&x.lines)h+='<ul>'+x.lines.map(l=>`<li>${l}</li>`).join('')+'</ul>';
+ if(x.type==='match'){const opts=x.opts||x.items.map(i=>i[1]);const sh=[...opts].sort();h+=x.items.map(([a,b],j)=>`<div class="row">${IC[a]?`<span class="ico">${IC[a]}</span>`:`<b style="min-width:170px">${a}</b>`}<span>→</span><select data-ans="${b}"><option value="">wählen …</option>${sh.map(o=>`<option>${o}</option>`).join('')}</select></div>`).join('')}
+ if(x.type==='gap'){h+=`<p class="bank">Wörter: ${x.bank.join(' – ')}</p><p style="line-height:2.4">`+x.text.replace(/\{([^}]+)\}/g,(m,a)=>`<select data-ans="${a}"><option value="">……</option>${[...x.bank].sort().map(o=>`<option>${o}</option>`).join('')}</select>`)+'</p>'+(x.note?`<p class="hint">${x.note}</p>`:'')}
+ if(x.type==='tf')h+=x.items.map(([s,v])=>`<div class="q"><p style="margin:0">${s}</p><button class="btn weiss" data-tf="${v}" data-v="true">richtig</button><button class="btn weiss" data-tf="${v}" data-v="false">falsch</button><span class="fb"></span></div>`).join('');
+ if(x.type==='pick')h+=`<div>${x.items.map(([s,v])=>`<button class="btn weiss" data-pick="${v}">${s}</button>`).join('')}</div><button class="btn gelb" data-pickcheck>Prüfen</button><p class="fb"></p>`;
+ if(x.type==='list')h+=x.items.map(s=>`<label class="cb"><input type="checkbox"> <span>${s}</span></label>`).join('');
+ return `<div class="q">${h}</div>`;
+}
+
+function home(){
+ const n=S.done.length;
+ return `
+ <div class="card start">${say()}<h2>So arbeitest du</h2>
+ <ol class="steps"><li>Wähle deinen Lernweg. Deine Lehrkraft hilft dir dabei.</li><li>Öffne die Stunde, die du heute machst. Arbeite die Schritte der Reihe nach ab.</li><li>Unterstrichene Wörter kannst du antippen. Dann bekommst du eine Erklärung.</li><li>Mit 🔊 hörst du den Text.</li><li>Am Ende jeder Stunde prüfst du dich selbst.</li></ol></div>
+ <div class="card"><h2>Mein Lernweg</h2><div class="wege">${Object.entries(WEGE).map(([k,w])=>`<button class="weg ${w.c} ${S.weg===k?'on':''}" data-weg="${k}"><b>${w.n}${S.weg===k?' ✓':''}</b>${w.d}</button>`).join('')}</div></div>
+ <div class="card"><h2>Mein Fortschritt</h2><div class="bar"><i style="width:${n/8*100}%"></i></div><p class="hint">${n} von 8 Stunden fertig</p>
+ <p class="teil">Teil 1: Wissen</p><div class="grid">${L.slice(0,3).map((l,i)=>tile(l,i)).join('')}</div>
+ <p class="teil">Teil 2: Gestaltung – Comicheld meets Pop Art</p><div class="grid">${L.slice(3).map((l,i)=>tile(l,i+3)).join('')}</div></div>`;
+}
+const tile=(l,i)=>`<button class="tile ${S.done.includes(i)?'done':''}" data-go="${i}"><span class="n">STUNDE ${i+1}${S.done.includes(i)?' ✓':''}</span><span class="t">${l.t}</span></button>`;
+
+function lesson(i){
+ const l=L[i],w=S.weg||'basis',used=new Set();const g=s=>gl(s,used);
+ let h=`<button class="btn weiss" data-go="home">← Übersicht</button>
+ <h2>Stunde ${i+1}: ${l.t}</h2>
+ <div class="card start">${say()}<span class="lbl">Einstieg</span><p>${l.ein}</p><p><b>Heute lernst du:</b> ${l.ziel}</p></div>`;
+ if(l.teil===2&&i===3)h+=`<div class="card info">${say()}<span class="lbl">Dein Auftrag für Stunde 4 bis 8</span><p>${g('Gestalte ein Pop-Art-Bild auf A3. Dein Bild hat einen Pop-Art-Hintergrund, eine Comicfigur und eine Sprechblase mit Schrift. Nutze die Pop-Art-Merkmale.')}</p><p><b>Material:</b> A3-Zeichenpapier, weißes Papier für die Figur, farbiges Papier für die Sprechblase, Bleistift, Radiergummi, Lineal, dicker schwarzer Filzstift, Deckfarben, Pinsel, Wattestäbchen, Schere, Kleber.</p><p><b>Beispielbilder:</b> Deine Lehrkraft zeigt dir Beispiele. Sieh sie dir vor dem Start an.</p><p><b>Bewertung:</b> Der Bewertungsbogen ist für alle gleich (35 Punkte). Lies ihn vor dem Start.</p></div>`;
+ if(l.info)h+=`<div class="card info">${say()}<span class="lbl">Info</span>${l.info.map(p=>`<p>${g(p)}</p>`).join('')}</div>`;
+ if(l.merkmale)h+=`<div class="card info">${say()}<span class="lbl">Die 6 Merkmale der Pop Art</span><div class="merk">${[['farbe','Leuchtende Farben, oft die Grundfarben Rot, Gelb, Blau'],['umriss','Dicke schwarze Umrisse wie im Comic'],['flaeche','Flächig gemalt: Jede Fläche hat eine Farbe, kein Schatten'],['punkte','Rasterpunkte: viele gleich große Punkte'],['wiederholung','Wiederholung: dasselbe Motiv mehrmals'],['comic','Motive aus dem Alltag, oft mit Schrift oder Sprechblase']].map(([k,t],j)=>`<figure>${IC[k]}<figcaption><b>${j+1}.</b> ${t}</figcaption></figure>`).join('')}</div></div>`;
+ if(l.artists)h+=l.artists.map(([n,t,lk])=>`<div class="card info">${say()}<h3>${n}</h3><p>${g(t)}</p>${lk?linkCard(lk):''}</div>`).join('');
+ if(l.info2)h+=`<div class="card info">${say()}<span class="lbl">Die Rasterpunkte</span><div class="merk" style="grid-template-columns:1fr"><figure>${IC.punkte}<span>Gleich große Punkte, gleicher Abstand</span></figure></div>${l.info2.map(p=>`<p>${g(p)}</p>`).join('')}</div>`;
+ if(l.link)h+=linkCard(l.link);
+ if(l.vorlagen)h+=`<div class="card info"><span class="lbl">Malvorlagen</span><p>Die Vorlagen bekommst du bei deiner Lehrkraft. Es gibt dort vielleicht noch weitere Vorlagen. Du kannst auch eine eigene Figur erfinden.</p><div class="vorl">${['katze','hund','roboter'].map(k=>`<figure>${SVG[k]}<figcaption>${{katze:'Katze',hund:'Hund',roboter:'Roboter'}[k]}</figcaption></figure>`).join('')}</div></div>`;
+ if(l.muster)h+=`<div class="card info"><span class="lbl">Drei Muster</span><div class="icons">${[['m_punkte','Punkte'],['m_streifen','Streifen'],['m_strahlen','Strahlen']].map(([k,t])=>`<figure>${IC[k]}<figcaption><b>${t}</b></figcaption></figure>`).join('')}</div></div>`;
+ if(l.blasen)h+=`<div class="card info"><span class="lbl">Drei Formen</span><div class="vorl"><figure>${SVG.blasen}<figcaption>rund – Wolke – Zacke</figcaption></figure></div></div>`;
+ h+=`<div class="card">${say()}<span class="lbl">Deine Schritte</span><ol class="steps">${l.steps.map(([s,z])=>`<li><span>${g(s)} <span class="zeit">⏱ ${z}</span></span></li>`).join('')}</ol></div>`;
+ if(l.hilfe)h+=`<details><summary>💡 Hilfekarte: ${l.hilfe[0]}</summary><p>${l.hilfe[1]}</p></details>`;
+ h+=`<div class="card aufg">${say()}<span class="lbl">Aufgabe · Lernweg ${WEGE[w].n}</span>${S.weg?'':'<p class="hint">Du hast noch keinen Lernweg gewählt. Hier siehst du Basis. Wähle deinen Lernweg in der Übersicht.</p>'}${l.a[w].map(x=>task(x)).join('')}<div class="fertig">✅ Fertig, wenn: ${l.fertig[w]}</div></div>`;
+ if(l.quiz)h+=`<div class="card check"><span class="lbl">Selbstkontrolle</span>${l.quiz.map(([q,o,c],j)=>`<div class="q" data-c="${c}"><p><b>${j+1}. ${q}</b></p>${o.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}<p class="fb"></p></div>`).join('')}<p class="fb" id="score"></p></div>`;
+ if(l.list)h+=`<div class="card check"><span class="lbl">Selbstkontrolle</span>${l.list.map(s=>`<label class="cb"><input type="checkbox"> <span>${s}</span></label>`).join('')}</div>`;
+ if(l.bewert)h+=`<div class="card check"><span class="lbl">Selbstkontrolle</span><p>${l.bewert}</p></div>`;
+ const d=S.done.includes(i);
+ h+=`<div class="nav">${i>0?`<button class="btn weiss" data-go="${i-1}">← Stunde ${i}</button>`:'<span></span>'}<button class="btn ${d?'gruen':'gelb'}" data-done="${i}">${d?'✓ Stunde fertig':'Ich bin fertig mit Stunde '+(i+1)}</button>${i<7?`<button class="btn weiss" data-go="${i+1}">Stunde ${i+2} →</button>`:''}</div>`;
+ return h;
+}
+const linkCard=k=>{const x=LINKS[k];return `<a class="link" href="${x.u}" target="_blank" rel="noopener">${IC[x.i]}<div><b>Original ansehen ↗</b>${x.t}<br><span>${x.m} · Die Seite ist auf Englisch. Sieh dir nur das Bild an.</span></div></a>`};
+
+const app=document.getElementById('app'),pop=document.getElementById('pop');
+function render(){const r=location.hash.slice(1);const i=/^s[1-8]$/.test(r)?+r.slice(1)-1:-1;app.innerHTML=i<0?home():lesson(i);pop.hidden=true}
+window.addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.say!==undefined){speak(b.parentElement.innerText.replace('🔊',''));return}
+ if(b.dataset.weg){S.weg=b.dataset.weg;save();render();return}
+ if(b.dataset.go!==undefined){location.hash=b.dataset.go==='home'?'':'s'+(+b.dataset.go+1);if(b.dataset.go==='home')render();return}
+ if(b.dataset.done!==undefined){const i=+b.dataset.done;S.done=S.done.includes(i)?S.done.filter(x=>x!==i):[...S.done,i];save();render();return}
+ if(b.dataset.g!==undefined){const [w,t]=GL[+b.dataset.g];pop.innerHTML=`<button class="say" data-psay>🔊</button><b>${w}</b><p style="margin:6px 0 10px">${t}</p><button class="btn weiss" data-close>Schließen</button>`;pop.hidden=false;return}
+ if(b.dataset.tf!==undefined){const ok=b.dataset.tf===b.dataset.v;const q=b.parentElement;q.querySelectorAll('button').forEach(x=>x.classList.remove('gruen','rot'));b.classList.add(ok?'gruen':'rot');q.querySelector('.fb').textContent=ok?' ✓ Richtig!':' Versuch es noch einmal.';return}
+ if(b.dataset.pick!==undefined){b.classList.toggle('gelb');b.classList.toggle('weiss');return}
+ if(b.dataset.pickcheck!==undefined){const q=b.parentElement;let ok=true;q.querySelectorAll('[data-pick]').forEach(x=>{if((x.classList.contains('gelb'))!==(x.dataset.pick==='true'))ok=false});q.querySelector('.fb').textContent=ok?'✓ Alles richtig!':'Noch nicht ganz. Sieh dir das Bild noch einmal an.';return}
+ if(b.classList.contains('opt')){const q=b.closest('.q'),c=+q.dataset.c,k=+b.dataset.k;q.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','no'));b.classList.add(k===c?'ok':'no');q.dataset.r=k===c?1:0;q.querySelector('.fb').textContent=k===c?'✓ Richtig!':'Versuch es noch einmal.';const all=[...app.querySelectorAll('.check .q')];const r=all.filter(x=>x.dataset.r==='1').length;document.getElementById('score').textContent=r===all.length?`🎉 Super! ${r} von ${all.length} richtig.`:`${r} von ${all.length} richtig.`}
+});
+app.addEventListener('change',e=>{const s=e.target;if(s.tagName==='SELECT'&&s.dataset.ans){s.classList.remove('ok','no');if(s.value)s.classList.add(s.value===s.dataset.ans?'ok':'no')}});
+pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.close!==undefined)pop.hidden=true;if(b.dataset.psay!==undefined)speak(pop.innerText.replace('🔊','').replace('Schließen',''))});
+render();
+</script>
 </body>
 </html>
